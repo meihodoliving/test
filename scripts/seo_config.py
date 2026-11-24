@@ -20,6 +20,13 @@ BASE = "https://www.meihodo.com"
 
 LANGS = ("ja", "en", "zh-cn", "zh-tw")
 
+# Languages a guest can be served / taught / answered in - NOT the languages
+# the website is published in. */faq/ states Japanese and English guidance
+# (「英語でのご案内・ご指導にも対応しております」); nothing on the site says
+# instruction or enquiries are handled in Chinese, so Chinese is not claimed
+# until the operator confirms it (2026-11).
+SERVICE_LANGUAGES = ["ja", "en"]
+
 # BCP-47 tags for hreflang / inLanguage. The directory names are lowercase
 # slugs; these are the actual language tags.
 LANG_TAG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant"}
@@ -57,6 +64,8 @@ TELEPHONE_DISPLAY = "0967-24-5090"
 EMAIL = "meihodoliving@gmail.com"
 LATITUDE = "32.923696"
 LONGITUDE = "131.012587"
+CHECKIN_TIME = "15:00"   # */faq/ 「チェックインは15:00以降」
+CHECKOUT_TIME = "11:00"  # */faq/ 「チェックアウトは11:00まで」
 HAS_MAP = "https://www.google.com/maps/search/?api=1&query=" "熊本県阿蘇市永草1943-28"
 
 ADDRESS = {
@@ -104,10 +113,10 @@ BUILDING_COUNT = 37
 # Facility description, per language, condensed from the page each language
 # actually shows (ja/about, en/about, ...).
 FACILITY_DESCRIPTION = {
-    "ja": "熊本県阿蘇市、敷地面積56,000平米・37棟からなる文化施設。弓道・剣道・空手・試し切りなどの武道体験と、茶道・華道・盆石・和太鼓などの伝統文化体験、一棟貸し切りの宿泊棟、料亭、撮影施設の貸出を行っています。",
-    "en": "A cultural estate in Aso, Kumamoto, Japan, spanning 56,000 square meters and 37 buildings. Meihodo offers martial-arts experiences such as kyudo, kendo, karate and tameshigiri, traditional cultural experiences such as tea ceremony, ikebana, bonseki and wadaiko, private whole-building lodging, a kaiseki restaurant, and the estate as a photography location.",
-    "zh-cn": "位于熊本县阿苏市、占地56,000平方米、由37栋建筑构成的文化设施。提供弓道、剑道、空手道、试斩等武道体验，茶道、华道、盆石、和太鼓等传统文化体验，以及整栋包租的住宿、料亭与拍摄场地租借。",
-    "zh-tw": "位於熊本縣阿蘇市、佔地56,000平方公尺、由37棟建築構成的文化設施。提供弓道、劍道、空手道、試斬等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗，以及整棟包租的住宿、料亭與拍攝場地租借。",
+    "ja": "熊本県阿蘇市、敷地面積56,000平米・37棟からなる文化施設。侍体験、弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの伝統文化体験と滝行、一棟貸し切りの宿泊棟、料亭、撮影施設の貸出を行っています。",
+    "en": "A cultural estate in Aso, Kumamoto, Japan, spanning 56,000 square meters and 37 buildings. Meihodo offers a samurai experience, martial-arts experiences such as kyudo, kendo, karate and tameshigiri, traditional cultural experiences such as tea ceremony, ikebana, bonseki and wadaiko, takigyo (waterfall meditation), private whole-building lodging, a kaiseki restaurant, and the estate as a photography location.",
+    "zh-cn": "位于熊本县阿苏市、占地56,000平方米、由37栋建筑构成的文化设施。提供武士体验，弓道、剑道、空手道、试斩等武道体验，茶道、华道、盆石、和太鼓等传统文化体验与瀑布修行，以及整栋包租的住宿、料亭与拍摄场地租借。",
+    "zh-tw": "位於熊本縣阿蘇市、佔地56,000平方公尺、由37棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、試斬等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。",
 }
 
 # knowsAbout: the subject areas the site actually teaches and documents.
@@ -275,6 +284,55 @@ INDOOR_LIST_DESCRIPTION = {
         "即使遇上不適合戶外觀光的雨天，也能安排阿蘇的旅行行程。"
     ),
 }
+
+# ---------------------------------------------------------------------------
+# Experience-page meta descriptions.
+#
+# The hand-written descriptions on the ten experience pages said what the
+# practice feels like but not WHERE it is, how long it takes, what it costs, or
+# that a day visitor can book it - exactly what a traveller (or an answer
+# engine) asking "熊本で弓道体験できる場所は？" needs. build_jsonld.
+# experience_description() assembles:
+#
+#   PREFIX  +  the page's own hero subtitle  +  duration / adult price  +  ONLY
+#
+# Duration is read off the ja page (iso_duration) and price off
+# update_experience_prices.PRICES, the same sources the Offer nodes use, so the
+# description cannot drift from the price table a visitor reads. The
+# experience-only sentence is the one each experience page now prints in its
+# 注意事項 list and the FAQ / things-to-do pages already state.
+# ---------------------------------------------------------------------------
+EXPERIENCE_DESC_PREFIX = {
+    "ja": "熊本県阿蘇市の文化施設・鳴鳳堂の{name}。",
+    "en": "{name} in Aso, Kumamoto, at the Meihodo cultural estate. ",
+    "zh-cn": "熊本县阿苏市文化设施鸣凤堂的{name}。",
+    "zh-tw": "熊本縣阿蘇市文化設施鳴鳳堂的{name}。",
+}
+EXPERIENCE_DESC_FACTS = {
+    "ja": "所要時間{duration}、大人{price}（税込）。",
+    "en": " {duration}; adults {price} incl. tax.",
+    "zh-cn": "所需时间{duration}，成人{price}（含税）。",
+    "zh-tw": "所需時間{duration}，成人{price}（含稅）。",
+}
+EXPERIENCE_ONLY = {
+    "ja": "ご宿泊されない方も、体験のみご予約いただけます。",
+    "en": "Experience-only bookings are welcome for visitors who are not staying overnight.",
+    "zh-cn": "不在鸣凤堂住宿的旅客，亦可仅预订体验。",
+    "zh-tw": "不在鳴鳳堂住宿的旅客，亦可僅預約體驗。",
+}
+# The en sentence above is too long to fit a 300-character description after
+# the subtitle, so the description uses this shorter form of the same fact.
+EXPERIENCE_ONLY_DESC = dict(EXPERIENCE_ONLY, en="No overnight stay needed to book.")
+
+# Second line added to each experience page's 注意事項 list: where the session
+# is held, with a link to the access page. Address is the footer's.
+EXPERIENCE_VENUE_NOTE = {
+    "ja": '会場は熊本県阿蘇市永草1943-28の鳴鳳堂です。行き方は<a href="/ja/access/">交通アクセス</a>をご覧ください。',
+    "en": 'Sessions are held at Meihodo, 1943-28 Nagakusa, Aso, Kumamoto. See <a href="/en/access/">Access</a> for directions.',
+    "zh-cn": '体验地点为鸣凤堂（熊本县阿苏市永草1943-28）。交通方式请参阅<a href="/zh-cn/access/">交通指南</a>。',
+    "zh-tw": '體驗地點為鳴鳳堂（熊本縣阿蘇市永草1943-28）。交通方式請參閱<a href="/zh-tw/access/">交通方式</a>。',
+}
+
 
 # Labels for the two external booking destinations, copied from each language's
 # own fixed booking buttons on the home page.
@@ -534,6 +592,86 @@ NEWS_ARTICLES = {
 # instead of having to be re-typed into the generated block every run.
 # ---------------------------------------------------------------------------
 PAGE_DESCRIPTIONS = {
+    # Section pages whose own lead line said nothing about where Meihodo is or
+    # what a visitor can do there (2026-11 AEO pass). Each sentence restates
+    # facts the page itself prints: the experience list and durations from
+    # */experiences/ and the FAQ, the travel times from */access/, the site
+    # area and building count from */about/.
+    "ja/experiences/index.html": (
+        "熊本県阿蘇市の鳴鳳堂でできる日本文化体験の一覧です。侍体験・弓道・剣道・試し切り・空手などの武道体験と、"
+        "茶道・華道・盆石・和太鼓・滝行などの伝統文化体験を一つの施設でご用意しています。"
+        "所要時間は侍体験が約2時間30分、その他は約1時間。ご宿泊されない方も体験のみご予約いただけます。"
+    ),
+    "en/experiences/index.html": (
+        "Japanese cultural experiences at Meihodo in Aso, Kumamoto: a samurai experience, kyudo (archery), "
+        "kendo, tameshigiri and karate, plus tea ceremony, ikebana, bonseki, taiko and takigyo, all on one "
+        "estate. About 1 hour each (samurai about 2.5 hours). No overnight stay needed to book."
+    ),
+    "zh-cn/experiences/index.html": (
+        "熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、试斩、空手道等武道体验，"
+        "以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约2小时30分钟，其他约1小时。"
+        "不在鸣凤堂住宿的旅客，亦可仅预订体验。"
+    ),
+    "zh-tw/experiences/index.html": (
+        "熊本縣阿蘇市鳴鳳堂的日本文化體驗一覽。在同一設施內提供侍體驗、弓道、劍道、試斬、空手道等武道體驗，"
+        "以及茶道、華道、盆石、和太鼓、瀑布修行等傳統文化體驗。侍體驗約2小時30分鐘，其他約1小時。"
+        "不在鳴鳳堂住宿的旅客，亦可僅預約體驗。"
+    ),
+    "ja/about/index.html": (
+        "鳴鳳堂は熊本県阿蘇市、阿蘇山麓にある敷地面積56,000平米・37棟の文化施設です。"
+        "弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの文化体験を行い、"
+        "一棟貸しの宿泊棟と料亭を備えています。"
+    ),
+    "en/about/index.html": (
+        "Meihodo is a 56,000 m², 37-building cultural estate at the foot of Mount Aso in Aso, Kumamoto. "
+        "It teaches kyudo, kendo, karate and tameshigiri alongside tea ceremony, ikebana, bonseki and "
+        "taiko, with whole-building lodging and a kaiseki restaurant on site."
+    ),
+    "zh-cn/about/index.html": (
+        "鸣凤堂是位于熊本县阿苏市阿苏山麓、占地56,000平方米、由37栋建筑构成的文化设施。"
+        "提供弓道、剑道、空手道、试斩等武道体验，以及茶道、花道、盆石、和太鼓等文化体验，"
+        "并设有整栋包租的住宿与料亭。"
+    ),
+    "zh-tw/about/index.html": (
+        "鳴鳳堂是位於熊本縣阿蘇市阿蘇山麓、佔地56,000平方公尺、由37棟建築構成的文化設施。"
+        "提供弓道、劍道、空手道、試斬等武道體驗，以及茶道、華道、盆石、和太鼓等文化體驗，"
+        "並設有一棟包棟住宿與料亭。"
+    ),
+    "ja/access/index.html": (
+        "鳴鳳堂（熊本県阿蘇市永草1943-28）への交通アクセス。阿蘇くまもと空港から車で約40分、"
+        "熊本市から車で約1時間。最寄り駅は市ノ川駅・阿蘇駅で、事前にご連絡いただければ駅まで送迎いたします。"
+        "無料駐車スペースあり。"
+    ),
+    "en/access/index.html": (
+        "Getting to Meihodo, 1943-28 Nagakusa, Aso, Kumamoto: about 40 minutes by car from Aso Kumamoto "
+        "Airport and about 1 hour from Kumamoto City. The nearest stations are Ichinokawa and Aso; we can "
+        "pick you up there if you contact us in advance. Free parking."
+    ),
+    "zh-cn/access/index.html": (
+        "前往鸣凤堂（熊本县阿苏市永草1943-28）的交通指南。自阿苏熊本机场开车约40分钟，自熊本市开车约1小时。"
+        "最近车站为市之川站与阿苏站，事先联系即可安排车站接送。设有免费停车位。"
+    ),
+    "zh-tw/access/index.html": (
+        "前往鳴鳳堂（熊本縣阿蘇市永草1943-28）的交通方式。自阿蘇熊本機場開車約40分鐘，自熊本市開車約1小時。"
+        "最近車站為市之川站與阿蘇站，事先聯絡即可安排車站接駁。設有免費停車位。"
+    ),
+    "ja/faq/index.html": (
+        "熊本県阿蘇市の文化施設・鳴鳳堂へのよくある質問。体験のみのご利用、体験の所要時間・服装・雨の日の実施、"
+        "英語対応、宿泊のチェックイン、食事とアレルギー、最寄り駅と送迎、撮影利用、キャンセルポリシーなどにお答えします。"
+    ),
+    "en/faq/index.html": (
+        "Questions about Meihodo, a cultural estate in Aso, Kumamoto: experience-only visits, session length, "
+        "what to wear, rainy days, English instruction, check-in, meals and allergies, the nearest station and "
+        "pick-up, photography, and cancellations."
+    ),
+    "zh-cn/faq/index.html": (
+        "关于熊本县阿苏市文化设施鸣凤堂的常见问题：仅预订体验、体验时长与服装、雨天是否举行、英语对应、"
+        "住宿入住、餐饮与过敏、最近车站与接送、拍摄使用、取消政策等。"
+    ),
+    "zh-tw/faq/index.html": (
+        "關於熊本縣阿蘇市文化設施鳴鳳堂的常見問題：僅預約體驗、體驗時長與服裝、雨天是否舉行、英語對應、"
+        "住宿入住、餐飲與過敏、最近車站與接駁、拍攝使用、取消政策等。"
+    ),
     # Stay pages (2026-10 brand concept): lead with Meihodo as a cultural
     # facility, then the room facts each page states (capacity and bath from
     # the room-details card), keeping 阿蘇 / 宿泊 / 日本文化体験 as plain words.

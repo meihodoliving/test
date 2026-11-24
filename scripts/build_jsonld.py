@@ -99,10 +99,13 @@ def clean_title(title: str, lang: str) -> str:
 def entity_name(src: str, lang: str) -> str:
     """The subject of the page, without the brand suffix."""
     t = page_title(src, lang)
-    for sep in (" | ", " - ", " – ", " — "):
-        if sep in t:
-            t = t.split(sep)[0]
-            break
+    # Cut at whichever separator comes FIRST, not at the first one in this
+    # list: a title such as "Kyūdō Experience – Japanese Archery in Aso,
+    # Kumamoto | Meihodo" names the subject before the earliest separator, and
+    # everything after it is location/brand context for the search result.
+    cuts = [t.find(sep) for sep in (" | ", " - ", " – ", " — ") if sep in t]
+    if cuts:
+        t = t[:min(cuts)]
     return t.strip() or C.BRAND[lang]
 
 
@@ -115,6 +118,12 @@ def page_description(src: str, path: str | None = None) -> str | None:
     """
     if path and path in C.PAGE_DESCRIPTIONS:
         return C.PAGE_DESCRIPTIONS[path]
+    if path:
+        m = EXPERIENCE_PATH_RE.match(path)
+        if m and m.group(2) in C.EXPERIENCES:
+            built = experience_description(src, m.group(1), m.group(2))
+            if built:
+                return built
     m = DESC_RE.search(src)
     if m and m.group(1).strip():
         return html.unescape(m.group(1)).strip()
@@ -125,6 +134,54 @@ def page_description(src: str, path: str | None = None) -> str | None:
             return t[:300]
     m = H1_RE.search(body)
     return text_of(m.group(1)) if m else None
+
+
+EXPERIENCE_PATH_RE = re.compile(r"^(ja|en|zh-cn|zh-tw)/experiences/([a-z]+)/index\.html$")
+SUBTITLE_RE = re.compile(r'<p class="(?:experience|kyudo)-subtitle">(.*?)</p>', re.S)
+
+
+def _fmt_duration(iso: str, lang: str) -> str:
+    m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?", iso)
+    h, mm = int(m.group(1) or 0), int(m.group(2) or 0)
+    if lang == "en":
+        if h and mm:
+            return f"About {h + mm / 60:g} hours"
+        return f"About {h} hour{'s' if h > 1 else ''}" if h else f"About {mm} minutes"
+    if lang == "ja":
+        return f"約{h}時間{mm}分" if h and mm else (f"約{h}時間" if h else f"約{mm}分")
+    unit_h, unit_m = ("小时", "分钟") if lang == "zh-cn" else ("小時", "分鐘")
+    yue = "约" if lang == "zh-cn" else "約"
+    if h and mm:
+        return f"{yue}{h}{unit_h}{mm}{unit_m}"
+    return f"{yue}{h}{unit_h}" if h else f"{yue}{mm}{unit_m}"
+
+
+def experience_description(src: str, lang: str, slug: str) -> str | None:
+    """Location + the page's own subtitle + duration/price + experience-only.
+
+    Every fact is one the page itself prints: the subtitle is its hero line,
+    the duration and price are its price table (same sources as the Offers),
+    and the experience-only sentence is in its 注意事項 list.
+    """
+    m = SUBTITLE_RE.search(src)
+    duration = iso_duration(slug)
+    rows = PRICES.get(slug, {}).get("rows", [])
+    adult = [amount for key, amount in rows if key.startswith("adult")]
+    if not (m and duration and adult):
+        return None
+    lead = text_of(m.group(1))
+    price = f"¥{min(adult):,}" + ("〜" if len(set(adult)) > 1 and lang != "en" else "")
+    if lang == "en" and len(set(adult)) > 1:
+        price = f"from ¥{min(adult):,}"
+    name = experience_name(lang, slug)
+    sep = " " if lang == "en" else ""
+    return (
+        C.EXPERIENCE_DESC_PREFIX[lang].format(name=name)
+        + lead
+        + C.EXPERIENCE_DESC_FACTS[lang].format(duration=_fmt_duration(duration, lang), price=price)
+        + sep
+        + C.EXPERIENCE_ONLY_DESC[lang]
+    )
 
 
 def page_image(src: str) -> str | None:
@@ -285,7 +342,7 @@ def node_organization(lang: str) -> dict:
             "contactType": "reservations",
             "telephone": C.TELEPHONE,
             "email": C.EMAIL,
-            "availableLanguage": [C.LANG_TAG[l] for l in C.LANGS],
+            "availableLanguage": C.SERVICE_LANGUAGES,
         },
     }
 
@@ -307,6 +364,9 @@ def node_meihodo(lang: str, full: bool) -> dict:
     "is this a business with an address and a phone number?" checks tend to do.
     """
     base = {
+        # Order is not meaningful in JSON-LD and is not relied on for ranking
+        # (owner decision, 2026-11): what matters is that all four types are
+        # true of the estate. Kept in the order already deployed.
         "@type": ["LodgingBusiness", "Resort", "TouristAttraction", "LocalBusiness"],
         "@id": C.ID_MEIHODO,
         "name": C.BRAND[lang],
@@ -333,9 +393,13 @@ def node_meihodo(lang: str, full: bool) -> dict:
         "email": C.EMAIL,
         "geo": {"@type": "GeoCoordinates", "latitude": C.LATITUDE, "longitude": C.LONGITUDE},
         "hasMap": C.HAS_MAP,
+        # Stated on */faq/: check-in from 15:00, check-out by 11:00, no pets.
+        "checkinTime": C.CHECKIN_TIME,
+        "checkoutTime": C.CHECKOUT_TIME,
+        "petsAllowed": False,
         "sameAs": C.SAME_AS,
         "parentOrganization": {"@id": C.ID_ORG},
-        "availableLanguage": [C.LANG_TAG[l] for l in C.LANGS],
+        "availableLanguage": C.SERVICE_LANGUAGES,
         "areaServed": {
             "@type": "AdministrativeArea",
             "name": f"{C.CITY[lang]}, {C.REGION[lang]}",
@@ -465,7 +529,7 @@ def node_experience(page, src: str, name: str, description, image) -> dict:
     n["availableChannel"] = {
         "@type": "ServiceChannel",
         "serviceUrl": C.ACTIVITY_URL[page.lang],
-        "availableLanguage": [C.LANG_TAG[l] for l in C.LANGS],
+        "availableLanguage": C.SERVICE_LANGUAGES,
     }
 
     # schema.org gives Service no duration property and declares
@@ -839,6 +903,11 @@ def build_graph(page, src: str) -> list[dict]:
                 "@type": "Service",
                 "@id": C.entity_id(slug),
                 "name": experience_name(lang, slug),
+                # The romanised / English names a traveller searches with
+                # ("Samurai experience", "Japanese archery"), so the home page
+                # alone already ties those words to #meihodo.
+                "alternateName": C.EXPERIENCE_ALT[slug],
+                "category": C.EXPERIENCE_CATEGORY[slug],
                 "provider": {"@id": C.ID_MEIHODO},
                 "url": C.canonical_for(f"{lang}/experiences/{slug}/index.html"),
             })

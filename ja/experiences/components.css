@@ -700,11 +700,13 @@
 }
 
 /* Inline links inside the detail copy (rainy-day / experience-only note) */
-.detail-text p a {
+.detail-text p a,
+.pricing-details li a {
     color: var(--primary-color);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-.detail-text p a:hover {
+.detail-text p a:hover,
+.pricing-details li a:hover {
     color: var(--accent-color);
 }

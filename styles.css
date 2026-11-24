@@ -604,7 +604,14 @@ body.location-terms-page main .container p.location-terms-cta,
     right: 0;
 }
 
-.nav-center h1 {
+/* Sub-pages render the logo as span.nav-brand so their only <h1> is the
+   page subject; the home pages keep <h1>. Same look either way. */
+.nav-center .nav-brand {
+    display: block;
+}
+
+.nav-center h1,
+.nav-center .nav-brand {
     font-family: var(--font-serif-cjk), serif;
     font-size: 24px;
     font-weight: 600;
@@ -2853,7 +2860,8 @@ body.home-en #experiences .experience-card .card-button {
 }
 
 @media (max-width: 480px) {
-    .nav-center h1 {
+    .nav-center h1,
+    .nav-center .nav-brand {
         font-size: 20px;
     }
     

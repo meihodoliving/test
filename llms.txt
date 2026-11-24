@@ -15,12 +15,14 @@ Structured data: every page carries a JSON-LD `@graph`; the facility entity is
 - Name: 鳴鳳堂 (Japanese) / Meihodo (English) / 鸣凤堂 (Simplified Chinese)
 - Type: cultural estate — a visitor attraction and a place to stay at once.
   The `#meihodo` entity is typed LodgingBusiness, Resort, TouristAttraction
-  and LocalBusiness, because it is all four.
+  and LocalBusiness, because it is all four. Visitors can book the cultural
+  experiences without staying overnight.
 - Address: 〒869-2231 熊本県阿蘇市永草1943-28 / 1943-28 Nagakusa, Aso, Kumamoto 869-2231, Japan
 - Telephone: 0967-24-5090 (+81-967-24-5090)
 - Email: meihodoliving@gmail.com
 - Site area: 56,000 m², 37 buildings
-- Languages served: Japanese, English, Simplified Chinese, Traditional Chinese
+- Website languages: Japanese, English, Simplified Chinese, Traditional Chinese
+- Guidance and instruction: Japanese and English (per the FAQ)
 - Instagram: https://www.instagram.com/meihodo_manor/
 - Facebook: https://www.facebook.com/p/%E9%B3%B4%E9%B3%B3%E5%A0%82-Meihodo-100081920688959/
 
@@ -130,12 +132,18 @@ Terms: https://www.meihodo.com/en/location/terms
 ## Access
 
 https://www.meihodo.com/en/access — Nagakusa / Ichinokawa, Aso City, Kumamoto.
-Reachable by car from the national and prefectural roads; ask about transport
-from the nearest station.
+As the access page states:
+
+- Aso Kumamoto Airport to Meihodo: about 40 min by car or rental car
+- Kumamoto City or Kumamoto IC to Meihodo: about 1 hour by car
+- Nearest stations: Ichinokawa (about 30 min on foot) and Aso; pick-up from
+  either station is available if you contact Meihodo in advance
+- Free parking on site
 
 ## FAQ
 
-https://www.meihodo.com/en/faq — 40 questions covering check-in, parking, Wi-Fi,
+https://www.meihodo.com/en/faq — 42 questions covering what Meihodo is,
+experience-only visits, how to book an experience, check-in, parking, Wi-Fi,
 children, pets, baths, experiences for beginners, dress, dietary needs,
 transport, photography and filming, cancellation and payment.
 
