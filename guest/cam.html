@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Meihodo 鳴鳳堂 Check-in Camera</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; touch-action: manipulation; }
+  button { font: inherit; cursor: pointer; }
+  #v, #pv { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #v { object-fit: cover; }
+  #pv { object-fit: contain; background: #0e1626; display: none; }
+  .top { position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 30px; text-align: center;
+    background: linear-gradient(180deg, rgba(0,0,0,.78), rgba(0,0,0,0)); z-index: 2; }
+  .top b { display: block; font-size: 17px; font-weight: 500; letter-spacing: .12em; }
+  .top span { display: block; margin-top: 6px; font-size: 13.5px; color: #f0dcae; }
+  #fr { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%); width: min(88vw, calc(62vh * 1.42));
+    aspect-ratio: 1.42 / 1; border-radius: 14px; box-shadow: 0 0 0 2000px rgba(0,0,0,.55);
+    border: 2px solid rgba(255,255,255,.75); transition: border-color .2s; }
+  #fr.on { border-color: #c9a85a; }
+  #fr i { position: absolute; width: 26px; height: 26px; border: 3px solid #c9a85a; }
+  #fr i:nth-child(1) { left: -3px; top: -3px; border-right: 0; border-bottom: 0; border-radius: 14px 0 0 0; }
+  #fr i:nth-child(2) { right: -3px; top: -3px; border-left: 0; border-bottom: 0; border-radius: 0 14px 0 0; }
+  #fr i:nth-child(3) { left: -3px; bottom: -3px; border-right: 0; border-top: 0; border-radius: 0 0 0 14px; }
+  #fr i:nth-child(4) { right: -3px; bottom: -3px; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
+  #fr em { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font-style: normal;
+    font-family: system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,.85); }
+  .pr { position: absolute; left: 20%; right: 20%; bottom: 138px; height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden; }
+  #bar { display: block; height: 100%; width: 0; background: #c9a85a; transition: width .25s linear; }
+  .bt { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 18px 22px calc(26px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(0,0,0,.82), rgba(0,0,0,0)); z-index: 2; }
+  .sm { width: 30%; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.35); color: #fff; border-radius: 999px; padding: 10px 6px; font-size: 12.5px; line-height: 1.3; }
+  #sh { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #fff; background: transparent; padding: 0; flex: none; }
+  #sh span { display: block; width: 58px; height: 58px; margin: 5px; border-radius: 50%; background: #fff; }
+  #sh:active span { background: #c9a85a; }
+  .big { flex: 1; border: 0; border-radius: 12px; padding: 15px 8px; font-size: 16px; letter-spacing: .12em; }
+  .gold { background: #a8842c; color: #fff; }
+  .line { background: rgba(0,0,0,.4); color: #fff; border: 1px solid rgba(255,255,255,.55); }
+  #msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
+    background: #0e1626; z-index: 5; padding: 28px; }
+  #msg p { font-size: 17px; line-height: 2; letter-spacing: .06em; margin: 0 0 18px; }
+  #msg small { display: block; color: #8f93a3; font-family: system-ui, sans-serif; font-size: 11px; margin-bottom: 16px; }
+  #msg button { display: block; width: 100%; max-width: 340px; margin: 10px auto 0; }
+  body.preview #v, body.preview #fr, body.preview .pr, body.preview #live { display: none; }
+  body.preview #pv { display: block; }
+  body:not(.preview) #conf { display: none; }
+</style>
+</head>
+<body>
+<video id="v" autoplay playsinline muted></video>
+<img id="pv" alt="">
+<div class="top"><b id="t1"></b><span id="t2"></span></div>
+<div id="fr"><i></i><i></i><i></i><i></i><em id="t3"></em></div>
+<div class="pr"><span id="bar"></span></div>
+<div class="bt" id="live">
+  <button type="button" class="sm" id="bx"></button>
+  <button type="button" id="sh" aria-label="shutter"><span></span></button>
+  <button type="button" class="sm" id="bf"></button>
+</div>
+<div class="bt" id="conf">
+  <button type="button" class="big line" id="br"></button>
+  <button type="button" class="big gold" id="bu"></button>
+</div>
+<div id="msg"><div><p id="mt"></p><small id="ms"></small><button type="button" class="big gold" id="m1"></button><button type="button" class="big line" id="m2"></button></div></div>
+<input id="file" type="file" accept="image/*" capture="environment" style="display:none">
+<script>
+(function () {
+  // Opened from the staff check-in screen (Google Apps Script). Apps Script pages cannot use the
+  // live camera, so this page takes the passport photo and hands it back to the screen that
+  // opened it. The photo goes straight from this window to that window; nothing is uploaded here.
+  var APP = "https://n-wfbxluba4yphxpfe53ndf4miszhtvmwk2yyczwi-0lu-script.googleusercontent.com";
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), q = new URLSearchParams(location.search);
+  if (local && q.get("app")) APP = q.get("app");   // local testing only
+  var TX = {
+    ja: { t1: "パスポートの写真のページ", a: "枠にパスポートを合わせてください", b: "そのまま動かさないでください…", t3: "枠に合うと自動で撮影します",
+      x: "やめる", f: "うまく写らないとき", r: "撮り直す", u: "この写真を使う", c: "この写真でよろしいですか？",
+      ng: "カメラを使えませんでした。<br>下のボタンから撮影してください。", f2: "カメラを開いて撮影する", s: "送っています…", ok: "送りました。<br>この画面は自動で閉じます。",
+      er: "写真を送れませんでした。<br>この画面を閉じて、もう一度お試しください。", no: "チェックインの画面から開いてください。", cl: "閉じる", again: "もう一度送る" },
+    en: { t1: "Passport photo page", a: "Fit your passport inside the frame", b: "Hold still…", t3: "The photo is taken automatically",
+      x: "Cancel", f: "Camera not working?", r: "Retake", u: "Use this photo", c: "Is this photo OK?",
+      ng: "The camera could not be used.<br>Please use the button below.", f2: "Open the camera", s: "Sending…", ok: "Sent.<br>This screen will close.",
+      er: "The photo could not be sent.<br>Please close this screen and try again.", no: "Please open this page from the check-in screen.", cl: "Close", again: "Send again" },
+    zh: { t1: "护照照片页", a: "请将护照对准框内", b: "请保持不动…", t3: "对准后会自动拍摄",
+      x: "取消", f: "无法拍摄时", r: "重拍", u: "使用这张照片", c: "这张照片可以吗？",
+      ng: "无法使用相机。<br>请点击下方按钮拍摄。", f2: "打开相机拍摄", s: "正在发送…", ok: "已发送。<br>此画面将自动关闭。",
+      er: "照片未能发送。<br>请关闭此画面后重试。", no: "请从入住登记画面打开此页面。", cl: "关闭", again: "重新发送" }
+  };
+  var T = TX[q.get("l")] || TX.ja, $ = function (i) { return document.getElementById(i); };
+  var v = $("v"), fr = $("fr"), st = null, tm = 0, okN = 0, prev = null, shot = "", acked = false;
+  $("t1").textContent = T.t1; $("t2").textContent = T.a; $("t3").textContent = T.t3;
+  $("bx").textContent = T.x; $("bf").textContent = T.f; $("br").textContent = T.r; $("bu").textContent = T.u;
+
+  function stop() { if (tm) clearInterval(tm); tm = 0; try { if (st) st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} st = null; okN = 0; prev = null; }
+  function bye() { stop(); try { window.close(); } catch (e) {} }
+  function say(html, sub, b1, f1, b2, f2) {
+    $("mt").innerHTML = html; $("ms").textContent = sub || "";
+    $("m1").style.display = b1 ? "" : "none"; $("m1").textContent = b1 || ""; $("m1").onclick = f1 || null;
+    $("m2").style.display = b2 ? "" : "none"; $("m2").textContent = b2 || ""; $("m2").onclick = f2 || null;
+    $("msg").style.display = "flex";
+  }
+  function rect() {   // which part of the camera picture is inside the on-screen frame
+    var b = v.getBoundingClientRect(), vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh || !b.width) return null;
+    var s = Math.max(b.width / vw, b.height / vh), ox = (vw * s - b.width) / 2, oy = (vh * s - b.height) / 2, r = fr.getBoundingClientRect(), m = r.width * 0.04;
+    var x = (r.left - b.left - m + ox) / s, y = (r.top - b.top - m + oy) / s, w = (r.width + 2 * m) / s, h = (r.height + 2 * m) / s;
+    x = Math.max(0, x); y = Math.max(0, y); w = Math.min(vw - x, w); h = Math.min(vh - y, h); return { x: x, y: y, w: w, h: h };
+  }
+  function show(url) { shot = url; stop(); $("pv").src = url; document.body.className = "preview"; $("t2").textContent = T.c; }
+  function take() {
+    var k = rect(); if (!k) return;
+    var s = Math.min(1, 1600 / Math.max(k.w, k.h)), cv = document.createElement("canvas"); cv.width = Math.round(k.w * s); cv.height = Math.round(k.h * s);
+    cv.getContext("2d").drawImage(v, k.x, k.y, k.w, k.h, 0, 0, cv.width, cv.height); show(cv.toDataURL("image/jpeg", 0.85));
+  }
+  function tick() {
+    var k = rect(); if (!k) return;
+    var W = 96, H = 66, cv = tick.cv || (tick.cv = document.createElement("canvas")); cv.width = W; cv.height = H;
+    var cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(v, k.x, k.y, k.w, k.h, 0, 0, W, H);
+    var d = cx.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H), i, sum = 0;
+    for (i = 0; i < W * H; i++) { g[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10; sum += g[i]; }
+    var mean = sum / (W * H), edge = 0, mot = 0; for (i = 1; i < W * H; i++) { if (i % W) edge += Math.abs(g[i] - g[i - 1]); } edge /= W * H;
+    if (prev) { for (i = 0; i < W * H; i++) mot += Math.abs(g[i] - prev[i]); mot /= W * H; } else mot = 99; prev = g;
+    // bright enough, has fine detail like print or a photo, and held steady for about a second
+    var good = mean > 45 && mean < 240 && edge > 4.5 && mot < 3.2; okN = good ? okN + 1 : 0;
+    $("t2").textContent = okN > 0 ? T.b : T.a; $("bar").style.width = Math.min(100, okN * 20) + "%"; fr.className = okN > 0 ? "on" : "";
+    if (okN >= 5) take();
+  }
+  function live() {
+    document.body.className = ""; $("msg").style.display = "none"; $("t2").textContent = T.a; $("bar").style.width = "0"; fr.className = "";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return noCam({ name: "NoMediaDevices" });
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } })
+      .then(function (s) { st = s; v.srcObject = s; var p = v.play(); if (p && p.catch) p.catch(function () {}); tm = setInterval(tick, 260); })
+      .catch(noCam);
+  }
+  function noCam(e) { stop(); say(T.ng, (e && e.name) || "", T.f2, function () { $("file").click(); }, T.x, bye); }
+  function fromFile(inp) {
+    var f = inp.files && inp.files[0]; if (!f) return; var rd = new FileReader();
+    rd.onload = function () { var im = new Image(); im.onload = function () {
+      var s = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+      cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); $("msg").style.display = "none"; show(cv.toDataURL("image/jpeg", 0.85)); }; im.src = rd.result; };
+    rd.readAsDataURL(f); inp.value = "";
+  }
+  function send() {
+    if (!window.opener) return say(T.no, "", T.cl, bye);
+    acked = false; say(T.s, "");
+    try { window.opener.postMessage({ mhcam: 1, img: shot }, APP); } catch (e) {}
+    setTimeout(function () { if (!acked) say(T.er, "", T.again, send, T.cl, bye); }, 5000);
+  }
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== APP || !ev.data || !ev.data.mhcamAck) return;
+    acked = true; say(T.ok, ""); setTimeout(bye, 900);
+  });
+  $("sh").onclick = take; $("bx").onclick = bye; $("bf").onclick = function () { $("file").click(); };
+  $("br").onclick = live; $("bu").onclick = send; $("file").onchange = function () { fromFile(this); };
+  if (!window.opener) say(T.no, "", T.cl, bye); else live();
+})();
+</script>
+</body>
+</html>
