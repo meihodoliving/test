@@ -47,6 +47,17 @@
   window.addEventListener("message", function (e) { if (e && e.data === "mh-guest-ready") show(); });
   f.addEventListener("load", function () { setTimeout(show, 2500); });
   setTimeout(show, 15000);
+  // Keep the page inside the area the keyboard leaves visible (iPhone/Android),
+  // so the message box the guest is typing in is never hidden behind the keyboard.
+  var vv = window.visualViewport;
+  function fit() {
+    if (!vv) return;
+    f.style.top = vv.offsetTop + "px";
+    f.style.height = vv.height + "px";
+    f.style.bottom = "auto";
+  }
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  window.addEventListener("scroll", function () { if (window.scrollY) window.scrollTo(0, 0); });
   f.src = APP + (location.search || "");
 })();
 </script>
