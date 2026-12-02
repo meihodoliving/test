@@ -18,19 +18,25 @@
         transition: opacity 1.6s cubic-bezier(.22,.61,.36,1) .25s, transform 1.8s cubic-bezier(.16,1,.3,1) .25s, filter 1.4s ease .25s; }
   #gs.on { opacity: 1; transform: none; filter: none; }
   #ld { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        background: #1f2a44; color: #fff; pointer-events: none; transition: opacity 1.1s ease, transform 1.4s ease; z-index: 2;
-        font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+        background: radial-gradient(120% 80% at 50% 42%, #2a3860 0%, #1f2a44 46%, #141c30 100%); color: #d9bd6a;
+        pointer-events: none; transition: opacity 1.1s ease, transform 1.4s ease; z-index: 2; color-scheme: only light;
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Songti SC", Georgia, serif; }
   #ld.off { opacity: 0; transform: scale(1.04); }
-  #ld .b { font-size: 12px; letter-spacing: .45em; opacity: .75; }
-  #ld .t { margin-top: 10px; font-size: 22px; letter-spacing: .18em; }
-  #ld .bar { margin-top: 26px; width: 120px; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; border-radius: 2px; }
-  #ld .bar i { display: block; width: 40%; height: 100%; background: #c9a54a; animation: mv 1.1s ease-in-out infinite; }
-  @keyframes mv { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
-  #ld .s { margin-top: 14px; font-size: 11px; letter-spacing: .2em; opacity: .55; font-family: -apple-system, sans-serif; }
+  #ld .g { background: linear-gradient(100deg, #b8923a 0%, #e9d28e 28%, #fff3c4 46%, #d9bd6a 62%, #a9832f 100%); background-size: 220% 100%;
+           -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #d9bd6a;
+           animation: sh 3.2s ease-in-out infinite; }
+  #ld .b { font-size: clamp(13px, 3.6vw, 17px); letter-spacing: .62em; padding-left: .62em; }
+  #ld .t { margin-top: 14px; font-size: clamp(40px, 12vw, 60px); letter-spacing: .2em; padding-left: .2em; line-height: 1.2; }
+  #ld .bar { margin-top: 30px; width: min(64vw, 280px); height: 1px; background: rgba(217,189,106,.28); overflow: hidden; }
+  #ld .bar i { display: block; width: 38%; height: 100%; background: linear-gradient(90deg, transparent, #f3dc9a, transparent); animation: mv 1.4s ease-in-out infinite; }
+  #ld .s { margin-top: 24px; font-size: clamp(19px, 5.6vw, 27px); letter-spacing: .34em; padding-left: .34em; white-space: nowrap; }
+  @keyframes mv { from { transform: translateX(-100%); } to { transform: translateX(265%); } }
+  @keyframes sh { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { #ld .g, #ld .bar i { animation: none; } }
 </style>
 </head>
 <body>
-<div id="ld"><div class="b">MEIHODO</div><div class="t">鳴鳳堂</div><div class="bar"><i></i></div><div class="s">GUEST SERVICES</div></div>
+<div id="ld"><div class="b g">MEIHODO</div><div class="t g">鳴鳳堂</div><div class="bar"><i></i></div><div class="s g">GUEST SERVICES</div></div>
 <iframe id="gs" title="Meihodo Guest Services" allow="clipboard-write; geolocation"></iframe>
 <script>
 (function () {
