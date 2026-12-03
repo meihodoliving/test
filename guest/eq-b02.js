@@ -423,9 +423,9 @@ var D=[
   c:"请勿加热金属或铝制容器、铝箔，以及带壳的鸡蛋或煮鸡蛋。便当请取下盖子和保鲜膜。",
   src:"出处：机身面板。"}}
 ];
-var UI={ja:["設備の使い方","鴻臚館にある設備の使い方","メーカーの取扱説明書をもとに、よく使う操作だけをまとめました。わからないときは、スタッフへメッセージでお知らせください。","ボタンの位置","こんなときは","ご注意","メーカーの説明書を見る","ほかにわからないことがあれば、お気軽にスタッフへお知らせください。","スタッフにメッセージ","地図の番号を押すと、すぐ下に使い方が出ます","番号か、下の名前を押してください"],
- en:["How to use your room","Equipment in Korokan","Based on the manufacturers’ manuals, here are the operations you will use most. If anything is unclear, please send our staff a message.","Button positions","If this happens","Please note","Manufacturer’s manual","If anything else is unclear, please let our staff know.","Message our staff","Tap a number on the map to see how to use it below","Tap a number or a name"],
- zh:["设备使用方法","鸿胪馆的设备使用方法","根据厂家说明书，整理了常用的操作。如有不明白之处，请给工作人员留言。","按键位置","遇到这些情况","注意","查看厂家说明书","如有其他不明白之处，欢迎随时告知工作人员。","给工作人员留言","点击地图上的编号，下方即显示使用方法","请点击编号或名称"]};
+var UI={ja:["設備の使い方","鴻臚館にある設備の使い方","メーカーの取扱説明書をもとに、よく使う操作だけをまとめました。わからないときは、スタッフへメッセージでお知らせください。","ボタンの位置","こんなときは","ご注意","メーカーの説明書を見る","ほかにわからないことがあれば、お気軽にスタッフへお知らせください。","スタッフにメッセージ","地図の番号を押すと、その使い方の場所へ移ります","番号か、下の名前を押してください"],
+ en:["How to use your room","Equipment in Korokan","Based on the manufacturers’ manuals, here are the operations you will use most. If anything is unclear, please send our staff a message.","Button positions","If this happens","Please note","Manufacturer’s manual","If anything else is unclear, please let our staff know.","Message our staff","Tap a number on the map to jump to its guide","Tap a number or a name"],
+ zh:["设备使用方法","鸿胪馆的设备使用方法","根据厂家说明书，整理了常用的操作。如有不明白之处，请给工作人员留言。","按键位置","遇到这些情况","注意","查看厂家说明书","如有其他不明白之处，欢迎随时告知工作人员。","给工作人员留言","点击地图上的编号，即跳到对应的使用方法","请点击编号或名称"]};
 
 function flatItem(o){var a=[o.n,o.m,o.st,o.c,o.src];o.lg.forEach(function(p){a.push(p[0],p[1]);});o.s.forEach(function(x){a.push(x);});o.fq.forEach(function(p){a.push(p[0],p[1]);});return a;}
 function fromFlat(o,a,i){var r={n:a[i],m:a[i+1],st:a[i+2],c:a[i+3],src:a[i+4]};i+=5;r.lg=o.lg.map(function(){var p=[a[i],a[i+1]];i+=2;return p;});r.s=o.s.map(function(){return a[i++];});r.fq=o.fq.map(function(){var p=[a[i],a[i+1]];i+=2;return p;});return {r:r,i:i};}
@@ -446,21 +446,22 @@ function secH(i,P,U){var d=D[i],t=P.it[i];
    +'<div class="sub ser">'+e2(t.st)+'</div><ol>'+t.s.map(function(x){return '<li>'+K(x)+'</li>';}).join("")+'</ol>'
    +(t.fq.length?'<div class="sub ser">'+e2(U[4])+'</div><ul class="leg">'+t.fq.map(function(p){return '<li><i>?</i><span><b>'+e2(p[0])+'</b>　'+K(p[1])+'</span></li>';}).join("")+'</ul>':'')
    +(t.c?'<div class="nt"><b>'+e2(U[5])+'</b>'+e2(t.c)+'</div>':'')+'<p class="src">'+e2(t.src)+(d.u?'（<a href="'+d.u+'" target="_blank" rel="noopener">'+e2(U[6])+'</a>）':'')+'</p></section>';}
-function eqSel(i){SEL=i;var P=pack(),U=P.ui,w=document.getElementById("eqsel");if(!w)return;
-  w.innerHTML=i<0?'<div class="hint">'+e2(U[10]||U[9])+'</div>':secH(i,P,U);
+function eqSel(i){SEL=i;
   Array.prototype.forEach.call(document.querySelectorAll(".eqx [data-j]"),function(a){a.classList.toggle("on",+a.getAttribute("data-j")===i);});
-  if(i>=0){var m=document.getElementById("eqmap");var hd=m?m.getBoundingClientRect().bottom:0;var r=w.getBoundingClientRect();if(r.top>window.innerHeight-80||r.top<hd-2){var sc=document.getElementById("em");var top=r.top-hd-6;if(sc&&sc.scrollHeight>sc.clientHeight)sc.scrollBy({top:top,behavior:"smooth"});else window.scrollBy({top:top,behavior:"smooth"});}}}
+  if(i<0)return;var sec=document.getElementById("eqs-"+i),m=document.getElementById("eqmap");if(!sec)return;
+  var top=sec.getBoundingClientRect().top-(m?m.getBoundingClientRect().bottom:0)-8;
+  var sc=document.getElementById("em");if(sc&&sc.scrollHeight>sc.clientHeight+2)sc.scrollBy({top:top,behavior:"smooth"});else window.scrollBy({top:top,behavior:"smooth"});}
 function eqOpen(){css();var P=pack(),U=P.ui;
   var h='<div class="eqx"><div id="eqmap" class="mapw"><div class="mapi"><img src="https://www.meihodo.com/images/guest/korokan-map-base.webp" alt="">'
    +MK.map(function(m){return '<button type="button" class="mk" data-j="'+(m[0]-1)+'" style="left:'+m[1]+'%;top:'+m[2]+'%">'+m[0]+'</button>';}).join("")
    +'</div><p class="dg-t">'+e2(U[9])+'</p></div>'
    +'<div class="mpl">'+D.map(function(d,i){return '<a data-j="'+i+'"><i>'+(i+1)+'</i>'+e2(P.it[i].n)+'</a>';}).join('')+'</div>'
-   +'<div id="eqsel"></div>'
+   +'<div id="eqsel">'+D.map(function(d,i){return secH(i,P,U);}).join('')+'</div>'
    +'<div class="help">'+e2(U[7])+'<br><button type="button" id="eqx-msg">'+e2(U[8])+'</button></div></div>';
   ov(U[0],h);
   try{var hd=document.querySelector("#em .em-hd");var mw=document.getElementById("eqmap");if(hd&&mw){var cs=getComputedStyle(hd);mw.style.top=((cs.position==="sticky"||cs.position==="fixed")?hd.offsetHeight:0)+"px";}}catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll(".eqx [data-j]"),function(a){a.onclick=function(e){e.preventDefault();eqSel(+a.getAttribute("data-j"));};});
-  eqSel(SEL);
+  if(SEL>=0)setTimeout(function(){eqSel(SEL);},50);
   var mb=document.getElementById("eqx-msg");if(mb)mb.onclick=function(){try{ovClose();}catch(e){}var tx=document.getElementById("tx");if(tx){tx.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){tx.focus();},400);}};}
 window.eqOpen=eqOpen;
 var EQ_ON=false;/* 作り込み中: URLに ?test=1 を付けたときだけ表示 */
