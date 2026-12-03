@@ -79,6 +79,11 @@ var g9=SV(220,R(10,6,380,208,8,"#e9e9e6","#bbb")
  +T(130,150,"A",9,"#333")+T(186,150,"B",9,"#333")+R(130,156,56,40,5,"#26282c","#26282c")+T(158,181,"切替",10,"#fff")+N(186,196,2)
  +T(240,150,"かんたん",8.5,"#333")+R(216,156,48,40,5,"#26282c","#26282c")+T(318,150,"タイマー",8.5,"#333")+R(294,156,48,40,5,"#26282c","#26282c")+N(279,196,4)
  +T(200,210,"Three S TECHNO SCT-800（ふたを開けた中）",8,"#888"));
+/* 10 外のお風呂 お湯・水のバルブ(湯船の横のふたの中) */
+function lv(x,open){var b='<rect x="'+(x-70)+'" y="40" width="140" height="22" rx="4" fill="#6b5a4e"/><rect x="'+(x-16)+'" y="36" width="32" height="30" rx="4" fill="#c9a24a"/>';
+ b+=open?'<rect x="'+(x-50)+'" y="44" width="70" height="12" rx="3" fill="#eee" stroke="#999"/><rect x="'+(x-62)+'" y="45" width="16" height="10" rx="4" fill="#2f86c5"/>':'<rect x="'+(x-6)+'" y="6" width="12" height="80" rx="3" fill="#eee" stroke="#999"/><rect x="'+(x-5)+'" y="2" width="10" height="16" rx="4" fill="#2f86c5"/><rect x="'+(x-5)+'" y="74" width="10" height="16" rx="4" fill="#2f86c5"/>';
+ return b+'<circle cx="'+x+'" cy="51" r="5" fill="#bbb"/>';}
+var g10='<img src="https://www.meihodo.com/images/guest/ob-valve.webp" alt="" style="width:100%;border-radius:10px;display:block;margin-bottom:10px">'+SV(118,R(10,0,185,112,8,"#fbfbf8","#cfcac0")+R(205,0,185,112,8,"#fbfbf8","#cfcac0")+lv(102,0)+lv(297,1)+T(150,106,"✕",13,"#a33a2a",1)+T(345,106,"✓",14,"#2e7d4f",1)+N(24,14,3)+N(219,14,4)+T(118,106,"STOP",8,"#a33a2a",1)+T(312,106,"OPEN",8,"#2e7d4f",1));
 var IC={ac:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M6 10h12M8 16v3M12 16v4M16 16v3"/>',floor:'<path d="M3 19h18"/><path d="M6 15c1.5-1.5 1.5-3 0-4.5S4.5 7.5 6 6M12 15c1.5-1.5 1.5-3 0-4.5S10.5 7.5 12 6M18 15c1.5-1.5 1.5-3 0-4.5S16.5 7.5 18 6"/>',heat:'<path d="M12 3c3 4 5 6 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',bath:'<path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M6 12V6a2 2 0 014 0"/>',wc:'<path d="M7 4h7v8H7z"/><path d="M5 12h14a6 6 0 01-6 6h-2a6 6 0 01-6-6z"/><path d="M9 18v2h6v-2"/>',wash:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h2"/>',mw:'<rect x="3" y="6" width="18" height="12" rx="2"/><rect x="5.5" y="8.5" width="9" height="7" rx="1"/><path d="M17.5 9v.01M17.5 12v.01"/>'};
 /* 文: «ボタン» はボタンの札で表示 */
 var D=[
@@ -190,6 +195,25 @@ var D=[
   fq:[["参考时间","米饭1碗约40秒，牛奶1杯约1分钟，便当（400g）约1分30秒（机身标示）。"],["中途停止","打开炉门即停止。"]],
   c:"请勿加热金属或铝制容器、铝箔，以及带壳的鸡蛋或煮鸡蛋。便当请取下盖子和保鲜膜。",
   src:"出处：松下 NE-EH212 / NE-S370F / NE-TH212 使用说明书"}},
+{ic:"bath",g:g10,u:"",
+ ja:{n:"外のお風呂（お湯と水の出し方）",m:"湯船の横の「Hot water is here」のふたの中",
+  lg:[["奥の赤いパイプ","お湯"],["手前の黒いパイプ","水"],["レバーがパイプと直角（下の図の左）","止まっている"],["レバーがパイプと同じ向き（下の図の右）","出ている"]],
+  st:"お湯をためる",s:["湯船の栓を閉めます。","湯船の横の「Hot water is here」と書かれたふたを開けます。","奥の赤いパイプ（お湯）のレバーを回して、パイプと同じ向きにします。お湯が出ます。","熱いときは、手前の黒いパイプ（水）のレバーも回します。両方の開け具合で温度を調整します。","湯船にお湯がたまったら、レバーを元の向き（パイプと直角）に戻して、お湯と水を止めてください。最後にふたを閉めます。"],
+  fq:[["お湯が熱すぎる・ぬるい","水のレバーを開けたり閉めたりして調整してください。"],["お湯が出ない","スタッフへお知らせください。"]],
+  c:"出始めのお湯はとても熱いことがあります。入る前に、必ず手で温度を確かめてください。お湯を出したまま離れないでください。湯船からあふれます。",
+  src:"鳴鳳堂のご案内（写真は実際のふたの中です）。"},
+ en:{n:"Outdoor bath (hot and cold water)",m:"Under the lid marked “Hot water is here” beside the tub",
+  lg:[["Red pipe (back)","Hot water"],["Black pipe (front)","Cold water"],["Lever across the pipe (left in the drawing)","Closed"],["Lever along the pipe (right in the drawing)","Open"]],
+  st:"Filling the bath",s:["Put the plug in the tub.","Open the lid marked “Hot water is here” beside the tub.","Turn the lever on the red pipe (hot) so it lines up with the pipe. Hot water comes out.","If it is too hot, also turn the lever on the black pipe (cold). Adjust the temperature by how far each is open.","When the tub is full, turn the levers back (across the pipe) to stop the water, then close the lid."],
+  fq:[["Too hot / too cool","Open or close the cold-water lever to adjust."],["No hot water comes out","Please message our staff."]],
+  c:"The first water can be very hot. Always check the temperature with your hand before getting in. Do not leave the water running unattended; the tub will overflow.",
+  src:"Meihodo guide (the photo shows the actual valves under the lid)."},
+ zh:{n:"室外浴池（热水与冷水）",m:"浴池旁标有“Hot water is here”的盖子里",
+  lg:[["里侧的红色管子","热水"],["外侧的黑色管子","冷水"],["手柄与管子垂直（下图左）","关闭"],["手柄与管子同向（下图右）","打开"]],
+  st:"放洗澡水",s:["塞好浴池的塞子。","打开浴池旁标有“Hot water is here”的盖子。","转动里侧红色管子（热水）的手柄，使其与管子同向，热水就会流出。","太烫时，也转动外侧黑色管子（冷水）的手柄，用两边的开合程度调节水温。","浴池放满后，请把手柄转回原来的方向（与管子垂直）关闭热水和冷水，最后盖好盖子。"],
+  fq:[["太烫・太凉","请开大或关小冷水手柄来调节。"],["不出热水","请告知工作人员。"]],
+  c:"刚流出的热水可能非常烫，入浴前请务必用手确认水温。放水时请勿离开，否则会溢出浴池。",
+  src:"鸣凤堂的说明（照片为盖子里的实物）。"}},
 {ic:"ac",g:g8,u:"",
  ja:{n:"エアコン",m:"壁の「Air conditioner／空调」のパネル",
   lg:[["運転ボタン（上）","つける・消す。運転中は上の線が点きます"],["∧ ∨","温度・運転の種類・風量・風向を変える"],["＜ ＞","下の「温度・モード・風量・風向」を選ぶ"],["画面の下の段","いま選んでいる項目が黒く反転します"]],
