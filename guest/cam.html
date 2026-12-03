@@ -39,12 +39,14 @@
   .big { flex: 1; border: 0; border-radius: 12px; padding: 15px 8px; font-size: 16px; letter-spacing: .12em; }
   .gold { background: #a8842c; color: #fff; }
   .line { background: rgba(0,0,0,.4); color: #fff; border: 1px solid rgba(255,255,255,.55); }
+  .lt { position: absolute; right: 16px; top: 74px; z-index: 3; border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.4); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; }
+  .lt.on { background: #c9a85a; border-color: #c9a85a; color: #1c2a4a; }
   #msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
     background: #0e1626; z-index: 5; padding: 28px; }
   #msg p { font-size: 17px; line-height: 2; letter-spacing: .06em; margin: 0 0 18px; }
   #msg small { display: block; color: #8f93a3; font-family: system-ui, sans-serif; font-size: 11px; margin-bottom: 16px; }
   #msg button { display: block; width: 100%; max-width: 340px; margin: 10px auto 0; }
-  body.preview #v, body.preview #fr, body.preview .pr, body.preview #live { display: none; }
+  body.preview #v, body.preview #fr, body.preview .pr, body.preview #live, body.preview #lt { display: none; }
   body.preview #pv { display: block; }
   body:not(.preview) #conf { display: none; }
 </style>
@@ -55,6 +57,7 @@
 <div class="top"><b id="t1"></b><span id="t2"></span></div>
 <div id="fr"><i></i><i></i><i></i><i></i><em id="t3"></em></div>
 <div class="pr"><span id="bar"></span></div>
+<button type="button" class="lt" id="lt" style="display:none"></button>
 <div class="bt" id="live">
   <button type="button" class="sm" id="bx"></button>
   <button type="button" id="sh" aria-label="shutter"><span></span></button>
@@ -78,22 +81,25 @@
     ja: { t1: "パスポートの写真のページ", a: "枠にパスポートを合わせてください", b: "そのまま動かさないでください…", t3: "枠に合うと自動で撮影します",
       x: "やめる", f: "うまく写らないとき", r: "撮り直す", u: "この写真を使う", c: "この写真でよろしいですか？",
       ng: "カメラを使えませんでした。<br>下のボタンから撮影してください。", f2: "カメラを開いて撮影する", s: "送っています…", ok: "送りました。<br>この画面は自動で閉じます。",
-      er: "写真を送れませんでした。<br>この画面を閉じて、もう一度お試しください。", no: "チェックインの画面から開いてください。", cl: "閉じる", again: "もう一度送る" },
+      er: "写真を送れませんでした。<br>この画面を閉じて、もう一度お試しください。", no: "チェックインの画面から開いてください。", cl: "閉じる", again: "もう一度送る",
+      dk: "暗いです。明るい場所で写してください", gl: "光が反射しています。少し傾けてください", mz: "下の2行の文字まで枠に入れてください", bl: "ピントを合わせています…", lt: "ライト" },
     en: { t1: "Passport photo page", a: "Fit your passport inside the frame", b: "Hold still…", t3: "The photo is taken automatically",
       x: "Cancel", f: "Camera not working?", r: "Retake", u: "Use this photo", c: "Is this photo OK?",
       ng: "The camera could not be used.<br>Please use the button below.", f2: "Open the camera", s: "Sending…", ok: "Sent.<br>This screen will close.",
-      er: "The photo could not be sent.<br>Please close this screen and try again.", no: "Please open this page from the check-in screen.", cl: "Close", again: "Send again" },
+      er: "The photo could not be sent.<br>Please close this screen and try again.", no: "Please open this page from the check-in screen.", cl: "Close", again: "Send again",
+      dk: "Too dark. Please move to a brighter spot", gl: "Glare on the page. Tilt it slightly", mz: "Include the two lines of letters at the bottom", bl: "Focusing…", lt: "Light" },
     zh: { t1: "护照照片页", a: "请将护照对准框内", b: "请保持不动…", t3: "对准后会自动拍摄",
       x: "取消", f: "无法拍摄时", r: "重拍", u: "使用这张照片", c: "这张照片可以吗？",
       ng: "无法使用相机。<br>请点击下方按钮拍摄。", f2: "打开相机拍摄", s: "正在发送…", ok: "已发送。<br>此画面将自动关闭。",
-      er: "照片未能发送。<br>请关闭此画面后重试。", no: "请从入住登记画面打开此页面。", cl: "关闭", again: "重新发送" }
+      er: "照片未能发送。<br>请关闭此画面后重试。", no: "请从入住登记画面打开此页面。", cl: "关闭", again: "重新发送",
+      dk: "光线太暗，请到明亮的地方拍摄", gl: "有反光，请稍微倾斜护照", mz: "请把底部两行字母也放进框内", bl: "正在对焦…", lt: "补光" }
   };
   var T = TX[q.get("l")] || TX.ja, $ = function (i) { return document.getElementById(i); };
-  var v = $("v"), fr = $("fr"), st = null, tm = 0, okN = 0, prev = null, shot = "", acked = false;
+  var v = $("v"), fr = $("fr"), st = null, tm = 0, okN = 0, prev = null, shot = "", acked = false, best = null, bestS = 0, cand = 0, noMrz = 0, torch = false;
   $("t1").textContent = T.t1; $("t2").textContent = T.a; $("t3").textContent = T.t3;
-  $("bx").textContent = T.x; $("bf").textContent = T.f; $("br").textContent = T.r; $("bu").textContent = T.u;
+  $("bx").textContent = T.x; $("bf").textContent = T.f; $("br").textContent = T.r; $("bu").textContent = T.u; $("lt").textContent = T.lt;
 
-  function stop() { if (tm) clearInterval(tm); tm = 0; try { if (st) st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} st = null; okN = 0; prev = null; }
+  function stop() { if (tm) clearInterval(tm); tm = 0; try { if (st) st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} st = null; okN = 0; prev = null; best = null; bestS = 0; cand = 0; noMrz = 0; torch = false; var lb = $("lt"); if (lb) lb.style.display = "none"; }
   function bye() { stop(); try { window.close(); } catch (e) {} }
   function say(html, sub, b1, f1, b2, f2) {
     $("mt").innerHTML = html; $("ms").textContent = sub || "";
@@ -108,30 +114,72 @@
     x = Math.max(0, x); y = Math.max(0, y); w = Math.min(vw - x, w); h = Math.min(vh - y, h); return { x: x, y: y, w: w, h: h };
   }
   function show(url) { shot = url; stop(); $("pv").src = url; document.body.className = "preview"; $("t2").textContent = T.c; }
-  function take() {
-    var k = rect(); if (!k) return;
-    var s = Math.min(1, 1600 / Math.max(k.w, k.h)), cv = document.createElement("canvas"); cv.width = Math.round(k.w * s); cv.height = Math.round(k.h * s);
-    cv.getContext("2d").drawImage(v, k.x, k.y, k.w, k.h, 0, 0, cv.width, cv.height); show(cv.toDataURL("image/jpeg", 0.85));
+  // full-resolution crop of what is inside the on-screen frame
+  function crop() {
+    var k = rect(); if (!k) return null;
+    var s = Math.min(1, 2200 / Math.max(k.w, k.h)), cv = document.createElement("canvas"); cv.width = Math.round(k.w * s); cv.height = Math.round(k.h * s);
+    var cx = cv.getContext("2d"); cx.imageSmoothingQuality = "high"; cx.drawImage(v, k.x, k.y, k.w, k.h, 0, 0, cv.width, cv.height); return cv;
   }
+  function take() { var cv = best || crop(); if (!cv) return; show(cv.toDataURL("image/jpeg", 0.92)); }
+  /* 2026-12-03 自動撮影の精度を上げる:
+     ・明るさ / 反射(白飛び) / 手ぶれ / ピント(シャープさ) / パスポート下部の2行の文字(MRZ)を毎回調べる
+     ・条件がそろったら数枚の候補を撮り、いちばんピントの合った1枚を使う
+     ・MRZ が見つからなくても、条件がそろった状態が約3秒続けば撮る(撮れないままにしない) */
+  var W = 240, H = 168;
   function tick() {
     var k = rect(); if (!k) return;
-    var W = 96, H = 66, cv = tick.cv || (tick.cv = document.createElement("canvas")); cv.width = W; cv.height = H;
+    var cv = tick.cv || (tick.cv = document.createElement("canvas")); cv.width = W; cv.height = H;
     var cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(v, k.x, k.y, k.w, k.h, 0, 0, W, H);
-    var d = cx.getImageData(0, 0, W, H).data, g = new Uint8Array(W * H), i, sum = 0;
-    for (i = 0; i < W * H; i++) { g[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10; sum += g[i]; }
-    var mean = sum / (W * H), edge = 0, mot = 0; for (i = 1; i < W * H; i++) { if (i % W) edge += Math.abs(g[i] - g[i - 1]); } edge /= W * H;
-    if (prev) { for (i = 0; i < W * H; i++) mot += Math.abs(g[i] - prev[i]); mot /= W * H; } else mot = 99; prev = g;
-    // bright enough, has fine detail like print or a photo, and held steady for about a second
-    // 2026-12-03: easier to trigger by hand — allow small hand shake, and one shaky frame no longer resets the count
-    var good = mean > 35 && mean < 245 && edge > 3.2 && mot < 7; okN = good ? okN + 1 : Math.max(0, okN - 2);
-    $("t2").textContent = okN > 0 ? T.b : T.a; $("bar").style.width = Math.min(100, okN * 25) + "%"; fr.className = okN > 0 ? "on" : "";
-    if (okN >= 4) take();
+    var d = cx.getImageData(0, 0, W, H).data, N = W * H, g = new Float32Array(N), i, x, y, sum = 0, hot = 0;
+    for (i = 0; i < N; i++) { var l = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10; g[i] = l; sum += l; if (l > 250) hot++; }
+    var mean = sum / N, glare = hot / N;
+    // sharpness = variance of the Laplacian; edge = mean horizontal gradient
+    var lap = 0, lap2 = 0, ln = 0, edge = 0, dx = new Float32Array(N);
+    for (y = 1; y < H - 1; y++) for (x = 1; x < W - 1; x++) {
+      i = y * W + x; var a = Math.abs(g[i + 1] - g[i - 1]); dx[i] = a; edge += a;
+      var L = 4 * g[i] - g[i - 1] - g[i + 1] - g[i - W] - g[i + W]; lap += L; lap2 += L * L; ln++;
+    }
+    edge /= ln;
+    // sharpness is measured on the middle of the frame at near full camera resolution (a small copy hides blur)
+    var sc = tick.sc || (tick.sc = document.createElement("canvas")), SW = 360, SH = 200; sc.width = SW; sc.height = SH;
+    var sx = sc.getContext("2d", { willReadFrequently: true }); sx.drawImage(v, k.x + k.w * 0.3, k.y + k.h * 0.3, Math.min(k.w * 0.4, SW * 1.0), Math.min(k.h * 0.4, SH * 1.0), 0, 0, SW, SH);
+    var sd = sx.getImageData(0, 0, SW, SH).data, sg = new Float32Array(SW * SH), sl = 0, sl2 = 0, sn = 0;
+    for (i = 0; i < SW * SH; i++) sg[i] = (sd[i * 4] * 3 + sd[i * 4 + 1] * 6 + sd[i * 4 + 2]) / 10;
+    for (y = 1; y < SH - 1; y++) for (x = 1; x < SW - 1; x++) { i = y * SW + x; var Ls = 4 * sg[i] - sg[i - 1] - sg[i + 1] - sg[i - SW] - sg[i + SW]; sl += Ls; sl2 += Ls * Ls; sn++; }
+    var sharp = sl2 / sn - (sl / sn) * (sl / sn);
+    // movement is judged on a coarse 60x42 copy, so ordinary hand shake is allowed; real blur is caught by the sharpness check
+    var BW = 60, BH = 42, bk = new Float32Array(BW * BH), bx, by;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) bk[((y / 4) | 0) * BW + ((x / 4) | 0)] += g[y * W + x] / 16;
+    var mot = 99; if (prev) { mot = 0; for (i = 0; i < BW * BH; i++) mot += Math.abs(bk[i] - prev[i]); mot /= BW * BH; } prev = bk;
+    // MRZ: two dense rows of letters running across the full width, near the bottom (or the top if upside down)
+    function band(y0, y1) {
+      var seg = 8, sw = Math.floor(W / seg), m = [], j, yy, xx, t;
+      for (j = 0; j < seg; j++) { t = 0; for (yy = y0; yy < y1; yy++) for (xx = j * sw + 1; xx < (j + 1) * sw - 1; xx++) t += dx[yy * W + xx]; m.push(t / ((y1 - y0) * (sw - 2))); }
+      var mid = m.slice(1, 7), lo = Math.min.apply(null, mid), avg = mid.reduce(function (p, c) { return p + c; }, 0) / mid.length;
+      return lo > edge * 0.9 && avg > edge * 1.25 && lo > avg * 0.45;
+    }
+    var mrz = band(Math.round(H * 0.74), Math.round(H * 0.97)) || band(Math.round(H * 0.03), Math.round(H * 0.26));
+    window.__dbg = { mean: mean, glare: glare, edge: edge, sharp: sharp, mot: mot, mrz: mrz };
+    var msg = T.a, good = false;
+    if (mean < 40) msg = T.dk;
+    else if (glare > 0.035) msg = T.gl;
+    else if (edge < 3 || mot > 9) msg = edge < 3 ? T.a : T.b;
+    else if (sharp < 100) msg = T.bl;
+    else { good = true; msg = mrz ? T.b : T.mz; }
+    if (good && !mrz) { noMrz++; if (noMrz < 23) good = false; } else if (!good) noMrz = Math.max(0, noMrz - 2);
+    okN = good ? okN + 1 : Math.max(0, okN - 2);
+    if (!good) { cand = 0; best = null; bestS = 0; }
+    $("t2").textContent = msg; $("bar").style.width = Math.min(100, okN * 20) + "%"; fr.className = good ? "on" : "";
+    if (okN >= 2) {   // collect a few candidate frames and keep the sharpest
+      if (sharp > bestS) { var c = crop(); if (c) { best = c; bestS = sharp; } }
+      if (++cand >= 3) take();
+    }
   }
   function live() {
     document.body.className = ""; $("msg").style.display = "none"; $("t2").textContent = T.a; $("bar").style.width = "0"; fr.className = "";
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return noCam({ name: "NoMediaDevices" });
-    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } })
-      .then(function (s) { st = s; v.srcObject = s; var p = v.play(); if (p && p.catch) p.catch(function () {}); tm = setInterval(tick, 260); })
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } })
+      .then(function (s) { st = s; v.srcObject = s; var p = v.play(); if (p && p.catch) p.catch(function () {}); tm = setInterval(tick, 220); camTune(s); })
       .catch(noCam);
   }
   // never leave the camera on: turn it off as soon as this screen is hidden or closed, and back on when it returns to the live view
@@ -139,12 +187,23 @@
     if (document.hidden) stop(); else if (!st && window.opener && document.body.className !== "preview" && $("msg").style.display !== "flex") live();
   });
   window.addEventListener("pagehide", stop);
+  // continuous autofocus / exposure where the device allows it, and a light (torch) button if the camera has one
+  function camTune(s) {
+    try {
+      var t = s.getVideoTracks()[0], c = t.getCapabilities ? t.getCapabilities() : {}, adv = {};
+      if (c.focusMode && c.focusMode.indexOf("continuous") >= 0) adv.focusMode = "continuous";
+      if (c.exposureMode && c.exposureMode.indexOf("continuous") >= 0) adv.exposureMode = "continuous";
+      if (c.whiteBalanceMode && c.whiteBalanceMode.indexOf("continuous") >= 0) adv.whiteBalanceMode = "continuous";
+      if (Object.keys(adv).length) t.applyConstraints({ advanced: [adv] }).catch(function () {});
+      var lb = $("lt"); if (lb && c.torch) { lb.style.display = ""; lb.onclick = function () { torch = !torch; t.applyConstraints({ advanced: [{ torch: torch }] }).catch(function () {}); lb.className = "lt" + (torch ? " on" : ""); }; }
+    } catch (e) {}
+  }
   function noCam(e) { stop(); say(T.ng, (e && e.name) || "", T.f2, function () { $("file").click(); }, T.x, bye); }
   function fromFile(inp) {
     var f = inp.files && inp.files[0]; if (!f) return; var rd = new FileReader();
     rd.onload = function () { var im = new Image(); im.onload = function () {
-      var s = Math.min(1, 1600 / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
-      cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); $("msg").style.display = "none"; show(cv.toDataURL("image/jpeg", 0.85)); }; im.src = rd.result; };
+      var s = Math.min(1, 2200 / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+      cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); $("msg").style.display = "none"; show(cv.toDataURL("image/jpeg", 0.92)); }; im.src = rd.result; };
     rd.readAsDataURL(f); inp.value = "";
   }
   function send() {
