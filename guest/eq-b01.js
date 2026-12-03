@@ -272,7 +272,7 @@ function eqOpen(){css();var P=pack(),U=P.ui;var h='<div class="eqx"><div class="
   +'<div class="help">'+e2(U[7])+'<br><button type="button" id="eqx-msg">'+e2(U[8])+'</button></div></div>';
   ov(U[0],h);var mb=document.getElementById("eqx-msg");if(mb)mb.onclick=function(){try{ovClose();}catch(e){}var tx=document.getElementById("tx");if(tx){tx.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){tx.focus();},400);}};}
 window.eqOpen=eqOpen;
-var EQ_ON=false;/* 作り込み中: URLに ?test=1 を付けたときだけ表示(お客様には出さない) */
+var EQ_ON=true;/* 2026-12-03 公開 */
 try{google.script.url.getLocation(function(l){if(l&&l.parameter&&l.parameter.test==="1"){EQ_ON=true;try{ui();}catch(e){}}});}catch(e){}
 var _u=ui;ui=function(){_u.apply(this,arguments);if(!EQ_ON)return;try{var f=document.querySelector(".qk-feat");if(!f)return;var old=f.querySelector('[data-i="eq"]');var lab=pack().ui[0];if(old){var l0=old.querySelector(".ql");if(l0&&l0.textContent!==lab)l0.textContent=lab;return;}var s=f.querySelector("button.qk-ab");if(!s)return;var b=s.cloneNode(true);b.setAttribute("data-i","eq");b.removeAttribute("data-x");var l=b.querySelector(".ql");if(l)l.textContent=lab;b.addEventListener("click",function(e){e.stopPropagation();e.preventDefault();eqOpen();},true);f.appendChild(b);}catch(e){}};
 try{ui();}catch(e){}
