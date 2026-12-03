@@ -59,7 +59,27 @@ var g7=SV(150,R(4,16,392,100,22,"#1e2128","#1e2128")
  +R(254,38,32,24,8,"#2b2f38","#666")+T(270,54,"＋",11,"#fff")+R(254,66,32,24,8,"#2b2f38","#666")+T(270,82,"－",11,"#fff")+N(270,28,2)+T(270,106,"チャイルドロック",7.5,"#ddd")+N(306,104,6)
  +'<circle cx="318" cy="62" r="20" fill="#2b2f38" stroke="#666"/>'+T(318,60,"延長",10,"#fff")+T(318,71,"切タイマー",6.5,"#fff")+N(318,34,3)
  +'<circle cx="368" cy="62" r="22" fill="#2b2f38" stroke="#d9473b" stroke-width="2.5"/>'+T(368,60,"運転",10,"#fff",1)+T(368,72,"入/切",7.5,"#fff")+N(368,30,1));
-var IC={heat:'<path d="M12 3c3 4 5 6 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',bath:'<path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M6 12V6a2 2 0 014 0"/>',wc:'<path d="M7 4h7v8H7z"/><path d="M5 12h14a6 6 0 01-6 6h-2a6 6 0 01-6-6z"/><path d="M9 18v2h6v-2"/>',wash:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h2"/>',mw:'<rect x="3" y="6" width="18" height="12" rx="2"/><rect x="5.5" y="8.5" width="9" height="7" rx="1"/><path d="M17.5 9v.01M17.5 12v.01"/>'};
+/* 8 エアコン 壁のリモコン(ダイキン BRC1G系と同じ画面) */
+var g8=SV(240,R(60,6,280,228,10,"#f7f7f5","#cfcac0")
+ +R(150,14,100,30,4,"#fff","#bbb")+'<rect x="194" y="20" width="12" height="3" rx="1.5" fill="#333"/><circle cx="200" cy="33" r="6" fill="none" stroke="#999"/>'+N(150,14,1)
+ +R(150,52,100,130,4,"#cfe0d6","#999")+T(200,64,"15:12",8,"#333")+T(180,84,"暖房",12,"#222",1)+T(222,84,"自動",8,"#333")
+ +T(168,118,"設定",7,"#333")+T(168,127,"温度",7,"#333")+T(210,126,"22℃",22,"#222",1)
+ +R(154,160,23,16,1,"#333","#333")+T(165.5,171,"温度",7,"#fff")+T(189,171,"ﾓｰﾄﾞ",7,"#333")+T(212,171,"風量",7,"#333")+T(235,171,"風向",7,"#333")+N(250,168,4)
+ +R(262,60,58,48,4)+T(291,90,"∧",16,"#666")+R(262,112,58,48,4)+T(291,142,"∨",16,"#666")+N(320,60,2)
+ +R(150,190,48,36,4)+T(174,214,"＜",14,"#666")+R(202,190,48,36,4)+T(226,214,"＞",14,"#666")+N(150,190,3)
+ +R(72,90,64,22,6)+T(104,105,"Air conditioner",7)+T(104,128,"空调",9));
+/* 9 床暖房 スリーエステクノ SCT-800 */
+function fb(x,y,w,c,lb,tc){return R(x,y,w,26,5,c||"#26282c",c||"#26282c")+(lb?T(x+w/2,y+17,lb,9,tc||"#fff"):"");}
+var g9=SV(220,R(10,6,380,208,8,"#e9e9e6","#bbb")
+ +R(30,14,340,64,3,"#c4c7b8","#888")+R(40,36,18,18,2,"#333","#333")+T(49,49,"A",9,"#fff")+R(60,36,18,18,2,"#333","#333")+T(69,49,"B",9,"#fff")
+ +T(250,32,"現在時刻",8,"#333")+T(250,62,"15:31",22,"#222")+T(200,74,"0・2・4・6・8・10・12・14・16・18・20・22・0",7,"#333")
+ +T(140,96,"",8)+fb(70,102,40,"","▼")+fb(116,102,40,"","▲")+N(70,128,3)
+ +T(182,98,"温度設定",8,"#333")+fb(162,102,40)+N(162,128,3)+T(228,98,"時計",8,"#333")+fb(208,102,40)+T(274,98,"セット",8,"#333")+fb(254,102,40)+T(320,98,"クリア",8,"#333")+fb(300,102,40)
+ +T(70,150,"入/切",9,"#333")+R(46,156,48,40,5,"#f08a24","#d06a10")+'<rect x="100" y="152" width="8" height="5" fill="#999"/>'+N(46,156,1)
+ +T(130,150,"A",9,"#333")+T(186,150,"B",9,"#333")+R(130,156,56,40,5,"#26282c","#26282c")+T(158,181,"切替",10,"#fff")+N(186,196,2)
+ +T(240,150,"かんたん",8.5,"#333")+R(216,156,48,40,5,"#26282c","#26282c")+T(318,150,"タイマー",8.5,"#333")+R(294,156,48,40,5,"#26282c","#26282c")+N(279,196,4)
+ +T(200,210,"Three S TECHNO SCT-800（ふたを開けた中）",8,"#888"));
+var IC={ac:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M6 10h12M8 16v3M12 16v4M16 16v3"/>',floor:'<path d="M3 19h18"/><path d="M6 15c1.5-1.5 1.5-3 0-4.5S4.5 7.5 6 6M12 15c1.5-1.5 1.5-3 0-4.5S10.5 7.5 12 6M18 15c1.5-1.5 1.5-3 0-4.5S16.5 7.5 18 6"/>',heat:'<path d="M12 3c3 4 5 6 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',bath:'<path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4z"/><path d="M6 12V6a2 2 0 014 0"/>',wc:'<path d="M7 4h7v8H7z"/><path d="M5 12h14a6 6 0 01-6 6h-2a6 6 0 01-6-6z"/><path d="M9 18v2h6v-2"/>',wash:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6h2"/>',mw:'<rect x="3" y="6" width="18" height="12" rx="2"/><rect x="5.5" y="8.5" width="9" height="7" rx="1"/><path d="M17.5 9v.01M17.5 12v.01"/>'};
 /* 文: «ボタン» はボタンの札で表示 */
 var D=[
 {ic:"drop",g:g1,u:"",
@@ -170,6 +190,44 @@ var D=[
   fq:[["参考时间","米饭1碗约40秒，牛奶1杯约1分钟，便当（400g）约1分30秒（机身标示）。"],["中途停止","打开炉门即停止。"]],
   c:"请勿加热金属或铝制容器、铝箔，以及带壳的鸡蛋或煮鸡蛋。便当请取下盖子和保鲜膜。",
   src:"出处：松下 NE-EH212 / NE-S370F / NE-TH212 使用说明书"}},
+{ic:"ac",g:g8,u:"",
+ ja:{n:"エアコン",m:"壁の「Air conditioner／空调」のパネル",
+  lg:[["運転ボタン（上）","つける・消す。運転中は上の線が点きます"],["∧ ∨","温度・運転の種類・風量・風向を変える"],["＜ ＞","下の「温度・モード・風量・風向」を選ぶ"],["画面の下の段","いま選んでいる項目が黒く反転します"]],
+  st:"つける・消す",s:["いちばん上の «運転» を押します。","«∧» «∨» で温度を合わせます（1℃ずつ）。","暖房・冷房を変えるときは «＞» で「モード」を選び、«∧» «∨»。風量・風向も同じように選びます。","消すときは、もう一度 «運転»。"],
+  fq:[["しばらく触らないと画面が戻った","10秒ほど操作しないと温度の画面に戻ります。設定はそのまま残っています。"],["「集中管理中」「ロック中」と出て操作できない","スタッフへお知らせください。"],["冷房に切り替えられない","建物の設定で切り替えられないことがあります。スタッフへお知らせください。"]],
+  c:"外出するときや窓を開けるときは消してください。",
+  src:"出典：ダイキン ワイヤードリモコン取扱説明書（同じ画面の機種）、本体の表示。"},
+ en:{n:"Air conditioner",m:"Wall panel marked “Air conditioner / 空调”",
+  lg:[["Top button","Turn on / off. The line above lights while running"],["∧ ∨","Change temperature, mode, fan speed or direction"],["＜ ＞","Choose 温度 (temp), モード (mode), 風量 (fan) or 風向 (direction) at the bottom"],["Bottom row of the screen","The selected item is shown in black"]],
+  st:"Turning it on and off",s:["Press the top button «運転».","Set the temperature with «∧» «∨» (1°C each).","To switch heating/cooling, press «＞» to select “モード”, then «∧» «∨». Fan speed and direction work the same way.","To turn it off, press the top button again."],
+  fq:[["The screen went back by itself","After about 10 seconds without input it returns to the temperature screen. Your settings are kept."],["“集中管理中” or “ロック中” appears and nothing works","Please message our staff."],["I cannot switch to cooling","The building setting may prevent it. Please message our staff."]],
+  c:"Please turn it off when you go out or open the windows.",
+  src:"Source: Daikin wired remote controller instructions (same screen) and the panel itself."},
+ zh:{n:"空调",m:"墙上标有“Air conditioner／空调”的面板",
+  lg:[["最上方的按键","打开・关闭。运行时上方的线会亮"],["∧ ∨","调节温度・模式・风量・风向"],["＜ ＞","选择屏幕下方的「温度・模式(モード)・风量・风向」"],["屏幕下方一栏","选中的项目以黑底显示"]],
+  st:"开・关",s:["按最上方的 «運転» 键。","用 «∧» «∨» 调节温度（每次1℃）。","切换制暖・制冷时，按 «＞» 选择“モード”，再按 «∧» «∨»。风量・风向也同样操作。","关闭时再按一次最上方的键。"],
+  fq:[["屏幕自己返回了","约10秒不操作会返回温度画面，设置会保留。"],["显示“集中管理中”或“ロック中”无法操作","请告知工作人员。"],["无法切换到制冷","可能因建筑设置无法切换，请告知工作人员。"]],
+  c:"外出或开窗时请关闭空调。",
+  src:"出处：大金 线控器使用说明（相同画面的机型）、面板显示。"}},
+{ic:"floor",g:g9,u:"",
+ ja:{n:"床暖房",m:"スリーエステクノ SCT-800 ・ 壁のコントローラー（ふたを開けた中）",
+  lg:[["入/切（オレンジ）","床暖房をつける・消す。右のランプが点きます"],["切替","暖める場所（A・B）を切り替える"],["温度設定 → ▲ ▼","温度を変える"],["かんたん・タイマー・時計・セット・クリア","時刻やタイマーの設定用です。お客様は操作しなくて大丈夫です"]],
+  st:"つける・消す",s:["ふたを開けて、オレンジの «入/切» を押します。右のランプが点きます。","温度を変えるときは «温度設定» を押してから «▲» «▼»。","消すときは、もう一度 «入/切»。"],
+  fq:[["つけてもすぐ暖かくならない","床が暖まるまで30分〜1時間ほどかかります。"],["一部だけ暖かい","«切替» で暖める場所（A・B）を選べます。"],["ランプが点かない・暖かくならない","スタッフへお知らせください。"]],
+  c:"床の上に長い時間、直接寝転がらないでください（低温やけどのおそれがあります）。厚い敷物やふとんを敷いたままにしないでください。",
+  src:"出典：本体の表示面と、同じ形式の床暖房コントローラーの取扱説明書。"},
+ en:{n:"Floor heating",m:"Three S TECHNO SCT-800 ・ wall controller (open the cover)",
+  lg:[["入/切 (orange)","Turn floor heating on / off. The lamp on the right lights"],["切替 (Switch)","Choose which area (A / B) is heated"],["温度設定 → ▲ ▼","Change the temperature"],["かんたん, タイマー, 時計, セット, クリア","For clock and timer settings. You do not need to use them"]],
+  st:"Turning it on and off",s:["Open the cover and press the orange «入/切». The lamp on the right lights.","To change the temperature, press «温度設定», then «▲» «▼».","To turn it off, press «入/切» again."],
+  fq:[["It does not get warm right away","The floor takes about 30 minutes to an hour to warm up."],["Only part of the floor is warm","Use «切替» to choose the area (A / B)."],["The lamp does not light / it stays cold","Please message our staff."]],
+  c:"Do not lie directly on the heated floor for a long time (risk of low-temperature burns). Do not leave thick rugs or futons spread on it.",
+  src:"Source: the controller panel and instructions for floor-heating controllers of the same type."},
+ zh:{n:"地暖",m:"Three S TECHNO SCT-800 ・ 墙上的控制器（打开盖子）",
+  lg:[["入/切（橙色）","打开・关闭地暖，右侧指示灯会亮"],["切替（切换）","切换加热区域（A・B）"],["温度設定 → ▲ ▼","调节温度"],["かんたん・タイマー・時計・セット・クリア","用于设置时钟和定时，无需操作"]],
+  st:"开・关",s:["打开盖子，按橙色的 «入/切»，右侧指示灯会亮。","调节温度时先按 «温度設定»，再按 «▲» «▼»。","关闭时再按一次 «入/切»。"],
+  fq:[["打开后没有马上变暖","地板变暖需要约30分钟〜1小时。"],["只有部分地方暖","可用 «切替» 选择加热区域（A・B）。"],["指示灯不亮・一直不暖","请告知工作人员。"]],
+  c:"请勿长时间直接躺在地板上（有低温烫伤的风险）。请勿一直铺着厚地毯或被褥。",
+  src:"出处：控制器面板，以及同类型地暖控制器的使用说明。"}},
 {ic:"heat",g:g7,u:"",
  ja:{n:"石油ファンヒーター",m:"コロナ FH-G3225Y ・ 本体のボタン",
   lg:[["運転 入/切","つける・消す"],["＋ －","温度を1℃ずつ変える"],["延長","自動で消える前に押すと、さらに3時間使える"],["秒速","あらかじめ予熱して、すぐ火がつくようにする"],["表示切換","時計と温度の表示を切り換える"],["チャイルドロック","ボタンが効かないときは、ロックがかかっています"]],
@@ -198,7 +256,7 @@ function fromFlat(o,a,i){var r={n:a[i],m:a[i+1],st:a[i+2],c:a[i+3],src:a[i+4]};i
 function flat(){var a=UI.ja.slice();D.forEach(function(d){a=a.concat(flatItem(d.ja));});return a;}
 function unflat(a){var ui=a.slice(0,UI.ja.length),i=UI.ja.length,it=D.map(function(d){var x=fromFlat(d.ja,a,i);i=x.i;return x.r;});return {ui:ui,it:it};}
 var AT={},BUSY={};
-function auto(L){if(AT[L]||BUSY[L])return;var src=flat(),ck="mh_eq2_b01_"+L;try{var c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&c.length===src.length){AT[L]=unflat(c);return;}}catch(e){}
+function auto(L){if(AT[L]||BUSY[L])return;var src=flat(),ck="mh_eq3_b01_"+L;try{var c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&c.length===src.length){AT[L]=unflat(c);return;}}catch(e){}
   BUSY[L]=1;try{google.script.run.withSuccessHandler(function(a){BUSY[L]=0;if(a&&a.length===src.length){AT[L]=unflat(a);try{localStorage.setItem(ck,JSON.stringify(a));}catch(e){}if(LG===L){var w=document.getElementById("em");if(w&&w.classList.contains("on")&&w.querySelector(".eqx"))eqOpen();try{ui();}catch(e){}}}}).withFailureHandler(function(){BUSY[L]=0;}).guestTr({l:L,t:src});}catch(e){BUSY[L]=0;}}
 function pack(){var L=LG;if(UI[L])return {ui:UI[L],it:D.map(function(d){return d[L];})};auto(L);if(AT[L])return AT[L];return {ui:UI.en,it:D.map(function(d){return d.en;})};}
 function e2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
