@@ -28,7 +28,7 @@
   #fr i:nth-child(4) { right: -3px; bottom: -3px; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
   #fr em { position: absolute; left: 0; right: 0; bottom: -34px; text-align: center; font-style: normal;
     font-family: system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,.85); }
-  .pr { position: absolute; left: 20%; right: 20%; bottom: 138px; height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden; }
+  .pr { position: absolute; left: 20%; right: 20%; bottom: calc(150px + env(safe-area-inset-bottom)); height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden; }
   #bar { display: block; height: 100%; width: 0; background: #c9a85a; transition: width .25s linear; }
   .bt { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 18px 22px calc(26px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(0,0,0,.82), rgba(0,0,0,0)); z-index: 2; }
@@ -36,6 +36,16 @@
   #sh { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #fff; background: transparent; padding: 0; flex: none; }
   #sh span { display: block; width: 58px; height: 58px; margin: 5px; border-radius: 50%; background: #fff; }
   #sh:active span { background: #c9a85a; }
+  .shw { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+  .shw em { font-style: normal; font-family: system-ui, sans-serif; font-size: 12px; color: #fff; letter-spacing: .04em; }
+  #sh.pulse { animation: pl 1.3s ease-in-out infinite; }
+  @keyframes pl { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,90,.0); } 50% { box-shadow: 0 0 0 10px rgba(201,168,90,.65); } }
+  #hp { position: absolute; left: 6%; right: 6%; bottom: calc(166px + env(safe-area-inset-bottom)); text-align: center; z-index: 3; display: none; }
+  #hp span, #cw span { display: inline-block; background: #c9a85a; color: #1c2a4a; border-radius: 14px; padding: 9px 16px; font-family: system-ui, sans-serif; font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+  #cw { position: absolute; left: 6%; right: 6%; bottom: calc(98px + env(safe-area-inset-bottom)); text-align: center; z-index: 3; display: none; }
+  #cw.warn span { background: #b3261e; color: #fff; }
+  body.preview #cw { display: block; }
+  body.preview #hp { display: none !important; }
   .big { flex: 1; border: 0; border-radius: 12px; padding: 15px 8px; font-size: 16px; letter-spacing: .12em; }
   .gold { background: #a8842c; color: #fff; }
   .line { background: rgba(0,0,0,.4); color: #fff; border: 1px solid rgba(255,255,255,.55); }
@@ -58,9 +68,11 @@
 <div id="fr"><i></i><i></i><i></i><i></i><em id="t3"></em></div>
 <div class="pr"><span id="bar"></span></div>
 <button type="button" class="lt" id="lt" style="display:none"></button>
+<div id="hp"><span id="t5"></span></div>
+<div id="cw"><span id="t6"></span></div>
 <div class="bt" id="live">
   <button type="button" class="sm" id="bx"></button>
-  <button type="button" id="sh" aria-label="shutter"><span></span></button>
+  <div class="shw"><button type="button" id="sh" aria-label="shutter"><span></span></button><em id="t4"></em></div>
   <button type="button" class="sm" id="bf"></button>
 </div>
 <div class="bt" id="conf">
@@ -82,22 +94,28 @@
       x: "やめる", f: "うまく写らないとき", r: "撮り直す", u: "この写真を使う", c: "この写真でよろしいですか？",
       ng: "カメラを使えませんでした。<br>下のボタンから撮影してください。", f2: "カメラを開いて撮影する", s: "送っています…", ok: "送りました。<br>この画面は自動で閉じます。",
       er: "写真を送れませんでした。<br>この画面を閉じて、もう一度お試しください。", no: "チェックインの画面から開いてください。", cl: "閉じる", again: "もう一度送る",
-      dk: "暗いです。明るい場所で写してください", gl: "光が反射しています。少し傾けてください", mz: "下の2行の文字まで枠に入れてください", bl: "ピントを合わせています…", lt: "ライト" },
+      dk: "暗いです。明るい場所で写してください", gl: "光が反射しています。少し傾けてください", mz: "下の2行の文字まで枠に入れてください", bl: "ピントを合わせています…", lt: "ライト",
+      sh: "押して撮影", hp: "自動で撮れないときは、下の丸いボタンを押してください", c2: "文字が読めて、顔写真と下の2行が写っていれば大丈夫です",
+      wb: "少しぼやけているかもしれません。文字が読めなければ撮り直してください", wd: "暗く写っています。文字が読めなければ明るい場所で撮り直してください" },
     en: { t1: "Passport photo page", a: "Fit your passport inside the frame", b: "Hold still…", t3: "The photo is taken automatically",
       x: "Cancel", f: "Camera not working?", r: "Retake", u: "Use this photo", c: "Is this photo OK?",
       ng: "The camera could not be used.<br>Please use the button below.", f2: "Open the camera", s: "Sending…", ok: "Sent.<br>This screen will close.",
       er: "The photo could not be sent.<br>Please close this screen and try again.", no: "Please open this page from the check-in screen.", cl: "Close", again: "Send again",
-      dk: "Too dark. Please move to a brighter spot", gl: "Glare on the page. Tilt it slightly", mz: "Include the two lines of letters at the bottom", bl: "Focusing…", lt: "Light" },
+      dk: "Too dark. Please move to a brighter spot", gl: "Glare on the page. Tilt it slightly", mz: "Include the two lines of letters at the bottom", bl: "Focusing…", lt: "Light",
+      sh: "Tap to shoot", hp: "If it does not shoot by itself, tap the round button below", c2: "OK if the text is readable and the photo and the two bottom lines are visible",
+      wb: "This may be slightly blurred. Please retake it if the text is hard to read", wd: "This looks dark. Please retake it in a brighter spot if the text is hard to read" },
     zh: { t1: "护照照片页", a: "请将护照对准框内", b: "请保持不动…", t3: "对准后会自动拍摄",
       x: "取消", f: "无法拍摄时", r: "重拍", u: "使用这张照片", c: "这张照片可以吗？",
       ng: "无法使用相机。<br>请点击下方按钮拍摄。", f2: "打开相机拍摄", s: "正在发送…", ok: "已发送。<br>此画面将自动关闭。",
       er: "照片未能发送。<br>请关闭此画面后重试。", no: "请从入住登记画面打开此页面。", cl: "关闭", again: "重新发送",
-      dk: "光线太暗，请到明亮的地方拍摄", gl: "有反光，请稍微倾斜护照", mz: "请把底部两行字母也放进框内", bl: "正在对焦…", lt: "补光" }
+      dk: "光线太暗，请到明亮的地方拍摄", gl: "有反光，请稍微倾斜护照", mz: "请把底部两行字母也放进框内", bl: "正在对焦…", lt: "补光",
+      sh: "点击拍摄", hp: "如果没有自动拍摄，请点击下方的圆形按钮", c2: "文字清晰、照片和底部两行字母都拍到即可",
+      wb: "照片可能有些模糊。如果文字看不清，请重拍", wd: "照片偏暗。如果文字看不清，请到明亮的地方重拍" }
   };
   var T = TX[q.get("l")] || TX.ja, $ = function (i) { return document.getElementById(i); };
-  var v = $("v"), fr = $("fr"), st = null, tm = 0, okN = 0, prev = null, shot = "", acked = false, best = null, bestS = 0, cand = 0, noMrz = 0, torch = false;
+  var v = $("v"), fr = $("fr"), st = null, tm = 0, okN = 0, prev = null, shot = "", acked = false, best = null, bestS = 0, cand = 0, noMrz = 0, torch = false, t0 = 0, mx = 0, lastQ = null, mLast = "", mN = 0;
   $("t1").textContent = T.t1; $("t2").textContent = T.a; $("t3").textContent = T.t3;
-  $("bx").textContent = T.x; $("bf").textContent = T.f; $("br").textContent = T.r; $("bu").textContent = T.u; $("lt").textContent = T.lt;
+  $("bx").textContent = T.x; $("bf").textContent = T.f; $("br").textContent = T.r; $("bu").textContent = T.u; $("lt").textContent = T.lt; $("t4").textContent = T.sh; $("t5").textContent = T.hp;
 
   function stop() { if (tm) clearInterval(tm); tm = 0; try { if (st) st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} st = null; okN = 0; prev = null; best = null; bestS = 0; cand = 0; noMrz = 0; torch = false; var lb = $("lt"); if (lb) lb.style.display = "none"; }
   function bye() { stop(); try { window.close(); } catch (e) {} }
@@ -113,14 +131,18 @@
     var x = (r.left - b.left - m + ox) / s, y = (r.top - b.top - m + oy) / s, w = (r.width + 2 * m) / s, h = (r.height + 2 * m) / s;
     x = Math.max(0, x); y = Math.max(0, y); w = Math.min(vw - x, w); h = Math.min(vh - y, h); return { x: x, y: y, w: w, h: h };
   }
-  function show(url) { shot = url; stop(); $("pv").src = url; document.body.className = "preview"; $("t2").textContent = T.c; }
+  function show(url, q) {   // q = how the taken frame measured; used only to suggest a retake, never to block
+    var w = q ? (q.mean < 40 ? T.wd : (q.sharp < Math.max(40, mx * 0.5) ? T.wb : "")) : "";
+    shot = url; stop(); $("pv").src = url; document.body.className = "preview"; $("t2").textContent = T.c;
+    $("t6").textContent = w || T.c2; $("cw").className = w ? "warn" : "";
+  }
   // full-resolution crop of what is inside the on-screen frame
   function crop() {
     var k = rect(); if (!k) return null;
     var s = Math.min(1, 2200 / Math.max(k.w, k.h)), cv = document.createElement("canvas"); cv.width = Math.round(k.w * s); cv.height = Math.round(k.h * s);
     var cx = cv.getContext("2d"); cx.imageSmoothingQuality = "high"; cx.drawImage(v, k.x, k.y, k.w, k.h, 0, 0, cv.width, cv.height); return cv;
   }
-  function take() { var cv = best || crop(); if (!cv) return; show(cv.toDataURL("image/jpeg", 0.92)); }
+  function take() { var q = lastQ ? { mean: lastQ.mean, sharp: best ? bestS : lastQ.sharp } : null, cv = best || crop(); if (!cv) return; show(cv.toDataURL("image/jpeg", 0.92), q); }
   /* 2026-12-03 自動撮影の精度を上げる:
      ・明るさ / 反射(白飛び) / 手ぶれ / ピント(シャープさ) / パスポート下部の2行の文字(MRZ)を毎回調べる
      ・条件がそろったら数枚の候補を撮り、いちばんピントの合った1枚を使う
@@ -160,16 +182,23 @@
     }
     var mrz = band(Math.round(H * 0.74), Math.round(H * 0.97)) || band(Math.round(H * 0.03), Math.round(H * 0.26));
     window.__dbg = { mean: mean, glare: glare, edge: edge, sharp: sharp, mot: mot, mrz: mrz };
+    /* 2026-12-05 撮りやすくする: カメラごとの性能差を吸収(その端末で出せるシャープさを基準にする)、反射の判定をゆるめる、
+       案内の文字がちらつかないようにする、7秒たっても自動で撮れないときは丸いボタンを案内する */
+    lastQ = { mean: mean, sharp: sharp }; mx = Math.max(mx * 0.995, sharp);
+    var need = Math.max(45, Math.min(100, mx * 0.6));
     var msg = T.a, good = false;
     if (mean < 40) msg = T.dk;
-    else if (glare > 0.035) msg = T.gl;
+    else if (glare > 0.06) msg = T.gl;
     else if (edge < 3 || mot > 9) msg = edge < 3 ? T.a : T.b;
-    else if (sharp < 100) msg = T.bl;
+    else if (sharp < need) msg = T.bl;
     else { good = true; msg = mrz ? T.b : T.mz; }
-    if (good && !mrz) { noMrz++; if (noMrz < 23) good = false; } else if (!good) noMrz = Math.max(0, noMrz - 2);
-    okN = good ? okN + 1 : Math.max(0, okN - 2);
+    if (good && !mrz) { noMrz++; if (noMrz < 12) good = false; } else if (!good) noMrz = Math.max(0, noMrz - 2);
+    okN = good ? okN + 1 : Math.max(0, okN - 1);
     if (!good) { cand = 0; best = null; bestS = 0; }
-    $("t2").textContent = msg; $("bar").style.width = Math.min(100, okN * 20) + "%"; fr.className = good ? "on" : "";
+    if (msg === mLast) mN++; else { mLast = msg; mN = 0; }
+    if (mN >= 1) $("t2").textContent = msg;
+    if (t0 && Date.now() - t0 > 7000) { $("hp").style.display = "block"; $("sh").className = "pulse"; }
+    $("bar").style.width = Math.min(100, okN * 20) + "%"; fr.className = good ? "on" : "";
     if (okN >= 2) {   // collect a few candidate frames and keep the sharpest
       if (sharp > bestS) { var c = crop(); if (c) { best = c; bestS = sharp; } }
       if (++cand >= 3) take();
@@ -177,6 +206,7 @@
   }
   function live() {
     document.body.className = ""; $("msg").style.display = "none"; $("t2").textContent = T.a; $("bar").style.width = "0"; fr.className = "";
+    t0 = Date.now(); mx = 0; lastQ = null; mLast = ""; mN = 0; $("hp").style.display = "none"; $("sh").className = "";
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return noCam({ name: "NoMediaDevices" });
     navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } })
       .then(function (s) { st = s; v.srcObject = s; var p = v.play(); if (p && p.catch) p.catch(function () {}); tm = setInterval(tick, 220); camTune(s); })
