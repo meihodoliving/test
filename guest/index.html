@@ -31,13 +31,17 @@
   #ld .bar i { display: block; width: 38%; height: 100%; background: linear-gradient(90deg, transparent, #f3dc9a, transparent); animation: mv 1.4s ease-in-out infinite; }
   #ld .s { margin-top: 24px; font-size: clamp(19px, 5.6vw, 27px); letter-spacing: .34em; padding-left: .34em; white-space: nowrap; }
   #ld .j { margin-top: 12px; font-size: clamp(13px, 3.7vw, 17px); letter-spacing: .5em; padding-left: .5em; white-space: nowrap; }
+  #ld .m { margin-top: 34px; padding: 0 24px; text-align: center; color: rgba(255,255,255,.88); font-size: clamp(13px, 3.6vw, 15px); letter-spacing: .12em; line-height: 1.9;
+           opacity: 0; animation: fi 1s ease .35s forwards; }
+  #ld .m span { display: block; margin-top: 6px; color: rgba(233,210,142,.8); font-size: clamp(11px, 3vw, 13px); letter-spacing: .06em; font-style: italic; }
+  @keyframes fi { to { opacity: 1; } }
   @keyframes mv { from { transform: translateX(-100%); } to { transform: translateX(265%); } }
   @keyframes sh { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
-  @media (prefers-reduced-motion: reduce) { #ld .g, #ld .bar i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #ld .g, #ld .bar i { animation: none; } #ld .m { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
-<div id="ld"><div class="b">MEIHODO</div><div class="t">鳴鳳堂</div><div class="bar"><i></i></div><div class="s g">GUEST SERVICES</div><div class="j g">ゲストサービス</div></div>
+<div id="ld"><div class="b">MEIHODO</div><div class="t">鳴鳳堂</div><div class="bar"><i></i></div><div class="s g">GUEST SERVICES</div><div class="j g">ゲストサービス</div><div class="m">ご滞在中のお困りごとやご要望を、<br>いつでもお手伝いいたします。<span>We are here to assist you throughout your stay.</span></div></div>
 <iframe id="gs" title="Meihodo Guest Services" allow="clipboard-write; geolocation"></iframe>
 <script>
 (function () {
