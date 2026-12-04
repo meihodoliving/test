@@ -106,17 +106,17 @@ ACTIVITY_URL = {
     "zh-tw": "https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-TW",
 }
 
-# Read off ja/about/index.html: "敷地面積56,000平米、37棟からなる文化施設".
+# Read off ja/about/index.html: "敷地面積56,000平米、41棟からなる文化施設".
 SITE_AREA_SQM = 56000
 BUILDING_COUNT = 37
 
 # Facility description, per language, condensed from the page each language
 # actually shows (ja/about, en/about, ...).
 FACILITY_DESCRIPTION = {
-    "ja": "熊本県阿蘇市、敷地面積56,000平米・37棟からなる文化施設。侍体験、弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの伝統文化体験と滝行、一棟貸し切りの宿泊棟、料亭、撮影施設の貸出を行っています。",
-    "en": "A cultural estate in Aso, Kumamoto, Japan, spanning 56,000 square meters and 37 buildings. Meihodo offers a samurai experience, martial-arts experiences such as kyudo, kendo, karate and tameshigiri, traditional cultural experiences such as tea ceremony, ikebana, bonseki and wadaiko, takigyo (waterfall meditation), private whole-building lodging, a kaiseki restaurant, and the estate as a photography location.",
-    "zh-cn": "位于熊本县阿苏市、占地56,000平方米、由37栋建筑构成的文化设施。提供武士体验，弓道、剑道、空手道、试斩等武道体验，茶道、华道、盆石、和太鼓等传统文化体验与瀑布修行，以及整栋包租的住宿、料亭与拍摄场地租借。",
-    "zh-tw": "位於熊本縣阿蘇市、佔地56,000平方公尺、由37棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、試斬等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。",
+    "ja": "熊本県阿蘇市、敷地面積56,000平米・41棟からなる文化施設。侍体験、弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの伝統文化体験と滝行、一棟貸し切りの宿泊棟、料亭、撮影施設の貸出を行っています。",
+    "en": "A cultural estate in Aso, Kumamoto, Japan, spanning 56,000 square meters and 41 buildings. Meihodo offers a samurai experience, martial-arts experiences such as kyudo, kendo, karate and tameshigiri, traditional cultural experiences such as tea ceremony, ikebana, bonseki and wadaiko, takigyo (waterfall meditation), private whole-building lodging, a kaiseki restaurant, and the estate as a photography location.",
+    "zh-cn": "位于熊本县阿苏市、占地56,000平方米、由41栋建筑构成的文化设施。提供武士体验，弓道、剑道、空手道、试斩等武道体验，茶道、华道、盆石、和太鼓等传统文化体验与瀑布修行，以及整栋包租的住宿、料亭与拍摄场地租借。",
+    "zh-tw": "位於熊本縣阿蘇市、佔地56,000平方公尺、由41棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、試斬等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。",
 }
 
 # knowsAbout: the subject areas the site actually teaches and documents.
@@ -618,7 +618,7 @@ PAGE_DESCRIPTIONS = {
         "不在鳴鳳堂住宿的旅客，亦可僅預約體驗。"
     ),
     "ja/about/index.html": (
-        "鳴鳳堂は熊本県阿蘇市、阿蘇山麓にある敷地面積56,000平米・37棟の文化施設です。"
+        "鳴鳳堂は熊本県阿蘇市、阿蘇山麓にある敷地面積56,000平米・41棟の文化施設です。"
         "弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの文化体験を行い、"
         "一棟貸しの宿泊棟と料亭を備えています。"
     ),
@@ -628,12 +628,12 @@ PAGE_DESCRIPTIONS = {
         "taiko, with whole-building lodging and a kaiseki restaurant on site."
     ),
     "zh-cn/about/index.html": (
-        "鸣凤堂是位于熊本县阿苏市阿苏山麓、占地56,000平方米、由37栋建筑构成的文化设施。"
+        "鸣凤堂是位于熊本县阿苏市阿苏山麓、占地56,000平方米、由41栋建筑构成的文化设施。"
         "提供弓道、剑道、空手道、试斩等武道体验，以及茶道、花道、盆石、和太鼓等文化体验，"
         "并设有整栋包租的住宿与料亭。"
     ),
     "zh-tw/about/index.html": (
-        "鳴鳳堂是位於熊本縣阿蘇市阿蘇山麓、佔地56,000平方公尺、由37棟建築構成的文化設施。"
+        "鳴鳳堂是位於熊本縣阿蘇市阿蘇山麓、佔地56,000平方公尺、由41棟建築構成的文化設施。"
         "提供弓道、劍道、空手道、試斬等武道體驗，以及茶道、華道、盆石、和太鼓等文化體驗，"
         "並設有一棟包棟住宿與料亭。"
     ),

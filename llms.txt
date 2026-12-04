@@ -1,6 +1,6 @@
 # 鳴鳳堂 / Meihodo
 
-> A 56,000 m² cultural estate of 37 buildings in Aso, Kumamoto, Japan. Meihodo
+> A 56,000 m² cultural estate of 41 buildings in Aso, Kumamoto, Japan. Meihodo
 > offers Japanese martial-arts and traditional-culture experiences, private
 > whole-building lodging, a kaiseki restaurant, and the estate as a photography
 > location. Site published in Japanese, English, Simplified Chinese and
@@ -20,7 +20,7 @@ Structured data: every page carries a JSON-LD `@graph`; the facility entity is
 - Address: 〒869-2231 熊本県阿蘇市永草1943-28 / 1943-28 Nagakusa, Aso, Kumamoto 869-2231, Japan
 - Telephone: 0967-24-5090 (+81-967-24-5090)
 - Email: meihodoliving@gmail.com
-- Site area: 56,000 m², 37 buildings
+- Site area: 56,000 m², 41 buildings
 - Website languages: Japanese, English, Simplified Chinese, Traditional Chinese
 - Guidance and instruction: Japanese and English (per the FAQ)
 - Instagram: https://www.instagram.com/meihodo_manor/
