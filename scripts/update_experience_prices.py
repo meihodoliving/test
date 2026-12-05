@@ -41,28 +41,28 @@ PRICES = {
 LABELS = {
     "ja": {
         "adult": "大人（1名）",
-        "child": "子ども（8歳〜11歳）",
+        "child": "子ども（小学生・7歳〜12歳）",
         "adult_1": "大人（1名）",
         "adult_2_3": "大人（2名〜3名）",
         "adult_4_8": "大人（4名〜8名）",
     },
     "en": {
         "adult": "Adult (1 guest)",
-        "child": "Child (ages 8–11)",
+        "child": "Child (elementary school, ages 7–12)",
         "adult_1": "Adult (1 guest)",
         "adult_2_3": "Adults (2–3 guests)",
         "adult_4_8": "Adults (4–8 guests)",
     },
     "zh-cn": {
         "adult": "成人（1名）",
-        "child": "儿童（8〜11岁）",
+        "child": "儿童（小学生・7〜12岁）",
         "adult_1": "成人（1名）",
         "adult_2_3": "成人（2〜3名）",
         "adult_4_8": "成人（4〜8名）",
     },
     "zh-tw": {
         "adult": "成人（1名）",
-        "child": "兒童（8〜11歲）",
+        "child": "兒童（小學生・7〜12歲）",
         "adult_1": "成人（1名）",
         "adult_2_3": "成人（2〜3名）",
         "adult_4_8": "成人（4〜8名）",
@@ -114,7 +114,7 @@ def card_price_text(lang: str, amount: int) -> str:
 
 
 def pricing_labels(lang: str) -> tuple[str, str]:
-    # adult label, child label (8–11)
+    # adult label, child label (elementary school, 7–12)
     return (LABELS[lang]["adult"], LABELS[lang]["child"])
 
 
