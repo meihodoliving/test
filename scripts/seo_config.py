@@ -113,10 +113,10 @@ BUILDING_COUNT = 37
 # Facility description, per language, condensed from the page each language
 # actually shows (ja/about, en/about, ...).
 FACILITY_DESCRIPTION = {
-    "ja": "熊本県阿蘇市、敷地面積56,000平米・41棟からなる文化施設。侍体験、弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの伝統文化体験と滝行、一棟貸し切りの宿泊棟、料亭、撮影施設の貸出を行っています。",
-    "en": "A cultural estate in Aso, Kumamoto, Japan, spanning 56,000 square meters and 41 buildings. Meihodo offers a samurai experience, martial-arts experiences such as kyudo, kendo, karate and tameshigiri, traditional cultural experiences such as tea ceremony, ikebana, bonseki and wadaiko, takigyo (waterfall meditation), private whole-building lodging, a kaiseki restaurant, and the estate as a photography location.",
-    "zh-cn": "位于熊本县阿苏市、占地56,000平方米、由41栋建筑构成的文化设施。提供武士体验，弓道、剑道、空手道、试斩等武道体验，茶道、华道、盆石、和太鼓等传统文化体验与瀑布修行，以及整栋包租的住宿、料亭与拍摄场地租借。",
-    "zh-tw": "位於熊本縣阿蘇市、佔地56,000平方公尺、由41棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、試斬等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。",
+    "ja": "熊本県阿蘇市、敷地面積56,000平米・41棟からなる文化施設。侍体験、弓道・剣道・空手・居合道などの武道体験、茶道・華道・盆石・和太鼓などの伝統文化体験と滝行、一棟貸し切りの宿泊棟、料亭、撮影施設の貸出を行っています。",
+    "en": "A cultural estate in Aso, Kumamoto, Japan, spanning 56,000 square meters and 41 buildings. Meihodo offers a samurai experience, martial-arts experiences such as kyudo, kendo, karate and iaido, traditional cultural experiences such as tea ceremony, ikebana, bonseki and wadaiko, takigyo (waterfall meditation), private whole-building lodging, a kaiseki restaurant, and the estate as a photography location.",
+    "zh-cn": "位于熊本县阿苏市、占地56,000平方米、由41栋建筑构成的文化设施。提供武士体验，弓道、剑道、空手道、居合道等武道体验，茶道、华道、盆石、和太鼓等传统文化体验与瀑布修行，以及整栋包租的住宿、料亭与拍摄场地租借。",
+    "zh-tw": "位於熊本縣阿蘇市、佔地56,000平方公尺、由41棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、居合道等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。",
 }
 
 # knowsAbout: the subject areas the site actually teaches and documents.
@@ -128,7 +128,7 @@ KNOWS_ABOUT = [
     "Kyudo (Japanese archery)",
     "Kendo",
     "Karate",
-    "Tameshigiri (Japanese sword test cutting)",
+    "Iaido (the art of drawing the Japanese sword)",
     "Samurai culture",
     "Japanese tea ceremony (Sado)",
     "Ikebana (Japanese flower arrangement)",
@@ -190,7 +190,7 @@ EXPERIENCE_ALT = {
     "samurai": ["Samurai experience", "侍体験"],
     "kyudo": ["Kyudo", "Japanese archery", "弓道"],
     "kendo": ["Kendo", "Japanese swordsmanship", "剣道"],
-    "iaido": ["Tameshigiri", "Japanese sword test cutting", "試し切り"],
+    "iaido": ["Iaido", "Japanese sword-drawing art", "居合道"],
     "karate": ["Karate", "空手"],
     "chado": ["Chado", "Sado", "Japanese tea ceremony", "茶道"],
     "taiko": ["Wadaiko", "Japanese drumming", "和太鼓"],
@@ -245,7 +245,7 @@ INDOOR_VENUES = {
 }
 
 # Which venue each indoor experience is held in, as the pages state it. An
-# experience absent from this table gets no `location`: 弓道・和太鼓・華道・試し切り
+# experience absent from this table gets no `location`: 弓道・和太鼓・華道・居合道
 # are held wherever the group size and the day's weather allow, which the pages
 # say in so many words, so asserting a fixed venue for them would be an
 # invention.
@@ -598,43 +598,43 @@ PAGE_DESCRIPTIONS = {
     # */experiences/ and the FAQ, the travel times from */access/, the site
     # area and building count from */about/.
     "ja/experiences/index.html": (
-        "熊本県阿蘇市の鳴鳳堂でできる日本文化体験の一覧です。侍体験・弓道・剣道・試し切り・空手などの武道体験と、"
+        "熊本県阿蘇市の鳴鳳堂でできる日本文化体験の一覧です。侍体験・弓道・剣道・居合道・空手などの武道体験と、"
         "茶道・華道・盆石・和太鼓・滝行などの伝統文化体験を一つの施設でご用意しています。"
         "所要時間は侍体験が約3時間、その他は約1時間。ご宿泊されない方も体験のみご予約いただけます。"
     ),
     "en/experiences/index.html": (
         "Japanese cultural experiences at Meihodo in Aso, Kumamoto: a samurai experience, kyudo (archery), "
-        "kendo, tameshigiri and karate, plus tea ceremony, ikebana, bonseki, taiko and takigyo, all on one "
+        "kendo, iaido and karate, plus tea ceremony, ikebana, bonseki, taiko and takigyo, all on one "
         "estate. About 1 hour each (samurai about 3 hours). No overnight stay needed to book."
     ),
     "zh-cn/experiences/index.html": (
-        "熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、试斩、空手道等武道体验，"
+        "熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、居合道、空手道等武道体验，"
         "以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约3小时，其他约1小时。"
         "不在鸣凤堂住宿的旅客，亦可仅预订体验。"
     ),
     "zh-tw/experiences/index.html": (
-        "熊本縣阿蘇市鳴鳳堂的日本文化體驗一覽。在同一設施內提供侍體驗、弓道、劍道、試斬、空手道等武道體驗，"
+        "熊本縣阿蘇市鳴鳳堂的日本文化體驗一覽。在同一設施內提供侍體驗、弓道、劍道、居合道、空手道等武道體驗，"
         "以及茶道、華道、盆石、和太鼓、瀑布修行等傳統文化體驗。侍體驗約3小時，其他約1小時。"
         "不在鳴鳳堂住宿的旅客，亦可僅預約體驗。"
     ),
     "ja/about/index.html": (
         "鳴鳳堂は熊本県阿蘇市、阿蘇山麓にある敷地面積56,000平米・41棟の文化施設です。"
-        "弓道・剣道・空手・試し切りなどの武道体験、茶道・華道・盆石・和太鼓などの文化体験を行い、"
+        "弓道・剣道・空手・居合道などの武道体験、茶道・華道・盆石・和太鼓などの文化体験を行い、"
         "一棟貸しの宿泊棟と料亭を備えています。"
     ),
     "en/about/index.html": (
         "Meihodo is a 56,000 m², 37-building cultural estate at the foot of Mount Aso in Aso, Kumamoto. "
-        "It teaches kyudo, kendo, karate and tameshigiri alongside tea ceremony, ikebana, bonseki and "
+        "It teaches kyudo, kendo, karate and iaido alongside tea ceremony, ikebana, bonseki and "
         "taiko, with whole-building lodging and a kaiseki restaurant on site."
     ),
     "zh-cn/about/index.html": (
         "鸣凤堂是位于熊本县阿苏市阿苏山麓、占地56,000平方米、由41栋建筑构成的文化设施。"
-        "提供弓道、剑道、空手道、试斩等武道体验，以及茶道、花道、盆石、和太鼓等文化体验，"
+        "提供弓道、剑道、空手道、居合道等武道体验，以及茶道、花道、盆石、和太鼓等文化体验，"
         "并设有整栋包租的住宿与料亭。"
     ),
     "zh-tw/about/index.html": (
         "鳴鳳堂是位於熊本縣阿蘇市阿蘇山麓、佔地56,000平方公尺、由41棟建築構成的文化設施。"
-        "提供弓道、劍道、空手道、試斬等武道體驗，以及茶道、華道、盆石、和太鼓等文化體驗，"
+        "提供弓道、劍道、空手道、居合道等武道體驗，以及茶道、華道、盆石、和太鼓等文化體驗，"
         "並設有一棟包棟住宿與料亭。"
     ),
     "ja/access/index.html": (

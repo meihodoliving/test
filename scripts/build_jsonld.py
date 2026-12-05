@@ -285,7 +285,7 @@ VENUE_PROP_LABEL = {"ja": "実施場所", "en": "Venue", "zh-cn": "实施场所"
 def venue_id_for(lang: str, slug: str) -> str | None:
     """@id of the hall an indoor experience is held in, else None.
 
-    None for every other experience: 弓道・和太鼓・華道・試し切り move with the
+    None for every other experience: 弓道・和太鼓・華道・居合道 move with the
     group size and the day's weather, which the pages say outright, so they get
     no fixed venue and no indoor claim.
     """
