@@ -600,21 +600,21 @@ PAGE_DESCRIPTIONS = {
     "ja/experiences/index.html": (
         "熊本県阿蘇市の鳴鳳堂でできる日本文化体験の一覧です。侍体験・弓道・剣道・試し切り・空手などの武道体験と、"
         "茶道・華道・盆石・和太鼓・滝行などの伝統文化体験を一つの施設でご用意しています。"
-        "所要時間は侍体験が約2時間30分、その他は約1時間。ご宿泊されない方も体験のみご予約いただけます。"
+        "所要時間は侍体験が約3時間、その他は約1時間。ご宿泊されない方も体験のみご予約いただけます。"
     ),
     "en/experiences/index.html": (
         "Japanese cultural experiences at Meihodo in Aso, Kumamoto: a samurai experience, kyudo (archery), "
         "kendo, tameshigiri and karate, plus tea ceremony, ikebana, bonseki, taiko and takigyo, all on one "
-        "estate. About 1 hour each (samurai about 2.5 hours). No overnight stay needed to book."
+        "estate. About 1 hour each (samurai about 3 hours). No overnight stay needed to book."
     ),
     "zh-cn/experiences/index.html": (
         "熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、试斩、空手道等武道体验，"
-        "以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约2小时30分钟，其他约1小时。"
+        "以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约3小时，其他约1小时。"
         "不在鸣凤堂住宿的旅客，亦可仅预订体验。"
     ),
     "zh-tw/experiences/index.html": (
         "熊本縣阿蘇市鳴鳳堂的日本文化體驗一覽。在同一設施內提供侍體驗、弓道、劍道、試斬、空手道等武道體驗，"
-        "以及茶道、華道、盆石、和太鼓、瀑布修行等傳統文化體驗。侍體驗約2小時30分鐘，其他約1小時。"
+        "以及茶道、華道、盆石、和太鼓、瀑布修行等傳統文化體驗。侍體驗約3小時，其他約1小時。"
         "不在鳴鳳堂住宿的旅客，亦可僅預約體驗。"
     ),
     "ja/about/index.html": (

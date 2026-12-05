@@ -52,7 +52,7 @@ FAQ_RE = re.compile(
     r'<p class="faq-item__answer">(.*?)</p>',
     re.S,
 )
-DURATION_RE = re.compile(r"所要時間[：:]\s*(?:<[^>]+>\s*)*([0-9.]+)\s*(時間|分)")
+DURATION_RE = re.compile(r"所要時間[：:]\s*(?:<[^>]+>\s*)*(?:約)?([0-9.]+)\s*(時間|分)")
 OCCUPANCY_RE = re.compile(r"最大[^0-9]{0,12}([0-9]{1,2})\s*名様")
 EXPERIENCE_LINK_RE = re.compile(r'href="/[a-z-]+/experiences/([a-z]+)/"')
 # One experience card on a */things-to-do/ page, and the venue tag inside it.

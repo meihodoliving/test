@@ -45,7 +45,7 @@ before booking for children.
 
 Martial arts:
 
-- Samurai experience (侍体験) — https://www.meihodo.com/en/experiences/samurai — 2.5 hours, ¥35,000 adult
+- Samurai experience (侍体験) — https://www.meihodo.com/en/experiences/samurai — about 3 hours, ¥35,000 adult
 - Kyudo, Japanese archery (弓道) — https://www.meihodo.com/en/experiences/kyudo — 60 min, ¥15,000 adult
 - Kendo (剣道) — https://www.meihodo.com/en/experiences/kendo — 60 min, ¥15,000 adult
 - Tameshigiri, sword test cutting (試し切り) — https://www.meihodo.com/en/experiences/iaido — 60 min, ¥15,000 adult
