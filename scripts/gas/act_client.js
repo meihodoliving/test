@@ -243,19 +243,26 @@ function ACT_CLIENT_() {
   function band() {
     try {
       var qk = document.getElementById("qk"); if (!qk) return;
-      var ex = qk.querySelector(":scope > .gm5-exp:not(.act-b)"); if (!ex) return;
-      var t = T(), b = qk.querySelector(":scope > .act-b");
-      if (!b) {
-        b = document.createElement("div"); b.className = "gm5-exp act-b"; b.setAttribute("role", "button"); b.setAttribute("tabindex", "0");
-        b.innerHTML = '<span class="gm5-qi">' + IC + '</span><span class="gm5-t"><b></b><small></small></span><span class="gm5-c">›</span>';
-        b.addEventListener("click", function () { curCat = null; home(); });
-        b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); curCat = null; home(); } });
+      var old = qk.querySelector(":scope > .act-b"); if (old) old.remove();
+      var c1 = qk.querySelector('[data-g3c="1"]'); if (!c1) return;
+      var src = null, bs = c1.querySelectorAll("button");
+      for (var i = 0; i < bs.length; i++) { if (!bs[i].classList.contains("act-r") && (bs[i].getAttribute("data-q") || bs[i].getAttribute("data-i") || bs[i].getAttribute("data-x"))) { src = bs[i]; break; } }
+      if (!src) return;
+      var t = T(), r = c1.querySelector("button.act-r");
+      if (!r) {
+        r = src.cloneNode(true); r.classList.add("act-r");
+        ["data-q", "data-i", "data-x", "id", "onclick"].forEach(function (a) { r.removeAttribute(a); });
+        [].forEach.call(r.querySelectorAll("[data-q],[data-i],[data-x],[id]"), function (n) { n.removeAttribute("data-q"); n.removeAttribute("data-i"); n.removeAttribute("data-x"); n.removeAttribute("id"); });
+        var sv = r.querySelector("svg"); if (sv) { var w = document.createElement("span"); w.innerHTML = IC; var ns = w.firstChild; ns.setAttribute("class", sv.getAttribute("class") || ""); ns.setAttribute("width", sv.getAttribute("width") || "24"); ns.setAttribute("height", sv.getAttribute("height") || "24"); sv.parentNode.replaceChild(ns, sv); }
+        var tx = [], walk = function (n) { [].forEach.call(n.childNodes, function (c) { if (c.nodeType === 3 && c.nodeValue.trim()) tx.push(c); else if (c.nodeType === 1) walk(c); }); };
+        walk(r); r._t = tx;
+        r.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); curCat = null; home(); }, true);
       }
-      if (ex.nextSibling !== b) ex.parentNode.insertBefore(b, ex.nextSibling);
-      var bb = b.querySelector("b"), sm = b.querySelector("small");
-      if (bb.textContent !== t.band) bb.textContent = t.band;
-      if (sm.textContent !== t.bandS) sm.textContent = t.bandS;
-      if (b.style.order !== (getComputedStyle(ex).order || "31")) b.style.order = getComputedStyle(ex).order || "31";
+      if (r.parentNode !== src.parentNode || r.nextSibling !== src) src.parentNode.insertBefore(r, src);
+      var x = r._t || [];
+      if (x[0] && x[0].nodeValue !== t.band) x[0].nodeValue = t.band;
+      if (x[1] && x[1].nodeValue !== t.bandS) x[1].nodeValue = t.bandS;
+      for (var k = 2; k < x.length; k++) if (x[k].nodeValue.trim() && x[k].nodeValue.trim() !== "›" && x[k].nodeValue.trim() !== ">") x[k].nodeValue = "";
     } catch (e) {}
   }
   var lastLg = null;
