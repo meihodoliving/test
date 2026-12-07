@@ -13,9 +13,9 @@ G = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
 REPO = '--repo' in sys.argv
 REPO_ROOT = os.path.dirname(os.path.dirname(G))
-import posixpath
+import posixpath, re
 TITLES = {}
-SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/',
+SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/',
        'oshirase': 'information/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
        'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
 def rurl(L, name):
@@ -226,6 +226,7 @@ def load(lang):
                 C[k] = {**C[k], **v}
             else:
                 C[k] = v
+    C['LANGKEY'] = lang
     return C
 
 def ph(text, cjk):
@@ -233,11 +234,21 @@ def ph(text, cjk):
     parts = [p for p in re.split(r'(?<=[、，])', text) if p]
     return ''.join(f'<span class="nw">{E(p)}</span>' for p in parts)
 
+import legal as LEGAL
+def cancel_block(C):
+    K = LEGAL.CANCEL[C['LANGKEY']]
+    ans = next((a for _, qs in C['FAQ'] for q, a in qs if K['q'].lower() in q.lower()), None)
+    assert ans, 'cancellation FAQ entry not found for ' + C['LANGKEY']
+    rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % tuple(re.split(r'[：:]\s*', r, maxsplit=1)) for r in ans.split('<br>'))
+    return ('<section class="cxl f" id="cancel"><small>%s</small><h2>%s</h2><p>%s</p><dl>%s</dl>'
+            '<a class="more" href="faq.html">%s →</a></section>') % (K['small'], E(K['h']), E(K['lead']), rows, E(K['more']))
+
 def page_parts(C, P):
     def fill(s):
         S = C['S']
         for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
+        s = s.replace('{{privacy_foot}}', LEGAL.PRIVACY[C['LANGKEY']]['foot']).replace('{{cancel_block}}', cancel_block(C))
         s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
@@ -460,6 +471,14 @@ def build(lang):
     s = H(L['faq_h'], PAGE_CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>FAQ</small><h1>{L["faq_h"]}</h1></section><nav class="toc" aria-label="{L["a_faq_toc"]}">{toc}</nav><main class="wrap fq">{body}</main>'
     WR(f'{out}/faq.html', s + FOOT.replace('EXTRA', ''))
+    PV = LEGAL.PRIVACY[C['LANGKEY']]
+    body = f'<p class="pv-lead">{E(PV["lead"])}</p>'
+    for h2, ps in PV['secs']:
+        body += f'<h2>{E(h2)}</h2>' + (f'<p>{E(ps[0])}</p>' if len(ps) == 1 else ('<ul>' + ''.join(f'<li>{E(x)}</li>' for x in ps) + '</ul>' if len(ps) > 2 else ''.join(f'<p>{E(x)}</p>' for x in ps)))
+    body += f'<h2>{E(PV["contact_h"])}</h2><p>{PV["contact"]}</p><p class="pv-date">{LEGAL.DATE[C["LANGKEY"]]}</p>'
+    s = H(PV['h'], PAGE_CSS + PRIV_CSS) + top('index.html', L['back_top'])
+    s += f'<section class="ph2"><small>{PV["small"]}</small><h1>{E(PV["h"])}</h1></section><main class="wrap pv">{body}</main>'
+    WR(f'{out}/privacy.html', s + FOOT.replace('EXTRA', ''))
 
     # ---- アクセス
     A = C['ACCESS']
@@ -536,6 +555,12 @@ ABOUT_CSS = """<style>
  .fac figure{aspect-ratio:4/3}.fac div{padding:0 26px;text-align:center}.fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
 </style>
 """
+PRIV_CSS = """<style>
+.pv{padding-bottom:40px}.pv h2{margin:46px 0 12px;font-weight:400;font-size:15px;letter-spacing:.24em;color:var(--kin)}
+.pv p,.pv li{font-size:14.5px;line-height:2.1;letter-spacing:.05em;color:var(--kami2)}.pv p{margin:0 0 10px}
+.pv ul{margin:0;padding-left:1.3em}.pv .pv-lead{color:var(--kami)}.pv .pv-date{margin-top:44px;font-size:12.5px;opacity:.75;text-align:right}
+@media (max-width:600px){.ph2 h1{letter-spacing:.16em;padding-left:.16em;font-size:26px}}
+</style>"""
 ACCESS_CSS = """<style>
 .mapw{position:relative;aspect-ratio:4/3;max-height:460px;width:100%;margin:0 0 22px;border:1px solid rgba(194,161,101,.25);background:#05070c;overflow:hidden}
 .mapw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) brightness(.88)}

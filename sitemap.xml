@@ -162,6 +162,15 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/privacy"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/en/restaurant</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
@@ -290,6 +299,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ja/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/privacy"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/restaurant</loc>
@@ -422,6 +440,15 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/ko/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/privacy"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/ko/restaurant</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
@@ -552,6 +579,15 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/zh-cn/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/privacy"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/zh-cn/restaurant</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
@@ -680,6 +716,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-tw/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/privacy"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/restaurant</loc>
