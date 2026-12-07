@@ -238,7 +238,7 @@ def page_parts(C, P):
         S = C['S']
         for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
-        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt'])
+        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
     bb = fill(open(f'{G}/tpl/bookbar.html').read())
