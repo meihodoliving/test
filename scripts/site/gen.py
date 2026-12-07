@@ -238,7 +238,7 @@ def page_parts(C, P):
         S = C['S']
         for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
-        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
+        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['top_alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
     bb = fill(open(f'{G}/tpl/bookbar.html').read())
@@ -253,7 +253,7 @@ def post(t, lang, fname):
     if lang in ('zh-cn', 'zh-tw', 'ko'):
         t = t.replace('・', '·')
     if lang != 'ja':
-        for w in ['道', '宿', '食']:
+        for w in ['道', '宿', '食', '鳴鳳堂']:
             t = t.replace(f'<h2>{w}</h2>', f'<h2 lang="ja">{w}</h2>').replace(f'<h1 class="f">{w}</h1>', f'<h1 class="f" lang="ja">{w}</h1>')
         t = t.replace('</head>', '<style>[lang="ja"]{font-family:"Noto Serif JP",serif}' + ('body{word-break:keep-all;overflow-wrap:anywhere}' if lang == 'ko' else '') + '</style></head>', 1)
     a = []
@@ -498,7 +498,7 @@ def build(lang):
                    f'<div><small>{r}</small><h3>{E(n)}</h3><i aria-hidden="true"></i><p>{E(d)}</p></div></article>' for k, r, n, d in B['items'])
     nxt = ''.join(f'<a href="{h}">{E(B[k])}</a>' for h, k in [('michi.html', 'n_michi'), ('yado.html', 'n_yado'), ('shoku.html', 'n_shoku'), ('access.html', 'n_access')])
     s = H(B['title'], ABOUT_CSS) + top('index.html', L['back_top'])
-    s += f"""<section class="hero wide"><img src="{P}images/zz/shikichi.webp" alt="{E(B['alt'])}">
+    s += f"""<section class="hero wide" style="--p:50% 40%"><img src="{P}images/zz/about.webp" alt="{E(B['alt'])}">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
 <main class="wrap">
   <section class="lead f">{B['lead']}</section>

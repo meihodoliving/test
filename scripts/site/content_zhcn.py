@@ -288,7 +288,7 @@ ACCESS = dict(
 )
 
 ABOUT = dict(
- title='关于鸣凤堂', h1='关于鸣凤堂', sub='占地面积56,000平方米·41栋', alt='从空中俯瞰鸣凤堂园区',
+ title='关于鸣凤堂', h1='关于鸣凤堂', sub='占地面积56,000平方米·41栋', alt='木桥与其后方的鸣凤堂建筑', top_alt='从空中俯瞰鸣凤堂园区',
  lead='<p><span class="nw">被阿苏山麓自然环绕的鸣凤堂，</span><span class="nw">是占地面积56,000平方米、</span><span class="nw">由41栋建筑组成的文化设施。</span></p><p><span class="nw">在日本建筑的空间里，</span><span class="nw">可以接触弓道、居合道、茶道、盆石等</span><span class="nw">日本文化。</span></p><p><span class="nw">希望通过这些体验，接触日本文化的精神，</span><span class="nw">让交流之轮跨越国境与民族</span><span class="nw">不断扩展。</span></p>',
  facts=[('占地面积', '56,000平方米'), ('建筑', '41栋'), ('所在地', '熊本县阿苏市')],
  h_fac='园区内的设施',
