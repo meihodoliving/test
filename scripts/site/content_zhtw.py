@@ -302,6 +302,6 @@ ABOUT = dict(
   ('koro', 'KORO', '鼓樓', '位於高處、可以眺望園區的樓閣。樓內安放著太鼓。'),
  ],
  h_next='在鳴鳳堂', n_michi='體驗', n_yado='住宿', n_shoku='料亭', n_access='交通',
- top_txt='<p><span class="nw">被阿蘇的森林環繞，</span><span class="nw">佔地56,000平方米。</span></p>\n      <p><span class="nw">歷時約40年，</span><span class="nw">一棟一棟建起了41棟建築。</span></p>',
+ top_txt='<p><span class="nw">這一切的舞台，</span><span class="nw">就是被阿蘇森林環繞的這裡。</span></p>\n      <p><span class="nw">歷時約40年，</span><span class="nw">一棟一棟建起了41棟建築。</span></p>',
  go='關於鳴鳳堂',
 )
