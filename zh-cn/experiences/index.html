@@ -1,12 +1,30 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>体验项目 - 在阿苏体验武士、弓道、茶道等日本文化｜鸣凤堂</title>
-    <link rel="stylesheet" href="../../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体验项目 - 在阿苏体验武士、弓道、茶道等日本文化｜鸣凤堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  静か。一つの道に一つの頁
+   IDEA   道場の壁に掛けられた名札。写真の横に縦書きの名前
+   PICTURE 体験ごとの写真と、縦書きの名
+   COLOUR 墨に近い藍 #0b0e17、和紙色 #ece4d3、くすんだ金 #c2a165
+   TYPE   Noto Serif JP 200/300、欧文 Cormorant Garamond */
+:root{--yami:#0b0e17;--kami:#ece4d3;--kami2:#a79d89;--kin:#c2a165;--line:rgba(194,161,101,.2);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--yami);color:var(--kami)}
+body{font:16px/1.9 "Noto Serif SC","Noto Serif JP",serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.nw{white-space:nowrap;display:inline-block}
+.f{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.1s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.f.in{opacity:1;filter:none;transform:none}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 22px;border:1px solid rgba(194,161,101,.45);font-size:13px;letter-spacing:.26em;color:var(--kami);white-space:nowrap;transition:border-color .6s,background .6s}
+.go i{display:block;width:22px;height:1px;background:var(--kin);transition:width .6s}
+.go:hover{border-color:var(--kin);background:rgba(194,161,101,.06)}.go:hover i{width:36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
     <!-- MEIHODO-SEO-META -->
     <meta name="description" content="熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、居合道、空手道等武道体验，以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约3小时，其他约1小时。不在鸣凤堂住宿的旅客，亦可仅预订体验。">
     <link rel="canonical" href="https://www.meihodo.com/zh-cn/experiences">
@@ -14,20 +32,21 @@
     <link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences">
+    <link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences">
     <link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="鸣凤堂">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content="体验项目 - 在阿苏体验武士、弓道、茶道等日本文化｜鸣凤堂">
     <meta property="og:url" content="https://www.meihodo.com/zh-cn/experiences">
-    <meta property="og:image" content="https://www.meihodo.com/images/experience/samurai.webp">
+    <meta property="og:image" content="https://www.meihodo.com/images/experience/samurai2.webp">
     <meta property="og:description" content="熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、居合道、空手道等武道体验，以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约3小时，其他约1小时。不在鸣凤堂住宿的旅客，亦可仅预订体验。">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="体验项目 - 在阿苏体验武士、弓道、茶道等日本文化｜鸣凤堂">
-    <meta name="twitter:image" content="https://www.meihodo.com/images/experience/samurai.webp">
+    <meta name="twitter:image" content="https://www.meihodo.com/images/experience/samurai2.webp">
     <meta name="twitter:description" content="熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、居合道、空手道等武道体验，以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约3小时，其他约1小时。不在鸣凤堂住宿的旅客，亦可仅预订体验。">
     <!-- /MEIHODO-SEO-META -->
-<!-- MEIHODO-JSONLD -->
+<style>[lang="ja"]{font-family:"Noto Serif JP",serif}</style><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><!-- MEIHODO-JSONLD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +64,8 @@
         "ja",
         "en",
         "zh-Hans",
-        "zh-Hant"
+        "zh-Hant",
+        "ko"
       ],
       "publisher": {
         "@id": "https://www.meihodo.com/#organization"
@@ -146,7 +166,7 @@
       "description": "熊本县阿苏市鸣凤堂的日本文化体验一览。在同一设施内提供武士体验、弓道、剑道、居合道、空手道等武道体验，以及茶道、花道、盆石、和太鼓、瀑布修行等传统文化体验。武士体验约3小时，其他约1小时。不在鸣凤堂住宿的旅客，亦可仅预订体验。",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.meihodo.com/images/experience/samurai.webp"
+        "url": "https://www.meihodo.com/images/experience/samurai2.webp"
       },
       "about": {
         "@id": "https://www.meihodo.com/#meihodo"
@@ -409,532 +429,179 @@
 <!-- /MEIHODO-JSONLD -->
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="header-nav">
-                <div class="nav-left">
-                    <a href="/zh-cn/" class="nav-link">
-                        <img src="/images/Home.webp" alt="首页" class="nav-icon">
-                        <span>首页</span>
-                    </a>
-                    <a href="/zh-cn/experiences/" class="nav-link">
-                        <img src="/images/taiken.webp" alt="体验" class="nav-icon" loading="lazy">
-                        <span>体验</span>
-                    </a>
-                    <a href="/zh-cn/accommodations/" class="nav-link">
-                        <img src="/images/tatemono.webp" alt="住宿" class="nav-icon">
-                        <span>住宿</span>
-                    </a>
-                </div>
-                <div class="nav-center">
-                    <a href="/zh-cn/index.html">
-                        <span class="nav-brand">鳴鳳堂</span>
-                        <p>MEIHODO</p>
-                    </a>
-                </div>
-                <div class="nav-right">
-                    <a href="/zh-cn/restaurant/" class="nav-link">
-                        <img src="/images/syokuzi.webp" alt="餐饮" class="nav-icon">
-                        <span>餐饮</span>
-                    </a>
-                    <a href="/zh-cn/location/" class="nav-link">
-                        <img src="/images/kamera.webp" alt="拍摄与场地" class="nav-icon">
-                        <span>拍摄与场地</span>
-                    </a>
-                    <a href="/zh-cn/access/" class="nav-link">
-                        <img src="/images/tizu.webp" alt="交通指南" class="nav-icon">
-                        <span>交通指南</span>
-                    </a>
-                </div>
-            </div>            <!-- Language Switcher -->
-            <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-btn" id="lang-btn" aria-label="Change language" aria-expanded="false" aria-haspopup="true">
-                    <span class="lang-current" id="lang-current">JP</span>
-                    <svg class="lang-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <ul class="lang-dropdown" id="lang-dropdown" role="menu">
-                </ul>
-            </div>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </label>
-        </div>
-    </nav>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px)}
+.top img{display:block;height:44px;width:auto}
+.back{font-size:13px;letter-spacing:.2em;color:var(--kami2);padding:10px 0}
+.back:hover{color:var(--kami)}
+.head{text-align:center;padding:clamp(40px,8vh,90px) 22px clamp(50px,9vh,100px)}
+.head small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;color:var(--kin);margin-bottom:18px}
+.head h1{margin:0 0 30px;font-weight:200;font-size:clamp(90px,10vw,130px);line-height:1}
+.sam{position:relative;display:block;max-width:1000px;margin:44px auto 0;aspect-ratio:16/9;overflow:hidden;background:#05070c;text-align:left}
+.sam img{position:absolute;top:0;right:0;width:56%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%);filter:saturate(.9) brightness(.8)}
+.sam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,23,.82),rgba(11,14,23,.2) 60%,rgba(11,14,23,0));box-shadow:inset 0 0 0 1px rgba(194,161,101,.2)}
+.sam div{position:absolute;z-index:1;left:clamp(20px,5%,56px);top:50%;transform:translateY(-50%);max-width:44%}
+.sam small{display:block;font:500 10px/1 "Cormorant Garamond",serif;letter-spacing:.45em;color:var(--kin);margin-bottom:12px}
+.sam b{display:block;font-weight:300;font-size:clamp(28px,3.4vw,42px);letter-spacing:.24em;line-height:1.2;margin-bottom:12px}
+.sam p{margin:0 0 14px!important;font-size:13.5px!important;line-height:1.9!important;color:#e4dccb!important}
+.sam em{font-style:normal;display:inline-flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.24em}
+.sam em i{display:block;width:26px;height:1px;background:var(--kin);transition:width .6s}
+.sam:hover em i{width:42px}
+.or{margin:30px 0 0!important;font-size:13px!important;letter-spacing:.2em;color:var(--kami2)!important}
+@media (max-width:600px){.sam img{width:100%;-webkit-mask-image:none;mask-image:none}.sam{aspect-ratio:4/5;margin-left:-4px;margin-right:-4px}.sam::after{background:linear-gradient(0deg,rgba(11,14,23,.88),rgba(11,14,23,.15) 60%,rgba(11,14,23,0))}.sam div{top:auto;bottom:22px;transform:none;max-width:none;right:20px}.sam img{object-position:60% 40%}}
+.sw{display:flex;justify-content:center;align-items:stretch;margin:16px auto 0;max-width:520px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sw a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:12px 8px;font-size:15px;letter-spacing:.24em;padding-left:calc(8px + .24em);color:var(--kami);transition:background .6s}
+.sw a span{font:500 10px/1 "Cormorant Garamond",serif;letter-spacing:.4em;color:var(--kin)}
+.sw a+a{border-left:1px solid var(--line)}
+.sw a:hover{background:rgba(194,161,101,.07)}
+html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
+.head p{margin:0;font-size:15px;line-height:2.2;letter-spacing:.08em;color:#d6cdbb}
+</style>
+<header class="top">
+  <a href="/zh-cn/"><img src="/images/hp/logo-seal.webp" alt="鸣凤堂 MEIHODO" width="499" height="208"></a>
+  <a class="back" href="/zh-cn/">← 首页</a>
+</header>
+<section class="head">
+  <small class="f">EXPERIENCE</small>
+  <h1 class="f" lang="ja">道</h1>
+  <p class="f"><span class="nw">从武道，</span><span class="nw">到茶道·盆石·花道·和太鼓。</span></p>
+  <p class="f"><span class="nw">亲身接触</span><span class="nw">日本文化的精神与举止。</span></p>
+  <p class="f"><span class="nw">不住宿的客人，</span><span class="nw">也可以只预约体验。</span></p>
+  <a class="sam f" href="/zh-cn/experiences/samurai/"><img src="/images/experience/samurai2.webp" alt="手持刀剑的武士体验"><div><small>SAMURAI EXPERIENCE</small><b>武士体验</b><p><span class="nw">居合道·茶道·弓道·大太鼓，</span><span class="nw">约3小时连续体验。</span></p><em>查看详情<i></i></em></div></a>
+  <p class="or f">或逐项选择</p>
+  <nav class="sw f" aria-label="体验种类"><a href="#budo"><span>MARTIAL ARTS</span>武道体验</a><a href="#bunka"><span>CULTURE &amp; ARTS</span>文化艺术体验</a></nav>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero" style="background-image: url('/images/yorei.webp');">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="hero-title-main">体验项目</span>
-                <span class="hero-title-sub">砥砺心性的时光</span>
-            </h1>
-            <p class="hero-description">从武道到文化艺术，在阿苏的广袤自然中，开启多元体验，沉静内心、涵养品格。</p>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
+<style>
+.bu{display:flex;align-items:center;justify-content:center;gap:18px;margin:clamp(30px,6vh,70px) auto clamp(30px,5vh,60px);font-size:14px;letter-spacing:.5em;padding-left:.5em;color:var(--kin)}
+.bu::before,.bu::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.6))}
+.bu::after{transform:scaleX(-1)}
+.list{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.it{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px);margin-bottom:clamp(70px,12vh,140px)}
+.it:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.it:nth-child(even) .ph{order:2}
+.ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:#05070c}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);filter:saturate(.9) brightness(.9);transform:scale(1.03);transition:transform 6s cubic-bezier(.2,.6,.2,1),filter 1.2s}
+.it.in .ph img{transform:none}
+.ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(194,161,101,.14),inset 0 -60px 80px -40px rgba(11,14,23,.6)}
+.ko{display:flex;flex-direction:column;align-items:flex-start}
+.na{display:flex;flex-direction:column;gap:12px}
+.na span{order:-1;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.5em;color:var(--kin)}
+.na h2{margin:0;font-weight:300;font-size:clamp(30px,3vw,40px);line-height:1.2;letter-spacing:.24em}
+.ko .sen{display:block;width:34px;height:1px;margin:22px 0 22px;background:var(--kin);opacity:.7}
+.ex p{margin:0 0 24px;font-size:15px;line-height:2.1;letter-spacing:.06em;color:#d9d0be}
+.more{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:13px;letter-spacing:.24em;color:var(--kami);transition:color .5s}
+.more i{display:block;width:30px;height:1px;background:var(--kin);transition:width .6s}
+.more:hover i{width:48px}
+@media (max-width:760px){
+ .it,.it:nth-child(even){grid-template-columns:minmax(0,1fr);gap:30px;margin-bottom:96px}
+ .it:nth-child(even) .ph{order:0}
+ .ko{align-items:center;text-align:center}
+ .na{align-items:center}
+ .na h2{font-size:30px;letter-spacing:.3em;padding-left:.3em}
+ .na span{padding-left:.5em}
+ .ko .sen{margin:20px auto}
+ .ex p{font-size:14px;line-height:2.05;margin-bottom:16px}
+}
+</style>
+<p class="bu f" id="budo">武道体验</p>
+<div class="list" id="bu"></div>
+<p class="bu f" id="bunka">文化艺术体验</p>
+<div class="list" id="gei"></div>
 
-    <!-- Experience Navigation Links -->
-    <section class="experience-nav">
-        <div class="container">
-            <div class="nav-links">
-                <a href="#samurai" class="nav-link">武士体验</a>
-                <a href="#martial-arts" class="nav-link">武道</a>
-                <a href="#cultural" class="nav-link">文化</a>
-                <a href="#benefits" class="nav-link">修行</a>
-            </div>
-            <div class="ttd-actions">
-                <a href="/zh-cn/things-to-do/" class="btn ttd-btn-outline">在阿苏室内享受的日本文化体验</a>
-            </div>
-        </div>
-    </section>
+<style>
+.end{text-align:center;padding:clamp(40px,8vh,90px) 22px 60px;border-top:1px solid var(--line);max-width:900px;margin:0 auto}
+.end p{margin:0 0 26px;font-size:14px;letter-spacing:.08em;color:var(--kami2)}
+.end .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:34px}
+.end .go.main{border-color:var(--kin);background:rgba(194,161,101,.08)}
+.foot{text-align:center;padding:10px 18px 60px;font-size:12px;letter-spacing:.1em;color:rgba(167,157,137,.7);line-height:2}
+.foot .note{display:block;font-size:11px;opacity:.7}
+</style>
+<section class="end f">
+  <p><span class="nw">选择希望的日期和时间，</span><span class="nw">即可在线预约。</span></p>
+  <div class="btns">
+    <a class="go main" href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-CN">预约体验<i></i></a>
+  </div>
+  <a class="back" href="/zh-cn/">← 返回首页</a>
+</section>
+<style>
+.sf{margin-top:40px;padding:46px 20px 110px;border-top:1px solid rgba(194,161,101,.18);text-align:center;color:rgba(167,157,137,.8);font-size:12.5px;letter-spacing:.08em;line-height:2}
+.sf nav{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.sf nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:13px;letter-spacing:.2em;color:#cfc6b4}
+.sf nav a+a{border-left:1px solid rgba(194,161,101,.2)}
+.sf nav a:hover{color:#ece4d3}
+.sf svg{width:16px;height:16px}
+.sf .nt{display:block;margin-top:10px;font-size:11px;opacity:.6}
+</style>
+<footer class="sf">
+  <nav aria-label="指南"><a href="/zh-cn/information/">公告</a><a href="/zh-cn/faq/">常见问题</a><a href="/zh-cn/access/">交通</a><a href="https://www.instagram.com/meihodo_manor/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a></nav>
+  鸣凤堂　〒869-2231 熊本县阿苏市永草1943-28<br>TEL 0967-24-5090　meihodoliving@gmail.com
+  <span class="fl"><a href="/ja/experiences/" hreflang="ja">JP</a><a href="/en/experiences/" hreflang="en">EN</a><a aria-current="true">简</a><a href="/zh-tw/experiences/" hreflang="zh-tw">繁</a><a href="/ko/experiences/" hreflang="ko">한</a></span>
+</footer>
 
-    <!-- Samurai Experience Section -->
-    <section id="samurai-experience" class="experiences">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">武士体验</h2>
-                <p class="section-subtitle">为您呈现感受武士精神与技艺的体验项目。</p>
-            </div>
-            <a href="/zh-cn/experiences/samurai/" class="samurai-featured samurai-featured-link" target="_self" aria-label="前往武士体验详情页">
-                <div class="samurai-image-container">
-                    <img src="/images/experience/samurai.webp" alt="武士体验项目示意" class="samurai-featured-image" loading="lazy">
-                </div>
-                <div class="samurai-content">
-                    <h3>武士体验项目</h3>
-                    <p>参考江户时代武士修炼，约三小时体验剑术、茶道、弓道与太鼓，包含居合道与结业式等内容。</p>
-                    <div class="experience-details">
-                        <div class="detail-item">
-                            <span class="detail-label">时长：</span>
-                            <span class="detail-value">约3小时</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="detail-label">费用：</span>
-                            <span class="detail-value price">35,000日元</span>
-                        </div>
-                        </div>
-                    
-                </div>
-            </a>
-        </div>
-    </section>
 
-    <!-- Martial Arts Section -->
-    <section id="martial-arts" class="experiences">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">武道体验</h2>
-                <p class="section-subtitle">透过日本传统武道，锤炼心性、强健体魄。</p>
-            </div>
-            <div class="experiences-grid">
-                <a href="/zh-cn/experiences/kyudo/" class="experience-card experience-card-link" target="_self">
-                    <div class="card-image">
-                        <img src="/images/experience/kyudo.webp" alt="弓道体验示意" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>弓道</h3>
-                        <p>在正规道场体验日本传统武道弓道。培养专注与静心，追求身心调和。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">15,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/zh-cn/experiences/iaido/" class="experience-card experience-card-link" target="_self" aria-label="前往居合道详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/iaido-kamae.webp" alt="居合道体验示意" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>居合道</h3>
-                        <p>学习居合道的礼法与基本型（拔刀・纳刀）。在指导者带领下学习姿势与刀的使用方法。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">15,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/zh-cn/experiences/karate/" class="experience-card experience-card-link" target="_self" aria-label="前往空手道详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/karate.webp" alt="空手道体验示意" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>空手道</h3>
-                        <p>学习冲绳空手道基本与精神。通过型锻炼体能、专注力与心性。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">15,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/zh-cn/experiences/kendo/" class="experience-card experience-card-link" target="_self" aria-label="前往剑道详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/kendo.webp" alt="剑道体验示意" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>剑道</h3>
-                        <p>透过日本传统剑道修习礼仪与心力。使用竹刀进行步法、基本与轻量对练。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">15,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cultural Experiences Section -->
-    <section id="cultural" class="experiences">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">文化体验</h2>
-                <p class="section-subtitle">深入理解日本传统文化，涵养审美与心境。</p>
-            </div>
-            <div class="experiences-grid">
-                <a href="/zh-cn/experiences/chado/" class="experience-card experience-card-link" target="_self" aria-label="前往茶道详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/sadou.webp" alt="茶道体验示意" loading="lazy" width="400" height="200">
-                    </div>
-                    <div class="card-content">
-                        <h3>茶道</h3>
-                        <p>学习日本茶道的心与礼法。于静中定心，体会「一期一会」。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">10,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/zh-cn/experiences/taiko/" class="experience-card experience-card-link" target="_self" aria-label="前往和太鼓详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/taiko.webp" alt="和太鼓体验示意" loading="lazy" width="400" height="200">
-                    </div>
-                    <div class="card-content">
-                        <h3>和太鼓</h3>
-                        <p>感受和太鼓饱满有力的节奏。从基础击法到简短乐句，享受鼓点与身体律动。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">12,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/zh-cn/experiences/kado/" class="experience-card experience-card-link" target="_self" aria-label="前往花道详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/kadou.webp" alt="花道体验示意" loading="lazy" width="400" height="200">
-                    </div>
-                    <div class="card-content">
-                        <h3>花道</h3>
-                        <p>以插花亲近应季花卉，领会日式花型与审美。是静下心来、整理思绪的片刻。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">22,500日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/zh-cn/experiences/bonseki/" class="experience-card experience-card-link" target="_self" aria-label="前往盆石详情页">
-                    <div class="card-image">
-                        <img src="/images/experience/bonseki.webp" alt="盆石体验示意" loading="lazy" width="400" height="200">
-                    </div>
-                    <div class="card-content">
-                        <h3>盆石</h3>
-                        <p>以白砂与石呈现山水的传统盆石。在安静创作中沉淀心境、观照眼前景致。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">12,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 修行体验 Section -->
-    <section id="shugyo" class="experiences experiences--featured-single">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">修行体验</h2>
-                <p class="section-subtitle">让身心沉静下来的修行体验</p>
-            </div>
-            <div class="experiences-grid">
-                <a href="/zh-cn/experiences/takigyo/" class="experience-card experience-card-link" target="_self" aria-label="前往瀑布修行详情页">
-                    <div class="card-image">
-                        <img src="/images/takigyo/01.webp" alt="瀑布修行 体验示意" loading="lazy" width="400" height="200">
-                    </div>
-                    <div class="card-content">
-                        <h3>瀑布修行</h3>
-                        <p>在瀑布之下调息专注，感受清凉水流带来的净化与焕新。于阿苏的自然中重整身心。</p>
-                        <div class="experience-details">
-                            <div class="detail-item">
-                                <span class="detail-label">时长：</span>
-                                <span class="detail-value">30分钟～1小时</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">费用：</span>
-                                <span class="detail-value price">5,000日元</span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Benefits Section -->
-    <section id="benefits" class="benefits">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">体验的收获</h2>
-                <p class="section-subtitle">砥砺心性的体验所带来的效益。</p>
-            </div>
-            <div class="benefits-grid">
-                <div class="benefit-item">
-                    <div class="benefit-icon">🧘</div>
-                    <h3>心性锤炼</h3>
-                    <p>通过武道与冥想，培养专注力与精神力。</p>
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-icon">🎌</div>
-                    <h3>文化理解</h3>
-                    <p>深入理解日本传统文化，涵养审美意趣。</p>
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-icon">🌿</div>
-                    <h3>与自然相融</h3>
-                    <p>在阿苏广袤自然中，放松身心、焕新自我。</p>
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-icon">👥</div>
-                    <h3>人际缘分</h3>
-                    <p>与重要的人共享时光，加深彼此之间的情感联系。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reservation Section -->
-    <section id="reservation" class="reservation">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">体验预约</h2>
-                <p class="section-subtitle">欢迎随时咨询预约。我们将依您的需求，推荐最适合的体验方案。</p>
-            </div>
-            <div class="reservation-content">
-                <div class="reservation-info">
-                    <div class="reservation-layout">
-                        <div class="reservation-cards">
-                            <div class="info-grid">
-                                <div class="info-item">
-                                    <div class="info-icon">📅</div>
-                                    <h4>预约方式</h4>
-                                    <p>可通过电话、邮件或在线预约。</p>
-                                </div>
-                                <div class="info-item">
-                                    <div class="info-icon">⏰</div>
-                                    <h4>体验时段</h4>
-                                    <p>9:00 - 17:00（依项目而异）</p>
-                                </div>
-                                <div class="info-item">
-                                    <div class="info-icon">👥</div>
-                                    <h4>名额</h4>
-                                    <p>依项目1–8人　※团体预约请通过电话或邮件咨询。</p>
-                                </div>
-                                <div class="info-item">
-                                    <div class="info-icon">💰</div>
-                                    <h4>费用</h4>
-                                    <p>5,000日元〜35,000日元（依项目而异）</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="notice-box">
-                            <h4>注意事项</h4>
-                            <ul>
-                                <li>• 体验采预约制</li>
-                                <li>• 取消请于前一日之前联系</li>
-                                <li>• 天候可能导致内容变更</li>
-                                <li>• 请穿着便于更换的服装</li>
-                                <li>• 部分体验有年龄限制</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="reservation-button-container">
-                        <a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-CN" target="_blank" class="btn btn-primary btn-large reservation-btn">前往预约</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>鳴鳳堂</h3>
-                    <p><a href="/zh-cn/about/">设施介绍</a></p>
-                </div>
-                <div class="footer-section">
-                    <h4>体验</h4>
-                    <div class="experience-menu-columns">
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-cn/experiences/kyudo/">弓道</a></li>
-                                <li><a href="/zh-cn/experiences/iaido/">居合道</a></li>
-                                <li><a href="/zh-cn/experiences/kendo/">剑道</a></li>
-                                <li><a href="/zh-cn/experiences/karate/">空手道</a></li>
-                            </ul>
-                        </div>
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-cn/experiences/chado/">茶道</a></li>
-                                <li><a href="/zh-cn/experiences/bonseki/">盆石</a></li>
-                                <li><a href="/zh-cn/experiences/taiko/">和太鼓</a></li>
-                                <li><a href="/zh-cn/experiences/kado/">花道</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>住宿</h4>
-                    <div class="experience-menu-columns">
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-cn/geihinkan/">迎宾馆</a></li>
-                                <li><a href="/zh-cn/korokan/">鸿胪馆</a></li>
-                                <li><a href="/zh-cn/edokan/">江户馆</a></li>
-                            </ul>
-                        </div>
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-cn/bunshinkan/">文心馆</a></li>
-                                <li><a href="/zh-cn/seiseisya/">清静舍</a></li>
-                                <li><a href="/zh-cn/hinokinoma/">桧之间</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>联系方式</h4>
-                    <ul>
-                        <li>〒869-2231</li>
-                        <li>熊本县阿苏市永草1943-28</li>
-                        <li>TEL: 0967-24-5090</li>
-                        <li>Email: meihodoliving@gmail.com</li>
-                        <li><a href="/zh-cn/faq/">常见问题</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-social">
-                    <a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
-                    </a>
-                    <a href="https://www.facebook.com/p/%E9%B3%B4%E9%B3%B3%E5%A0%82-Meihodo-100081920688959/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Fixed Buttons -->
-    <div class="fixed-buttons">
-        <!-- Main Action Buttons -->
-        <div class="main-buttons">
-            <a href="https://www.hpdsp.net/meihodo/zh-cn/hw/hwp3100/hww3101.do?yadNo=309467" class="vertical-btn accommodation-btn">
-                <span class="btn-text">住宿预约</span>
-            </a>
-            <a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-CN" target="_blank" class="vertical-btn experience-btn">
-                <span class="btn-text">体验预约</span>
-            </a>
-        </div>
-        
-        <!-- Language Buttons -->
-        <div class="language-buttons">
-            <a href="../../ja/experiences/index.html" class="lang-btn" data-lang="jp">JP</a>
-            <a href="../../en/experiences/index.html" class="lang-btn" data-lang="en">EN</a>
-            <a href="/zh-tw/experiences/index.html" class="lang-btn" data-lang="zh-tw">繁</a>
-            <a href="/zh-cn/experiences/index.html" class="lang-btn" data-lang="zh-cn">簡</a>
-        </div>
-    </div>
-
-    <script>
-        // Mobile menu toggle
-        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-        const navMenu = document.querySelector('.nav-menu');
-
-        mobileMenuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-    </script>
-    <script src="/lang-switcher.js" defer></script>
+<script>
+{
+  const B='https://www.meihodo.com/ja/experiences/';
+  const bu=[["弓道", "KYUDO", "kyudo.webp", "通过日本传统武道弓道，培养专注与沉静的心。", "kyudo", "50% 40%"], ["居合道", "IAIDO", "iaido-kamae.webp", "通过居合道，学习武士的心境与礼仪。", "iaido", "50% 50%"], ["剑道", "KENDO", "kendo.webp", "手持竹刀练习剑道，锻炼礼仪与意志。", "kendo", "50% 45%"], ["空手道", "KARATE", "karate.webp", "起源于冲绳的空手道，学习基本动作与型。", "karate", "50% 35%"]];
+  const gei=[["盆石", "BONSEKI", "bonseki.webp", "用白砂和小石表现山水之景，体验日本传统艺术。", "bonseki", "50% 50%"], ["茶道", "CHADO", "sadou.webp", "通过茶道，学习日本的审美与精神文化。", "chado", "50% 50%"], ["花道", "KADO", "kadou.webp", "通过插花，接触时令花草与日本的审美。", "kado", "50% 50%"], ["和太鼓", "TAIKO", "taiko.webp", "亲手敲击和太鼓，体验声音的回响与节奏。", "taiko", "50% 50%"], ["瀑布修行", "TAKIGYO", "takigyo.webp", "置身于瀑布之下，调整呼吸与专注。", "takigyo", "50% 60%"]];
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const card=([n,r,img,d,slug,p])=>`<article class="it f">
+    <div class="ph" style="--p:${p}"><img src="/images/experience/${img}" alt="${esc(n)}" loading="lazy"></div>
+    <div class="ko"><div class="na"><h2>${esc(n)}</h2><span>${r}</span></div><i class="sen"></i>
+      <div class="ex"><p>${d.split(/(?<=[、，,])/).map(x=>`<span class="nw">${esc(x)}</span>`).join('')}</p><a class="more" href="/zh-cn/experiences/${slug}/">查看详情<i></i></a></div></div>
+  </article>`;
+  document.getElementById('bu').innerHTML=bu.map(card).join('');
+  document.getElementById('gei').innerHTML=gei.map(card).join('');
+  const els=[...document.querySelectorAll('.f')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+  document.querySelectorAll('.head .f').forEach((el,i)=>el.style.transitionDelay=(i*.35)+'s');
+}
+</script>
+<style>img.fi{opacity:0;transform:scale(1.035);transition:opacity 1.4s ease,transform 2s cubic-bezier(.2,.6,.2,1)!important}img.fi.ok{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){img.fi{opacity:1;transform:none}}</style>
+<script>
+{
+  const imgs=[...document.querySelectorAll('img')].filter(i=>!i.closest('.top')&&!i.closest('.lb'));
+  const go=i=>{if(i.dataset.seen&&i.complete&&i.naturalWidth)requestAnimationFrame(()=>i.classList.add('ok'))};
+  imgs.forEach(i=>{i.classList.add('fi');i.addEventListener('load',()=>go(i))});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen=1;go(e.target);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    imgs.forEach(i=>io.observe(i));
+  }else imgs.forEach(i=>{i.dataset.seen=1;go(i)});
+}
+</script>
+<style>
+.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.bb.on{opacity:1;pointer-events:auto}
+.bb>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 11px/1.15 "Noto Serif SC","Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button:hover,.bb.open>button{background:rgba(11,14,23,.85);border-color:#c2a165}
+.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .5s,transform .5s}
+.bb.open .menu{opacity:1;transform:none;pointer-events:auto}
+.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 16px;font:400 13px/1 "Noto Serif SC","Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
+.bb .menu a i{display:block;width:16px;height:1px;background:#c2a165}
+.bb .menu a+a{border-top:1px solid rgba(194,161,101,.2)}
+.bb .menu a:hover{background:rgba(194,161,101,.1)}
+@media (prefers-reduced-motion:reduce){.bb,.bb .menu{transition:none}}
+</style>
+<div class="bb" id="bb">
+  <nav class="menu" id="bbm" aria-label="预约"><a href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467">预约住宿<i></i></a><a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-CN">预约体验<i></i></a></nav>
+  <button type="button" aria-expanded="false" aria-controls="bbm" aria-label="预约">预<br>约</button>
+</div>
+<script>
+{
+  const bb=document.getElementById('bb'),btn=bb.querySelector('button');
+  const lim=()=>innerHeight*(document.querySelector('.film')?0.9:0.35);
+  let t=false;
+  const f=()=>{t=false;const near=(innerHeight+scrollY)>=document.documentElement.scrollHeight-140;const on=scrollY>lim()&&!near;bb.classList.toggle('on',on);if(!on){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+  btn.addEventListener('click',e=>{e.stopPropagation();const o=bb.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!bb.contains(e.target)){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+}
+</script>
 </body>
 </html>

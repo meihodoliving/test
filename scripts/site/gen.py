@@ -1,0 +1,559 @@
+#!/usr/bin/env python3
+"""鳴鳳堂 公式サイトのページを言語ごとに作る。
+
+  python3 scripts/site/gen.py ja en zh-cn zh-tw ko --repo   # 本番の住所に書き出す
+  python3 scripts/build_seo.py                              # 必ず続けて実行する
+
+文章は content_<言語>.py、入口・一覧の形は tpl/ にある。書き出したHTMLを直接直さないこと。
+--repo を付けないと、--out <フォルダ> の試作用（相対パス）に書き出す。
+"""
+import html, os, sys, json, re
+E = html.escape
+G = os.path.dirname(os.path.abspath(__file__))
+ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
+REPO = '--repo' in sys.argv
+REPO_ROOT = os.path.dirname(os.path.dirname(G))
+import posixpath
+TITLES = {}
+SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/',
+       'oshirase': 'information/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
+       'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
+def rurl(L, name):
+    if name.startswith('taiken-'): p = 'experiences/' + name[7:] + '/'
+    elif name.startswith('yado-'): p = name[5:] + '/'
+    else: p = SEC[name]
+    if L == 'ja' and p == '': return '/'
+    return f'/{L}/{p}'
+def rpath(L, name):
+    u = rurl(L, name)
+    return 'index.html' if u == '/' else u.lstrip('/') + 'index.html'
+def to_repo(t, lang, fname):
+    base = '' if lang == 'ja' else lang + '/'
+    def fix(m):
+        h, frag = m.group(1), m.group(2) or ''
+        n = posixpath.normpath(base + h)
+        parts = n.split('/')
+        L = parts[0] if len(parts) == 2 else 'ja'
+        return f'href="{rurl(L, parts[-1][:-5])}{frag}"'
+    t = re.sub(r'href="((?:\.\./)?(?:[a-z-]+/)?[A-Za-z0-9${}._-]+\.html)(#[^"]*)?"', fix, t)
+    t = re.sub(r'(?<=["\'`(])(?:\.\./)?images/', '/images/', t)
+    t = t.replace('/images/zz/', '/images/hp/')
+    t = re.sub(r'<span class="nt">\s*</span>', '', t)
+    dest = rpath(lang, fname[:-5])
+    old = None
+    if os.path.exists(f'{REPO_ROOT}/{dest}'):
+        m0 = re.search(r'<title>(.*?)</title>', open(f'{REPO_ROOT}/{dest}', encoding='utf-8').read(), re.S)
+        old = m0.group(1).strip() if m0 else None
+    if old:
+        old = old.replace('阿蘇の心で迎える本格的な会席料理', '割烹料理と鮨｜熊本県阿蘇市')
+        t = re.sub(r'<title>.*?</title>', '<title>' + old + '</title>', t, count=1, flags=re.S)
+    return t, dest
+HDURL = 'https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?screenId=HWW3601&taxType=0&otherPlanInRoomListCount=3&roomCount=1&dateUndecided=1&adultNum=2&planCd=L2979886&roomTypeCd={}&roomCrack=200000&yadNo=309467&rootCd=g&recommendType=E&stayCount=1'
+LANGS = [('ja','JP'),('en','EN'),('zh-cn','简'),('zh-tw','繁'),('ko','한')]
+BU = ['kyudo','iaido','kendo','karate']; GEI = ['bonseki','chado','kado','taiko','takigyo']
+LISTPOS = {'kyudo':'50% 40%','iaido':'50% 50%','kendo':'50% 45%','karate':'50% 35%','bonseki':'50% 50%','chado':'50% 50%','kado':'50% 50%','taiko':'50% 50%','takigyo':'50% 60%'}
+HEAD = '''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}｜{site}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  静か。事実を一つずつ
+   IDEA   案内状。写真、名、説明、料金、予約の順にめくる
+   PICTURE 冒頭の大きな写真
+   COLOUR 墨に近い藍 #0b0e17、和紙色 #ece4d3、くすんだ金 #c2a165
+   TYPE   Noto Serif JP、欧文 Cormorant Garamond */
+:root{{--yami:#0b0e17;--kami:#ece4d3;--kami2:#a79d89;--kin:#c2a165;--line:rgba(194,161,101,.2);color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}
+html,body{{margin:0;background:var(--yami);color:var(--kami)}}
+body{{font:16px/1.9 "Noto Serif JP",serif;overflow-x:clip}}
+a{{color:inherit;text-decoration:none}}
+button{{font:inherit;color:inherit}}
+.nw{{white-space:nowrap;display:inline-block}}
+html:not([lang="ja"]) .nw{{white-space:normal;display:inline}}
+.f{{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.1s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}}
+.f.in{{opacity:1;filter:none;transform:none}}
+.top{{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px max(4vw,18px)}}
+.top img{{display:block;height:40px;width:auto;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}}
+.back{{font-size:13px;letter-spacing:.2em;color:var(--kami);padding:10px 0;text-shadow:0 1px 10px rgba(0,0,0,.7)}}
+.hero{{position:relative;height:78vh;height:78svh;min-height:460px;overflow:hidden}}
+.hero img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);filter:saturate(.92) brightness(.82);transform:scale(1.04);animation:zoom 9s cubic-bezier(.2,.6,.2,1) forwards}}
+@keyframes zoom{{to{{transform:none}}}}
+.hero::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,23,.55),rgba(11,14,23,0) 25%,rgba(11,14,23,0) 55%,var(--yami) 100%)}}
+.ttl{{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,70px);z-index:2;text-align:center;padding:0 20px}}
+.ttl small{{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;padding-left:.55em;color:var(--kin);margin-bottom:16px}}
+.ttl h1{{margin:0;font-weight:300;font-size:clamp(40px,5.4vw,64px);line-height:1.2;letter-spacing:.3em;padding-left:.3em;text-shadow:0 2px 24px rgba(0,0,0,.6)}}
+.ttl p{{margin:14px 0 0;font-size:14px;letter-spacing:.14em;color:#ddd4c2}}
+.wrap{{max-width:820px;margin:0 auto;padding:0 22px}}
+.lead{{text-align:center;padding:clamp(40px,7vh,80px) 0 10px}}
+.lead p{{margin:0 0 .4em;font-size:16px;line-height:2.2;letter-spacing:.08em;color:#ddd4c2}}
+.sen{{display:block;width:1px;height:56px;margin:34px auto;background:linear-gradient(transparent,rgba(194,161,101,.7),transparent)}}
+.h{{display:flex;align-items:center;justify-content:center;gap:16px;margin:clamp(50px,9vh,90px) 0 30px;font-size:15px;letter-spacing:.5em;padding-left:.5em;color:var(--kin)}}
+.h::before,.h::after{{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.6))}}
+.h::after{{transform:scaleX(-1)}}
+.body p{{margin:0 0 1.1em;font-size:15px;line-height:2.15;letter-spacing:.05em;color:#d9d0be}}
+.learn{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}}
+.learn div{{background:var(--yami);padding:24px 20px}}
+.learn b{{display:block;font-weight:500;font-size:15px;letter-spacing:.14em;margin-bottom:10px}}
+.learn span{{font-size:13.5px;line-height:1.95;color:#cfc6b4}}
+.flow{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line)}}
+.flow li{{background:var(--yami);padding:18px 6px;text-align:center;font-size:13.5px;letter-spacing:.04em;white-space:nowrap}}
+.flow b{{display:block;font:500 12px/1 "Cormorant Garamond",serif;color:var(--kin);margin-bottom:8px}}
+.price{{border-top:1px solid var(--line)}}
+.price div{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}}
+.price dt{{font-size:14px;letter-spacing:.08em;color:#ddd4c2}}
+.price dd{{margin:0;font-size:20px;letter-spacing:.06em;white-space:nowrap}}
+.price dd small{{font-size:12px;color:var(--kami2);margin-left:6px}}
+.facts{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}}
+.facts div{{border:1px solid var(--line);padding:14px 16px;text-align:center}}
+.facts dt{{font-size:12px;letter-spacing:.2em;color:var(--kin)}}
+.facts dd{{margin:4px 0 0;font-size:16px;letter-spacing:.1em}}
+.notes{{margin:26px 0 0;padding:0;list-style:none}}
+.notes li{{position:relative;padding:8px 0 8px 1.4em;font-size:14px;line-height:1.95;color:#cfc6b4;border-bottom:1px dashed rgba(194,161,101,.12)}}
+.notes li::before{{content:"";position:absolute;left:.2em;top:1.15em;width:6px;height:6px;border:1px solid var(--kin);transform:rotate(45deg)}}
+.book{{text-align:center;margin:clamp(50px,9vh,90px) 0 20px;padding:clamp(34px,6vh,56px) 20px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(194,161,101,.08),rgba(11,14,23,0) 70%)}}
+.book p{{margin:0 0 22px;font-size:14px;line-height:2;letter-spacing:.06em;color:#d6cdbb}}
+.bk{{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;min-width:min(100%,300px);padding:0 30px;border:1px solid var(--kin);background:rgba(194,161,101,.12);font-size:15px;letter-spacing:.3em;color:var(--kami);transition:background .6s}}
+.bk i{{display:block;width:28px;height:1px;background:var(--kin);transition:width .6s}}
+.bk:hover{{background:rgba(194,161,101,.22)}}.bk:hover i{{width:44px}}
+.book small{{display:block;margin-top:14px;font-size:12px;color:var(--kami2);letter-spacing:.06em}}
+.others{{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:40px auto 0}}
+.others a{{padding:10px 14px;font-size:14px;letter-spacing:.2em;color:var(--kami2)}}
+.others a:hover{{color:var(--kami)}}
+.others a+a{{border-left:1px solid var(--line)}}
+.foot{{text-align:center;padding:50px 18px 60px;font-size:12px;letter-spacing:.1em;color:rgba(167,157,137,.7);line-height:2}}
+.foot .note{{display:block;font-size:11px;opacity:.7}}
+@media (max-width:600px){{
+ .learn{{grid-template-columns:minmax(0,1fr)}}
+ .price dd{{font-size:18px}}
+ .ttl h1{{font-size:40px}}
+ .lead p{{font-size:15px;letter-spacing:.05em}}
+}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
+</style>
+</head>
+<body>
+'''
+
+YADO_CSS = '''<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gal button{position:relative;aspect-ratio:3/2;padding:0;border:0;background:#05070c;cursor:zoom-in;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92);transition:transform 1.2s ease,filter .8s}
+.gal button:hover img{transform:scale(1.04);filter:none}
+.gal button:focus-visible{outline:1px solid var(--kin);outline-offset:2px}
+.info{border-top:1px solid var(--line)}
+.info div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.info dt{font-size:12px;letter-spacing:.2em;color:var(--kin);padding-top:3px}
+.info dd{margin:0;font-size:14.5px;line-height:1.85;color:#ddd4c2}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{padding:6px 12px;border:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:#d6cdbb}
+.sub{margin:28px 0 12px;font-size:13px;letter-spacing:.24em;color:var(--kin)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.plans button{min-height:48px;padding:6px 4px;border:0;border-right:1px solid var(--line);background:none;font-size:13.5px;letter-spacing:.08em;color:var(--kami2);cursor:pointer}
+.plans button:last-child{border-right:0}
+.plans button[aria-selected=true]{color:var(--kami);background:rgba(194,161,101,.12);box-shadow:inset 0 -1px 0 var(--kin)}
+.pv{padding:28px 6px 6px;text-align:center}
+.pv b{display:block;font-weight:300;font-size:clamp(30px,4vw,40px);letter-spacing:.06em}
+.pv span{display:block;margin-top:4px;font-size:12px;color:var(--kami2)}
+.pv p{margin:16px auto 0;max-width:34em;font-size:14px;line-height:2;color:#d6cdbb}
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(5,7,12,.94)}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:84vh;object-fit:contain}
+.lb button{position:absolute;min-width:48px;min-height:48px;border:0;background:none;font-size:26px;color:var(--kami);cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pr{left:6px;top:50%}.lb .nx{right:6px;top:50%}
+@media (max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans button:nth-child(2){border-right:0}.plans button:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+'''
+
+PAGE_CSS = '''<style>
+.ph2{padding:clamp(110px,18vh,170px) 22px clamp(30px,5vh,50px);text-align:center}
+.ph2 small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;padding-left:.55em;color:var(--kin);margin-bottom:16px}
+.ph2 h1{margin:0;font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:.3em;padding-left:.3em}
+.nl{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.nl a{display:block;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .5s}
+.nl a:hover{background:rgba(194,161,101,.05)}
+.nl .m{display:flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.12em;color:var(--kami2)}
+.nl .m span{padding:2px 10px;border:1px solid rgba(194,161,101,.4);color:var(--kin)}
+.nl b{display:block;margin:10px 0 8px;font-weight:400;font-size:17px;line-height:1.7;letter-spacing:.06em}
+.nl p{margin:0;font-size:13.5px;line-height:1.95;color:#cfc6b4}
+.ar h1{margin:14px 0 30px;font-weight:300;font-size:clamp(22px,2.8vw,30px);line-height:1.7;letter-spacing:.08em}
+.ar .m{font-size:12.5px;letter-spacing:.12em;color:var(--kami2)}
+.ar p{margin:0 0 1.1em;font-size:15px;line-height:2.1;letter-spacing:.04em;color:#d9d0be}
+.ar h3{margin:40px 0 14px;font-weight:500;font-size:16px;letter-spacing:.16em;color:var(--kami)}
+.ar a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.6)}
+.kv{margin:0 0 1.2em;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.kv dt{font-size:13px;color:var(--kin);letter-spacing:.06em}.kv dd{margin:0;font-size:14px;color:#ddd4c2}
+.back2{display:inline-flex;margin-top:40px;min-height:44px;align-items:center;font-size:13px;letter-spacing:.2em;color:var(--kami2)}
+.fq h2{margin:54px 0 10px;font-weight:400;font-size:15px;letter-spacing:.3em;color:var(--kin)}
+.fq details{border-bottom:1px solid var(--line)}
+.fq details:first-of-type{border-top:1px solid var(--line)}
+.fq summary{position:relative;list-style:none;cursor:pointer;padding:18px 40px 18px 2.2em;font-size:15px;line-height:1.8;letter-spacing:.04em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::before{content:"問";position:absolute;left:0;top:18px;font-size:13px;color:var(--kin)}
+.fq summary::after{content:"";position:absolute;right:8px;top:28px;width:9px;height:9px;border-right:1px solid var(--kin);border-bottom:1px solid var(--kin);transform:rotate(45deg);transition:transform .5s}
+.fq details[open] summary::after{transform:rotate(-135deg);top:32px}
+.fq .a{position:relative;padding:0 8px 22px 2.2em;font-size:14px;line-height:2;color:#d6cdbb}
+.fq .a::before{content:"答";position:absolute;left:0;top:0;font-size:13px;color:var(--kami2)}
+.fq .a a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.6)}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:0 auto}
+.toc a{padding:8px 12px;font-size:13px;letter-spacing:.14em;color:var(--kami2)}
+.toc a:hover{color:var(--kami)}
+@media (max-width:600px){.kv div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+'''
+
+
+def load(lang):
+    C = {}
+    exec(open(f'{G}/content_ja.py').read(), C)
+    if lang != 'ja':
+        T = {}
+        exec(open(f'{G}/content_{lang.replace("-","")}.py').read(), T)
+        for k, v in T.items():
+            if k.startswith('__'): continue
+            if k == 'EXP_T':
+                for o in C['EXP']: o.update(v.get(o['s'], {}))
+            elif k == 'ROOMS_T':
+                for o in C['ROOMS']: o.update(v.get(o['k'], {}))
+            elif k == 'EQ_MAP':
+                for o in C['ROOMS']: o['eq'] = [v.get(x, x) for x in o['eq']]
+            elif isinstance(v, dict) and isinstance(C.get(k), dict) and k in ('S','L','SHOKU','SHORT','ROOM_ALT','PLAN_DESC'):
+                C[k] = {**C[k], **v}
+            else:
+                C[k] = v
+    return C
+
+def ph(text, cjk):
+    if not cjk: return E(text)
+    parts = [p for p in re.split(r'(?<=[、，])', text) if p]
+    return ''.join(f'<span class="nw">{E(p)}</span>' for p in parts)
+
+def page_parts(C, P):
+    def fill(s):
+        S = C['S']
+        for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
+        s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
+        s = s.replace('{{about_go}}', C['ABOUT']['go'])
+        return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
+    foot = fill(open(f'{G}/tpl/foot.html').read())
+    bb = fill(open(f'{G}/tpl/bookbar.html').read())
+    return fill, foot, bb
+
+FONTS = {'zh-cn': 'Noto Serif SC', 'zh-tw': 'Noto Serif TC', 'ko': 'Noto Serif KR'}
+def post(t, lang, fname):
+    if lang in FONTS:
+        f = FONTS[lang]
+        t = t.replace('family=Noto+Serif+JP:wght@200;300;500', 'family=' + f.replace(' ', '+') + ':wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500')
+        t = t.replace('"Noto Serif JP",serif', '"' + f + '","Noto Serif JP",serif')
+    if lang in ('zh-cn', 'zh-tw', 'ko'):
+        t = t.replace('・', '·')
+    if lang != 'ja':
+        for w in ['道', '宿', '食']:
+            t = t.replace(f'<h2>{w}</h2>', f'<h2 lang="ja">{w}</h2>').replace(f'<h1 class="f">{w}</h1>', f'<h1 class="f" lang="ja">{w}</h1>')
+        t = t.replace('</head>', '<style>[lang="ja"]{font-family:"Noto Serif JP",serif}' + ('body{word-break:keep-all;overflow-wrap:anywhere}' if lang == 'ko' else '') + '</style></head>', 1)
+    a = []
+    for code, lab in LANGS:
+        if code == lang: a.append(f'<a aria-current="true">{lab}</a>')
+        else:
+            p = ('' if lang == 'ja' else '../') + ('' if code == 'ja' else code + '/') + fname
+            a.append(f'<a href="{p}" hreflang="{code}">{lab}</a>')
+    t = t.replace('<span class="nt">', '<span class="fl">' + ''.join(a) + '</span><span class="nt">', 1)
+    if '.fl a' not in t:
+        t = t.replace('</head>', '<style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style></head>', 1)
+    return t
+
+def build(lang):
+    C = load(lang); L = C['L']; P = '' if lang == 'ja' else '../'
+    out = ROOT if lang == 'ja' else f'{ROOT}/{lang}'
+    if REPO: out = '/tmp/repo_stage/' + lang
+    os.makedirs(out, exist_ok=True)
+    cjk = C['CJK_NOWRAP']
+    def WR(path, t):
+        t = post(t, lang, os.path.basename(path))
+        if REPO:
+            t, dest = to_repo(t, lang, os.path.basename(path))
+            path = f'{REPO_ROOT}/{dest}'
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, 'w').write(t)
+    fill, footh, bb = page_parts(C, P)
+    fade = open(f'{G}/fade.txt').read()
+    FOOT = footh + bb + """<script>
+{
+  const els=[...document.querySelectorAll('.f')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+  EXTRA
+}
+</script>
+""" + fade + "</body>\n</html>\n"
+    def H(title, extra_css=''):
+        h = HEAD.format(title=title, site=L['site'], lang=C['HTMLLANG']).replace('src="images/', f'src="{P}images/').replace('url("images/', f'url("{P}images/')
+        return h.replace('</head>', extra_css + '</head>') if extra_css else h
+    def top(href, label):
+        return f'<header class="top"><a href="index.html"><img src="{P}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a><a class="back" href="{href}">← {E(label)}</a></header>\n'
+    def langnav():
+        here = 'index.html'
+        a = []
+        for code, lab in LANGS:
+            if code == lang: a.append(f'<a href="#" aria-current="true">{lab}</a>')
+            else:
+                base = '' if lang == 'ja' else '../'
+                path = base + ('' if code == 'ja' else code + '/') + here
+                a.append(f'<a href="{path}" hreflang="{code}">{lab}</a>')
+        return '<nav class="lang" aria-label="Language">' + ''.join(a) + '</nav>'
+    aso = f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}'
+    EXP = C['EXP']; ROOMS = C['ROOMS']; byS = {o['s']: o for o in EXP}
+    # ---- 入口・一覧（テンプレート）
+    def item(s):
+        o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s]]
+    for f in ['index.html', 'michi.html', 'yado.html']:
+        t = open(f'{G}/tpl/{f}').read().replace('{{langnav}}', langnav())
+        t = t.replace('{{BU}}', json.dumps([item(s) for s in BU], ensure_ascii=False)).replace('{{GEI}}', json.dumps([item(s) for s in GEI], ensure_ascii=False))
+        rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k']) for o in ROOMS]
+        t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')
+        t = fill(t)
+        if not cjk:
+            t = t.replace('</head>', '<style>html:not([lang="ja"]) .nw{white-space:normal!important;display:inline!important}html:not([lang="ja"]) .dan .l{white-space:normal}</style></head>', 1)
+        WR(f'{out}/{f}', t)
+    # ---- 体験
+    for o in EXP:
+        others = ''.join(f'<a href="taiken-{x["s"]}.html">{E(x["n"])}</a>' for x in EXP if x['s'] != o['s'])
+        learn = ''.join(f'<div><b>{E(a)}</b><span>{ph(b, cjk)}</span></div>' for a, b in o['learn'])
+        price = ''.join(f'<div><dt>{E(a)}</dt><dd>¥{v:,}<small>{L["tax"]}</small></dd></div>' for a, v in o['price'])
+        notes = ''.join(f'<li>{E(x)}</li>' for x in o['notes'] + C['COMMON_NOTES'])
+        dur = o.get('dur', L['dur_def'])
+        img2 = ''
+        if o.get('img2'):
+            img2 = f'<figure class="f" style="margin:40px 0 0"><img src="{P}images/experience/{o["img2"]}" alt="{E(L["a_exp_photo"].format(n=o["n"]))}" loading="lazy" style="display:block;width:100%;height:auto;filter:saturate(.92) brightness(.9)"></figure>'
+        flow = ''
+        if o.get('flow'):
+            flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow f">' + ''.join(f'<li><b>{i+1}</b>{E(x)}</li>' for i, x in enumerate(o['flow'])) + '</ol>'
+        s = H(o['n']) + top('michi.html', L['back_list_exp'])
+        s += f"""<section class="hero" style="--p:{o['p']}"><img src="{P}images/experience/{o['img']}" alt="{E(L['a_exp_photo'].format(n=o['n']))}">
+  <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['hero_fact'].format(dur=dur))}</p></div></section>
+<main class="wrap">
+  <section class="lead f">{''.join(f'<p>{ph(x, cjk)}</p>' for x in o['lead'])}</section>
+  <i class="sen" aria-hidden="true"></i>
+  <section class="body f">{''.join(f'<p>{E(x)}</p>' for x in o['body'])}</section>
+  {img2}
+  {flow}
+  <h2 class="h f">{L['learn']}</h2>
+  <div class="learn f">{learn}</div>
+  <h2 class="h f">{L['price']}</h2>
+  <dl class="price f">{price}</dl>
+  <dl class="facts f"><div><dt>{L['f_dur']}</dt><dd>{E(dur)}</dd></div><div><dt>{L['f_ppl']}</dt><dd>{L['ppl']}</dd></div></dl>
+  <ul class="notes f">{notes}</ul>
+  <section class="book f">
+    <p>{L['book_p']}</p>
+    <a class="bk" href="{aso}">{E(L['book_btn'].format(n=o['n']))}<i></i></a>
+    <small>{L['book_aso']}</small>
+  </section>
+  <h2 class="h f">{L['others_exp']}</h2>
+  <nav class="others f" aria-label="{L['others_exp']}">{others}</nav>
+</main>
+"""
+        WR(f'{out}/taiken-{o["s"]}.html', s + FOOT.replace('EXTRA', ''))
+    # ---- 宿
+    for o in ROOMS:
+        others = ''.join(f'<a href="yado-{x["k"]}.html">{E(x["n"])}</a>' for x in ROOMS if x['k'] != o['k'])
+        info = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in [(L['l_kashi'], L['v_kashi']), (L['l_max'], o['max'])] + o['info'] + [(L['l_time'], L['v_time'])])
+        gal = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(L["a_room_photo"].format(n=o["n"], i=i+1))}"><img src="{P}images/{o["d"]}/{p}" alt="" loading="lazy"></button>' for i, p in enumerate(o['photos']))
+        plans = ''.join(f'<button type="button" role="tab" data-i="{i}" aria-selected="{str(i==3).lower()}">{E(C["PLAN_SHORT"][i] if "PLAN_SHORT" in C else a.replace("（朝・夕）",""))}</button>' for i, (a, b) in enumerate(o['prices']))
+        names = C.get('PLAN_NAMES', [a for a, b in o['prices']])
+        pdata = json.dumps([{'l': names[i], 'p': b, 'd': C['PLAN_DESC'][a]} for i, (a, b) in enumerate(o['prices'])], ensure_ascii=False)
+        photos = json.dumps([f'{P}images/{o["d"]}/{p}' for p in o['photos']])
+        s = H(o['n'], YADO_CSS) + top('yado.html', L['back_list_room'])
+        s += f"""<section class="hero"><img src="{P}images/{o['d']}/{o['photos'][0]}" alt="{E(o['n'])}">
+  <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['r_hero'].format(max=o['max']))}</p></div></section>
+<main class="wrap">
+  <section class="lead f">{''.join(f'<p>{ph(x, cjk)}</p>' for x in o['lead'])}</section>
+  <i class="sen" aria-hidden="true"></i>
+  <section class="body f">{''.join(f'<p>{E(x)}</p>' for x in o['body'])}<p>{L['bath_note']}</p></section>
+  <h2 class="h f">{L['photos']}</h2>
+  <div class="gal f" id="gal">{gal}</div>
+  <h2 class="h f">{L['room']}</h2>
+  <dl class="info f">{info}</dl>
+  <p class="sub f">{L['eq']}</p>
+  <ul class="tags f">{''.join(f'<li>{E(x)}</li>' for x in o['eq'])}</ul>
+  <p class="sub f">{L['amen']}</p>
+  <ul class="tags f">{''.join(f'<li>{E(x)}</li>' for x in C['AMEN'])}</ul>
+  <p class="sub f">{L['amen_req']}</p>
+  <ul class="tags f">{''.join(f'<li>{E(x)}</li>' for x in C['AMEN_REQ'])}</ul>
+  <h2 class="h f">{L['price']}</h2>
+  <div class="f">
+    <div class="plans" role="tablist" aria-label="{L['a_plans']}">{plans}</div>
+    <div class="pv" id="pv" aria-live="polite"></div>
+  </div>
+  <ul class="notes f"><li>{E(L['basis'].format(basis=o['basis']))}</li><li>{L['taxsvc']}</li><li>{L['season']}</li></ul>
+  <section class="book f">
+    <p>{L['book_room_p']}</p>
+    <a class="bk" href="{HDURL.format(o['rt'])}">{E(L['book_btn'].format(n=o['n']))}<i></i></a>
+    <small>{L['book_hd']}</small>
+  </section>
+  <h2 class="h f">{L['others_room']}</h2>
+  <nav class="others f" aria-label="{L['others_room']}">{others}</nav>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{L['a_photo']}"><img id="lbi" alt=""><button class="x" type="button" aria-label="{L['a_close']}">×</button><button class="pr" type="button" aria-label="{L['a_prev']}">‹</button><button class="nx" type="button" aria-label="{L['a_next']}">›</button></div>
+"""
+        extra = ("const P=" + pdata + ",PH=" + photos + ",PER=" + json.dumps(L['per'], ensure_ascii=False) + """;
+  const pv=document.getElementById('pv'),tabs=[...document.querySelectorAll('.plans button')];
+  const show=i=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));pv.innerHTML='';const b=document.createElement('b');b.textContent=P[i].p;const sp=document.createElement('span');sp.textContent=P[i].l+'　'+PER;const p=document.createElement('p');p.textContent=P[i].d;pv.append(b,sp,p)};
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(3);
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=0;
+  const open=i=>{cur=(i+PH.length)%PH.length;lbi.src=PH[cur];lb.classList.add('on')};
+  document.querySelectorAll('#gal button').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
+  lb.querySelector('.x').addEventListener('click',()=>lb.classList.remove('on'));
+  lb.querySelector('.pr').addEventListener('click',e=>{e.stopPropagation();open(cur-1)});
+  lb.querySelector('.nx').addEventListener('click',e=>{e.stopPropagation();open(cur+1)});
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});""")
+        WR(f'{out}/yado-{o["k"]}.html', s + FOOT.replace('EXTRA', extra))
+    # ---- 食
+    K = C['SHOKU']
+    def course(c, img, yen, ex):
+        name, alt, desc, cl = c
+        return (f'<article class="course f"><figure><img src="{P}images/restaurant/{img}" alt="{E(alt)}" loading="lazy"></figure>'
+                f'<div><h3>{E(name)}</h3><p class="yen">¥{yen:,}<small>{K["taxin"]}（{K["taxex"]} ¥{ex:,}）</small></p>'
+                + (f'<p>{E(desc)}</p>' if desc else '') + (f'<p class="cl">{E(cl)}</p>' if cl else '') + '</div></article>')
+    s = H(K['title'], SHOKU_CSS) + top('index.html', L['back_top'])
+    s += f"""<section class="hero" style="--p:50% 50%"><img src="{P}images/zz/shoku.webp" alt="{E(K['alt_hero'])}">
+  <div class="ttl"><small>DINING</small><h1>{E(K['h1'])}</h1><p>{E(K['sub'])}</p></div></section>
+<main class="wrap">
+  <section class="lead f">{K['lead']}</section>
+  <i class="sen" aria-hidden="true"></i>
+  <h2 class="h f">{K['dinner']}</h2>
+  {course(K['c1'], 'sushi.jpg', 33000, 30000)}
+  {course(K['c2'], 'kaiseki.jpg', 16500, 15000)}
+  <h2 class="h f">{K['breakfast']}</h2>
+  {course(K['c3'], 'breakfast.png', 2750, 2500)}
+  <h2 class="h f">{K['about']}</h2>
+  <ul class="notes f">{''.join(f'<li>{E(x)}</li>' for x in K['notes'])}</ul>
+  <section class="book f">
+    <p>{K['book_p']}</p>
+    <a class="bk" href="yado.html">{E(K['book_btn'])}<i></i></a>
+    <small>{E(K['contact'])}</small>
+  </section>
+</main>
+"""
+    WR(f'{out}/shoku.html', s + FOOT.replace('EXTRA', ''))
+    # ---- お知らせ
+    NEWS = [n for n in C['NEWS'] if n['k'] != 'aso-fukkou']
+    items = ''.join(f'<li><a class="f" href="oshirase-{n["k"]}.html"><span class="m">{n["d"]}<span>{E(n["c"])}</span></span><b>{E(n["t"])}</b><p>{E(n["sm"])}</p></a></li>' for n in NEWS)
+    s = H(L['news_h'], PAGE_CSS) + top('index.html', L['back_top'])
+    s += f'<section class="ph2"><small>INFORMATION</small><h1>{L["news_h"]}</h1></section><main class="wrap"><ul class="nl">{items}</ul></main>'
+    WR(f'{out}/oshirase.html', s + FOOT.replace('EXTRA', ''))
+    for n in NEWS:
+        s = H(n['t'], PAGE_CSS) + top('oshirase.html', L['back_news'])
+        s += f'<section class="ph2"><small>INFORMATION</small></section><main class="wrap ar"><p class="m">{E(n["dl"])}　{E(n["c"])}</p><h1>{E(n["t"])}</h1>{n["body"]}<a class="back2" href="oshirase.html">← {L["back_news2"]}</a></main>'
+        WR(f'{out}/oshirase-{n["k"]}.html', s + FOOT.replace('EXTRA', ''))
+    # ---- よくある質問
+    FAQ = C['FAQ']
+    toc = ''.join(f'<a href="#q{i}">{E(c)}</a>' for i, (c, _) in enumerate(FAQ))
+    body = ''.join(f'<h2 id="q{i}">{E(c)}</h2>' + ''.join(f'<details><summary>{E(q)}</summary><div class="a">{a}</div></details>' for q, a in qs) for i, (c, qs) in enumerate(FAQ))
+    s = H(L['faq_h'], PAGE_CSS) + top('index.html', L['back_top'])
+    s += f'<section class="ph2"><small>FAQ</small><h1>{L["faq_h"]}</h1></section><nav class="toc" aria-label="{L["a_faq_toc"]}">{toc}</nav><main class="wrap fq">{body}</main>'
+    WR(f'{out}/faq.html', s + FOOT.replace('EXTRA', ''))
+
+    # ---- アクセス
+    A = C['ACCESS']
+    MAPQ = '%E7%86%8A%E6%9C%AC%E7%9C%8C%E9%98%BF%E8%98%87%E5%B8%82%E6%B0%B8%E8%8D%891943-28'
+    def kv(rows): return '<dl class="kv f">' + ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in rows) + '</dl>'
+    def nt(xs): return ('<ul class="notes f">' + ''.join(f'<li>{E(x)}</li>' for x in xs) + '</ul>') if xs else ''
+    s = H(A['title'], PAGE_CSS + ACCESS_CSS) + top('index.html', L['back_top'])
+    s += f"""<section class="hero" style="--p:50% 45%"><img src="{P}images/zz/shikichi.webp" alt="{E(A['alt'])}">
+  <div class="ttl"><small>ACCESS</small><h1>{E(A['h1'])}</h1><p>{E(A['sub'])}</p></div></section>
+<main class="wrap">
+  <section class="lead f">{A['lead']}</section>
+  <i class="sen" aria-hidden="true"></i>
+  <h2 class="h f">{A['h_addr']}</h2>
+  <dl class="kv f"><div><dt>{A['addr_l']}</dt><dd>{E(A['addr'])}</dd></div><div><dt>{A['tel_l']}</dt><dd><a href="tel:+81967245090">0967-24-5090</a></dd></div><div><dt>{A['mail_l']}</dt><dd><a href="mailto:meihodoliving@gmail.com">meihodoliving@gmail.com</a></dd></div></dl>
+  <h2 class="h f">{A['h_map']}</h2>
+  <div class="mapw f"><iframe title="{E(A['a_map'])}" src="https://maps.google.com/maps?q=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo%20%E9%98%BF%E8%98%87&amp;ll=32.9235488,131.0129356&amp;z=14&amp;output=embed&amp;hl={C['HTMLLANG']}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <p class="mapb f"><a class="bk" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI">{E(A['map_btn'])}<i></i></a></p>
+  <h2 class="h f">{A['h_car']}</h2>
+  {kv(A['car'])}{nt(A['car_n'])}
+  <h2 class="h f">{A['h_train']}</h2>
+  {kv(A['train'])}{nt(A['train_n'])}
+  <h2 class="h f">{A['h_air']}</h2>
+  {kv(A['air'])}{nt(A['air_n'])}
+  <section class="book f">
+    <p>{A['book_p']}</p>
+    <small>TEL 0967-24-5090　meihodoliving@gmail.com</small>
+  </section>
+</main>
+"""
+    WR(f'{out}/access.html', s + FOOT.replace('EXTRA', ''))
+
+    # ---- 鳴鳳堂について（施設紹介）
+    B = C['ABOUT']
+    facts = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in B['facts'])
+    facs = ''.join(f'<article class="fac f"><figure><img class="fi" src="{P}images/top/{k}.webp" alt="{E(n)}" loading="lazy"></figure>'
+                   f'<div><small>{r}</small><h3>{E(n)}</h3><i aria-hidden="true"></i><p>{E(d)}</p></div></article>' for k, r, n, d in B['items'])
+    nxt = ''.join(f'<a href="{h}">{E(B[k])}</a>' for h, k in [('michi.html', 'n_michi'), ('yado.html', 'n_yado'), ('shoku.html', 'n_shoku'), ('access.html', 'n_access')])
+    s = H(B['title'], ABOUT_CSS) + top('index.html', L['back_top'])
+    s += f"""<section class="hero" style="--p:50% 50%"><img src="{P}images/top/top.webp" alt="{E(B['alt'])}">
+  <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
+<main class="wrap">
+  <section class="lead f">{B['lead']}</section>
+  <i class="sen" aria-hidden="true"></i>
+  <dl class="nums f">{facts}</dl>
+  <h2 class="h f">{B['h_fac']}</h2>
+</main>
+<section class="facs">{facs}</section>
+<main class="wrap">
+  <h2 class="h f">{B['h_next']}</h2>
+  <nav class="others f" aria-label="{B['h_next']}">{nxt}</nav>
+</main>
+"""
+    WR(f'{out}/about.html', s + FOOT.replace('EXTRA', ''))
+    print('built', lang)
+
+ABOUT_CSS = """<style>
+.nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
+.nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}
+.facs{max-width:1180px;margin:0 auto;padding:10px 22px 0}
+.fac{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin:0 0 clamp(60px,11vh,120px)}
+.fac:nth-child(even) figure{order:2}
+.fac figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
+.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.9)}
+.fac small{display:block;font-size:11px;letter-spacing:.42em;color:var(--kin);margin-bottom:14px}
+.fac h3{margin:0;font-weight:300;font-size:clamp(22px,2.6vw,30px);letter-spacing:.22em}
+.fac div>i{display:block;width:34px;height:1px;background:var(--kin);margin:22px 0}
+.fac p{margin:0;font-size:14.5px;line-height:2.2;color:#d6cdbb}
+@media (max-width:760px){.facs{padding:0}.fac{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:72px}.fac:nth-child(even) figure{order:0}
+ .fac figure{aspect-ratio:4/3}.fac div{padding:0 26px;text-align:center}.fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
+</style>
+"""
+ACCESS_CSS = """<style>
+.mapw{position:relative;aspect-ratio:4/3;max-height:460px;width:100%;margin:0 0 22px;border:1px solid rgba(194,161,101,.25);background:#05070c;overflow:hidden}
+.mapw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) brightness(.88)}
+.mapb{text-align:center;margin:0 0 10px}
+.kv a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.6)}
+@media (min-width:700px){.mapw{aspect-ratio:16/9}}
+</style>
+"""
+SHOKU_CSS = """<style>
+.course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:46px}
+.course figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
+.course img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
+.course h3{margin:0 0 6px;font-weight:300;font-size:22px;letter-spacing:.16em}
+.course .yen{margin:0 0 14px;font-size:22px;letter-spacing:.06em}
+.course .yen small{margin-left:10px;font-size:12px;color:var(--kami2)}
+.course p{margin:0 0 10px;font-size:14px;line-height:2;color:#d6cdbb}
+.course .cl{padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:#cfc6b4}
+@media (max-width:600px){.course{grid-template-columns:minmax(0,1fr)}}
+</style>
+"""
+
+if __name__ == '__main__':
+    args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--out']
+    for lang in (args or ['ja']):
+        build(lang)

@@ -73,11 +73,26 @@ There are no tests in this repo.
 
 ## Architecture: the multilingual mirror
 
-The site is published at four language roots that share an identical directory tree:
+### 2026-12 redesign: the pages are generated
+
+Every public page (top, about, experiences list + 10 experiences, accommodations list + 6 buildings, restaurant, access, faq, information + 2 articles) in all five languages is **written by [scripts/site/gen.py](scripts/site/gen.py)**. Do not hand-edit those HTML files; edit the source and regenerate:
+
+```bash
+python3 scripts/site/gen.py ja en zh-cn zh-tw ko --repo   # writes the pages at their real URLs
+python3 scripts/build_seo.py                              # ALWAYS run after gen.py (re-adds SEO/JSON-LD)
+```
+
+- Copy lives in `scripts/site/content_<lang>.py` (`content_ja.py` is the source; the others override it). Layouts of the top / experiences / accommodations pages are `scripts/site/tpl/*.html`; detail pages are built in `gen.py`.
+- Assets are absolute `/images/...`; links are absolute `/<lang>/<section>/`. New images live in `/images/hp/` and `/images/yado/`.
+- Korean (`/ko/`) is a full fifth tree. 道・宿・食 headings stay in Japanese in every language (owner decision).
+- Retired in the redesign (owner decision, 2026-12): `location/` (+`terms`), `things-to-do/`, `campaign/aso-fukkou/`, the restaurant sub-pages and `stay/geihinkan.html`. vercel.json 301s them; do not recreate them.
+- Without `--repo`, `gen.py --out <dir>` writes a relative-path preview copy for review.
+
+The site is published at five language roots that share an identical directory tree:
 
 ```
 /index.html        ← the Japanese TOP page. Its only canonical URL is "/".
-/ja/  /en/  /zh-cn/  /zh-tw/
+/ja/  /en/  /zh-cn/  /zh-tw/  /ko/
 ```
 
 **There is no `/ja/index.html`.** The Japanese top page lives at the repo root and is
@@ -89,7 +104,7 @@ language switcher only sends Japanese *top-page* switches to `/`.
 
 **`/ja/` is the source of truth.** `/en/`, `/zh-cn/`, `/zh-tw/` are structural mirrors of `/ja/` — same file paths, same HTML structure, only text/links translated. When adding a page, add it under `/ja/` first and propagate.
 
-Each language tree contains the same set of sections: `about/`, `access/`, `accommodations/`, `bunshinkan/`, `edokan/`, `experiences/`, `geihinkan/`, `hinokinoma/`, `korokan/`, `location/`, `restaurant/`, `seiseikan/`, `stay/`. Sibling pages exist for `restaurant.html` at the language root.
+Each language tree contains the same set of sections: `about/`, `access/`, `accommodations/`, `bunshinkan/`, `edokan/`, `experiences/`, `faq/`, `geihinkan/`, `hinokinoma/`, `information/`, `korokan/`, `restaurant/`, `seiseisya/` (`seiseikan/` is a legacy redirect).
 
 `/zh-hans/restaurant` and `/zh-hant/restaurant` are **retired URLs**. Vercel 301s them (bare, trailing-slash and `.html` forms) to `/zh-cn/restaurant` and `/zh-tw/restaurant` via [vercel.json](vercel.json). The two files [zh-hans/restaurant.html](zh-hans/restaurant.html) / [zh-hant/restaurant.html](zh-hant/restaurant.html) remain only as content-free meta-refresh stubs for GitHub Pages, which cannot send a 301. Do not put content back in them, do not register them in `seo_config.py`, and do not re-add a `robots.txt` `Disallow` for them (crawlers must be able to fetch the old URLs to see the 301). All Chinese content lives under `/zh-cn/` and `/zh-tw/`; [lang-switcher.js](lang-switcher.js) still normalizes `zh-hans → zh-cn` and `zh-hant → zh-tw` for display.
 
@@ -142,7 +157,7 @@ After running it, re-check the deployed pages per "Before pushing to main" — t
 
 ### Shared front-end pieces
 
-- [styles.css](styles.css) at the repo root is the single shared stylesheet (~7k lines). Language pages reference it as `../styles.css`.
+- [styles.css](styles.css) at the repo root is the old shared stylesheet. The generated pages carry their own CSS and no longer use it; keep it for the remaining legacy pages.
 - **Serif font is a variable:** write `font-family: var(--font-serif-cjk), serif`, never a literal `'Noto Serif JP'`. `:root` sets it to Noto Serif JP (ja/en); `html[lang="zh-CN"]` / `html[lang="zh-TW"]` switch to Noto Serif SC / TC, which zh-cn / zh-tw pages load from Google Fonts alongside JP. A literal JP font on a Chinese page makes glyphs missing from Noto Serif JP fall back one by one to a system font.
 - [lang-switcher.js](lang-switcher.js) is included as `<script src="/lang-switcher.js" defer>` on every page that has a `#lang-btn` / `#lang-dropdown`. It infers the current language from the URL prefix and rewrites the path to switch.
 - Experience pages under `/ja/experiences/<slug>/` share [ja/experiences/components.css](ja/experiences/components.css) and follow the layout documented in [ja/experiences/README.md](ja/experiences/README.md). Use [ja/experiences/kyudo/](ja/experiences/kyudo/) as the reference implementation; [UPDATE_SUMMARY.md](UPDATE_SUMMARY.md) records the standardization pattern.
@@ -179,7 +194,7 @@ If the deployed site looks visually broken but local is fine, your first three c
 - **Internal links: absolute paths rooted at language.** `href="/ja/experiences/"`, not relative `../`. Two reasons: (a) the mirror scripts depend on it — relative paths break the `s/\/ja\//\/zh-tw\//` rewrite; (b) `..` from a sub-page breaks under Vercel `cleanUrls` (see Deployment invariant 3).
 - **Image `src`/`srcset`: absolute from repo root.** `src="/images/top/top.webp"`. See Deployment invariant 2.
 - **The only safe relative path is up-to-root.** `<link href="../styles.css">` from `/ja/index.html`, `<link href="../../../styles.css">` from a depth-3 page — both clamp at `/styles.css`. Everything else must be absolute.
-- **When editing structure under `/ja/`, propagate to the other three language trees** by hand (the whole-tree mirror scripts are retired) so the language switcher does not 404.
+- **Generated pages: change `scripts/site/` and regenerate all five languages**, then run `build_seo.py`. Never edit one language's HTML by hand.
 - **Prices, room names, and other cross-page facts that have a generator script in [scripts/](scripts/) should be edited in the script, not in HTML.**
 - **Copy principle (owner policy, 2026-10):** 鳴鳳堂公式サイトでは、最高級・究極・上質・特別など、根拠のない抽象的な品質評価や誇張表現を原則使用しない。代わりに、日本文化体験の内容、建物の構造、客室設備、料理の内容、阿蘇の自然環境など、具体的な事実を優先して紹介する。 The 上質 and 特別 bullets below apply it. Superlatives covered here in every tree: 最高級 / 究極 / 最高品質 / 極上 / 至高 / 最高峰 / 贅沢 / 格式高い / 高級 (as a claim); exceptional / ultimate / finest / supreme / top-quality / luxurious / pinnacle / world-class, and an en `refined` / `elegant` the ja source does not have; 最高级 / 顶级 / 极品 / 极致 / 奢华 / 世界级; 最高級 / 頂級 / 極品 / 極致 / 奢華 / 世界級. Replace them with what the course, room or experience contains (e.g. 「先附から甘味まで9品の会席コースです」, 「特選よりお造り・握り・巻物の数が多いおまかせ寿司です」) — never with a new selling word. **最高級 is banned outright, names included** (owner decision, 2026-10): do not use 最高級 / 最高级 / 至尊 / 顶级 / 頂級 / finest / highest grade / top grade in any menu name, course item, tier label, description, meta or JSON-LD. The former top-tier sushi is now plainly 「おまかせ寿司」 / `Omakase` / 主厨精选寿司 next to （基本）/（特選）; the owner chose that name knowing it matches the section heading — do not add a grade back. The kaiseki 匠 course lists 造り / 焼物 without a grade label. Other menu and tier names (特選, 基本, 季・雅・匠, `premium`, 精选) are the owner's to rename; leave them. Still under review with the owner (do not change without asking): 上品な味わい / 上品な甘味 and their en `refined` / `elegant` translations, 京都の名店 / celebrated, フランスの名門ワイナリー / renowned, 最大級の和太鼓.
 - **Copy: no 上質, no inflated quality claims.** Do not write 上質 (上質な空間 / 滞在 / 時間 / サービス …) or its equivalents in the other trees (high-quality, premium, refined, fine, elevated, 上质, 上乘, 优质, 高品质, 優質, 高品質, 甄选 …) when they only assert quality. Say what the room, meal or experience concretely has instead: materials, layout, what is included, what you do there (e.g. 「天然檜材を使用した客室」, not 「上質な客室」). This applies to body copy, meta/OG descriptions and `seo_config.py` text alike. Proper nouns and product/tier labels (特選, `Premium Japanese breakfast`, 精选) are names, not claims; leave them. Before committing copy changes, run `grep -rn '上質\|上质\|上乘\|高品质\|高品質\|优质\|優質' --include='*.html' --include='*.py' .`; it must be empty.

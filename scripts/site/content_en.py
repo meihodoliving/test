@@ -1,0 +1,307 @@
+# English
+HTMLLANG = 'en'
+LIVELANG = 'en'
+ASO = 'en'
+CJK_NOWRAP = False
+FONT = None
+
+COMMON_NOTES = ['Children cannot take part on their own. A parent or guardian must come with them.',
+                'You can book an experience without staying overnight.',
+                'All experiences take place at Meihodo, 1943-28 Nagakusa, Aso City, Kumamoto.']
+
+EXP_T = {
+ 'samurai': dict(n='Samurai Experience', r='SAMURAI EXPERIENCE', dur='About 3 hours',
+   lead=['Iaido, the tea ceremony, kyudo and the great taiko drum,', 'taken together in about three hours.'],
+   body=['A programme modelled on the training of Edo-period samurai. You change into training wear, then take part in iaido, the tea ceremony, kyudo and the great taiko drum in turn, and finish with a closing ceremony.'],
+   flow=['Change into training wear', 'Iaido', 'Tea ceremony', 'Kyudo', 'Great taiko drum', 'Closing ceremony'],
+   learn=[('The martial way', 'Handling the sword and the bow, and the etiquette of iaido and kyudo.'), ('Tea', 'How to receive and drink a bowl of tea.'), ('The great drum', 'Striking the great taiko and feeling its sound through your body.')],
+   price=[('Adult (1 person)', 35000), ('Child (7–12, elementary school)', 17500)],
+   notes=['Instruction is available in Japanese, English and Chinese.', 'Advance booking is required.', 'Training wear is provided.', 'Please wear clothes that are easy to change out of.']),
+ 'kyudo': dict(n='Kyudo', r='JAPANESE ARCHERY',
+   lead=['Through kyudo, the traditional Japanese martial art of archery,', 'you practise focus and a settled mind.'],
+   body=['In the kyudo experience you learn traditional Japanese archery hands-on. An instructor teaches the basic posture and shooting form step by step, so first-timers can take part.'],
+   learn=[('Etiquette', 'The etiquette at the core of kyudo.'), ('Basic form', 'How to hold, stand and draw the bow, in order.'), ('Focus', 'The concentration of the moment you draw.')],
+   price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
+   notes=['Kyudo wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
+ 'iaido': dict(n='Iaido', r='THE WAY OF THE SWORD',
+   lead=['Through iaido,', 'you learn the mindset and etiquette of the samurai.'],
+   body=['An experience in iaido etiquette and the basic forms of drawing and sheathing the sword (batto and noto). Under an instructor you learn correct posture and how to handle the sword, one step at a time.'],
+   learn=[('Handling the sword', 'How to hold and handle the sword correctly and safely.'), ('Basic forms', 'The basic forms of drawing and sheathing.'), ('Etiquette', 'The etiquette at the core of iaido.')],
+   price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
+   notes=['Martial arts wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
+ 'kendo': dict(n='Kendo', r='JAPANESE FENCING',
+   lead=['Kendo with bamboo swords,', 'training etiquette and inner strength.'],
+   body=['Using bamboo swords (shinai) and armour, an instructor teaches the basic techniques, footwork and etiquette of kendo in order.', 'It takes place in the indoor dojo, so you can join on rainy days too.'],
+   learn=[('Basic movement', 'Correct posture and how to swing the shinai.'), ('Footwork', 'The footwork that kendo is built on.'), ('Etiquette', 'The etiquette at the core of kendo.')],
+   price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
+   notes=['Kendo wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
+ 'karate': dict(n='Karate', r='KARATE',
+   lead=['Karate, born in Okinawa:', 'basic movements and kata for body and mind.'],
+   body=['An instructor teaches the basic techniques and kata of karate in order.', 'It takes place in the indoor dojo where armour and weapons are displayed, so you can join on rainy days too.'],
+   learn=[('Basic movement', 'Correct posture, punches and kicks.'), ('Kata', 'Practising kata and the focus it brings.'), ('Etiquette', 'The etiquette at the core of karate.')],
+   price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
+   notes=['Karate wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
+ 'bonseki': dict(n='Bonseki', r='TRAY LANDSCAPES',
+   lead=['A traditional Japanese art that draws mountains and water', 'with white sand and small stones.'],
+   body=['Bonseki is a Japanese miniature-landscape art: natural stones and white sand are laid on a black tray to depict a scene from nature. An instructor teaches the techniques in order, so first-timers can take part.', 'It takes place in the indoor great hall, so you can join on rainy days too.'],
+   learn=[('Sand and stones', 'Using white sand and small stones to show mountains and water.'), ('The tools', 'How to use the feathers, spoons and other bonseki tools.'), ('Quiet work', 'Time spent quietly on fine, careful work.')],
+   price=[('Adult (1 person)', 12000), ('Child (7–12, elementary school)', 6000)],
+   notes=['Kimono rental: ¥5,000 (tax incl.)', 'Please book about 3 days ahead.', 'This is delicate work that needs concentration.', 'Your piece is taken apart after a commemorative photo.']),
+ 'chado': dict(n='Tea Ceremony', r='CHADO',
+   lead=['Through the way of tea,', 'you meet Japanese aesthetics and spirit.'],
+   body=['You learn the manners of Japanese tea and take part in a full tea ceremony under an instructor.', 'It takes place in the indoor tea room Seirensha, so you can join on rainy days too.'],
+   learn=[('Basic temae', 'The basic preparation of tea and its movements.'), ('Guest manners', 'How to receive and drink the tea.'), ('Ichigo ichie', 'The mind of the host and of the guest.')],
+   price=[('Adult (1 person)', 10000), ('Child (7–12, elementary school)', 5000)],
+   notes=['Kimono rental: ¥5,000 (tax incl.)', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Chairs are available if sitting on your knees is difficult.']),
+ 'kado': dict(n='Kado', r='FLOWER ARRANGING',
+   lead=['Through ikebana,', 'you meet seasonal flowers and Japanese aesthetics.'],
+   body=['In the kado experience you learn the basics of arranging flowers with seasonal materials. It is quiet time spent looking at the flowers and deciding how to place them.'],
+   learn=[('Basic arranging', 'The basics, such as the direction and height of each stem.'), ('Seasonal flowers', 'Arranging with the flowers of the season.'), ('Quiet time', 'Time with the flowers to settle the mind.')],
+   price=[('Adult (1 person)', 22500), ('Adults (2–3 people), per person', 22500), ('Adults (4–8 people), per person', 12500)],
+   notes=['Kimono rental: ¥5,000 (tax incl.)', 'We recommend booking 10 days ahead (same-day booking is sometimes possible).', 'Seasonal flowers are used, so the content changes through the year.']),
+ 'taiko': dict(n='Taiko', r='JAPANESE DRUMS',
+   lead=['Play Japanese drums yourself', 'and feel their sound and rhythm.'],
+   body=['You play Japanese taiko drums and feel the sound through your body. First-timers can take part.'],
+   learn=[('Basic strokes', 'The correct stance and how to use the sticks (bachi).'), ('Rhythm', 'Playing in time with a rhythm.'), ('Playing together', 'Matching your sound with others in a group.')],
+   price=[('Adult (1 person)', 12000), ('Child (7–12, elementary school)', 6000)],
+   notes=['Please book about 3 days ahead.', 'Taiko wear can be rented.', 'Please wear clothes that are easy to move in.']),
+ 'takigyo': dict(n='Takigyo', r='WATERFALL PRACTICE',
+   lead=['Stand under a waterfall', 'to settle your breath and focus.'],
+   body=['You stand in the cold water of a waterfall and settle your breathing and focus. It takes place at a waterfall within the grounds, among trees and rocks.'],
+   learn=[('Breath', 'Settling your breathing and calming the mind.'), ('Focus', 'Turning your attention to one point amid the cold and the sound of the water.'), ('Nature', 'Time with yourself, surrounded by the falls and trees.')],
+   price=[('Adult (1 person)', 5000)],
+   notes=['You wear a training robe, which may become see-through. Please wear clothes underneath that are easy to move in and can get wet.', 'A shower is available afterwards. Please bring a change of clothes.', 'Please do not take part if you feel unwell.', 'It may be cancelled depending on the weather.']),
+}
+SHORT = {
+ 'kyudo': 'Through kyudo, Japanese archery, you practise focus and a settled mind.',
+ 'iaido': 'Through iaido, you learn the mindset and etiquette of the samurai.',
+ 'kendo': 'Kendo with bamboo swords, training etiquette and inner strength.',
+ 'karate': 'Karate from Okinawa: basic movements and kata for body and mind.',
+ 'bonseki': 'Draw mountains and water on a black tray with white sand and small stones.',
+ 'chado': 'Through the way of tea, meet Japanese aesthetics and spirit.',
+ 'kado': 'Through ikebana, meet seasonal flowers and Japanese aesthetics.',
+ 'taiko': 'Play Japanese drums yourself and feel their sound and rhythm.',
+ 'takigyo': 'Stand under a waterfall to settle your breath and focus.',
+}
+
+AMEN = ['Shampoo', 'Conditioner', 'Body soap', 'Toothbrush', 'Razor', 'Toner, lotion and make-up remover (OSAJI)']
+AMEN_REQ = ['Hairbrush', 'Hair iron', 'Disposable slippers', 'Pyjamas']
+EQ_MAP = {'エアコン': 'Air conditioning', '冷蔵庫': 'Refrigerator', '洗濯機': 'Washing machine', '珈琲マシーン（ジニアス）': 'Coffee machine (Genius)',
+          'ウォシュレット': 'Bidet toilet', 'ドライヤー': 'Hair dryer', 'テレビ': 'TV', '無料Wi-Fi': 'Free Wi-Fi', 'ウォーターサーバー': 'Water dispenser',
+          'ケトル': 'Kettle', '傘': 'Umbrellas', '室内履き': 'Indoor slippers'}
+ROOMS_T = {
+ 'geihinkan': dict(n='Geihinkan', max='8 guests',
+   lead=['A private residence with two wings.', 'One wing has an open-air bath.'],
+   body=['The right wing has a living room and bathroom; the left wing has a living room, a Japanese-style bedroom and a bathroom. It suits families and groups.', 'The left wing has an open-air bath.'],
+   info=[('Layout', '(Right) living room + bathroom / (Left) living room + Japanese-style bedroom + bathroom'), ('Beds', 'King-size × 3 (plus 2 futon sets)'), ('Baths', '(Right) indoor hinoki bath / (Left) unit bath + open-air bath')],
+   basis='per person when 8 guests share the villa.'),
+ 'korokan': dict(n='Kōrokan', max='8 guests',
+   lead=['A quiet villa', 'with a semi-open-air hinoki bath.'],
+   body=['A living room that doubles as a bedroom sits in the centre, with a bedroom on each side, so it suits larger groups.', 'The right side has a semi-open-air hinoki bath.'],
+   info=[('Layout', '(Centre) living room + (Right) Japanese-style room + bathroom / (Left) wooden-floor room + bathroom'), ('Beds', 'King-size × 4'), ('Baths', '(Right) semi-open-air bath / (Left) unit bath')],
+   basis='per person when 8 guests share the villa.'),
+ 'seiseisya': dict(n='Seiseisya', max='4 guests',
+   lead=['A quiet space of natural materials,', 'with a round window and a hinoki bath.'],
+   body=['A calm space built with natural materials. The round window of the tatami room looks out on the green of the garden.', 'The bath is made of hinoki cypress.'],
+   info=[('Layout', 'Living room + bedroom + bathroom'), ('Beds', 'King-size × 1 (2 futon sets on request)'), ('Baths', 'Hinoki bath')],
+   basis='per person when 4 guests share the villa.'),
+ 'bunshinkan': dict(n='Bunshinkan', max='4 guests',
+   lead=['A quiet villa with a Japanese room and a living room,', 'suited to reading and meditation.'],
+   body=['A villa with a Japanese-style room and a living room. The living room is enclosed by glass doors that open onto the engawa veranda.'],
+   info=[('Layout', 'Japanese-style room + living room + bathroom'), ('Beds', 'King-size × 1 (2 futon sets on request)'), ('Baths', 'Unit bath')],
+   basis='per person when 4 guests share the villa.'),
+ 'edokan': dict(n='Edokan', max='4 guests',
+   lead=['A kitchen recreating an Edo-period kitchen, an irori hearth,', 'and a goemon-buro bath you can really use.'],
+   body=['This villa has a kitchen recreating an Edo-period kitchen, an irori hearth, and a goemon-buro (iron-cauldron bath) that guests can use.', 'The living quarters have been renovated, with a tatami living room and a Western-style bedroom with beds.'],
+   info=[('Layout', 'Living room + 2 bedrooms + bathroom + goemon-buro + Edo-style kitchen'), ('Beds', 'Double × 2 (2 futon sets on request)'), ('Baths', 'Indoor hinoki bath + goemon-buro')],
+   basis='per person when 2 guests share the villa.'),
+ 'hinokinoma': dict(n='Hinokinoma', max='2 guests',
+   lead=['Surrounded by the scent and grain of natural hinoki,', 'with an indoor hinoki bath and an engawa veranda.'],
+   body=['A villa built with natural hinoki cypress. It has an indoor hinoki bath and an engawa veranda.'],
+   info=[('Layout', 'Japanese-style room + engawa + bathroom'), ('Beds', 'King-size × 1'), ('Baths', 'Indoor hinoki bath')],
+   basis='per person when 2 guests share the villa.'),
+}
+ROOM_ALT = {
+ 'geihinkan': ['Open-air bath', 'Geihinkan exterior', 'Interior', 'Bedroom'],
+ 'korokan': ['Semi-open-air hinoki bath', 'Kōrokan gate', 'Japanese-style bedroom', 'Dining'],
+ 'seiseisya': ['Tatami room with a round window', 'Garden and Seiseisya', 'Hinoki bath', 'Bedroom'],
+ 'bunshinkan': ['Living room with glass doors', 'Bunshinkan exterior', 'Engawa', 'Living room'],
+ 'edokan': ['Edo-period kitchen', 'Irori hearth', 'Goemon-buro', 'Bedroom'],
+ 'hinokinoma': ['Hinoki bedroom', 'Hinokinoma exterior', 'Indoor hinoki bath', 'Japanese-style room'],
+}
+PLAN_SHORT = ['Room only', 'Breakfast', 'Dinner', 'Breakfast & dinner']
+PLAN_NAMES = ['Room only', 'With breakfast', 'With dinner', 'With breakfast and dinner']
+PLAN_DESC = {'素泊まり': 'The room only.',
+             '朝食付き': 'Includes breakfast: a Japanese breakfast made with Aso ingredients.',
+             '夕食付き': 'Includes dinner: a kaiseki meal made with local ingredients.',
+             '2食付（朝・夕）': 'Includes breakfast and dinner. Dinner is a kaiseki meal made with local ingredients. You can change dinner to the sushi and kappo course (+¥16,500 per person, tax and service included).'}
+
+S = dict(
+ htmllang='en', site_title='Meihodo', a_film='Footage of Meihodo and Aso', a_logo='Meihodo', a_about='About Meihodo',
+ rinen_h='<span class="l">Spending time</span><span class="l">with Japanese culture.</span>',
+ rinen_body='<p class="dan"><span class="l">Meihodo is a cultural centre in the nature of Aso,</span><span class="l">devoted to passing on Japanese culture</span><span class="l">and letting people experience it.</span></p>\n    <p class="dan"><span class="l">Traditional martial arts such as kyudo and iaido,</span><span class="l">cultural arts such as the tea ceremony and bonseki,</span><span class="l">and architecture and gardens shaped by Japanese aesthetics.</span></p>\n    <p class="dan"><span class="l">Here you do more than look at Japanese culture:</span><span class="l">you meet its spirit and its movements,</span><span class="l">and take in its traditions with all five senses.</span></p>\n    <p class="dan"><span class="l">We also offer places to stay,</span><span class="l">so you can spend unhurried time</span><span class="l">surrounded by that culture.</span></p>',
+ a_michi='A student learning to hold the bow in the kyudo hall',
+ michi_txt='<p>Kyudo, iaido, kendo, the tea ceremony, kado, taiko and more.</p>\n      <p>You can book an experience without staying overnight.</p>',
+ michi_go='See the experiences', a_yado='A woman making tea by the round window of Seiseisya',
+ yado_txt='<p>Geihinkan, Kōrokan, Seiseisya, Bunshinkan, Edokan and Hinokinoma.</p>\n      <p>Choose from private villas in Japanese architecture.</p>',
+ yado_go='See the villas', a_shoku='A chef cutting tuna',
+ shoku_txt='<p>Ryōtei Meihodo serves kappo cuisine made with ingredients of the four seasons.</p>\n      <p>Our head chef has more than forty years of experience as a Japanese cook.</p>',
+ shoku_go='See the restaurant',
+ acc_h='Access', acc_addr_l='Address', acc_addr='1943-28 Nagakusa, Aso City,<br>Kumamoto 869-2231, Japan', acc_st_l='Nearest stations',
+ acc_st='JR Ichinokawa Station / JR Aso Station<br><small>Free pick-up from the station if you contact us in advance.</small>',
+ acc_air_l='From the airport', acc_air='About 40 minutes by car from Kumamoto Airport', acc_ct_l='Contact', acc_map='Open in Google Maps', acc_more='Access guide',
+ michi_title='Experiences | Meihodo', back_top='Top', back_top2='Back to top',
+ mh_lead='<p class="f">From the martial arts to the tea ceremony, bonseki, kado and taiko.</p>\n  <p class="f">Meet the spirit and movements of Japanese culture in person.</p>\n  <p class="f">You can book an experience without staying overnight.</p>',
+ a_sam='A samurai experience participant holding a sword', sam_n='Samurai Experience', sam_txt='Iaido, the tea ceremony, kyudo and the great taiko drum, taken together in about three hours.',
+ more='Learn more', one_by_one='Or choose one at a time', a_kinds='Types of experience', budo='Martial arts', bunka='Culture & arts',
+ mh_end='Choose your date and time and book online.', bk_exp='Book an experience', rainy='Things to do on a rainy day',
+ yado_title='Stay | Meihodo',
+ yh_lead='<p class="f">Private villas surrounded by the nature of Aso.</p>\n  <p class="f">Choose from villas in Japanese architecture.</p>',
+ a_rooms='Villas', yh_end='<p>Check-in 15:00　Check-out 11:00</p>\n  <p>The baths use heated water from Aso (not a hot spring).</p>',
+ bk_stay='Book a stay', max_pre='Up to ', room_more='${esc(o.n)}: details and booking', l_kashi='Use', v_kashi='Private villa', l_max='Up to',
+ a_guide='Guide', news='News', faq='FAQ', foot_addr='Meihodo　1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan', proto='',
+ a_book='Booking', bk_btn='Book',
+)
+L = dict(
+ site='Meihodo', back_list_exp='All experiences', back_list_room='All villas', back_top='Top', back_news='All news',
+ hero_fact='{dur}　1–8 people', dur_def='60 min', learn='What you learn', flow='The day', price='Price', tax='tax incl.',
+ f_dur='Duration', f_ppl='Group size', ppl='1–8 people', book_p='Choose your date and time and book directly.',
+ book_btn='Book {n}', book_aso='Bookings are handled on the experience booking site asoview!.', others_exp='Other experiences', a_exp_photo='{n}',
+ r_hero='Private villa　up to {max}', bath_note='The baths use heated water from Aso (not a hot spring).', photos='Photos', room='The villa',
+ eq='Facilities', amen='Amenities', amen_req='On request', l_kashi='Use', v_kashi='Private villa', l_max='Up to', l_time='Times',
+ v_time='Check-in 15:00　Check-out 11:00', a_plans='Rate plans', per='per person', basis='Prices are {basis}', taxsvc='Tax and service charge are included.',
+ season='Prices may vary by season.', book_room_p='Check availability and book directly.',
+ book_hd='Bookings are handled by Meihodo’s booking page on the Jalan booking system.', others_room='Other villas', a_photo='Photo', a_close='Close',
+ a_prev='Previous photo', a_next='Next photo', a_room_photo='{n} photo {i}', news_h='News', faq_h='FAQ', a_faq_toc='Question topics', back_news2='Back to all news',
+)
+SHOKU = dict(
+ title='Dining | Ryōtei Meihodo', alt_hero='A chef cutting tuna', h1='Ryōtei Meihodo', sub='Kappo cuisine and sushi',
+ lead='<p>Kappo cuisine and sushi made with ingredients of the four seasons.</p><p>Our head chef has more than forty years of experience as a Japanese cook.</p>',
+ dinner='Dinner', breakfast='Breakfast', about='Good to know', taxin='tax incl.', taxex='excl. tax',
+ c1=('Sushi & Kappo Omakase Course', 'Hand-pressed sushi', 'A sushi chef presses each piece in front of you. A course of seasonal seafood sushi and seasonal kappo dishes.', '2–3 seasonal small dishes / sashimi of seasonal fish / grilled dish / fried dish / steamed dish / sushi / dessert'),
+ c2=('Kappo Omakase Course', 'Kappo dishes with tempura and small plates', '', '2–3 seasonal small dishes / seasonal sashimi / grilled dish / fried dish / steamed dish / dessert'),
+ c3=('Japanese Breakfast', 'A Japanese breakfast tray', 'Advance booking required.', ''),
+ notes=['All courses are by reservation only. Depending on availability, we may not be able to accept your preferred time.', 'For groups, please contact us in advance.', 'Contents and prices may change depending on the ingredients available.', 'Please tell us about allergies or foods you cannot eat when you book. Changes on the day may not be possible.', 'Dinner for staying guests can be changed to the sushi and kappo course (+¥16,500 per person, tax and service included).'],
+ book_p='Some stay plans include meals.', book_btn='See the villas', contact='Contact　TEL +81-967-24-5090',
+)
+
+NEWS = [
+ dict(k='fukkowari', d='2026.10.19', dl='19 October 2026 (Mon)', c='Notice', t='About the Kyushu Fukko-wari discount',
+      sm='Meihodo’s official website is not currently accepting stay bookings that use the Kyushu Fukko-wari discount. Regular stay bookings are still open.',
+      body='''<p>Thank you for your continued interest in Meihodo.</p>
+<p>Meihodo’s official website is not currently accepting stay bookings that use the Kyushu Fukko-wari discount.</p>
+<p>We apologise to guests who were planning to use it and thank you for your understanding.</p>
+<p>Regular stay bookings are still open.</p>'''),
+ dict(k='aso-level2', d='2026.09.01', dl='1 September 2026 (Tue)', c='Other', t='Mt Aso (Nakadake) volcanic alert level lowered from 3 to 2',
+      sm='At 16:00 on 1 September 2026 the Fukuoka Regional Headquarters of the Japan Meteorological Agency lowered the alert level for Mt Aso’s Nakadake from 3 (do not approach the volcano) to 2 (do not approach the crater). Access to the Asosanjo plaza reopened at 9:00 on 2 September.',
+      body='''<p>At 16:00 on 1 September 2026, the Fukuoka Regional Headquarters of the Japan Meteorological Agency lowered the volcanic alert level for Mt Aso’s Nakadake from 3 (do not approach the volcano) to 2 (do not approach the crater).</p>
+<p>Following this, access to the Asosanjo plaza reopened at 9:00 on 2 September.</p>
+<h3>Summary</h3>
+<dl class="kv"><div><dt>Announced</dt><dd>1 September 2026 (Tue), 16:00</dd></div><div><dt>Issued by</dt><dd>Fukuoka Regional Headquarters, Japan Meteorological Agency</dd></div><div><dt>Alert level</dt><dd>Lowered from 3 (do not approach the volcano) to 2 (do not approach the crater)</dd></div><div><dt>Access to Asosanjo plaza</dt><dd>Reopened 2 September 2026 (Wed), 9:00</dd></div></dl>
+<h3>If you plan to visit Mt Aso</h3>
+<p>The alert level has been lowered, but restrictions remain around the crater. Please check the latest volcano and traffic information before you go.</p>
+<p>The restricted area and access may change with volcanic activity. On site, please follow the signs and the instructions of staff.</p>
+<h3>Where to check</h3>
+<p>For the latest restrictions and access, see the <a href="https://www.city.aso.kumamoto.jp/">Aso City official website</a> (Japanese).</p>'''),
+ dict(k='aso-fukkou', d='2026.09.01', dl='Bookings opened 1 September 2026 (Tue)', c='Stay', t='Aso Fukko-wari: Kumamoto support campaign',
+      sm='Meihodo is a participating property in the Aso Fukko-wari (Kumamoto support campaign) run by Aso City. Eligible stays receive a discount of up to ¥5,000 and a ¥2,000 local coupon.',
+      body='''<p>Meihodo is a participating property in Aso City’s campaign “Stay in Aso and support it! Kumamoto support campaign (Aso Fukko-wari)”.</p>
+<p>For stays in the campaign period, you can receive a discount of up to ¥5,000 per person per night and a ¥2,000 local coupon. The coupon can be used at participating restaurants, souvenir shops and activity providers in Aso City.</p>
+<p>To use it, please contact Meihodo directly by email or phone and say you would like to book a stay with the Aso Fukko-wari.</p>
+<h3>Campaign period</h3>
+<dl class="kv"><div><dt>Bookings open</dt><dd>From 1 September 2026 (Tue)</dd></div><div><dt>Eligible stays</dt><dd>Check-ins from 7 September (Mon) to 30 September 2026 (Wed). Multi-night stays are eligible.</dd></div></dl>
+<p>The campaign may close before the end of the period if its budget runs out.</p>
+<h3>Discount</h3>
+<dl class="kv"><div><dt>¥10,000 or more per person per night (excl. tax)</dt><dd>¥5,000 off</dd></div><div><dt>¥5,000 to under ¥10,000 (excl. tax)</dt><dd>¥2,000 off</dd></div></dl>
+<p>The same rules apply to adults and children. Stays under ¥5,000 per person per night (excl. tax) are not eligible.</p>
+<h3>¥2,000 local coupon</h3>
+<p>Each eligible guest receives a ¥2,000 local coupon. Please check the campaign rules for participating shops and conditions. It may not be combinable with other vouchers or discounts.</p>
+<h3>How to book</h3>
+<p>Aso Fukko-wari bookings are accepted only directly by email or phone. Our staff will check eligibility and availability.</p>
+<dl class="kv"><div><dt>Email</dt><dd>meihodoliving@gmail.com</dd></div><div><dt>Phone</dt><dd>+81-967-24-5090</dd></div></dl>
+<p>The discount is not applied automatically to bookings made through the regular booking system on our website. Bookings via Booking.com, Airbnb, Rakuten Travel, Jalan or other OTAs and travel agents are not eligible.</p>
+<p>If you have already booked and would like to use it, please contact us by email or phone first so we can check eligibility.</p>'''),
+]
+
+FAQ = [
+ ('About Meihodo', [
+  ('What kind of place is Meihodo?', 'A cultural centre in Aso City, Kumamoto, devoted to passing on Japanese culture and letting people experience it. On 56,000 m² of grounds with 41 buildings we offer the samurai experience; martial arts such as kyudo, kendo, karate and iaido; cultural experiences such as the tea ceremony, kado, bonseki and taiko; and takigyo. There are also private villas and a restaurant, so you can stay surrounded by Japanese culture.'),
+  ('Can I take part in an experience without staying?', 'Yes. You can book an experience without staying overnight. All experiences require advance booking, so please contact us early once your dates are set.')]),
+ ('Staying', [
+  ('What are the check-in and check-out times?', 'Check-in is from 15:00 and check-out is by 11:00.'),
+  ('Is there parking?', 'Yes, there is plenty of free parking.'),
+  ('Is there Wi-Fi?', 'Free Wi-Fi is available throughout.'),
+  ('Can children stay?', 'Children of any age, from 0, are welcome. We can fit bed guards or provide futons on request.'),
+  ('Can I bring pets?', 'We are sorry, but pets are not allowed.'),
+  ('Is there a hot spring?', 'The baths use heated water from Aso (not a hot spring).'),
+  ('Are the baths private?', 'Each villa has its own bath.'),
+  ('Is there a washing machine?', 'Washing machines are available in Geihinkan and Kōrokan only.'),
+  ('Can I stay for a long period?', 'Yes. Please email us with your preferred dates.')]),
+ ('Experiences', [
+  ('How do I book an experience?', 'Book online with the button on each experience page or the “Book an experience” button. You can also contact us by phone (+81-967-24-5090) or email (meihodoliving@gmail.com).'),
+  ('Can I book on the day?', 'Same-day bookings are possible depending on availability.'),
+  ('Is guidance available in English?', 'Yes, guidance and instruction are available in English.'),
+  ('Can beginners take part?', 'Most of our guests are trying the experience for the first time.'),
+  ('Can children take part?', 'Some experiences have age limits, and for safety some have conditions such as height. Please ask us in advance.'),
+  ('What should I wear?', 'For the martial arts and takigyo we provide training wear, so please come in clothes that are easy to change out of. For cultural experiences we recommend clothes that are comfortable to sit in.'),
+  ('Can I take part on a rainy day?', 'Yes, all experiences can go ahead in the rain.'),
+  ('How long do experiences take?', 'The samurai experience takes about 3 hours; other experiences about 1 hour. Times can vary, so please tell us in advance if you have time limits.'),
+  ('Can I do several experiences on the same day?', 'Depending on availability, yes.'),
+  ('Does the kyudo experience use real bows?', 'You use fibreglass bows, the kind commonly used in kyudo.'),
+  ('Do I need to sit on my knees for the tea ceremony?', 'If that is difficult, we can provide a floor chair.'),
+  ('Can I take photos and videos?', 'Yes. For simple photos, our staff can also take a group photo on your phone after the experience.')]),
+ ('Meals', [
+  ('Are there plans with meals?', 'You can choose room only, with breakfast, with dinner, or with breakfast and dinner.'),
+  ('Can you cater for vegetarians?', 'Yes. However, we use fish stock, so a fully vegan meal may be difficult.'),
+  ('Can you cater for allergies?', 'We do our best. Please let us know at least one week in advance.'),
+  ('Are there restaurants nearby?', 'Yes, there are restaurants in the area. We can book one for you on request.'),
+  ('Can I bring my own food and drink?', 'Yes, you may bring your own food and drink.')]),
+ ('Access', [
+  ('What is the nearest station?', 'JR Ichinokawa Station or JR Aso Station.'),
+  ('Is there a pick-up from the station?', 'If you contact us in advance, we offer free pick-up from JR Ichinokawa Station or JR Aso Station.'),
+  ('Can you arrange a taxi?', 'Yes. Please ask at the front desk.')]),
+ ('Filming and photography', [
+  ('Can I do a cosplay shoot?', 'Yes. Please contact us by email or phone about the details and dates.'),
+  ('Can I do commercial, YouTube or drone filming?', 'Yes. Fees depend on the content, so please contact us.'),
+  ('Can I bring filming equipment?', 'Yes, as long as it does not disturb other guests.'),
+  ('Can I book the whole site?', 'Yes, by paying for all villas plus the filming fee.'),
+  ('Is there a changing room?', 'Yes. The room we provide depends on group size and bookings.')]),
+ ('Booking and cancellation', [
+  ('What is the cancellation policy?', '7–4 days before: 30% of the stay price<br>3–1 days before: 50%<br>On the day: 100%<br>No-show: 100%'),
+  ('How can I pay?', 'Cash, bank transfer, credit card and electronic payment are accepted.'),
+  ('Can I get a receipt?', 'Yes. Please ask.'),
+  ('Can I make a group booking?', 'Yes, we accept group bookings. Please contact us in advance.')]),
+]
+
+ACCESS = dict(
+ title='Access', h1='Access', sub='Nagakusa, Aso City, Kumamoto', alt='Aerial view of the Meihodo grounds',
+ lead='<p>Meihodo is in Nagakusa, near Ichinokawa, in Aso City, Kumamoto.</p><p>You can come by car, train or plane.</p>',
+ h_addr='Location', addr_l='Address', addr='1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan', tel_l='Phone', mail_l='Email',
+ h_map='Map', map_btn='Open in Google Maps', a_map='Map of Meihodo',
+ h_car='By car', car=[('Fukuoka to Kumamoto IC', 'about 1 hr 30 min'), ('Kumamoto IC to Meihodo', 'about 1 hr'), ('Kumamoto City to Meihodo', 'about 1 hr')],
+ car_n=['Free parking is available.'],
+ h_train='By train', train=[('Kumamoto Station to Ichinokawa Station', 'about 1 hr 30 min'), ('Oita Station to Aso Station', 'about 2 hr 30 min'), ('Ichinokawa Station to Meihodo', 'about 30 min on foot')],
+ train_n=['If you contact us in advance, we will pick you up free of charge at Ichinokawa Station or Aso Station.'],
+ h_air='By air', air=[('Tokyo (Haneda) to Aso Kumamoto Airport', 'about 1 hr 30 min'), ('Osaka (Itami) to Aso Kumamoto Airport', 'about 1 hr 10 min'), ('Aso Kumamoto Airport to Meihodo (car or rental car)', 'about 40 min'), ('Airport Liner to JR Higo-Ōzu Station, then train to Ichinokawa Station', 'about 15 min + about 40 min')],
+ air_n=[],
+ book_p='For station pick-up or a taxi, please contact us by phone or email.',
+ foot='Access',
+)
+
+ABOUT = dict(
+ title='About Meihodo', h1='About Meihodo', sub='56,000 m² of grounds, 41 buildings', alt='The Meihodo grounds seen from the air at dusk',
+ lead='<p>Surrounded by nature at the foot of Mt Aso, Meihodo is a cultural centre of 41 buildings on 56,000 m² of grounds.</p><p>In spaces of Japanese architecture you can meet Japanese culture: kyudo, iaido, the tea ceremony, bonseki and more.</p><p>Through these experiences we hope people meet the spirit of Japanese culture, and that exchange grows across borders and peoples.</p>',
+ facts=[('Grounds', '56,000 m²'), ('Buildings', '41'), ('Location', 'Aso City, Kumamoto')],
+ h_fac='On the grounds',
+ items=[
+  ('budojo', 'BUDOJO', 'Martial Arts Hall', 'A hall used for training in karate, kendo and other martial arts. Armour, weapons and materials on the martial arts are displayed here.'),
+  ('kyudojo', 'KYUDOJO', 'Kyudo Range', 'The range for kyudo experiences and practice. You draw the bow in quiet and release the arrow towards the target.'),
+  ('odaiko', 'ODAIKO', 'Great Taiko Drum', 'The great taiko drum, set in the drum hall. The open space in front becomes the stage when performances are held.'),
+  ('seirensya', 'SEIRENSHA', 'Tea House (Seirensha)', 'The tea room where tea ceremony experiences are held. A garden opens out in front of the building.'),
+  ('daikodo', 'DAIKODO', 'Great Hall', 'A building once used as the dojo. Today bonseki and other experiences are held here.'),
+  ('taki', 'OTAKIBA', 'Waterfall', 'A waterfall site that uses the terrain made by the Aso volcano. Takigyo experiences are held here.'),
+  ('koro', 'KORO', 'Drum Tower', 'A tower on high ground looking over the grounds. A drum is kept here.'),
+ ],
+ h_next='At Meihodo', n_michi='Experiences', n_yado='Villas', n_shoku='Restaurant', n_access='Access',
+ go='About Meihodo',
+)

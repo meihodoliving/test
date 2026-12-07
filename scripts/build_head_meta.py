@@ -50,7 +50,7 @@ OWNED_RE = re.compile(
 
 TITLE_TAG_RE = re.compile(r"(<title>)(.*?)(</title>)", re.S)
 
-OG_LOCALE = {"ja": "ja_JP", "en": "en_US", "zh-cn": "zh_CN", "zh-tw": "zh_TW"}
+OG_LOCALE = {"ja": "ja_JP", "en": "en_US", "zh-cn": "zh_CN", "zh-tw": "zh_TW", "ko": "ko_KR"}
 
 
 def esc(value: str) -> str:

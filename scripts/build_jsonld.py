@@ -52,7 +52,7 @@ FAQ_RE = re.compile(
     r'<p class="faq-item__answer">(.*?)</p>',
     re.S,
 )
-DURATION_RE = re.compile(r"所要時間[：:]\s*(?:<[^>]+>\s*)*(?:約)?([0-9.]+)\s*(時間|分)")
+DURATION_RE = re.compile(r"所要時間[：:\s]*(?:<[^>]+>\s*)*(?:約)?([0-9.]+)\s*(時間|分)")
 OCCUPANCY_RE = re.compile(r"最大[^0-9]{0,12}([0-9]{1,2})\s*名様")
 EXPERIENCE_LINK_RE = re.compile(r'href="/[a-z-]+/experiences/([a-z]+)/"')
 # One experience card on a */things-to-do/ page, and the venue tag inside it.
@@ -103,7 +103,7 @@ def entity_name(src: str, lang: str) -> str:
     # list: a title such as "Kyūdō Experience – Japanese Archery in Aso,
     # Kumamoto | Meihodo" names the subject before the earliest separator, and
     # everything after it is location/brand context for the search result.
-    cuts = [t.find(sep) for sep in (" | ", " - ", " – ", " — ") if sep in t]
+    cuts = [t.find(sep) for sep in (" | ", " - ", " – ", " — ", "｜") if sep in t]
     if cuts:
         t = t[:min(cuts)]
     return t.strip() or C.BRAND[lang]
@@ -136,8 +136,8 @@ def page_description(src: str, path: str | None = None) -> str | None:
     return text_of(m.group(1)) if m else None
 
 
-EXPERIENCE_PATH_RE = re.compile(r"^(ja|en|zh-cn|zh-tw)/experiences/([a-z]+)/index\.html$")
-SUBTITLE_RE = re.compile(r'<p class="(?:experience|kyudo)-subtitle">(.*?)</p>', re.S)
+EXPERIENCE_PATH_RE = re.compile(r"^(ja|en|zh-cn|zh-tw|ko)/experiences/([a-z]+)/index\.html$")
+SUBTITLE_RE = re.compile(r'<p class="(?:experience|kyudo)-subtitle">(.*?)</p>|<section class="lead f">(.*?)</section>', re.S)
 
 
 def _fmt_duration(iso: str, lang: str) -> str:
@@ -149,6 +149,8 @@ def _fmt_duration(iso: str, lang: str) -> str:
         return f"About {h} hour{'s' if h > 1 else ''}" if h else f"About {mm} minutes"
     if lang == "ja":
         return f"約{h}時間{mm}分" if h and mm else (f"約{h}時間" if h else f"約{mm}分")
+    if lang == "ko":
+        return f"약 {h}시간 {mm}분" if h and mm else (f"약 {h}시간" if h else f"약 {mm}분")
     unit_h, unit_m = ("小时", "分钟") if lang == "zh-cn" else ("小時", "分鐘")
     yue = "约" if lang == "zh-cn" else "約"
     if h and mm:
@@ -169,7 +171,10 @@ def experience_description(src: str, lang: str, slug: str) -> str | None:
     adult = [amount for key, amount in rows if key.startswith("adult")]
     if not (m and duration and adult):
         return None
-    lead = text_of(m.group(1))
+    raw = m.group(1) or m.group(2)
+    if lang in ("en", "ko"):
+        raw = re.sub(r"</p>\s*<p>", " ", raw)
+    lead = text_of(raw)
     price = f"¥{min(adult):,}" + ("〜" if len(set(adult)) > 1 and lang != "en" else "")
     if lang == "en" and len(set(adult)) > 1:
         price = f"from ¥{min(adult):,}"
@@ -191,9 +196,9 @@ def page_image(src: str) -> str | None:
         return None
     path = m.group(1)
     # Nav/utility icons are not representative page images.
-    if re.search(r"/(Home|taiken|tatemono|pictogram)", path):
+    if re.search(r"/(Home|taiken|tatemono|pictogram|hp/logo)", path):
         for cand in IMG_RE.findall(body):
-            if not re.search(r"/(Home|taiken|tatemono|pictogram)", cand):
+            if not re.search(r"/(Home|taiken|tatemono|pictogram|hp/logo)", cand):
                 path = cand
                 break
         else:
@@ -279,7 +284,7 @@ def node_venue(lang: str, key: str) -> dict:
     }
 
 
-VENUE_PROP_LABEL = {"ja": "実施場所", "en": "Venue", "zh-cn": "实施场所", "zh-tw": "實施場所"}
+VENUE_PROP_LABEL = {"ja": "実施場所", "en": "Venue", "zh-cn": "实施场所", "zh-tw": "實施場所", "ko": "실시 장소"}
 
 
 def venue_id_for(lang: str, slug: str) -> str | None:
@@ -412,13 +417,13 @@ def node_meihodo(lang: str, full: bool) -> dict:
         "additionalProperty": [
             {
                 "@type": "PropertyValue",
-                "name": {"ja": "敷地面積", "en": "Site area", "zh-cn": "占地面积", "zh-tw": "佔地面積"}[lang],
+                "name": {"ja": "敷地面積", "en": "Site area", "zh-cn": "占地面积", "zh-tw": "佔地面積", "ko": "부지 면적"}[lang],
                 "value": C.SITE_AREA_SQM,
                 "unitCode": "MTK",
             },
             {
                 "@type": "PropertyValue",
-                "name": {"ja": "棟数", "en": "Number of buildings", "zh-cn": "建筑数量", "zh-tw": "建築數量"}[lang],
+                "name": {"ja": "棟数", "en": "Number of buildings", "zh-cn": "建筑数量", "zh-tw": "建築數量", "ko": "건물 수"}[lang],
                 "value": C.BUILDING_COUNT,
             },
         ],
@@ -547,7 +552,7 @@ def node_experience(page, src: str, name: str, description, image) -> dict:
     if duration:
         props.append({
             "@type": "PropertyValue",
-            "name": {"ja": "所要時間", "en": "Duration", "zh-cn": "所需时间", "zh-tw": "所需時間"}[page.lang],
+            "name": {"ja": "所要時間", "en": "Duration", "zh-cn": "所需时间", "zh-tw": "所需時間", "ko": "소요 시간"}[page.lang],
             "value": duration,
         })
     # The four pages this applies to say so in their own prose ("茶道体験は屋内
@@ -650,7 +655,7 @@ def node_restaurant(lang: str, description, image, full: bool) -> dict:
         "address": node_address(lang),
         "telephone": C.TELEPHONE,
         "servesCuisine": {"ja": "会席料理", "en": "Japanese (kaiseki)",
-                          "zh-cn": "日本料理（会席）", "zh-tw": "日本料理（會席）"}[lang],
+                          "zh-cn": "日本料理（会席）", "zh-tw": "日本料理（會席）", "ko": "일본 요리(가이세키)"}[lang],
         "priceRange": "¥¥¥",
         "currenciesAccepted": "JPY",
         "acceptsReservations": True,

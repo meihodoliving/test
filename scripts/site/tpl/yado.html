@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="{{htmllang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{yado_title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  静か。一棟ずつ、建物の顔を見せる
+   IDEA   宿帳をめくるように、一棟に一章
+   PICTURE 大きな写真と縦書きの棟名、下に小さな写真三枚
+   COLOUR 墨に近い藍 #0b0e17、和紙色 #ece4d3、くすんだ金 #c2a165
+   TYPE   Noto Serif JP 200/300、欧文 Cormorant Garamond */
+:root{--yami:#0b0e17;--kami:#ece4d3;--kami2:#a79d89;--kin:#c2a165;--line:rgba(194,161,101,.2);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--yami);color:var(--kami)}
+body{font:16px/1.9 "Noto Serif JP",serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.nw{white-space:nowrap;display:inline-block}
+.f{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.1s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.f.in{opacity:1;filter:none;transform:none}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 22px;border:1px solid rgba(194,161,101,.45);font-size:13px;letter-spacing:.26em;color:var(--kami);white-space:nowrap;transition:border-color .6s,background .6s}
+.go i{display:block;width:22px;height:1px;background:var(--kin);transition:width .6s}
+.go:hover{border-color:var(--kin);background:rgba(194,161,101,.06)}.go:hover i{width:36px}
+.go.main{border-color:var(--kin);background:rgba(194,161,101,.08)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px)}
+.top img{display:block;height:44px;width:auto}
+.back{font-size:13px;letter-spacing:.2em;color:var(--kami2);padding:10px 0}
+.back:hover{color:var(--kami)}
+.head{text-align:center;padding:clamp(40px,8vh,90px) 22px clamp(40px,7vh,80px)}
+.head small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;color:var(--kin);margin-bottom:18px}
+.head h1{margin:0 0 30px;font-weight:200;font-size:clamp(90px,10vw,130px);line-height:1}
+.head p{margin:0;font-size:15px;line-height:2.2;letter-spacing:.08em;color:#d6cdbb}
+.idx{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:34px auto 0;max-width:760px}
+.idx a{padding:10px 16px;font-size:14px;letter-spacing:.24em;color:var(--kami2);transition:color .5s}
+.idx a:hover{color:var(--kami)}
+.idx a+a{border-left:1px solid var(--line)}
+</style>
+<header class="top">
+  <a href="index.html"><img src="{{P}}images/zz/logo-seal.webp" alt="{{a_logo}}" width="499" height="208"></a>
+  <a class="back" href="index.html">← {{back_top}}</a>
+</header>
+<section class="head">
+  <small class="f">STAY</small>
+  <h1 class="f">宿</h1>
+  {{yh_lead}}
+  <nav class="idx f" id="idx" aria-label="{{a_rooms}}"></nav>
+</section>
+
+<style>
+.ch{max-width:1240px;margin:0 auto clamp(90px,15vh,170px);padding:0 max(4vw,16px);scroll-margin-top:20px}
+.big{position:relative;aspect-ratio:16/9;max-height:82vh;width:100%;overflow:hidden;background:#05070c}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.88);transform:scale(1.04);transition:transform 7s cubic-bezier(.2,.6,.2,1),opacity .9s ease}
+.ch.in .big img{transform:none}
+.big img.fade{opacity:0}
+.big::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--sd),rgba(11,14,23,.72),rgba(11,14,23,0) 42%),linear-gradient(0deg,rgba(11,14,23,.55),rgba(11,14,23,0) 30%);box-shadow:inset 0 0 0 1px rgba(194,161,101,.14)}
+.ch:nth-child(odd){--sd:100deg}.ch:nth-child(even){--sd:260deg}
+.na{position:absolute;z-index:2;top:clamp(22px,5%,56px);display:flex;flex-direction:column;gap:10px}
+.ch:nth-child(odd) .na{left:clamp(22px,5%,60px);align-items:flex-start}
+.ch:nth-child(even) .na{right:clamp(22px,5%,60px);align-items:flex-end;text-align:right}
+.na h2,.na span,.na b{white-space:nowrap}
+.na h2{margin:0;font-weight:300;font-size:clamp(32px,3.6vw,52px);line-height:1.1;letter-spacing:.2em;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.na span{font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--kin);order:-1}
+.na b{font-weight:300;font-size:13px;letter-spacing:.2em;color:var(--kami);opacity:.85}
+.th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.th button{position:relative;aspect-ratio:3/2;padding:0;border:0;background:#05070c;cursor:pointer;overflow:hidden;opacity:.55;transition:opacity .6s}
+.th button img{width:100%;height:100%;object-fit:cover;display:block}
+.th button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 1px var(--kin)}
+.th button[aria-pressed=true]::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--kin)}
+.th button:hover{opacity:.9}
+.th button:focus-visible{outline:1px solid var(--kin);outline-offset:2px}
+.bd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);margin-top:clamp(30px,5vh,50px)}
+.bd p{margin:0 0 26px;font-size:15px;line-height:2.15;letter-spacing:.06em;color:#d9d0be}
+.bd dl{margin:0}
+.bd dl div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:12px 2px;border-top:1px solid var(--line)}
+.bd dl div:last-child{border-bottom:1px solid var(--line)}
+.bd dt{font-size:12px;letter-spacing:.2em;color:var(--kin);padding-top:3px}
+.bd dd{margin:0;font-size:14px;line-height:1.85;letter-spacing:.04em;color:#ddd4c2}
+.bd .btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){
+ .big{aspect-ratio:4/3}
+ .na{gap:8px}.na h2{font-size:30px;letter-spacing:.16em}.na b{display:none}
+ .th{gap:6px}
+ .bd{grid-template-columns:minmax(0,1fr);gap:26px}
+ .bd p{font-size:14px;margin-bottom:20px}
+}
+</style>
+<div id="list"></div>
+
+<style>
+.end{text-align:center;padding:clamp(40px,8vh,90px) 22px 50px;border-top:1px solid var(--line);max-width:900px;margin:0 auto}
+.end p{margin:0 0 10px;font-size:14px;letter-spacing:.06em;color:var(--kami2);line-height:2}
+.end .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:30px 0 34px}
+.foot{text-align:center;padding:10px 18px 60px;font-size:12px;letter-spacing:.1em;color:rgba(167,157,137,.7);line-height:2}
+.foot .note{display:block;font-size:11px;opacity:.7}
+</style>
+<section class="end f">
+  {{yh_end}}
+  <div class="btns">
+    <a class="go main" href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467">{{bk_stay}}<i></i></a>
+  </div>
+  <a class="back" href="index.html">← {{back_top2}}</a>
+</section>
+<style>
+.sf{margin-top:40px;padding:46px 20px 110px;border-top:1px solid rgba(194,161,101,.18);text-align:center;color:rgba(167,157,137,.8);font-size:12.5px;letter-spacing:.08em;line-height:2}
+.sf nav{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.sf nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:13px;letter-spacing:.2em;color:#cfc6b4}
+.sf nav a+a{border-left:1px solid rgba(194,161,101,.2)}
+.sf nav a:hover{color:#ece4d3}
+.sf svg{width:16px;height:16px}
+.sf .nt{display:block;margin-top:10px;font-size:11px;opacity:.6}
+</style>
+<footer class="sf">
+  <nav aria-label="{{a_guide}}"><a href="oshirase.html">{{news}}</a><a href="faq.html">{{faq}}</a><a href="access.html">{{acc_foot}}</a><a href="https://www.instagram.com/meihodo_manor/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a></nav>
+  {{foot_addr}}<br>TEL 0967-24-5090　meihodoliving@gmail.com
+  <span class="nt">{{proto}}</span>
+</footer>
+
+
+<script>
+{
+  const R='https://www.meihodo.com/ja/';
+  const rooms={{ROOMS}};
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const chap=(o)=>`<section class="ch f" id="${o.k}" aria-label="${esc(o.n)}">
+    <div class="big"><img src="{{P}}images/yado/${o.k}-0.webp" alt="${esc(o.n)} ${esc(o.alt[0])}" loading="lazy">
+      <div class="na"><h2>${esc(o.n)}</h2><span>${o.r}</span><b>{{max_pre}}${esc(o.max)}</b></div></div>
+    <div class="th" role="group" aria-label="${esc(o.n)}">${o.alt.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(a)}"><img src="{{P}}images/yado/${o.k}-${i}s.webp" alt="" loading="lazy"></button>`).join('')}</div>
+    <div class="bd">
+      <div><p>${o.d.map(x=>`<span class="nw">${esc(x)}</span>`).join('{{J}}')}</p>
+        <div class="btns"><a class="go" href="yado-${o.k}.html">{{room_more}}<i></i></a></div></div>
+      <dl><div><dt>{{l_kashi}}</dt><dd>{{v_kashi}}</dd></div><div><dt>{{l_max}}</dt><dd>${esc(o.max)}</dd></div>${o.info.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    </div>
+  </section>`;
+  document.getElementById('list').innerHTML=rooms.map(chap).join('');
+  document.getElementById('idx').innerHTML=rooms.map(o=>`<a href="#${o.k}">${esc(o.n)}</a>`).join('');
+  document.querySelectorAll('.ch').forEach(ch=>{
+    const big=ch.querySelector('.big img'),k=ch.id;
+    ch.querySelectorAll('.th button').forEach(b=>b.addEventListener('click',()=>{
+      const i=b.dataset.i;
+      ch.querySelectorAll('.th button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      big.classList.add('fade');
+      setTimeout(()=>{big.src=`{{P}}images/yado/${k}-${i}.webp`;big.alt=b.getAttribute('aria-label');big.onload=()=>big.classList.remove('fade');},450);
+    }));
+  });
+  const els=[...document.querySelectorAll('.f')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+  document.querySelectorAll('.head .f').forEach((el,i)=>el.style.transitionDelay=(i*.3)+'s');
+}
+</script>
+<style>img.fi{opacity:0;transform:scale(1.035);transition:opacity 1.4s ease,transform 2s cubic-bezier(.2,.6,.2,1)!important}img.fi.ok{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){img.fi{opacity:1;transform:none}}</style>
+<script>
+{
+  const imgs=[...document.querySelectorAll('img')].filter(i=>!i.closest('.top')&&!i.closest('.lb'));
+  const go=i=>{if(i.dataset.seen&&i.complete&&i.naturalWidth)requestAnimationFrame(()=>i.classList.add('ok'))};
+  imgs.forEach(i=>{i.classList.add('fi');i.addEventListener('load',()=>go(i))});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen=1;go(e.target);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    imgs.forEach(i=>io.observe(i));
+  }else imgs.forEach(i=>{i.dataset.seen=1;go(i)});
+}
+</script>
+<style>
+.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.bb.on{opacity:1;pointer-events:auto}
+.bb>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 11px/1.15 "Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button:hover,.bb.open>button{background:rgba(11,14,23,.85);border-color:#c2a165}
+.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .5s,transform .5s}
+.bb.open .menu{opacity:1;transform:none;pointer-events:auto}
+.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 16px;font:400 13px/1 "Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
+.bb .menu a i{display:block;width:16px;height:1px;background:#c2a165}
+.bb .menu a+a{border-top:1px solid rgba(194,161,101,.2)}
+.bb .menu a:hover{background:rgba(194,161,101,.1)}
+@media (prefers-reduced-motion:reduce){.bb,.bb .menu{transition:none}}
+</style>
+<div class="bb" id="bb">
+  <nav class="menu" id="bbm" aria-label="{{a_book}}"><a href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467">{{bk_stay}}<i></i></a><a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={{aso}}">{{bk_exp}}<i></i></a></nav>
+  <button type="button" aria-expanded="false" aria-controls="bbm" aria-label="{{a_book}}">{{bk_btn}}</button>
+</div>
+<script>
+{
+  const bb=document.getElementById('bb'),btn=bb.querySelector('button');
+  const lim=()=>innerHeight*(document.querySelector('.film')?0.9:0.35);
+  let t=false;
+  const f=()=>{t=false;const near=(innerHeight+scrollY)>=document.documentElement.scrollHeight-140;const on=scrollY>lim()&&!near;bb.classList.toggle('on',on);if(!on){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+  btn.addEventListener('click',e=>{e.stopPropagation();const o=bb.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!bb.contains(e.target)){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+}
+</script>
+</body>
+</html>

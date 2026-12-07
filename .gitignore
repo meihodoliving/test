@@ -19,3 +19,4 @@ build/
 
 # Local image originals backup (not deployed/committed)
 backup/
+__pycache__/

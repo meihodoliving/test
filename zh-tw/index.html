@@ -1,15 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鳴鳳堂 - 在阿蘇沉浸體驗道地日本</title>
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+TC:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鳴鳳堂 - 在阿蘇沉浸體驗道地日本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  静か。上に阿蘇の映像、下の暗がりに二つの言葉
+   IDEA   幕の上がった舞台を客席から見る。舞台(映像)と、その手前の二つの道
+   PICTURE 上に流れ続ける動画、下に縦書きの二語と金の細い線
+   COLOUR 墨に近い藍 #0b0e17、和紙色 #ece4d3、くすんだ金 #c2a165
+   TYPE   Noto Serif JP 200/300、欧文 Cormorant Garamond */
+:root{--yami:#0b0e17;--kami:#ece4d3;--kami2:#a79d89;--kin:#c2a165;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--yami);color:var(--kami)}
+body{font:16px/1.9 "Noto Serif TC","Noto Serif JP",serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
     <!-- MEIHODO-SEO-META -->
     <meta name="description" content="位於熊本縣阿蘇市、佔地56,000平方公尺、由41棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、居合道等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。">
     <link rel="canonical" href="https://www.meihodo.com/zh-tw">
@@ -17,6 +26,7 @@
     <link rel="alternate" hreflang="en" href="https://www.meihodo.com/en">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw">
+    <link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko">
     <link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="鳴鳳堂">
@@ -30,7 +40,7 @@
     <meta name="twitter:image" content="https://www.meihodo.com/images/top/top.webp">
     <meta name="twitter:description" content="位於熊本縣阿蘇市、佔地56,000平方公尺、由41棟建築構成的文化設施。提供侍體驗，弓道、劍道、空手道、居合道等武道體驗，茶道、華道、盆石、和太鼓等傳統文化體驗與瀑布修行，以及整棟包租的住宿、料亭與拍攝場地租借。">
     <!-- /MEIHODO-SEO-META -->
-<!-- MEIHODO-JSONLD -->
+<style>[lang="ja"]{font-family:"Noto Serif JP",serif}</style><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><!-- MEIHODO-JSONLD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +58,8 @@
         "ja",
         "en",
         "zh-Hans",
-        "zh-Hant"
+        "zh-Hant",
+        "ko"
       ],
       "publisher": {
         "@id": "https://www.meihodo.com/#organization"
@@ -216,16 +227,6 @@
         {
           "@type": "LocationFeatureSpecification",
           "name": "鼓樓",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "六角堂",
-          "value": true
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          "name": "冥想空間",
           "value": true
         },
         {
@@ -733,712 +734,268 @@
 </script>
 <!-- /MEIHODO-JSONLD -->
 </head>
-<body class="home-zh-tw">
-    <!-- Initial Load Overlay -->
-    <div id="initial-load-overlay" class="initial-load-overlay" aria-hidden="true">
-        <div class="overlay-content">
-            <p class="overlay-text">靜下來，與自己對話的一段時光。</p>
-        </div>
+<body>
+
+<style>
+.film{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#000}
+.film video{position:absolute;left:0;top:0;width:100%;height:122%;object-fit:cover;display:block;filter:saturate(.88)}
+.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,14,23,.55) 0%,rgba(11,14,23,0) 20%,rgba(11,14,23,0) 58%,rgba(11,14,23,.85) 84%,var(--yami) 100%)}
+.top{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:22px max(4vw,18px)}
+.mei{display:flex;align-items:center;gap:12px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.mei img{display:block;height:46px;width:auto;filter:drop-shadow(0 1px 10px rgba(0,0,0,.5))}
+.film video::-webkit-media-controls-start-playback-button,.film video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
+.mei b{font-weight:300;font-size:17px;letter-spacing:.5em}
+.cue{position:absolute;left:50%;bottom:max(4vh,22px);z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 10px/1 "Cormorant Garamond",serif;letter-spacing:.5em;padding-left:.5em;color:rgba(236,228,211,.75);transition:opacity 1s}
+.cue i{display:block;width:1px;height:54px;background:rgba(236,228,211,.25);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--kin);animation:drip 2.4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes drip{to{top:100%}}
+.film video{transition:opacity .2s linear}
+.lang{display:flex;font:500 12px/1 "Cormorant Garamond",serif;letter-spacing:.2em}
+.lang a{padding:10px 7px;color:rgba(236,228,211,.7)}
+.lang a:first-child{color:var(--kami)}
+</style>
+<section class="film" aria-label="鳴鳳堂與阿蘇的影像">
+  <video id="v" muted playsinline autoplay loop preload="auto" poster="/images/video/hero-poster.webp">
+    <source src="/images/video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  <header class="top">
+    <a class="mei" href="/zh-tw/"><img src="/images/hp/logo-seal.webp" alt="鳴鳳堂 MEIHODO" width="499" height="208"></a>
+    <nav class="lang" aria-label="Language"><a href="/" hreflang="ja">JP</a><a href="/en/" hreflang="en">EN</a><a href="/zh-cn/" hreflang="zh-cn">简</a><a href="#" aria-current="true">繁</a><a href="/ko/" hreflang="ko">한</a></nav>
+  </header>
+</section>
+
+<style>
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.in .rv,.rv.in{opacity:1;transform:none}
+.kin-line{display:block;width:1px;height:80px;margin:0 auto;background:linear-gradient(var(--kin),transparent);opacity:.5}
+</style>
+<style>
+.rinen{position:relative;padding:clamp(80px,13vh,150px) 20px clamp(90px,14vh,160px);text-align:center}
+.rinen::before{content:"";position:absolute;inset:6% 0;background:radial-gradient(ellipse at 50% 45%,rgba(40,52,84,.26),rgba(11,14,23,0) 62%);pointer-events:none}
+.maki .l{text-shadow:0 0 18px rgba(11,14,23,.9),0 0 2px rgba(11,14,23,.8)}
+.maki{position:relative;max-width:760px;margin:0 auto}
+.maki .l{display:block;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity 1.5s ease,filter 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.maki.in .l{opacity:1;filter:none;transform:none}
+.maki .ab{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(40px,7vh,64px);padding:8px 26px;color:var(--kami);text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity 1.4s ease 4.2s,transform 1.4s ease 4.2s}
+.maki.in .ab{opacity:1;transform:none}
+.maki .ab small{font-size:10.5px;letter-spacing:.46em;padding-left:.46em;color:var(--kin)}
+.maki .ab span{font-size:15px;letter-spacing:.34em;padding-left:.34em}
+.maki .ab i{display:block;width:30px;height:1px;background:var(--kin);transition:width .6s}.maki .ab:hover i{width:60px}
+.midashi{margin:0;font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.75;letter-spacing:.24em;padding-left:.24em;color:var(--kami)}
+.sen{display:block;width:1px;height:64px;margin:34px auto 38px;background:linear-gradient(transparent,rgba(194,161,101,.7),transparent);transform:scaleY(0);transition:transform 2s cubic-bezier(.2,.7,.2,1) .6s}
+.maki.in .sen{transform:none}
+.dan{margin:0 0 2.2em;font-size:16px;line-height:2.35;letter-spacing:.12em;color:#d9d0be}
+.dan .l{white-space:nowrap}
+.rakkan{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:10px;opacity:0;transition:opacity 2.4s ease}
+.maki.in .rakkan{opacity:1;transition-delay:3.6s}
+.rakkan i{display:block;width:1px;height:40px;background:linear-gradient(transparent,rgba(194,161,101,.55))}
+.rakkan img{width:104px;height:auto;opacity:.85}
+@media (max-width:600px){
+ .rinen{padding:80px 14px 100px}
+ .midashi{font-size:25px;letter-spacing:.2em}
+ .dan{font-size:14.5px;line-height:2.25;letter-spacing:.07em}
+ .rakkan img{width:92px}
+}
+@media (max-width:360px){.dan{font-size:13px;letter-spacing:.04em}.midashi{font-size:22px}}
+</style>
+<section class="rinen" id="rinen" aria-label="關於鳴鳳堂">
+  <div class="maki" id="maki">
+    <h1 class="midashi"><span class="l">與日本文化一起，</span><span class="l">度過時光。</span></h1>
+    <i class="sen" aria-hidden="true"></i>
+    <p class="dan"><span class="l">鳴鳳堂是坐落於阿蘇自然之中、</span><span class="l">致力於傳承與體驗日本文化的</span><span class="l">文化設施。</span></p>
+    <p class="dan"><span class="l">弓道、居合道等傳統武道，</span><span class="l">茶道、盆石等文化藝術，</span><span class="l">以及體現日本審美的建築與庭園。</span></p>
+    <p class="dan"><span class="l">在這裡，不僅是觀賞日本文化，</span><span class="l">更希望您接觸其精神與舉止，</span><span class="l">用五感去體驗日本的傳統。</span></p>
+    <p class="dan"><span class="l">我們也準備了住宿，</span><span class="l">讓您在文化環繞的空間裡，</span><span class="l">從容地度過時光。</span></p>
+    <a class="ab" href="/zh-tw/about/"><small>ABOUT MEIHODO</small><span>關於鳴鳳堂</span><i aria-hidden="true"></i></a>
+  </div>
+</section>
+<i class="kin-line" aria-hidden="true"></i>
+
+<style>
+.ma{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.ma .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:var(--p,center);opacity:0;transform:scale(1.04);filter:saturate(.92) brightness(.85);transition:opacity 1.8s ease,transform 6s cubic-bezier(.2,.6,.2,1);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.ma.in .bg{opacity:1;transform:none}
+.ma .box{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:clamp(120px,24vh,260px) clamp(24px,7vw,120px);background:linear-gradient(var(--side),rgba(11,14,23,.72),rgba(11,14,23,0) 55%)}
+.michi{--side:110deg}.michi .box{align-items:flex-start;text-align:left;justify-content:flex-end;padding-bottom:clamp(70px,12vh,130px);background:linear-gradient(20deg,rgba(11,14,23,.78),rgba(11,14,23,0) 55%)}
+.yado{--side:250deg}.yado .box{align-items:flex-end;text-align:right}
+.shoku{--side:110deg}.shoku .box{align-items:flex-start;text-align:left}
+.ma small{font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;color:var(--kin)}
+.ma h2{margin:0;font-weight:200;font-size:clamp(96px,10vw,150px);line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.6);opacity:0;filter:blur(16px);transition:opacity 1.4s ease .25s,filter 1.5s ease .25s}
+.ma.in h2{opacity:1;filter:none}
+.ma .txt{max-width:26em;font-size:15px;line-height:2.1;letter-spacing:.08em;color:#e8e0cf;text-shadow:0 1px 14px rgba(0,0,0,.85);word-break:auto-phrase}
+.ma .txt p{margin:0}
+.ma .txt .nw{white-space:nowrap;display:inline-block}
+.ma .go{display:inline-flex;align-items:center;gap:12px;min-height:46px;margin-top:14px;padding:0 22px;border:1px solid rgba(194,161,101,.55);font-size:13px;letter-spacing:.3em;color:var(--kami);background:rgba(11,14,23,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);white-space:nowrap;transition:border-color .6s,background .6s}
+.ma .go i{display:block;width:22px;height:1px;background:var(--kin);transition:width .6s}
+.ma .go:hover{border-color:var(--kin);background:rgba(11,14,23,.55)}.ma .go:hover i{width:36px}
+.ma small.rv{transition-delay:.4s}.ma .txt.rv{transition-delay:.65s}.ma .go.rv{transition-delay:.9s}
+.michi .bg{background-image:url("/images/hp/michi.webp?v=2");--p:50% 40%}
+.yado .bg{background-image:url("/images/hp/yado.webp");--p:50% 50%}
+.shoku .bg{background-image:url("/images/hp/shoku.webp");--p:50% 50%}
+.ma::before{content:"";position:absolute;inset:0;z-index:-3;background:var(--yami)}
+@media (max-width:600px){
+ .ma{height:auto;min-height:0;padding:0 0 120px}
+ .ma .bg{position:relative;inset:auto;margin-top:max(19svh,140px);width:100%;height:max(64svh,440px);background-size:cover;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+ .michi .bg{--p:36% 50%}.yado .bg{--p:42% 50%}.shoku .bg{--p:46% 50%}
+ .ma .box{position:absolute;left:0;right:0;top:max(19svh,140px);height:max(64svh,440px);padding:34px 22px;gap:10px}
+ .michi .box{justify-content:flex-end;padding-bottom:40px;background:linear-gradient(0deg,rgba(11,14,23,.75),rgba(11,14,23,0) 55%)}
+ .yado .box{background:linear-gradient(180deg,rgba(11,14,23,.6),rgba(11,14,23,0) 50%)}
+ .shoku .box{background:linear-gradient(180deg,rgba(11,14,23,.6),rgba(11,14,23,0) 50%)}
+ .ma h2{font-size:80px}
+ .ma .txt{max-width:19em;font-size:14px;line-height:2}
+ .ma .box>small{position:absolute;left:0;right:0;top:-110px;text-align:center;font-size:12px;letter-spacing:.6em;padding-left:.6em}
+ .ma .box>small::after{content:"";display:block;width:1px;height:42px;margin:18px auto 0;background:linear-gradient(rgba(194,161,101,.7),transparent)}
+ .ma .go{position:absolute;top:calc(100% + 26px);margin:0}
+ .michi .go,.shoku .go{left:22px}.yado .go{right:22px}
+}
+</style>
+<section class="ma michi" id="michi">
+  <div class="bg" role="img" aria-label="在弓道場學習持弓方法的學員"></div>
+  <div class="box">
+    <small class="rv">EXPERIENCE</small><h2 lang="ja">道</h2>
+    <div class="txt rv">
+      <p><span class="nw">弓道·居合道·劍道·</span><span class="nw">茶道·華道·和太鼓等。</span></p>
+      <p><span class="nw">不住宿的客人，</span><span class="nw">也可以只預約體驗。</span></p>
     </div>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="header-nav">
-                <div class="nav-left">
-                    <a href="/zh-tw/" class="nav-link">
-                        <img src="/images/Home.webp" alt="首頁" class="nav-icon">
-                        <span>首頁</span>
-                    </a>
-                    <a href="/zh-tw/experiences/" class="nav-link">
-                        <img src="/images/taiken.webp" alt="體驗" class="nav-icon" loading="lazy">
-                        <span>體驗</span>
-                    </a>
-                    <a href="/zh-tw/accommodations/" class="nav-link">
-                        <img src="/images/tatemono.webp" alt="住宿" class="nav-icon">
-                        <span>住宿</span>
-                    </a>
-                </div>
-                <div class="nav-center">
-                    <a href="/zh-tw/about/">
-                        <h1>鳴鳳堂</h1>
-                        <p>MEIHODO</p>
-                    </a>
-                </div>
-                <div class="nav-right">
-                    <a href="/zh-tw/restaurant/" class="nav-link">
-                        <img src="/images/syokuzi.webp" alt="餐飲" class="nav-icon">
-                        <span>餐飲</span>
-                    </a>
-                    <a href="/zh-tw/location/" class="nav-link">
-                        <img src="/images/kamera.webp" alt="攝影使用" class="nav-icon">
-                        <span>攝影使用</span>
-                    </a>
-                    <a href="/zh-tw/access/" class="nav-link">
-                        <img src="/images/tizu.webp" alt="交通方式" class="nav-icon">
-                        <span>交通方式</span>
-                    </a>
-                </div>
-            </div>            <!-- Language Switcher -->
-            <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-btn" id="lang-btn" aria-label="Change language" aria-expanded="false" aria-haspopup="true">
-                    <span class="lang-current" id="lang-current">JP</span>
-                    <svg class="lang-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <ul class="lang-dropdown" id="lang-dropdown" role="menu">
-                </ul>
-            </div>
+    <a class="go rv" href="/zh-tw/experiences/">檢視體驗<i></i></a>
+  </div>
+</section>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </label>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <img src="/images/top/top.webp" alt="鳴鳳堂 主視覺" class="hero-image">
-        <div class="hero-overlay"></div>
-        <a href="#experiences" class="scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </a>
-    </section>
-
-
-    <!-- Philosophy Section -->
-    <section id="philosophy" class="philosophy philosophy--concept">
-        <div class="container">
-            <div class="concept">
-                <h2 class="concept-title">與日本文化，<br class="mobile-br">共度時光。</h2>
-                <div class="concept-body">
-                    <p>鳴鳳堂座落於阿蘇壯闊的自然之中，是一處致力於傳承與體驗日本文化的文化設施。</p>
-                    <p>弓道、居合道等傳統武道，茶道、盆石等文化藝術，以及蘊含日本美學的建築與庭園。</p>
-                    <p>在這裡，日本文化不只是供人欣賞——我們更希望您親身感受其精神與禮法，以五感體驗日本的傳統。</p>
-                    <p>為了讓您在文化環繞的空間中從容度過時光，我們也備有住宿空間。這裡並非一般的飯店，而是一段置身日本文化之中的停留。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experiences Section -->
-    <section id="experiences" class="experiences">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">在阿蘇沉浸體驗武士文化與日本傳統</h2>
-                <p class="section-subtitle">從武道到茶道、盆石、華道、和太鼓。<br class="pc-br">親身感受日本文化的精神與禮法。<br class="pc-br">不在鳴鳳堂住宿的旅客，亦可僅預約體驗。</p>
-            </div>
-            <div class="experiences-grid">
-                <a href="/zh-tw/experiences/kyudo/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/kyudo.webp" alt="弓道體驗－日本傳統武道" loading="lazy" srcset="/images/experience/kyudo-480.jpg 480w, /images/experience/kyudo-768.jpg 768w, /images/experience/kyudo-1200.jpg 1200w, /images/experience/kyudo.webp 1600w" sizes="(max-width: 480px) 480px, (max-width: 768px) 768px, (max-width: 1200px) 1200px, 1600px">
-                    </div>
-                    <div class="card-content">
-                        <h3>弓道</h3>
-                        <p>透過日本傳統武道「弓道」，培養專注力與內在的穩定。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/iaido/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/iaido-kamae.webp" alt="居合道體驗" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>居合道</h3>
-                        <p>透過居合道，體會武士的精神與禮法。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/kendo/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/kendo.webp" alt="劍道體驗－使用竹刀的武道" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>劍道</h3>
-                        <p>透過竹刀進行劍道練習，培養禮儀與精神韌性。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/karate/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/karate.webp" alt="空手道體驗－源自沖繩的武道" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>空手道</h3>
-                        <p>在源自沖繩的空手道中學習基本動作與型，鍛鍊身心。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/bonseki/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/bonseki.webp" alt="盆石體驗－以白砂與小石表現山水" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>盆石</h3>
-                        <p>以白砂與小石描繪山水景致，體驗日本傳統藝術的靜謐之美。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/chado/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/sadou.webp" alt="茶道體驗－傳統茶道" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>茶道</h3>
-                        <p>循著茶道的儀式與節奏，感受日本美學與精神文化的精髓。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/kado/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/kadou.webp" alt="華道體驗－插花藝術" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>華道</h3>
-                        <p>透過花道的構成與留白，展現自然之美與日式美感。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-                <a href="/zh-tw/experiences/taiko/" class="experience-card">
-                    <div class="card-image">
-                        <img src="/images/experience/taiko.webp" alt="和太鼓體驗－躍動的節奏" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>和太鼓</h3>
-                        <p>親手敲響和太鼓的震撼節奏，感受日本傳統音樂的力量。</p>
-                        <div class="card-button">查看詳情</div>
-                    </div>
-                </a>
-            </div>
-            <div class="ttd-actions">
-                <a href="/zh-tw/things-to-do/" class="btn ttd-btn-outline">雨天也能享受：鳴鳳堂的度過方式</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Accommodations Section -->
-    <section id="accommodations" class="accommodations">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">住宿</h2>
-                <p class="section-subtitle">阿蘇自然環抱的一棟包棟住宿。</p>
-            </div>
-            <div class="accommodations-grid">
-                <a href="/zh-tw/seiseisya/" class="accommodation-card">
-                    <div class="card-image">
-                        <img src="/images/seiseisya/seiseisya.webp" alt="清静舎 外觀" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>清静舎</h3>
-                    </div>
-                </a>
-                <a href="/zh-tw/geihinkan/" class="accommodation-card">
-                    <div class="card-image">
-                        <img src="/images/geihinkan/geihinkan.webp" alt="迎賓館 外觀" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>迎賓館</h3>
-                    </div>
-                </a>
-                <a href="/zh-tw/korokan/" class="accommodation-card">
-                    <div class="card-image">
-                        <img src="/images/kourokan/kourokan.webp" alt="鴻臚館 外觀" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>鴻臚館</h3>
-                    </div>
-                </a>
-                <a href="/zh-tw/bunshinkan/" class="accommodation-card">
-                    <div class="card-image">
-                        <img src="/images/bunsinkan/bunshinkan.webp" alt="文心館 外觀" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>文心館</h3>
-                    </div>
-                </a>
-                <a href="/zh-tw/edokan/" class="accommodation-card">
-                    <div class="card-image">
-                        <img src="/images/edokan/edokan.webp" alt="江戶館 外觀" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>江戶館</h3>
-                    </div>
-                </a>
-                <a href="/zh-tw/hinokinoma/" class="accommodation-card">
-                    <div class="card-image">
-                        <img src="/images/hinokinoma/hinokinoma.webp" alt="檜之間 外觀" loading="lazy">
-                    </div>
-                    <div class="card-content">
-                        <h3>檜之間</h3>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Restaurant Section -->
-    <section id="restaurant" class="restaurant">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">料亭 鳴鳳堂</h2>
-                <p class="section-subtitle">可品嚐以四季當令食材製作的道地割烹料理。</p>
-            </div>
-            <div class="restaurant-content">
-                <div class="restaurant-image">
-                    <a href="/zh-tw/restaurant/" class="restaurant-image-link">
-                        <img src="/images/top/ryotei.webp" alt="料亭 鳴鳳堂 外觀" loading="lazy">
-                    </a>
-                </div>
-                <div class="restaurant-description">
-                    <div class="restaurant-features">
-                        <div class="feature-item">
-                            <i class="fas fa-leaf"></i>
-                            <span>四季旬味</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-fish"></i>
-                            <span>新鮮海鮮</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-seedling"></i>
-                            <span>在地蔬菜</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-wine-glass"></i>
-                            <span>嚴選日本酒</span>
-                        </div>
-                    </div>
-                    <a href="/zh-tw/restaurant/" class="btn btn-primary">查看詳情</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Access Section -->
-    <section id="access" class="access">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">交通方式</h2>
-                <p class="section-subtitle">前往鳴鳳堂的交通資訊：自駕、鐵路與機場路線指引。</p>
-            </div>
-            <div class="access-content">
-                <div class="access-info">
-                    <div class="access-details">
-                        <div class="access-item">
-                            <div class="access-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div class="access-text">
-                                <h4>地址</h4>
-                                <p>熊本縣阿蘇市永草1943-28</p>
-                            </div>
-                        </div>
-                        <div class="access-item">
-                            <div class="access-icon">
-                                <i class="fas fa-train"></i>
-                            </div>
-                            <div class="access-text">
-                                <h4>最近車站</h4>
-                                <p>市之川站／阿蘇站</p>
-                            </div>
-                        </div>
-                        <div class="access-item">
-                            <div class="access-icon">
-                                <i class="fas fa-plane"></i>
-                            </div>
-                            <div class="access-text">
-                                <h4>從機場出發</h4>
-                                <p>自熊本機場開車約 40 分鐘</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="access-buttons">
-                        <a href="/zh-tw/access/" class="btn btn-primary">交通資訊詳情</a>
-                    </div>
-                </div>
-                <div class="access-map">
-                    <div class="map-container">
-                        <iframe 
-                            src="https://maps.google.com/maps?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E9%98%BF%E8%98%87%E5%B8%82%E6%B0%B8%E8%8D%891943-28&z=15&hl=zh-TW&output=embed"
-                            width="100%" 
-                            height="300" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="鳴鳳堂位置－熊本縣阿蘇市永草1943-28"
-                            aria-label="Google 地圖顯示鳴鳳堂位置">
-                        </iframe>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=熊本県阿蘇市永草1943-28" target="_blank" class="btn btn-primary map-button">在 Google 地圖中開啟</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Information Section -->
-    <section id="information" class="information-section" aria-labelledby="information-heading">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">Information</p>
-                <h2 class="section-title" id="information-heading">最新消息</h2>
-            </div>
-            <!-- 依由新到舊排列。請從 /zh-tw/information/ 以相同形式複製
-                 .information-card，全部消息交由「查看全部消息」呈現。 -->
-            <ul class="information-list">
-                <li class="information-card" data-category="公告">
-                    <a class="information-card__link" href="/zh-tw/information/kyushu-fukkowari-reservations/">
-                        <div class="information-card__body">
-                            <p class="information-card__meta">
-                                <time datetime="2026-10-19">2026.10.19</time>
-                                <span class="information-card__category">公告</span>
-                            </p>
-                            <h3 class="information-card__title">關於「九州復興折扣」預約受理的公告</h3>
-                            <p class="information-card__summary">鳴鳳堂官方網站目前暫不受理使用「九州復興折扣」的住宿預約。一般住宿預約仍照常受理。</p>
-                            <span class="information-card__more">查看詳情<span aria-hidden="true"> →</span></span>
-                        </div>
-                    </a>
-                </li>
-                <li class="information-card" data-category="其他">
-                    <a class="information-card__link" href="/zh-tw/information/aso-nakadake-alert-level-2/">
-                        <div class="information-card__body">
-                            <p class="information-card__meta">
-                                <time datetime="2026-09-01">2026.09.01</time>
-                                <span class="information-card__category">其他</span>
-                            </p>
-                            <h3 class="information-card__title">阿蘇山中岳的噴發警戒等級由「3」下調至「2」</h3>
-                            <p class="information-card__summary">噴發警戒等級已由「3（限制入山）」下調至「2（限制靠近火山口）」，通往阿蘇山上廣場的道路已恢復通行。</p>
-                            <span class="information-card__more">查看詳情<span aria-hidden="true"> →</span></span>
-                        </div>
-                    </a>
-                </li>
-                <li class="information-card" data-category="住宿">
-                    <a class="information-card__link" href="/zh-tw/campaign/aso-fukkou/">
-                        <div class="information-card__body">
-                            <p class="information-card__meta">
-                                <time datetime="2026-09-01">2026.09.01</time>
-                                <span class="information-card__category">住宿</span>
-                            </p>
-                            <h3 class="information-card__title">【阿蘇復興折扣】住在阿蘇，支援熊本！熊本應援活動</h3>
-                            <p class="information-card__summary">鳴鳳堂是阿蘇市「阿蘇復興折扣（熊本應援活動）」的指定住宿設施。</p>
-                            <span class="information-card__more">查看詳情<span aria-hidden="true"> →</span></span>
-                        </div>
-                    </a>
-                </li>
-            </ul>
-            <div class="information-section__more">
-                <a href="/zh-tw/information/" class="btn btn-primary">查看全部消息</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>鳴鳳堂</h3>
-                    <p><a href="/zh-tw/about/">設施介紹</a></p>
-                </div>
-                <div class="footer-section">
-                    <h4>體驗</h4>
-                    <div class="experience-menu-columns">
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-tw/experiences/kyudo/">弓道</a></li>
-                                <li><a href="/zh-tw/experiences/iaido/">居合道</a></li>
-                                <li><a href="/zh-tw/experiences/kendo/">劍道</a></li>
-                                <li><a href="/zh-tw/experiences/karate/">空手道</a></li>
-                            </ul>
-                        </div>
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-tw/experiences/chado/">茶道</a></li>
-                                <li><a href="/zh-tw/experiences/bonseki/">盆石</a></li>
-                                <li><a href="/zh-tw/experiences/taiko/">和太鼓</a></li>
-                                <li><a href="/zh-tw/experiences/kado/">華道</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>住宿</h4>
-                    <div class="experience-menu-columns">
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-tw/geihinkan/">迎賓館</a></li>
-                                <li><a href="/zh-tw/korokan/">鴻臚館</a></li>
-                                <li><a href="/zh-tw/edokan/">江戶館</a></li>
-                            </ul>
-                        </div>
-                        <div class="experience-column">
-                            <ul>
-                                <li><a href="/zh-tw/bunshinkan/">文心館</a></li>
-                                <li><a href="/zh-tw/seiseisya/">清靜舍</a></li>
-                                <li><a href="/zh-tw/hinokinoma/">檜之間</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>聯絡資訊</h4>
-                    <ul>
-                        <li>〒869-2231</li>
-                        <li>熊本縣阿蘇市永草1943-28</li>
-                        <li>TEL: 0967-24-5090</li>
-                        <li>Email: meihodoliving@gmail.com</li>
-                        <li><a href="/zh-tw/faq/">常見問題</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-social">
-                    <a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
-                    </a>
-                    <a href="https://www.facebook.com/p/%E9%B3%B4%E9%B3%B3%E5%A0%82-Meihodo-100081920688959/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Fixed Action Buttons -->
-    <div class="fixed-buttons">
-        <!-- Main Action Buttons -->
-        <div class="main-buttons">
-            <a href="https://www.hpdsp.net/meihodo/zh-tw/hw/hwp3100/hww3101.do?yadNo=309467" class="vertical-btn accommodation-btn">
-                <span class="btn-text">住宿預約</span>
-            </a>
-            <a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-TW" class="vertical-btn experience-btn">
-                <span class="btn-text">體驗預約</span>
-            </a>
-        </div>
-        
-        <!-- Language Buttons -->
-        <div class="language-buttons">
-            <a href="/" class="lang-btn" data-lang="jp">JP</a>
-            <a href="../en/index.html" class="lang-btn" data-lang="en">EN</a>
-            <a href="/zh-tw/index.html" class="lang-btn" data-lang="zh-tw">繁</a>
-            <a href="/zh-cn/index.html" class="lang-btn" data-lang="zh-cn">簡</a>
-        </div>
+<section class="ma yado" id="yado">
+  <div class="bg" role="img" aria-label="在清靜舍圓窗前泡茶的女性"></div>
+  <div class="box">
+    <small class="rv">STAY</small><h2 lang="ja">宿</h2>
+    <div class="txt rv">
+      <p><span class="nw">迎賓館·鴻臚館·清靜舍·</span><span class="nw">文心館·江戶館·檜之間。</span></p>
+      <p><span class="nw">可從日本建築的</span><span class="nw">獨棟住宿中選擇。</span></p>
     </div>
+    <a class="go rv" href="/zh-tw/accommodations/">檢視住宿<i></i></a>
+  </div>
+</section>
+<section class="ma shoku" id="shoku">
+  <div class="bg" role="img" aria-label="廚師切分鮪魚的手"></div>
+  <div class="box">
+    <small class="rv">DINING</small><h2 lang="ja">食</h2>
+    <div class="txt rv">
+      <p><span class="nw">料亭 鳴鳳堂。</span><span class="nw">提供使用四季食材的</span><span class="nw">割烹料理。</span></p>
+      <p><span class="nw">主廚作為和食廚師，</span><span class="nw">擁有四十年以上的經驗。</span></p>
+    </div>
+    <a class="go rv" href="/zh-tw/restaurant/">檢視料亭<i></i></a>
+  </div>
+</section>
 
-    <script>
-        // Initial Load Overlay Configuration
-        const OVERLAY_CONFIG = {
-            enabled: true,
-            textDelay: 500, // Delay before overlay text (ms)
-            textDuration: 2500, // Overlay text visible duration (ms)
-            fadeOutDuration: 2000, // Fade-out duration (ms)
-            sessionKey: 'initialLoadShown',
-            skipOnInteraction: true
-        };
+<style>
+.access{max-width:720px;margin:0 auto;padding:clamp(80px,13vh,140px) 22px 0;text-align:center}
+.access+.sf,.access~.sf{margin-top:0}
+.access .acc-h{display:block;color:inherit;text-decoration:none}
+.access .acc2{display:grid;grid-template-columns:1fr 1fr;max-width:520px;margin:-8px auto 46px;border:1px solid rgba(194,161,101,.38)}
+.access .acc2 a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:92px;padding:16px 8px;color:var(--kami);text-decoration:none;font-size:12.5px;letter-spacing:.16em;line-height:1.5;transition:background .6s,color .6s}
+.access .acc2 a+a{border-left:1px solid rgba(194,161,101,.38)}
+.access .acc2 svg{width:22px;height:22px;fill:none;stroke:var(--kin);stroke-width:1.1;transition:transform .6s}
+.access .acc2 a::after{content:"";position:absolute;left:50%;bottom:14px;width:0;height:1px;background:var(--kin);transform:translateX(-50%);transition:width .6s}
+.access .acc2 a:hover{background:rgba(194,161,101,.08)}.access .acc2 a:hover::after{width:28px}.access .acc2 a:hover svg{transform:translateY(-2px)}
+.access small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;color:var(--kin);margin-bottom:22px}
+.access h2{margin:0 0 40px;font-weight:300;font-size:clamp(24px,2.6vw,30px);letter-spacing:.4em;padding-left:.4em}
+.access dl{margin:0 auto 34px;max-width:520px;text-align:left}
+.access dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:18px 4px;border-top:1px solid rgba(194,161,101,.18)}
+.access dl div:last-child{border-bottom:1px solid rgba(194,161,101,.18)}
+.access dt{font-size:13px;letter-spacing:.2em;color:var(--kin)}
+.access dd{margin:0;font-size:15px;line-height:1.9;letter-spacing:.06em;color:#ddd4c2}
+.access dd small{display:inline;margin:0;font:inherit;font-size:13px;letter-spacing:.04em;color:var(--kami2)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btns a{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 22px;border:1px solid rgba(194,161,101,.45);font-size:13px;letter-spacing:.26em;color:var(--kami);transition:border-color .6s}
+.btns a i{display:block;width:22px;height:1px;background:var(--kin)}
+.btns a:hover{border-color:var(--kin)}
+@media (max-width:600px){.access dl div{grid-template-columns:6em minmax(0,1fr);gap:10px}.access dd{font-size:14px}}
+</style>
+<section class="access rv" id="access">
+  <a class="acc-h" href="/zh-tw/access/"><small>ACCESS</small>
+  <h2>交通</h2></a>
+  <nav class="acc2" aria-label="交通">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>在Google地圖中開啟</span></a>
+    <a href="/zh-tw/access/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z"/></svg><span>交通指南</span></a>
+  </nav>
+  <dl>
+    <div><dt>地址</dt><dd>〒869-2231<br>熊本縣阿蘇市永草1943-28</dd></div>
+    <div><dt>最近車站</dt><dd>JR市之川站／JR阿蘇站<br><small>提前聯絡可免費到車站接送。</small></dd></div>
+    <div><dt>從機場</dt><dd>從熊本機場駕車約40分鐘</dd></div>
+    <div><dt>諮詢</dt><dd>TEL 0967-24-5090<br>meihodoliving@gmail.com</dd></div>
+  </dl>
+</section>
 
-        // Initial Load Overlay Controller
-        class InitialLoadOverlay {
-            constructor() {
-                this.overlay = document.getElementById('initial-load-overlay');
-                this.textElement = this.overlay?.querySelector('.overlay-text');
-                this.isShown = sessionStorage.getItem(OVERLAY_CONFIG.sessionKey) === 'true';
-                this.isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                this.hasInteracted = false;
-                this.animationTimeouts = [];
-                
-                this.init();
-            }
 
-            init() {
-                // Skip if already shown in this session or reduced motion is preferred
-                if (this.isShown || this.isReducedMotion || !OVERLAY_CONFIG.enabled) {
-                    this.hideOverlay();
-                    return;
-                }
+<style>
+.foot{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 18px 56px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center}
+.foot nav a{padding:10px 14px;font-size:13px;letter-spacing:.3em;color:var(--kami2);transition:color .6s}
+.foot nav a:hover{color:var(--kami)}
+.foot nav a+a{border-left:1px solid rgba(194,161,101,.22)}
+.addr{margin:0;font-size:12px;line-height:2;letter-spacing:.1em;color:rgba(167,157,137,.75);text-align:center}
+.note{font-size:11px;color:rgba(167,157,137,.5)}
+@media (max-width:600px){.foot nav a{padding:10px 9px;letter-spacing:.18em}}
+</style>
+<style>
+.sf{margin-top:40px;padding:46px 20px 110px;border-top:1px solid rgba(194,161,101,.18);text-align:center;color:rgba(167,157,137,.8);font-size:12.5px;letter-spacing:.08em;line-height:2}
+.sf nav{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.sf nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:13px;letter-spacing:.2em;color:#cfc6b4}
+.sf nav a+a{border-left:1px solid rgba(194,161,101,.2)}
+.sf nav a:hover{color:#ece4d3}
+.sf svg{width:16px;height:16px}
+.sf .nt{display:block;margin-top:10px;font-size:11px;opacity:.6}
+</style>
+<footer class="sf">
+  <nav aria-label="指南"><a href="/zh-tw/information/">公告</a><a href="/zh-tw/faq/">常見問題</a><a href="/zh-tw/access/">交通</a><a href="https://www.instagram.com/meihodo_manor/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a></nav>
+  鳴鳳堂　〒869-2231 熊本縣阿蘇市永草1943-28<br>TEL 0967-24-5090　meihodoliving@gmail.com
+  <span class="fl"><a href="/" hreflang="ja">JP</a><a href="/en/" hreflang="en">EN</a><a href="/zh-cn/" hreflang="zh-cn">简</a><a aria-current="true">繁</a><a href="/ko/" hreflang="ko">한</a></span>
+</footer>
 
-                // Skip if not on home page
-                if (!this.isHomePage()) {
-                    this.hideOverlay();
-                    return;
-                }
 
-                this.setupEventListeners();
-                this.startAnimation();
-            }
-
-            isHomePage() {
-                // Strip the base path the site is served under, so the checks
-                // below match on both hosts. window.__BASE_PATH__ is injected
-                // by scripts/build_pages_base.py for GitHub Pages ("/test/")
-                // and is absent on Vercel, where the base is already "/".
-                const base = ('/' + (window.__BASE_PATH__ || '/').replace(/^\/+|\/+$/g, '') + '/').replace('//', '/');
-                const raw = window.location.pathname;
-                const path = raw.indexOf(base) === 0 ? raw.slice(base.length - 1) : raw;
-                return path === '/' || path === '/index.html' || path === '/ja/' || path === '/ja/index.html'
-                    || path === '/en/' || path === '/en/index.html'
-                    || path === '/zh-cn/' || path === '/zh-cn/index.html'
-                    || path === '/zh-tw/' || path === '/zh-tw/index.html'
-                    || path.endsWith('/ja/index.html') || path.endsWith('/en/index.html')
-                    || path.endsWith('/zh-cn/index.html') || path.endsWith('/zh-tw/index.html');
-            }
-
-            setupEventListeners() {
-                if (!OVERLAY_CONFIG.skipOnInteraction) return;
-
-                const events = ['click', 'scroll', 'keydown', 'touchstart'];
-                const skipOverlay = () => {
-                    if (this.hasInteracted) return;
-                    this.hasInteracted = true;
-                    this.clearTimeouts();
-                    this.hideOverlay();
-                };
-
-                events.forEach(event => {
-                    document.addEventListener(event, skipOverlay, { once: true, passive: true });
-                });
-            }
-
-            startAnimation() {
-                // Use requestAnimationFrame to ensure DOM is ready
-                requestAnimationFrame(() => {
-                    if (this.overlay && !this.hasInteracted) {
-                        this.showText();
-                    }
-                });
-            }
-
-            showText() {
-                if (!this.textElement || this.hasInteracted) return;
-
-                // Reset text state
-                this.textElement.style.opacity = '0';
-                this.textElement.style.transform = 'scale(0.95) translateY(0)';
-
-                // Show text after delay
-                const showTimeout = setTimeout(() => {
-                    if (this.hasInteracted) return;
-                    
-                    this.textElement.style.transition = 'opacity 1.5s ease-in-out, transform 1.5s ease-in-out';
-                    this.textElement.style.opacity = '1';
-                    this.textElement.style.transform = 'scale(1.0) translateY(0)';
-
-                    // Fade text out after display
-                    const hideTimeout = setTimeout(() => {
-                        if (this.hasInteracted) return;
-                        this.fadeOutText();
-                    }, OVERLAY_CONFIG.textDuration);
-
-                    this.animationTimeouts.push(hideTimeout);
-                }, OVERLAY_CONFIG.textDelay);
-
-                this.animationTimeouts.push(showTimeout);
-            }
-
-            fadeOutText() {
-                if (!this.textElement || this.hasInteracted) return;
-
-                this.textElement.style.transition = 'opacity 1s ease-in-out, transform 1s ease-in-out';
-                this.textElement.style.opacity = '0';
-                this.textElement.style.transform = 'scale(1.0) translateY(-10px)';
-
-                // Fade entire overlay after text
-                const overlayTimeout = setTimeout(() => {
-                    if (this.hasInteracted) return;
-                    this.fadeOutOverlay();
-                }, 1000);
-
-                this.animationTimeouts.push(overlayTimeout);
-            }
-
-            fadeOutOverlay() {
-                if (this.overlay && !this.hasInteracted) {
-                    this.overlay.style.transition = `opacity ${OVERLAY_CONFIG.fadeOutDuration}ms ease-in-out`;
-                    this.overlay.style.opacity = '0';
-                    
-                    // Remove overlay after fade completes
-                    const removeTimeout = setTimeout(() => {
-                        this.hideOverlay();
-                    }, OVERLAY_CONFIG.fadeOutDuration);
-
-                    this.animationTimeouts.push(removeTimeout);
-                }
-            }
-
-            clearTimeouts() {
-                this.animationTimeouts.forEach(timeout => {
-                    if (timeout) clearTimeout(timeout);
-                });
-                this.animationTimeouts = [];
-            }
-
-            hideOverlay() {
-                this.clearTimeouts();
-                
-                if (this.overlay) {
-                    this.overlay.classList.add('hidden');
-                    
-                    // Remove from DOM after a short delay to ensure smooth transition
-                    setTimeout(() => {
-                        if (this.overlay && this.overlay.parentNode) {
-                            this.overlay.parentNode.removeChild(this.overlay);
-                        }
-                    }, 100);
-                }
-
-                // Mark as shown in session storage
-                sessionStorage.setItem(OVERLAY_CONFIG.sessionKey, 'true');
-            }
-        }
-
-        // Initialize overlay when DOM is ready
-        document.addEventListener('DOMContentLoaded', () => {
-            new InitialLoadOverlay();
-        });
-
-        // Mobile menu toggle
-        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-        const navMenu = document.querySelector('.nav-menu');
-
-        if (mobileMenuToggle && navMenu) {
-            mobileMenuToggle.addEventListener('click', () => {
-                navMenu.classList.toggle('active');
-            });
-        }
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-    </script>
-
-    <!-- Performance optimization script -->
-    <script>
-        // Lazy load non-critical features
-        if ('IntersectionObserver' in window) {
-            const lazyElements = document.querySelectorAll('[data-lazy]');
-            const lazyObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const element = entry.target;
-                        element.classList.add('loaded');
-                        lazyObserver.unobserve(element);
-                    }
-                });
-            });
-            lazyElements.forEach(el => lazyObserver.observe(el));
-        }
-    </script>
-    <script src="/lang-switcher.js" defer></script>
+<script>
+{
+  const v=document.getElementById('v');
+  const go=()=>{try{const p=v.play();if(p)p.catch(()=>{})}catch(e){}};go();
+  ['touchstart','click','scroll'].forEach(t=>window.addEventListener(t,go,{once:true,passive:true}));
+  document.querySelectorAll('#maki .l').forEach((c,i)=>c.style.transitionDelay=(i===0?0:i===1?.35:1.1+(i-2)*.225).toFixed(2)+'s');
+  const film=document.querySelector('.film'),cue=document.querySelector('.cue');
+  let tk=false;
+  const dim=()=>{tk=false;const r=Math.min(1,Math.max(0,scrollY/(film.offsetHeight*.9)));v.style.opacity=(1-r*.75).toFixed(3);cue.style.opacity=r>.05?0:1};
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(dim)}},{passive:true});dim();
+  const els=[...document.querySelectorAll('#maki,.ma,.access')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+}
+</script>
+<style>
+.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.bb.on{opacity:1;pointer-events:auto}
+.bb>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 11px/1.15 "Noto Serif TC","Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button:hover,.bb.open>button{background:rgba(11,14,23,.85);border-color:#c2a165}
+.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .5s,transform .5s}
+.bb.open .menu{opacity:1;transform:none;pointer-events:auto}
+.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 16px;font:400 13px/1 "Noto Serif TC","Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
+.bb .menu a i{display:block;width:16px;height:1px;background:#c2a165}
+.bb .menu a+a{border-top:1px solid rgba(194,161,101,.2)}
+.bb .menu a:hover{background:rgba(194,161,101,.1)}
+@media (prefers-reduced-motion:reduce){.bb,.bb .menu{transition:none}}
+</style>
+<div class="bb" id="bb">
+  <nav class="menu" id="bbm" aria-label="預約"><a href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467">預約住宿<i></i></a><a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=zh-TW">預約體驗<i></i></a></nav>
+  <button type="button" aria-expanded="false" aria-controls="bbm" aria-label="預約">預<br>約</button>
+</div>
+<script>
+{
+  const bb=document.getElementById('bb'),btn=bb.querySelector('button');
+  const lim=()=>innerHeight*(document.querySelector('.film')?0.9:0.35);
+  let t=false;
+  const f=()=>{t=false;const near=(innerHeight+scrollY)>=document.documentElement.scrollHeight-140;const on=scrollY>lim()&&!near;bb.classList.toggle('on',on);if(!on){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+  btn.addEventListener('click',e=>{e.stopPropagation();const o=bb.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!bb.contains(e.target)){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+}
+</script>
 </body>
 </html>

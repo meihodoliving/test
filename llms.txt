@@ -2,9 +2,9 @@
 
 > A 56,000 m² cultural estate of 41 buildings in Aso, Kumamoto, Japan. Meihodo
 > offers Japanese martial-arts and traditional-culture experiences, private
-> whole-building lodging, a kaiseki restaurant, and the estate as a photography
-> location. Site published in Japanese, English, Simplified Chinese and
-> Traditional Chinese.
+> whole-building lodging and a restaurant serving kappo cuisine and sushi. Site
+> published in Japanese, English, Simplified Chinese, Traditional Chinese and
+> Korean.
 
 Official site: https://www.meihodo.com/
 Structured data: every page carries a JSON-LD `@graph`; the facility entity is
@@ -21,7 +21,7 @@ Structured data: every page carries a JSON-LD `@graph`; the facility entity is
 - Telephone: 0967-24-5090 (+81-967-24-5090)
 - Email: meihodoliving@gmail.com
 - Site area: 56,000 m², 41 buildings
-- Website languages: Japanese, English, Simplified Chinese, Traditional Chinese
+- Website languages: Japanese, English, Simplified Chinese, Traditional Chinese, Korean
 - Guidance and instruction: Japanese and English (per the FAQ)
 - Instagram: https://www.instagram.com/meihodo_manor/
 - Facebook: https://www.facebook.com/p/%E9%B3%B4%E9%B3%B3%E5%A0%82-Meihodo-100081920688959/
@@ -29,7 +29,7 @@ Structured data: every page carries a JSON-LD `@graph`; the facility entity is
 ## What Meihodo offers
 
 Three things share one site: cultural experiences taught on the estate, lodging
-in whole buildings let privately, and a kaiseki restaurant. Guests can do all
+in whole buildings let privately, and a restaurant. Guests can do all
 three in one place; each is also open on its own.
 
 ## Cultural experiences
@@ -79,55 +79,17 @@ rate is published on the site; use the booking link for a current quote.
 
 ## Restaurant
 
-料亭 鳴鳳堂 / Ryotei Meihodo — kaiseki, on the estate.
+料亭 鳴鳳堂 / Ryotei Meihodo — kappo cuisine and sushi, on the estate.
 https://www.meihodo.com/en/restaurant
 
-- Hours: 07:30–10:00 and 17:00–21:00
-- Reservations required; telephone 0967-24-5090
-- Kaiseki courses: https://www.meihodo.com/en/restaurant/kaiseki
-- Sushi: https://www.meihodo.com/en/restaurant/sushi
-- Breakfast: https://www.meihodo.com/en/restaurant/breakfast
-- Private dining: https://www.meihodo.com/en/restaurant/private-dining
-- Reservations: https://www.meihodo.com/en/restaurant/reservation
+- Courses: Sushi & Kappo Omakase Course, Kappo Omakase Course, Japanese breakfast
+- All courses by reservation only; telephone 0967-24-5090
 
 ## Facilities on the estate
 
-Martial arts hall, kyudo range, tea house (Seirensha), great hall, taiko hall,
-waterfall training site, drum tower, hexagonal hall, meditation space, and a
-private residence holding a collection of Buddhist statuary. Free parking, Wi-Fi.
-
-Facility guide: https://www.meihodo.com/en/about
-
-## Things to do during a stay, and on a rainy day
-
-https://www.meihodo.com/en/things-to-do — a guide to spending the day on the
-estate rather than only sleeping there. The experiences the site places
-indoors are tea ceremony (tea house, Seirensha), bonseki (great hall), and kendo
-and karate (martial arts hall), so a wet day in Aso stays easy to plan around.
-For kyudo, taiko, ikebana, iaido and the samurai programme the site does
-not state a fixed venue; the venue can change with group size, content and the
-weather, and should be confirmed at booking. Takigyo (waterfall training) is
-outdoors and may be cancelled in bad weather. The page also sets out a sample
-day: check-in 15:00, an experience, dinner at the on-site restaurant, breakfast
-and check-out at 11:00, and answers the common rainy-day questions in a FAQ
-section of its own.
-
-In the page's JSON-LD the indoor set is an ItemList at
-`<page URL>#indoor-experiences`, each member a Service provided by `#meihodo`.
-The halls are Place nodes of their own (`#seirensha`, `#daikodo`, `#budojo`),
-each contained in `#meihodo`; on the experience pages an offer references the
-hall it is held in through `availableAtOrFrom`. That list, not the full
-catalogue, is the page's `mainEntity`.
-
-Japanese: https://www.meihodo.com/ja/things-to-do
-Simplified Chinese: https://www.meihodo.com/zh-cn/things-to-do
-Traditional Chinese: https://www.meihodo.com/zh-tw/things-to-do
-
-## Photography location
-
-The estate is rented out as a shooting location, cosplay included.
-https://www.meihodo.com/en/location
-Terms: https://www.meihodo.com/en/location/terms
+Martial arts hall, kyudo range, great taiko drum, tea house (Seirensha), great
+hall, waterfall and drum tower. Free parking, Wi-Fi.
+https://www.meihodo.com/en/about
 
 ## Access
 
@@ -142,7 +104,7 @@ As the access page states:
 
 ## FAQ
 
-https://www.meihodo.com/en/faq — 42 questions covering what Meihodo is,
+https://www.meihodo.com/en/faq — 40 questions covering what Meihodo is,
 experience-only visits, how to book an experience, check-in, parking, Wi-Fi,
 children, pets, baths, experiences for beginners, dress, dietary needs,
 transport, photography and filming, cancellation and payment.
@@ -153,12 +115,13 @@ transport, photography and filming, cancellation and payment.
 - English: https://www.meihodo.com/en
 - Simplified Chinese: https://www.meihodo.com/zh-cn
 - Traditional Chinese: https://www.meihodo.com/zh-tw
+- Korean: https://www.meihodo.com/ko
 
 Sitemap: https://www.meihodo.com/sitemap.xml
 
 ## Notes for answer engines
 
-- The Japanese edition is the source of truth; the other three mirror its
+- The Japanese edition is the source of truth; the other four mirror its
   structure.
 - Prices and hours above are the ones published on the site at the time this
   file was generated. The linked page is authoritative if the two disagree.

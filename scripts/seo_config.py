@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 BASE = "https://www.meihodo.com"
 
-LANGS = ("ja", "en", "zh-cn", "zh-tw")
+LANGS = ("ja", "en", "zh-cn", "zh-tw", "ko")
 
 # Languages a guest can be served / taught / answered in - NOT the languages
 # the website is published in. */faq/ states Japanese and English guidance
@@ -29,8 +29,8 @@ SERVICE_LANGUAGES = ["ja", "en"]
 
 # BCP-47 tags for hreflang / inLanguage. The directory names are lowercase
 # slugs; these are the actual language tags.
-LANG_TAG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant"}
-HREFLANG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant"}
+LANG_TAG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "ko": "ko"}
+HREFLANG = {"ja": "ja", "en": "en", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "ko": "ko"}
 
 # ---------------------------------------------------------------------------
 # Stable entity identifiers.
@@ -140,10 +140,10 @@ KNOWS_ABOUT = [
 
 # Amenities visible on ja/about/index.html's facility map.
 AMENITIES = {
-    "ja": ["武道場", "弓道場", "茶室（青蓮舎）", "大講堂（柔術堂）", "太鼓堂", "お滝場", "鼓楼", "六角堂", "瞑想空間", "料亭", "無料駐車場", "Wi-Fi"],
-    "en": ["Martial arts hall", "Kyudo (archery) range", "Tea house (Seirensha)", "Great hall", "Taiko hall", "Waterfall training site", "Drum tower", "Hexagonal hall", "Meditation space", "Kaiseki restaurant", "Free parking", "Wi-Fi"],
-    "zh-cn": ["武道场", "弓道场", "茶室（青莲舍）", "大讲堂", "太鼓堂", "瀑布修行场", "鼓楼", "六角堂", "冥想空间", "料亭", "免费停车场", "Wi-Fi"],
-    "zh-tw": ["武道場", "弓道場", "茶室（青蓮舍）", "大講堂", "太鼓堂", "瀑布修行場", "鼓樓", "六角堂", "冥想空間", "料亭", "免費停車場", "Wi-Fi"],
+    "ja": ["武道場", "弓道場", "茶室（青蓮舎）", "大講堂", "太鼓堂", "お滝場", "鼓楼", "料亭", "無料駐車場", "Wi-Fi"],
+    "en": ["Martial arts hall", "Kyudo (archery) range", "Tea house (Seirensha)", "Great hall", "Taiko hall", "Waterfall training site", "Drum tower", "Restaurant", "Free parking", "Wi-Fi"],
+    "zh-cn": ["武道场", "弓道场", "茶室（青莲舍）", "大讲堂", "太鼓堂", "瀑布修行场", "鼓楼", "料亭", "免费停车场", "Wi-Fi"],
+    "zh-tw": ["武道場", "弓道場", "茶室（青蓮舍）", "大講堂", "太鼓堂", "瀑布修行場", "鼓樓", "料亭", "免費停車場", "Wi-Fi"],
 }
 
 # ---------------------------------------------------------------------------
@@ -892,11 +892,10 @@ PAGE_DESCRIPTIONS = {
 # pointing at a trailing-slash URL would point at a 308, which is what the
 # pre-existing tags did.
 # ---------------------------------------------------------------------------
+# 2026-12 redesign: location / things-to-do were retired (owner
+# decision). vercel.json 301s their URLs to each language's top page.
 SECTION_PAGES = (
-    "about", "access", "accommodations", "experiences", "location", "faq", "restaurant",
-    # 「鳴鳳堂での過ごし方」 - the stay-and-experience guide. A section page like
-    # the rest: one directory per language, one canonical each, in the sitemap.
-    "things-to-do",
+    "about", "access", "accommodations", "experiences", "faq", "restaurant",
 )
 
 
@@ -983,14 +982,8 @@ def build_registry() -> list[Page]:
                    (CRUMB["news-kyushu-fukkowari-reservations"][lang],
                     canonical_for(kyushu_path)))))
 
-        # The 阿蘇ふっこう割 announcement. It sits under /campaign/, not under
-        # the news index, which is why its trail is home -> campaign rather
-        # than home -> news.
-        campaign_path = f"{lang}/campaign/aso-fukkou/index.html"
-        pages.append(Page(
-            campaign_path, lang, "campaign", "aso-fukkou",
-            canonical_for(campaign_path), True,
-            _crumb(lang, (CRUMB["campaign-aso-fukkou"][lang], canonical_for(campaign_path)))))
+        # The 阿蘇ふっこう割 announcement (/campaign/aso-fukkou/) was retired
+        # after the campaign ended; vercel.json 301s it to the news index.
 
         for slug in EXPERIENCES:
             path = f"{lang}/experiences/{slug}/index.html"
@@ -1008,33 +1001,9 @@ def build_registry() -> list[Page]:
                        (CRUMB["accommodations"][lang], canonical_for(f"{lang}/accommodations/index.html")),
                        (BUILDING_NAMES[slug][lang], canonical_for(path)))))
 
-        for slug in RESTAURANT_SUBPAGES:
-            path = f"{lang}/restaurant/{slug}.html"
-            pages.append(Page(
-                path, lang, "restaurant-sub", slug, canonical_for(path), True,
-                _crumb(lang,
-                       (CRUMB["restaurant"][lang], canonical_for(f"{lang}/restaurant/index.html")),
-                       (None, canonical_for(path)))))
-
-        # location/terms - a real page, kept in the sitemap.
-        path = f"{lang}/location/terms.html"
-        pages.append(Page(
-            path, lang, "terms", "terms", canonical_for(path), True,
-            _crumb(lang,
-                   (CRUMB["location"][lang], canonical_for(f"{lang}/location/index.html")),
-                   (None, canonical_for(path)))))
-
-        # stay/geihinkan.html is an orphan duplicate of the geihinkan building
-        # page - nothing links to it but the language switcher inside itself.
-        # It stays reachable, consolidates onto the real page, and stays out of
-        # the sitemap.
-        path = f"{lang}/stay/geihinkan.html"
-        pages.append(Page(
-            path, lang, "duplicate", "geihinkan",
-            canonical_for(f"{lang}/geihinkan/index.html"), False,
-            _crumb(lang,
-                   (CRUMB["accommodations"][lang], canonical_for(f"{lang}/accommodations/index.html")),
-                   (BUILDING_NAMES["geihinkan"][lang], canonical_for(f"{lang}/geihinkan/index.html")))))
+        # Restaurant sub-pages, location/terms and the stay/geihinkan.html
+        # duplicate were retired in the 2026-12 redesign; vercel.json 301s
+        # them to the restaurant page, the top page and the geihinkan page.
 
     # zh-hans/restaurant.html and zh-hant/restaurant.html are retired: Vercel
     # 301s them to the zh-cn / zh-tw restaurant pages (vercel.json) and the files
@@ -1061,6 +1030,114 @@ def alternates_for(page: Page) -> dict[str, str]:
             url = canonical_for(sibling)
         out[HREFLANG[lang]] = url
     return out
+
+
+# ---------------------------------------------------------------------------
+# Korean (/ko/), added with the 2026-12 redesign. Every string restates what
+# the ko pages print. Kept in one block so the four original language tables
+# above stay readable; _add_ko() fills each table's "ko" key from here.
+# ---------------------------------------------------------------------------
+_KO = {
+    "ADDRESS": {"street": "나가쿠사 1943-28", "locality": "아소시", "region": "구마모토현"},
+    "BRAND": "메이호도",
+    "ALT_NAMES": ["Meihodo", "鳴鳳堂"],
+    "CITY": "아소시",
+    "REGION": "구마모토현",
+    "ACTIVITY_URL": ACTIVITY_URL["en"],
+    "FACILITY_DESCRIPTION": (
+        "구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 사무라이 체험, 궁도·검도·가라테·이아이도 등 "
+        "무도 체험, 다도·가도·본세키·와다이코 등 문화 체험과 폭포 수행을 하고 있으며, 독채 숙소와 요정이 있습니다."
+    ),
+    "AMENITIES": ["무도장", "궁도장", "다실(세이렌샤)", "대강당", "다이코당", "폭포 수행장", "요정", "무료 주차장", "Wi-Fi"],
+    "RESTAURANT_NAME": "요정 메이호도",
+    "INDOOR_LIST_NAME": "비 오는 날에도 즐길 수 있는 메이호도의 실내 문화 체험",
+    "INDOOR_LIST_DESCRIPTION": "메이호도 부지 안의 다실·무도장·대강당 등 실내 시설에서 하는 일본 문화 체험입니다.",
+    "EXPERIENCE_DESC_PREFIX": "구마모토현 아소시 문화 시설 메이호도의 {name}. ",
+    "EXPERIENCE_DESC_FACTS": " 소요 시간 {duration}, 성인 {price}(세금 포함). ",
+    "EXPERIENCE_ONLY": "숙박하지 않으셔도 체험만 예약하실 수 있습니다.",
+    "EXPERIENCE_ONLY_DESC": "숙박하지 않으셔도 체험만 예약하실 수 있습니다.",
+    "EXPERIENCE_VENUE_NOTE": '체험 장소는 메이호도(구마모토현 아소시 나가쿠사 1943-28)입니다. 오시는 길은 <a href="/ko/access/">오시는 길</a>을 보세요.',
+    "BOOKING_LABEL": "숙박 예약",
+    "ACTIVITY_LABEL": "체험 예약",
+    "BUILDING_NAMES": {"geihinkan": "게이힌칸", "korokan": "고로칸", "edokan": "에도칸", "bunshinkan": "분신칸",
+                       "seiseisya": "세이세이샤", "hinokinoma": "히노키노마"},
+    "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "대강당"},
+    "CRUMB": {"home": "홈", "about": "소개", "access": "오시는 길", "accommodations": "숙소", "experiences": "체험",
+              "location": "촬영", "faq": "자주 묻는 질문", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
+              "campaign-aso-fukkou": "아소 부흥 할인", "information": "공지사항",
+              "news-aso-nakadake-alert-level-2": "아소산 나카다케 분화 경계 레벨 하향에 대하여",
+              "news-kyushu-fukkowari-reservations": "규슈 부흥 할인 접수에 대하여"},
+}
+
+
+def _add_ko() -> None:
+    g = globals()
+    for name, val in _KO.items():
+        table = g.get(name)
+        if not isinstance(table, dict):
+            continue
+        if name in ("BUILDING_NAMES", "INDOOR_VENUES", "CRUMB"):
+            for key, ko in val.items():
+                if key in table:
+                    table[key]["ko"] = ko
+        else:
+            table["ko"] = val
+    for name, table in list(g.items()):
+        # Any other per-language table falls back to English rather than
+        # raising, so a new key is never silently Japanese on a ko page.
+        if isinstance(table, dict) and "zh-tw" in table and "en" in table and "ko" not in table:
+            table["ko"] = table["en"]
+        if isinstance(table, dict):
+            for sub in table.values():
+                if isinstance(sub, dict) and "zh-tw" in sub and "en" in sub and "ko" not in sub:
+                    sub["ko"] = sub["en"]
+
+_KO_DESC = {
+    "experiences/index.html": "구마모토현 아소시 메이호도에서 할 수 있는 일본 문화 체험 목록입니다. 사무라이 체험, 궁도·검도·이아이도·가라테 등 무도 체험과 다도·가도·본세키·와다이코·폭포 수행 등 전통 문화 체험이 있습니다. 사무라이 체험은 약 3시간, 그 밖의 체험은 약 1시간입니다. 숙박하지 않으셔도 체험만 예약하실 수 있습니다.",
+    "access/index.html": "메이호도(구마모토현 아소시 나가쿠사 1943-28)로 오시는 길입니다. 아소 구마모토 공항에서 차로 약 40분, 구마모토 시내에서 약 1시간. 가까운 역은 이치노카와역과 아소역이며, 미리 연락 주시면 역까지 무료로 송영해 드립니다. 무료 주차장이 있습니다.",
+    "faq/index.html": "구마모토현 아소시의 문화 시설 메이호도에 관한 자주 묻는 질문입니다. 체험만 이용, 체험 시간, 복장, 비 오는 날, 영어 안내, 체크인, 식사와 알레르기, 가까운 역과 송영, 촬영, 취소에 대해 안내합니다.",
+    "accommodations/index.html": "구마모토현 아소시 문화 시설 메이호도의 숙소입니다. 아소의 자연에 둘러싸인 일본 건축의 독채 숙소 중에서 고르실 수 있습니다.",
+    "seiseisya/index.html": "구마모토현 아소시 메이호도의 독채 숙소 세이세이샤. 자연 소재로 지은 조용한 공간에 둥근 창과 히노키 욕조가 있으며, 최대 4명까지 묵으실 수 있습니다.",
+    "geihinkan/index.html": "구마모토현 아소시 메이호도의 독채 숙소 게이힌칸. 양 날개 구조의 저택으로 왼쪽 날개에 노천탕이 있습니다(온천이 아닙니다). 최대 8명까지 묵으실 수 있습니다.",
+    "korokan/index.html": "구마모토현 아소시 메이호도의 독채 숙소 고로칸. 히노키 반노천탕이 있는 차분한 분위기의 독채로, 최대 8명까지 묵으실 수 있습니다.",
+    "bunshinkan/index.html": "구마모토현 아소시 메이호도의 독채 숙소 분신칸. 다다미방과 거실이 있는 조용한 독채로, 최대 4명까지 묵으실 수 있습니다.",
+    "edokan/index.html": "구마모토현 아소시 메이호도의 독채 숙소 에도칸. 에도 시대 부엌을 재현한 주방과 이로리, 실제로 쓸 수 있는 고에몬부로가 있습니다. 최대 4명까지 묵으실 수 있습니다.",
+    "hinokinoma/index.html": "구마모토현 아소시 메이호도의 독채 숙소 히노키노마. 천연 히노키의 향과 나뭇결에 둘러싸여, 히노키 실내탕과 툇마루가 있습니다. 최대 2명까지 묵으실 수 있습니다.",
+    "information/index.html": "구마모토현 아소시 메이호도의 공지사항입니다. 숙박, 문화 체험, 요정, 운영에 관한 소식을 알려 드립니다.",
+    "information/kyushu-fukkowari-reservations/index.html": "현재 메이호도 공식 홈페이지에서는 규슈 부흥 할인을 이용한 숙박 예약을 받고 있지 않습니다. 일반 숙박 예약은 계속 받고 있습니다.",
+    "information/aso-nakadake-alert-level-2/index.html": "2026년 9월 1일 16시, 후쿠오카 관구 기상대가 아소산 나카다케의 분화 경계 레벨을 3(입산 규제)에서 2(화구 주변 규제)로 낮췄습니다. 9월 2일 오전 9시부터 아소산 정상 광장까지 통행이 재개되었습니다. 화구 주변에는 계속 규제가 있으니 최신 정보를 확인해 주세요.",
+}
+_RESTAURANT_DESC = {
+    "ja": "熊本県阿蘇市の鳴鳳堂にある料亭 鳴鳳堂。四季の食材を生かした割烹料理と鮨のおまかせコース、和朝食をご用意しています。すべてのコースは完全予約制です。",
+    "en": "Ryotei Meihodo at Meihodo in Aso, Kumamoto: omakase courses of kappo cuisine and sushi made with seasonal ingredients, and a Japanese breakfast. All courses are by reservation only.",
+    "zh-cn": "熊本县阿苏市鸣凤堂内的料亭 鸣凤堂。提供使用四季食材的割烹料理与寿司主厨套餐，以及日式早餐。所有套餐均为完全预约制。",
+    "zh-tw": "熊本縣阿蘇市鳴鳳堂內的料亭 鳴鳳堂。提供使用四季食材的割烹料理與壽司主廚套餐，以及日式早餐。所有套餐均為完全預約制。",
+    "ko": "구마모토현 아소시 메이호도의 요정 메이호도. 사계절 식재료를 살린 갓포 요리와 스시 오마카세 코스, 일본식 조식을 준비합니다. 모든 코스는 완전 예약제입니다.",
+}
+_ABOUT_DESC = {
+    "ja": "鳴鳳堂は熊本県阿蘇市にある、敷地面積56,000平米・41棟からなる文化施設です。武道場、弓道場、大太鼓、茶室の青蓮舎、大講堂、お滝場、鼓楼など、敷地内の施設をご紹介します。",
+    "en": "Meihodo is a cultural centre of 41 buildings on 56,000 m² of grounds in Aso City, Kumamoto. This page introduces the martial arts hall, kyudo range, great taiko drum, tea house Seirensha, great hall, waterfall and drum tower.",
+    "zh-cn": "鸣凤堂是位于熊本县阿苏市、占地面积56,000平方米、由41栋建筑组成的文化设施。本页介绍武道场、弓道场、大太鼓、茶室青莲舍、大讲堂、瀑布修行场、鼓楼等园区内的设施。",
+    "zh-tw": "鳴鳳堂是位於熊本縣阿蘇市、佔地面積56,000平方米、由41棟建築組成的文化設施。本頁介紹武道場、弓道場、大太鼓、茶室青蓮舍、大講堂、瀑布修行場、鼓樓等園區內的設施。",
+    "ko": "메이호도는 구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 무도장, 궁도장, 대북, 다실 세이렌샤, 대강당, 폭포 수행장, 고루 등 부지 안의 시설을 소개합니다.",
+}
+for _l, _v in _ABOUT_DESC.items():
+    PAGE_DESCRIPTIONS[_l + "/about/index.html"] = _v
+for _l, _v in _RESTAURANT_DESC.items():
+    PAGE_DESCRIPTIONS[_l + "/restaurant/index.html"] = _v
+for _k, _v in _KO_DESC.items():
+    PAGE_DESCRIPTIONS["ko/" + _k] = _v
+NEWS_ALERT_ARTICLE["headline"]["ko"] = "아소산 나카다케의 분화 경계 레벨이 「3」에서 「2」로 낮아졌습니다｜메이호도"
+NEWS_ALERT_ARTICLE["alternativeHeadline"]["ko"] = "후쿠오카 관구 기상대가 아소산 나카다케의 분화 경계 레벨을 2로 낮추고, 아소산 정상 광장까지 통행이 재개되었습니다"
+NEWS_ALERT_ARTICLE["keywords"]["ko"] = ["아소산", "나카다케", "분화 경계 레벨", "아소 관광", "아소시", "메이호도"]
+NEWS_ALERT_ARTICLE["section"]["ko"] = "기타"
+NEWS_KYUSHU_FUKKOWARI_ARTICLE["headline"]["ko"] = "규슈 부흥 할인 접수에 대하여｜메이호도"
+NEWS_KYUSHU_FUKKOWARI_ARTICLE["alternativeHeadline"]["ko"] = "메이호도 공식 홈페이지에서는 현재 규슈 부흥 할인을 이용한 숙박 예약을 받고 있지 않습니다(일반 숙박 예약은 계속 받습니다)"
+NEWS_KYUSHU_FUKKOWARI_ARTICLE["keywords"]["ko"] = ["규슈 부흥 할인", "九州ふっこう割", "숙박 예약", "공식 홈페이지", "아소시", "메이호도"]
+NEWS_KYUSHU_FUKKOWARI_ARTICLE["section"]["ko"] = "공지"
+
+
+_add_ko()
 
 
 if __name__ == "__main__":
