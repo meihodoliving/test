@@ -807,7 +807,7 @@ a{color:inherit;text-decoration:none}
 <section class="ma meiho" id="meiho">
   <div class="bg" role="img" aria-label="나무다리와 그 너머로 보이는 메이호도 건물"></div>
   <div class="box">
-    <small class="rv">ABOUT</small><h2 lang="ja">鳴鳳堂</h2>
+    <small class="rv">ABOUT</small><span class="en rv" lang="en">MEIHODO</span><h2 lang="ja">鳴鳳堂</h2>
     <div class="txt rv">
       <p>그 무대가 아소의 숲에 둘러싸인 이곳입니다.</p>
       <p>약 40년에 걸쳐 41동을 한 채씩 지어 왔습니다.</p>
@@ -840,7 +840,7 @@ a{color:inherit;text-decoration:none}
 .shoku .bg{background-image:url("/images/hp/shoku.webp");--p:50% 50%}
 .meiho{--side:0deg}.meiho .box{align-items:center;text-align:center;justify-content:flex-end;padding-bottom:clamp(70px,12vh,130px);background:linear-gradient(0deg,rgba(11,14,23,.86),rgba(11,14,23,0) 58%)}
 .meiho .bg{background-image:url("/images/hp/about.webp");--p:50% 50%}
-.meiho h2{font-size:clamp(56px,6.4vw,96px);letter-spacing:.2em;padding-left:.2em;line-height:1.2}
+@media (min-width:601px){.meiho .box>small{display:none}}.meiho .en{font:500 13px/1 "Cormorant Garamond",serif;letter-spacing:.6em;padding-left:.6em;color:var(--kin);text-shadow:0 1px 12px rgba(0,0,0,.8);margin-bottom:-2px}.meiho h2{font-size:clamp(56px,6.4vw,96px);letter-spacing:.2em;padding-left:.2em;line-height:1.2}
 .ma::before{content:"";position:absolute;inset:0;z-index:-3;background:var(--yami)}
 @media (max-width:600px){
  .ma{height:auto;min-height:0;padding:0 0 120px}
