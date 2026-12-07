@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>鳴鳳堂 お部屋の鍵 印刷用</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#1c1c1c;color:#f3ecdc;font-family:sans-serif;font-size:14px}
 .bar button{font-size:15px;font-weight:700;padding:10px 22px;border:0;border-radius:999px;background:#d4af37;color:#1c1c1c;cursor:pointer}
@@ -24,6 +25,10 @@ function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"
 var A4_SEIGAIHA="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" viewBox="0 0 40 20"><g fill="none" stroke="#c9a85a" stroke-width=".6" opacity=".16"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="8"/><circle cx="0" cy="10" r="18"/><circle cx="0" cy="10" r="13"/><circle cx="0" cy="10" r="8"/><circle cx="40" cy="10" r="18"/><circle cx="40" cy="10" r="13"/><circle cx="40" cy="10" r="8"/></g></svg>');
 var P=new URLSearchParams((location.hash||"").replace(/^#/,""));
 var n=P.get("n")||"",g=P.get("g")||"",d=P.get("d")||"",c=P.get("c")||"";
+/* 2026-12-07 施設長: チェックインの最後の画面から「鍵・お部屋のQR・Wi-Fi」を1枚のA4でまとめて印刷。q=ゲストサービスのURL、ws/wp=フロントのWi-Fi。これも # の後ろだけ */
+var q=P.get("q")||"",ws=P.get("ws")||"",wp=P.get("wp")||"";
+function qrURL(text,px){var dv=document.createElement("div");dv.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(dv);try{new QRCode(dv,{text:text,width:px||560,height:px||560,correctLevel:QRCode.CorrectLevel.M});}catch(x){}var cv=dv.querySelector("canvas"),u=cv?cv.toDataURL("image/png"):((dv.querySelector("img")||{}).src||"");dv.remove();return u;}
+function wEsc(x){return String(x||"").replace(/([\\;,:"])/g,"\\$1");}
 try{history.replaceState(null,"",location.pathname);}catch(x){}
 var EN={"迎賓館":"Geihinkan","鴻臚館":"Korokan","文心館":"Bunshinkan","清静舎":"Seiseisha","江戸館":"Edokan","檜の間":"Hinokinoma","水響":"Suikyo","清禅":"Seizen"};
 var css=
@@ -40,10 +45,17 @@ var css=
 'footer{margin-top:auto;padding-top:3mm;text-align:center}.em{display:flex;justify-content:center;gap:10mm;font-size:9.5pt;color:#444;padding-top:4mm;border-top:.2mm solid #e3d6b0}.em b{font-size:15pt;color:#b33a2e;margin-right:2mm}.ad{font-size:7.3pt;letter-spacing:.2em;color:#8a8a8a;margin-top:2.5mm}'+
 '.ic{width:15mm;height:15mm;border-radius:50%;background:#0f0f12;margin:4mm auto 0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .5mm #16161a,0 0 0 .8mm #d4af37}.ic svg{width:8mm;height:8mm}.gs{font-size:24pt!important;letter-spacing:.32em!important;margin:4mm -.32em 0 0!important;color:#f4ecd8;font-weight:500}.gj{display:flex;align-items:center;justify-content:center;gap:4mm;margin-top:2.5mm!important;color:#d4af37!important;font-size:11pt!important;letter-spacing:.4em!important}.gj b{width:10mm;height:.25mm;background:#d4af37}.gj span{margin-right:-.4em}.rm{display:inline-block;margin-top:4mm;padding:1mm 7mm;border:.25mm solid rgba(212,175,55,.7);border-radius:20mm;font-size:10pt;letter-spacing:.3em;color:#f4ecd8}.rm.v{font-family:\"Cormorant Garamond\",serif;font-size:12pt;letter-spacing:.12em}footer{margin-top:auto;padding-top:4mm;text-align:center;border-top:.2mm solid #e3d6b0}'+
 '@media print{html,body{background:#fff}.pg{margin:0}}'+
-+
+'.all .kc{padding:5mm 8mm 5mm}.all .kv{font-size:44pt;margin:3mm 0 2mm}.all .kn{margin-top:2mm;font-size:10pt;line-height:1.7}.all .hero{padding-bottom:13mm}.all .rm{margin-top:3mm}.all .gs{margin-top:3mm!important}'+
 '.kc{text-align:center;padding:9mm 8mm 8mm}.kl{font-size:11pt;letter-spacing:.3em;color:#b8962e}.kv{font-family:"Courier New",monospace;font-size:54pt;font-weight:700;letter-spacing:.12em;margin:5mm 0 4mm;color:#1c1c1c}.kg{font-size:12pt;margin-top:2mm}.kn{font-size:11pt;line-height:1.9;margin:5mm 0 0}.kn span{display:block;font-size:9pt;color:#6b6b6b;line-height:1.6}';
 var st=document.createElement("style");st.textContent=css.replace(/@page[^}]*}/,"@page{size:A4;margin:0}");document.head.appendChild(st);
-if(!c){document.getElementById("pages").innerHTML='<p class="msg">パスコードがありません。業務管理のチェックイン画面から、もう一度「A4で印刷する」を押してください。</p>';}
+if(!c&&!q){document.getElementById("pages").innerHTML='<p class="msg">印刷する内容がありません。業務管理のチェックイン画面から、もう一度印刷のボタンを押してください。</p>';}
+else if(q){var gq=qrURL(q),wq=ws?qrURL("WIFI:T:WPA;S:"+wEsc(ws)+";P:"+wEsc(wp)+";;",400):"";document.getElementById("pages").innerHTML='<section class="pg all"><div class="hero"><div class="hf"><div class="br">MEIHODO <i></i> 鳴鳳堂</div>'+
+'<div class="gs">WELCOME</div><div class="gj"><b></b><span>ご滞在のご案内</span><b></b></div>'+
+(n?'<div class="rm">'+e(n)+'</div>'+(EN[n]?'<div class="en">'+e(EN[n])+'</div>':''):'')+(g?'<div class="en" style="letter-spacing:.2em;margin-right:-.2em;font-size:9pt;color:#f4ecd8">'+e(g)+' 様'+(d?'　'+e(d):'')+'</div>':'')+'</div></div><div class="in">'+
+(c?'<div class="cd kc qs"><div class="kl">お部屋の鍵のパスコード ・ ROOM PASSCODE ・ 房门密码</div><div class="kv">'+e(c)+'</div><p class="kn">ご滞在中はこの番号でお部屋にお入りください。ほかの方に見せないようにしてください。<span>Use this number to enter your room during your stay. Please do not share it.</span><span>入住期间请用此密码进入房间，请勿告诉他人。</span></p></div>':'')+
+'<div class="cd'+(c?'':' qs')+'"><div class="sh"><i></i><span>ゲストサービス</span><em>GUEST SERVICES</em><b></b></div><div class="qb" style="margin:0"><div class="qi"><img src="'+gq+'" alt=""><div class="sc">SCAN</div></div><div class="qt"><p class="lead">ご滞在中のご案内と、スタッフへのご連絡は、こちらのQRコードから。</p><p class="leade">Scan for information during your stay and to message our staff.<br>住宿期间的指南与联系工作人员，请扫描此二维码。</p></div></div></div>'+
+(ws?'<div class="cd wf"><div class="sh"><i></i><span>Wi‑Fi のご案内</span><em>WI‑FI</em><b></b></div><div class="wfb"><div class="wft"><div class="row"><span class="k">ネットワーク名<small>Network (SSID)</small></span><span class="v">'+e(ws)+'</span></div><div class="row"><span class="k">パスワード<small>Password</small></span><span class="v">'+e(wp)+'</span></div><p class="wn">右のQRコードをカメラで読み取ると、自動で接続できます。<br><span>Scan the code with your camera to connect automatically.</span></p></div>'+(wq?'<div class="wq"><img src="'+wq+'" alt=""><small>Wi‑Fi</small></div>':'')+'</div></div>':'')+
+'<footer><div class="ad">文化施設 鳴鳳堂 ・ 熊本県阿蘇市永草1943-28</div></footer></div></section>';}
 else{document.getElementById("pages").innerHTML='<section class="pg"><div class="hero"><div class="hf"><div class="br">MEIHODO <i></i> 鳴鳳堂</div>'+
 '<div class="gs">ROOM KEY</div><div class="gj"><b></b><span>お部屋の鍵</span><b></b></div>'+
 '<div class="rm">'+e(n)+'</div>'+(EN[n]?'<div class="en">'+e(EN[n])+'</div>':'')+'</div></div><div class="in">'+
