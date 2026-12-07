@@ -81,6 +81,10 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
+@media (max-width:760px){.hero.wide{height:auto;min-height:0;padding-top:92px}.hero.wide img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;animation:none;transform:none}
+ .hero.wide::after{background:linear-gradient(180deg,var(--yami) 0,rgba(11,14,23,0) 96px,rgba(11,14,23,0) 60%,var(--yami) 100%)}
+ .hero.wide .ttl{position:relative;inset:auto;left:auto;right:auto;bottom:auto;transform:none;margin-top:22px;padding:0 20px 10px;z-index:2}
+ .hero.wide .ttl h1{font-size:clamp(22px,7vw,30px)!important;letter-spacing:.12em!important;padding-left:.12em;white-space:nowrap}}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
 .nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}
@@ -110,11 +114,11 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
     <meta property="og:locale" content="ko_KR">
     <meta property="og:title" content="메이호도 소개｜메이호도">
     <meta property="og:url" content="https://www.meihodo.com/ko/about">
-    <meta property="og:image" content="https://www.meihodo.com/images/top/top.webp">
+    <meta property="og:image" content="https://www.meihodo.com/images/hp/shikichi.webp">
     <meta property="og:description" content="메이호도는 구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 무도장, 궁도장, 대북, 다실 세이렌샤, 대강당, 폭포 수행장, 고루 등 부지 안의 시설을 소개합니다.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="메이호도 소개｜메이호도">
-    <meta name="twitter:image" content="https://www.meihodo.com/images/top/top.webp">
+    <meta name="twitter:image" content="https://www.meihodo.com/images/hp/shikichi.webp">
     <meta name="twitter:description" content="메이호도는 구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 무도장, 궁도장, 대북, 다실 세이렌샤, 대강당, 폭포 수행장, 고루 등 부지 안의 시설을 소개합니다.">
     <!-- /MEIHODO-SEO-META -->
 <style>[lang="ja"]{font-family:"Noto Serif JP",serif}body{word-break:keep-all;overflow-wrap:anywhere}</style><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><!-- MEIHODO-JSONLD -->
@@ -237,7 +241,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
       "description": "메이호도는 구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 무도장, 궁도장, 대북, 다실 세이렌샤, 대강당, 폭포 수행장, 고루 등 부지 안의 시설을 소개합니다.",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.meihodo.com/images/top/top.webp"
+        "url": "https://www.meihodo.com/images/hp/shikichi.webp"
       },
       "about": {
         "@id": "https://www.meihodo.com/#meihodo"
@@ -271,7 +275,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 </head>
 <body>
 <header class="top"><a href="/ko/"><img src="/images/hp/logo-seal.webp" alt="메이호도 MEIHODO" width="499" height="208"></a><a class="back" href="/ko/">← 처음으로</a></header>
-<section class="hero" style="--p:50% 50%"><img src="/images/top/top.webp" alt="해 질 무렵 하늘에서 본 메이호도 부지">
+<section class="hero wide"><img src="/images/hp/shikichi.webp" alt="하늘에서 본 메이호도 부지">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>메이호도 소개</h1><p>부지 면적 56,000㎡ · 41동</p></div></section>
 <main class="wrap">
   <section class="lead f"><p>아소산 기슭의 자연에 둘러싸인 메이호도는 부지 면적 56,000㎡, 41동으로 이루어진 문화 시설입니다.</p><p>일본 건축의 공간에서 궁도와 이아이도, 다도와 본세키 등 일본 문화를 접하실 수 있습니다.</p><p>이 체험을 통해 일본 문화의 정신을 접하고, 국경과 민족을 넘어 교류의 고리가 넓어지기를 바랍니다.</p></section>

@@ -81,6 +81,10 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
+@media (max-width:760px){.hero.wide{height:auto;min-height:0;padding-top:92px}.hero.wide img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;animation:none;transform:none}
+ .hero.wide::after{background:linear-gradient(180deg,var(--yami) 0,rgba(11,14,23,0) 96px,rgba(11,14,23,0) 60%,var(--yami) 100%)}
+ .hero.wide .ttl{position:relative;inset:auto;left:auto;right:auto;bottom:auto;transform:none;margin-top:22px;padding:0 20px 10px;z-index:2}
+ .hero.wide .ttl h1{font-size:clamp(22px,7vw,30px)!important;letter-spacing:.12em!important;padding-left:.12em;white-space:nowrap}}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
 .nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}
@@ -110,11 +114,11 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
     <meta property="og:locale" content="zh_TW">
     <meta property="og:title" content="關於鳴鳳堂｜鳴鳳堂">
     <meta property="og:url" content="https://www.meihodo.com/zh-tw/about">
-    <meta property="og:image" content="https://www.meihodo.com/images/top/top.webp">
+    <meta property="og:image" content="https://www.meihodo.com/images/hp/shikichi.webp">
     <meta property="og:description" content="鳴鳳堂是位於熊本縣阿蘇市、佔地面積56,000平方米、由41棟建築組成的文化設施。本頁介紹武道場、弓道場、大太鼓、茶室青蓮舍、大講堂、瀑布修行場、鼓樓等園區內的設施。">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="關於鳴鳳堂｜鳴鳳堂">
-    <meta name="twitter:image" content="https://www.meihodo.com/images/top/top.webp">
+    <meta name="twitter:image" content="https://www.meihodo.com/images/hp/shikichi.webp">
     <meta name="twitter:description" content="鳴鳳堂是位於熊本縣阿蘇市、佔地面積56,000平方米、由41棟建築組成的文化設施。本頁介紹武道場、弓道場、大太鼓、茶室青蓮舍、大講堂、瀑布修行場、鼓樓等園區內的設施。">
     <!-- /MEIHODO-SEO-META -->
 <style>[lang="ja"]{font-family:"Noto Serif JP",serif}</style><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><!-- MEIHODO-JSONLD -->
@@ -237,7 +241,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
       "description": "鳴鳳堂是位於熊本縣阿蘇市、佔地面積56,000平方米、由41棟建築組成的文化設施。本頁介紹武道場、弓道場、大太鼓、茶室青蓮舍、大講堂、瀑布修行場、鼓樓等園區內的設施。",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.meihodo.com/images/top/top.webp"
+        "url": "https://www.meihodo.com/images/hp/shikichi.webp"
       },
       "about": {
         "@id": "https://www.meihodo.com/#meihodo"
@@ -271,7 +275,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 </head>
 <body>
 <header class="top"><a href="/zh-tw/"><img src="/images/hp/logo-seal.webp" alt="鳴鳳堂 MEIHODO" width="499" height="208"></a><a class="back" href="/zh-tw/">← 首頁</a></header>
-<section class="hero" style="--p:50% 50%"><img src="/images/top/top.webp" alt="黃昏時從空中俯瞰鳴鳳堂園區">
+<section class="hero wide"><img src="/images/hp/shikichi.webp" alt="從空中俯瞰鳴鳳堂園區">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>關於鳴鳳堂</h1><p>佔地面積56,000平方米·41棟</p></div></section>
 <main class="wrap">
   <section class="lead f"><p><span class="nw">被阿蘇山麓自然環繞的鳴鳳堂，</span><span class="nw">是佔地面積56,000平方米、</span><span class="nw">由41棟建築組成的文化設施。</span></p><p><span class="nw">在日本建築的空間裡，</span><span class="nw">可以接觸弓道、居合道、茶道、盆石等</span><span class="nw">日本文化。</span></p><p><span class="nw">希望透過這些體驗，接觸日本文化的精神，</span><span class="nw">讓交流之輪跨越國境與民族</span><span class="nw">不斷擴展。</span></p></section>

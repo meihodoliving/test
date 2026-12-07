@@ -289,7 +289,7 @@ ACCESS = dict(
 )
 
 ABOUT = dict(
- title='About Meihodo', h1='About Meihodo', sub='56,000 m² of grounds, 41 buildings', alt='The Meihodo grounds seen from the air at dusk',
+ title='About Meihodo', h1='About Meihodo', sub='56,000 m² of grounds, 41 buildings', alt='The Meihodo grounds seen from the air',
  lead='<p>Surrounded by nature at the foot of Mt Aso, Meihodo is a cultural centre of 41 buildings on 56,000 m² of grounds.</p><p>In spaces of Japanese architecture you can meet Japanese culture: kyudo, iaido, the tea ceremony, bonseki and more.</p><p>Through these experiences we hope people meet the spirit of Japanese culture, and that exchange grows across borders and peoples.</p>',
  facts=[('Grounds', '56,000 m²'), ('Buildings', '41'), ('Location', 'Aso City, Kumamoto')],
  h_fac='On the grounds',

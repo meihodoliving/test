@@ -238,7 +238,7 @@ def page_parts(C, P):
         S = C['S']
         for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
-        s = s.replace('{{about_go}}', C['ABOUT']['go'])
+        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
     bb = fill(open(f'{G}/tpl/bookbar.html').read())
@@ -498,7 +498,7 @@ def build(lang):
                    f'<div><small>{r}</small><h3>{E(n)}</h3><i aria-hidden="true"></i><p>{E(d)}</p></div></article>' for k, r, n, d in B['items'])
     nxt = ''.join(f'<a href="{h}">{E(B[k])}</a>' for h, k in [('michi.html', 'n_michi'), ('yado.html', 'n_yado'), ('shoku.html', 'n_shoku'), ('access.html', 'n_access')])
     s = H(B['title'], ABOUT_CSS) + top('index.html', L['back_top'])
-    s += f"""<section class="hero" style="--p:50% 50%"><img src="{P}images/top/top.webp" alt="{E(B['alt'])}">
+    s += f"""<section class="hero wide"><img src="{P}images/zz/shikichi.webp" alt="{E(B['alt'])}">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
 <main class="wrap">
   <section class="lead f">{B['lead']}</section>
@@ -516,6 +516,10 @@ def build(lang):
     print('built', lang)
 
 ABOUT_CSS = """<style>
+@media (max-width:760px){.hero.wide{height:auto;min-height:0;padding-top:92px}.hero.wide img{position:relative;inset:auto;height:auto;aspect-ratio:4/3;animation:none;transform:none}
+ .hero.wide::after{background:linear-gradient(180deg,var(--yami) 0,rgba(11,14,23,0) 96px,rgba(11,14,23,0) 60%,var(--yami) 100%)}
+ .hero.wide .ttl{position:relative;inset:auto;left:auto;right:auto;bottom:auto;transform:none;margin-top:22px;padding:0 20px 10px;z-index:2}
+ .hero.wide .ttl h1{font-size:clamp(22px,7vw,30px)!important;letter-spacing:.12em!important;padding-left:.12em;white-space:nowrap}}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
 .nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}

@@ -288,7 +288,7 @@ ACCESS = dict(
 )
 
 ABOUT = dict(
- title='關於鳴鳳堂', h1='關於鳴鳳堂', sub='佔地面積56,000平方米·41棟', alt='黃昏時從空中俯瞰鳴鳳堂園區',
+ title='關於鳴鳳堂', h1='關於鳴鳳堂', sub='佔地面積56,000平方米·41棟', alt='從空中俯瞰鳴鳳堂園區',
  lead='<p><span class="nw">被阿蘇山麓自然環繞的鳴鳳堂，</span><span class="nw">是佔地面積56,000平方米、</span><span class="nw">由41棟建築組成的文化設施。</span></p><p><span class="nw">在日本建築的空間裡，</span><span class="nw">可以接觸弓道、居合道、茶道、盆石等</span><span class="nw">日本文化。</span></p><p><span class="nw">希望透過這些體驗，接觸日本文化的精神，</span><span class="nw">讓交流之輪跨越國境與民族</span><span class="nw">不斷擴展。</span></p>',
  facts=[('佔地面積', '56,000平方米'), ('建築', '41棟'), ('所在地', '熊本縣阿蘇市')],
  h_fac='園區內的設施',
