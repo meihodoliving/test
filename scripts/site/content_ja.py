@@ -256,7 +256,7 @@ S = dict(  # 入口・一覧の決まった言葉
  yh_lead='<p class="f"><span class="nw">阿蘇の自然に囲まれた、</span><span class="nw">一棟貸しの宿泊棟。</span></p>\n  <p class="f"><span class="nw">日本建築の宿泊棟から、</span><span class="nw">お選びいただけます。</span></p>',
  a_rooms='宿泊棟', yh_end='<p><span class="nw">チェックイン 15:00</span>　<span class="nw">チェックアウト 11:00</span></p>\n  <p><span class="nw">お風呂は、阿蘇の水を沸かしたお湯です</span><span class="nw">（温泉ではありません）。</span></p>',
  bk_stay='宿泊のご予約', max_pre='最大', room_more='${esc(o.n)}のくわしい案内・ご予約', l_kashi='貸切', v_kashi='一棟貸し', l_max='最大',
- a_guide='ご案内', news='お知らせ', faq='よくある質問', foot_addr='鳴鳳堂　〒869-2231 熊本県阿蘇市永草1943-28', proto='',
+ a_guide='ご案内', news='お知らせ', faq='よくある質問', foot_addr='鳴鳳堂　〒869-2231 熊本県阿蘇市永草1943-28', proto='© 2026 株式会社鳴鳳堂',
  a_book='ご予約', bk_btn='予<br>約',
 )
 L = dict(  # 詳しいページの決まった言葉

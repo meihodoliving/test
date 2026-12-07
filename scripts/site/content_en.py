@@ -159,7 +159,7 @@ S = dict(
  yh_lead='<p class="f">Private villas surrounded by the nature of Aso.</p>\n  <p class="f">Choose from villas in Japanese architecture.</p>',
  a_rooms='Villas', yh_end='<p>Check-in 15:00　Check-out 11:00</p>\n  <p>The baths use heated water from Aso (not a hot spring).</p>',
  bk_stay='Book a stay', max_pre='Up to ', room_more='${esc(o.n)}: details and booking', l_kashi='Use', v_kashi='Private villa', l_max='Up to',
- a_guide='Guide', news='News', faq='FAQ', foot_addr='Meihodo　1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan', proto='',
+ a_guide='Guide', news='News', faq='FAQ', foot_addr='Meihodo　1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan', proto='© 2026 Meihodo Co., Ltd.',
  a_book='Booking', bk_btn='Book',
 )
 L = dict(
