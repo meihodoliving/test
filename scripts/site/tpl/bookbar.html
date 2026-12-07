@@ -1,0 +1,29 @@
+<style>
+.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.bb.on{opacity:1;pointer-events:auto}
+.bb>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 11px/1.15 "Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button:hover,.bb.open>button{background:rgba(11,14,23,.85);border-color:#c2a165}
+.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .5s,transform .5s}
+.bb.open .menu{opacity:1;transform:none;pointer-events:auto}
+.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 16px;font:400 13px/1 "Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
+.bb .menu a i{display:block;width:16px;height:1px;background:#c2a165}
+.bb .menu a+a{border-top:1px solid rgba(194,161,101,.2)}
+.bb .menu a:hover{background:rgba(194,161,101,.1)}
+@media (prefers-reduced-motion:reduce){.bb,.bb .menu{transition:none}}
+</style>
+<div class="bb" id="bb">
+  <nav class="menu" id="bbm" aria-label="{{a_book}}"><a href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467">{{bk_stay}}<i></i></a><a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={{aso}}">{{bk_exp}}<i></i></a></nav>
+  <button type="button" aria-expanded="false" aria-controls="bbm" aria-label="{{a_book}}">{{bk_btn}}</button>
+</div>
+<script>
+{
+  const bb=document.getElementById('bb'),btn=bb.querySelector('button');
+  const lim=()=>innerHeight*(document.querySelector('.film')?0.9:0.35);
+  let t=false;
+  const f=()=>{t=false;const near=(innerHeight+scrollY)>=document.documentElement.scrollHeight-140;const on=scrollY>lim()&&!near;bb.classList.toggle('on',on);if(!on){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+  btn.addEventListener('click',e=>{e.stopPropagation();const o=bb.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!bb.contains(e.target)){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+}
+</script>

@@ -7,8 +7,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en</loc>
@@ -16,8 +17,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn</loc>
@@ -25,8 +37,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw</loc>
@@ -34,8 +47,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/about</loc>
@@ -43,8 +57,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/about"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/access</loc>
@@ -52,8 +67,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/access"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/access"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/access"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/accommodations</loc>
@@ -61,8 +77,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/accommodations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/accommodations"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/bunshinkan</loc>
@@ -70,8 +87,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/bunshinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/edokan</loc>
@@ -79,8 +97,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/edokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/edokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/edokan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences</loc>
@@ -88,8 +107,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/faq</loc>
@@ -97,8 +117,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/faq"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/geihinkan</loc>
@@ -106,8 +127,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/geihinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/hinokinoma</loc>
@@ -115,8 +137,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/information</loc>
@@ -124,8 +147,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/korokan</loc>
@@ -133,17 +157,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/korokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/location</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/restaurant</loc>
@@ -151,8 +167,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/restaurant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/seiseisya</loc>
@@ -160,17 +177,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/things-to-do</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/things-to-do"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/about</loc>
@@ -178,8 +187,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/about"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/access</loc>
@@ -187,8 +197,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/access"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/access"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/access"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/accommodations</loc>
@@ -196,8 +207,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/accommodations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/accommodations"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/bunshinkan</loc>
@@ -205,8 +217,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/bunshinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/edokan</loc>
@@ -214,8 +227,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/edokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/edokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/edokan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences</loc>
@@ -223,8 +237,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/faq</loc>
@@ -232,8 +247,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/faq"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/geihinkan</loc>
@@ -241,8 +257,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/geihinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/hinokinoma</loc>
@@ -250,8 +267,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/information</loc>
@@ -259,8 +277,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/korokan</loc>
@@ -268,17 +287,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/korokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/ja/location</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/restaurant</loc>
@@ -286,8 +297,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/restaurant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/seiseisya</loc>
@@ -295,17 +307,139 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/things-to-do</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/things-to-do"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/about</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/about"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/access</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/access"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/access"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/access"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/access"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/access"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/access"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/accommodations</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/accommodations"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/bunshinkan</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/bunshinkan"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/edokan</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/edokan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/edokan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/edokan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/edokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/edokan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/edokan"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/experiences</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/faq</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/faq"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/geihinkan</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/geihinkan"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/hinokinoma</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/information</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/korokan</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/korokan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/korokan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/korokan"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/korokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/restaurant</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant"/>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/seiseisya</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/about</loc>
@@ -313,8 +447,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/about"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/access</loc>
@@ -322,8 +457,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/access"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/access"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/access"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/accommodations</loc>
@@ -331,8 +467,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/accommodations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/accommodations"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/bunshinkan</loc>
@@ -340,8 +477,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/bunshinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/edokan</loc>
@@ -349,8 +487,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/edokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/edokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/edokan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences</loc>
@@ -358,8 +497,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/faq</loc>
@@ -367,8 +507,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/faq"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/geihinkan</loc>
@@ -376,8 +517,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/geihinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/hinokinoma</loc>
@@ -385,8 +527,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/information</loc>
@@ -394,8 +537,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/korokan</loc>
@@ -403,17 +547,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/korokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/location</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/restaurant</loc>
@@ -421,8 +557,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/restaurant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/seiseisya</loc>
@@ -430,17 +567,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/things-to-do</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/things-to-do"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/about</loc>
@@ -448,8 +577,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/about"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/access</loc>
@@ -457,8 +587,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/access"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/access"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/access"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/access"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/accommodations</loc>
@@ -466,8 +597,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/accommodations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/accommodations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/accommodations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/accommodations"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/bunshinkan</loc>
@@ -475,8 +607,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/bunshinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/bunshinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/bunshinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/edokan</loc>
@@ -484,8 +617,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/edokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/edokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/edokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/edokan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences</loc>
@@ -493,8 +627,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/faq</loc>
@@ -502,8 +637,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/faq"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/faq"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/faq"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/geihinkan</loc>
@@ -511,8 +647,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/geihinkan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/geihinkan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/geihinkan"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/hinokinoma</loc>
@@ -520,8 +657,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/hinokinoma"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/information</loc>
@@ -529,8 +667,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/korokan</loc>
@@ -538,17 +677,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/korokan"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/korokan"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/korokan"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/korokan"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/location</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/restaurant</loc>
@@ -556,8 +687,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/restaurant"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/seiseisya</loc>
@@ -565,26 +697,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/seiseisya"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/things-to-do</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/things-to-do"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/things-to-do"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/campaign/aso-fukkou</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/bonseki</loc>
@@ -592,8 +707,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/bonseki"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/chado</loc>
@@ -601,8 +717,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/chado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/iaido</loc>
@@ -610,8 +727,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/iaido"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/kado</loc>
@@ -619,8 +737,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/karate</loc>
@@ -628,8 +747,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/karate"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/kendo</loc>
@@ -637,8 +757,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kendo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/kyudo</loc>
@@ -646,8 +767,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kyudo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/samurai</loc>
@@ -655,8 +777,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/samurai"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/taiko</loc>
@@ -664,8 +787,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/taiko"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/takigyo</loc>
@@ -673,8 +797,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/information/aso-nakadake-alert-level-2</loc>
@@ -682,8 +807,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/information/kyushu-fukkowari-reservations</loc>
@@ -691,125 +817,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/location/terms</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location/terms"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/access</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/breakfast</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/chef</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/drinks</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/faq</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/gallery</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/kaiseki</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/policy</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/private-dining</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/reservation</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/en/restaurant/sushi</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/ja/campaign/aso-fukkou</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/bonseki</loc>
@@ -817,8 +827,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/bonseki"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/chado</loc>
@@ -826,8 +837,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/chado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/iaido</loc>
@@ -835,8 +847,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/iaido"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/kado</loc>
@@ -844,8 +857,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/karate</loc>
@@ -853,8 +867,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/karate"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/kendo</loc>
@@ -862,8 +877,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kendo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/kyudo</loc>
@@ -871,8 +887,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kyudo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/samurai</loc>
@@ -880,8 +897,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/samurai"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/taiko</loc>
@@ -889,8 +907,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/taiko"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/experiences/takigyo</loc>
@@ -898,8 +917,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2</loc>
@@ -907,8 +927,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations</loc>
@@ -916,125 +937,129 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/location/terms</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location/terms"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/bonseki</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/bonseki"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/access</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/chado</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/chado"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/breakfast</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/iaido</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/iaido"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/chef</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/kado</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kado"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/drinks</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/karate</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/karate"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/faq</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/kendo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kendo"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/gallery</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/kyudo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kyudo"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/kaiseki</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/samurai</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/samurai"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/policy</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/taiko</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/taiko"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/private-dining</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/experiences/takigyo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/reservation</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://www.meihodo.com/ja/restaurant/sushi</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/campaign/aso-fukkou</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://www.meihodo.com/ko/information/kyushu-fukkowari-reservations</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations"/>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/bonseki</loc>
@@ -1042,8 +1067,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/bonseki"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/chado</loc>
@@ -1051,8 +1077,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/chado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/iaido</loc>
@@ -1060,8 +1087,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/iaido"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/kado</loc>
@@ -1069,8 +1097,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/karate</loc>
@@ -1078,8 +1107,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/karate"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/kendo</loc>
@@ -1087,8 +1117,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kendo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/kyudo</loc>
@@ -1096,8 +1127,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kyudo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/samurai</loc>
@@ -1105,8 +1137,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/samurai"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/taiko</loc>
@@ -1114,8 +1147,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/taiko"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/experiences/takigyo</loc>
@@ -1123,8 +1157,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2</loc>
@@ -1132,8 +1167,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/information/kyushu-fukkowari-reservations</loc>
@@ -1141,125 +1177,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/location/terms</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location/terms"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/access</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/breakfast</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/chef</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/drinks</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/faq</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/gallery</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/kaiseki</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/policy</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/private-dining</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/reservation</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-cn/restaurant/sushi</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/campaign/aso-fukkou</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/campaign/aso-fukkou"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/campaign/aso-fukkou"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/bonseki</loc>
@@ -1267,8 +1187,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/bonseki"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/bonseki"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/bonseki"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/chado</loc>
@@ -1276,8 +1197,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/chado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/chado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/chado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/iaido</loc>
@@ -1285,8 +1207,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/iaido"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/iaido"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/iaido"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/kado</loc>
@@ -1294,8 +1217,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kado"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kado"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kado"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/karate</loc>
@@ -1303,8 +1227,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/karate"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/karate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/karate"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/kendo</loc>
@@ -1312,8 +1237,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kendo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kendo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kendo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/kyudo</loc>
@@ -1321,8 +1247,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/kyudo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/kyudo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/kyudo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/samurai</loc>
@@ -1330,8 +1257,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/samurai"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/samurai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/samurai"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/taiko</loc>
@@ -1339,8 +1267,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/taiko"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/taiko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/taiko"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/experiences/takigyo</loc>
@@ -1348,8 +1277,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/experiences/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2</loc>
@@ -1357,8 +1287,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/information/kyushu-fukkowari-reservations</loc>
@@ -1366,115 +1297,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/information/kyushu-fukkowari-reservations"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/information/kyushu-fukkowari-reservations"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/information/kyushu-fukkowari-reservations"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/location/terms</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/location/terms"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/location/terms"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/access</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/access"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/access"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/breakfast</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/breakfast"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/breakfast"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/chef</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/chef"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/chef"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/drinks</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/drinks"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/drinks"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/faq</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/faq"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/faq"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/gallery</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/gallery"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/gallery"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/kaiseki</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/kaiseki"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/kaiseki"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/policy</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/policy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/policy"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/private-dining</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/private-dining"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/private-dining"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/reservation</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/reservation"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/reservation"/>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.meihodo.com/zh-tw/restaurant/sushi</loc>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/restaurant/sushi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/restaurant/sushi"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

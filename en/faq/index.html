@@ -1,14 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ - Stays, Cultural Experiences and Access | Meihodo, Aso</title>
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ - Stays, Cultural Experiences and Access | Meihodo, Aso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  静か。事実を一つずつ
+   IDEA   案内状。写真、名、説明、料金、予約の順にめくる
+   PICTURE 冒頭の大きな写真
+   COLOUR 墨に近い藍 #0b0e17、和紙色 #ece4d3、くすんだ金 #c2a165
+   TYPE   Noto Serif JP、欧文 Cormorant Garamond */
+:root{--yami:#0b0e17;--kami:#ece4d3;--kami2:#a79d89;--kin:#c2a165;--line:rgba(194,161,101,.2);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--yami);color:var(--kami)}
+body{font:16px/1.9 "Noto Serif JP",serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.nw{white-space:nowrap;display:inline-block}
+html:not([lang="ja"]) .nw{white-space:normal;display:inline}
+.f{opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.1s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.f.in{opacity:1;filter:none;transform:none}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px max(4vw,18px)}
+.top img{display:block;height:40px;width:auto;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
+.back{font-size:13px;letter-spacing:.2em;color:var(--kami);padding:10px 0;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero{position:relative;height:78vh;height:78svh;min-height:460px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);filter:saturate(.92) brightness(.82);transform:scale(1.04);animation:zoom 9s cubic-bezier(.2,.6,.2,1) forwards}
+@keyframes zoom{to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,23,.55),rgba(11,14,23,0) 25%,rgba(11,14,23,0) 55%,var(--yami) 100%)}
+.ttl{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,70px);z-index:2;text-align:center;padding:0 20px}
+.ttl small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;padding-left:.55em;color:var(--kin);margin-bottom:16px}
+.ttl h1{margin:0;font-weight:300;font-size:clamp(40px,5.4vw,64px);line-height:1.2;letter-spacing:.3em;padding-left:.3em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.ttl p{margin:14px 0 0;font-size:14px;letter-spacing:.14em;color:#ddd4c2}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+.lead{text-align:center;padding:clamp(40px,7vh,80px) 0 10px}
+.lead p{margin:0 0 .4em;font-size:16px;line-height:2.2;letter-spacing:.08em;color:#ddd4c2}
+.sen{display:block;width:1px;height:56px;margin:34px auto;background:linear-gradient(transparent,rgba(194,161,101,.7),transparent)}
+.h{display:flex;align-items:center;justify-content:center;gap:16px;margin:clamp(50px,9vh,90px) 0 30px;font-size:15px;letter-spacing:.5em;padding-left:.5em;color:var(--kin)}
+.h::before,.h::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.6))}
+.h::after{transform:scaleX(-1)}
+.body p{margin:0 0 1.1em;font-size:15px;line-height:2.15;letter-spacing:.05em;color:#d9d0be}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.learn div{background:var(--yami);padding:24px 20px}
+.learn b{display:block;font-weight:500;font-size:15px;letter-spacing:.14em;margin-bottom:10px}
+.learn span{font-size:13.5px;line-height:1.95;color:#cfc6b4}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line)}
+.flow li{background:var(--yami);padding:18px 6px;text-align:center;font-size:13.5px;letter-spacing:.04em;white-space:nowrap}
+.flow b{display:block;font:500 12px/1 "Cormorant Garamond",serif;color:var(--kin);margin-bottom:8px}
+.price{border-top:1px solid var(--line)}
+.price div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}
+.price dt{font-size:14px;letter-spacing:.08em;color:#ddd4c2}
+.price dd{margin:0;font-size:20px;letter-spacing:.06em;white-space:nowrap}
+.price dd small{font-size:12px;color:var(--kami2);margin-left:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.facts div{border:1px solid var(--line);padding:14px 16px;text-align:center}
+.facts dt{font-size:12px;letter-spacing:.2em;color:var(--kin)}
+.facts dd{margin:4px 0 0;font-size:16px;letter-spacing:.1em}
+.notes{margin:26px 0 0;padding:0;list-style:none}
+.notes li{position:relative;padding:8px 0 8px 1.4em;font-size:14px;line-height:1.95;color:#cfc6b4;border-bottom:1px dashed rgba(194,161,101,.12)}
+.notes li::before{content:"";position:absolute;left:.2em;top:1.15em;width:6px;height:6px;border:1px solid var(--kin);transform:rotate(45deg)}
+.book{text-align:center;margin:clamp(50px,9vh,90px) 0 20px;padding:clamp(34px,6vh,56px) 20px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(194,161,101,.08),rgba(11,14,23,0) 70%)}
+.book p{margin:0 0 22px;font-size:14px;line-height:2;letter-spacing:.06em;color:#d6cdbb}
+.bk{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;min-width:min(100%,300px);padding:0 30px;border:1px solid var(--kin);background:rgba(194,161,101,.12);font-size:15px;letter-spacing:.3em;color:var(--kami);transition:background .6s}
+.bk i{display:block;width:28px;height:1px;background:var(--kin);transition:width .6s}
+.bk:hover{background:rgba(194,161,101,.22)}.bk:hover i{width:44px}
+.book small{display:block;margin-top:14px;font-size:12px;color:var(--kami2);letter-spacing:.06em}
+.others{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:40px auto 0}
+.others a{padding:10px 14px;font-size:14px;letter-spacing:.2em;color:var(--kami2)}
+.others a:hover{color:var(--kami)}
+.others a+a{border-left:1px solid var(--line)}
+.foot{text-align:center;padding:50px 18px 60px;font-size:12px;letter-spacing:.1em;color:rgba(167,157,137,.7);line-height:2}
+.foot .note{display:block;font-size:11px;opacity:.7}
+@media (max-width:600px){
+ .learn{grid-template-columns:minmax(0,1fr)}
+ .price dd{font-size:18px}
+ .ttl h1{font-size:40px}
+ .lead p{font-size:15px;letter-spacing:.05em}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.ph2{padding:clamp(110px,18vh,170px) 22px clamp(30px,5vh,50px);text-align:center}
+.ph2 small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;padding-left:.55em;color:var(--kin);margin-bottom:16px}
+.ph2 h1{margin:0;font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:.3em;padding-left:.3em}
+.nl{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.nl a{display:block;padding:26px 6px;border-bottom:1px solid var(--line);transition:background .5s}
+.nl a:hover{background:rgba(194,161,101,.05)}
+.nl .m{display:flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.12em;color:var(--kami2)}
+.nl .m span{padding:2px 10px;border:1px solid rgba(194,161,101,.4);color:var(--kin)}
+.nl b{display:block;margin:10px 0 8px;font-weight:400;font-size:17px;line-height:1.7;letter-spacing:.06em}
+.nl p{margin:0;font-size:13.5px;line-height:1.95;color:#cfc6b4}
+.ar h1{margin:14px 0 30px;font-weight:300;font-size:clamp(22px,2.8vw,30px);line-height:1.7;letter-spacing:.08em}
+.ar .m{font-size:12.5px;letter-spacing:.12em;color:var(--kami2)}
+.ar p{margin:0 0 1.1em;font-size:15px;line-height:2.1;letter-spacing:.04em;color:#d9d0be}
+.ar h3{margin:40px 0 14px;font-weight:500;font-size:16px;letter-spacing:.16em;color:var(--kami)}
+.ar a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.6)}
+.kv{margin:0 0 1.2em;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.kv dt{font-size:13px;color:var(--kin);letter-spacing:.06em}.kv dd{margin:0;font-size:14px;color:#ddd4c2}
+.back2{display:inline-flex;margin-top:40px;min-height:44px;align-items:center;font-size:13px;letter-spacing:.2em;color:var(--kami2)}
+.fq h2{margin:54px 0 10px;font-weight:400;font-size:15px;letter-spacing:.3em;color:var(--kin)}
+.fq details{border-bottom:1px solid var(--line)}
+.fq details:first-of-type{border-top:1px solid var(--line)}
+.fq summary{position:relative;list-style:none;cursor:pointer;padding:18px 40px 18px 2.2em;font-size:15px;line-height:1.8;letter-spacing:.04em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::before{content:"問";position:absolute;left:0;top:18px;font-size:13px;color:var(--kin)}
+.fq summary::after{content:"";position:absolute;right:8px;top:28px;width:9px;height:9px;border-right:1px solid var(--kin);border-bottom:1px solid var(--kin);transform:rotate(45deg);transition:transform .5s}
+.fq details[open] summary::after{transform:rotate(-135deg);top:32px}
+.fq .a{position:relative;padding:0 8px 22px 2.2em;font-size:14px;line-height:2;color:#d6cdbb}
+.fq .a::before{content:"答";position:absolute;left:0;top:0;font-size:13px;color:var(--kami2)}
+.fq .a a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.6)}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:0 auto}
+.toc a{padding:8px 12px;font-size:13px;letter-spacing:.14em;color:var(--kami2)}
+.toc a:hover{color:var(--kami)}
+@media (max-width:600px){.kv div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
     <!-- MEIHODO-SEO-META -->
     <meta name="description" content="Questions about Meihodo, a cultural estate in Aso, Kumamoto: experience-only visits, session length, what to wear, rainy days, English instruction, check-in, meals and allergies, the nearest station and pick-up, photography, and cancellations.">
     <link rel="canonical" href="https://www.meihodo.com/en/faq">
@@ -16,6 +123,7 @@
     <link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/faq">
     <link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/faq">
     <link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/faq">
+    <link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/faq">
     <link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/faq">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Meihodo">
@@ -29,7 +137,7 @@
     <meta name="twitter:image" content="https://www.meihodo.com/images/top/top.webp">
     <meta name="twitter:description" content="Questions about Meihodo, a cultural estate in Aso, Kumamoto: experience-only visits, session length, what to wear, rainy days, English instruction, check-in, meals and allergies, the nearest station and pick-up, photography, and cancellations.">
     <!-- /MEIHODO-SEO-META -->
-<!-- MEIHODO-JSONLD -->
+<style>[lang="ja"]{font-family:"Noto Serif JP",serif}</style><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><!-- MEIHODO-JSONLD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +155,8 @@
         "ja",
         "en",
         "zh-Hans",
-        "zh-Hant"
+        "zh-Hant",
+        "ko"
       ],
       "publisher": {
         "@id": "https://www.meihodo.com/#organization"
@@ -149,9 +258,6 @@
       "about": {
         "@id": "https://www.meihodo.com/#meihodo"
       },
-      "mainEntity": {
-        "@id": "https://www.meihodo.com/en/faq#faq"
-      },
       "breadcrumb": {
         "@id": "https://www.meihodo.com/en/faq#breadcrumb"
       }
@@ -173,356 +279,6 @@
           "item": "https://www.meihodo.com/en/faq"
         }
       ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.meihodo.com/en/faq#faq",
-      "url": "https://www.meihodo.com/en/faq",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://www.meihodo.com/#website"
-      },
-      "about": {
-        "@id": "https://www.meihodo.com/#meihodo"
-      },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What kind of place is Meihodo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Meihodo is a cultural estate in Aso, Kumamoto, dedicated to passing on Japanese culture and letting visitors experience it. On its 56,000 m² site of 41 buildings it offers a samurai experience; martial arts such as kyudo, kendo, karate and iaido; cultural arts such as tea ceremony, ikebana, bonseki and taiko; and takigyo. It also has whole-building lodging and a kaiseki restaurant, so a stay here centres on Japanese culture rather than on a conventional hotel."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I book a cultural experience without staying overnight?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Experience-only bookings are accepted for visitors who are not staying at Meihodo. All experiences are by advance reservation, so please contact us as soon as your dates are settled."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are your check-in and check-out times?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Check-in is from 3:00 PM, and check-out is by 11:00 AM."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is parking available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Complimentary parking is available, with ample space for all guests."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Wi-Fi available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Complimentary Wi-Fi is available throughout the property."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are children welcome to stay?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, guests of all ages — including infants — are warmly welcomed. Bed guards and futon mattresses can be prepared upon request."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are pets allowed?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We regret that pets are not permitted on the premises."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you have hot springs (onsen)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Each guest room is equipped with its own private bath; however, please note that the water is not from a natural hot spring."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are the baths private?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — every guest room features a private bath for your exclusive use."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are washing machines available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Washing machines are provided at Geihinkan and Kōrokan only."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are long-term stays possible?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, extended stays are most welcome. Please feel free to contact us by email to discuss your preferred dates."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I book an experience?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use the “Reserve now” button on each experience page, or the “Experiences” booking button, to book online. You can also contact us by phone (+81-967-24-5090) or email (meihodoliving@gmail.com)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I book an experience on the day of my visit?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Same-day reservations may be available depending on our schedule."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are English-language guides available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — guidance and instruction are also available in English."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can complete beginners join?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Absolutely. Most of our guests are first-time participants, and our instructors guide you through each step with great care so that you can enjoy your experience with complete confidence."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can children take part in the experiences?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Some experiences have age restrictions, and certain programs may have additional safety requirements such as a minimum height. Please feel free to contact us in advance so that we can advise on the most suitable programs for your group."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What should I wear?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For martial arts experiences and the Waterfall Meditation Training, we provide traditional dōgi (training attire) — please wear something easy to change into. For cultural experiences, we recommend clothing that allows you to sit comfortably on the floor."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are experiences held on rainy days?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, all experiences are offered rain or shine."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does each experience take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Samurai Experience takes approximately 2 hours and 30 minutes; most other experiences are around 1 hour. Durations may vary slightly depending on the program — if you are on a tight schedule, please let us know in advance."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I take part in several experiences on the same day?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes — depending on availability, multiple experiences can be enjoyed on a single day."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are real bows used for Kyūdō (Japanese Archery)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We use the fiberglass bows commonly used in modern Kyūdō practice — they are both authentic in form and approachable for beginners."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need to sit in seiza (formal kneeling) during the tea ceremony?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not at all. Low chairs are available for guests who find seiza uncomfortable. Please feel free to let us know upon arrival."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "May I take photos or videos during the experience?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, photography and video are welcome. After your experience, our staff will also be happy to take a group photo on your phone if you wish."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you offer plans that include meals?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You may choose from room-only, breakfast-included, dinner-included, or two-meal plans."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you accommodate vegetarian diets?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we are pleased to prepare vegetarian meals. Please note that our dashi (broth) is made with fish, so fully vegan options may not always be possible."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you accommodate food allergies?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We will do our utmost to accommodate any dietary requirements. Kindly notify us at least one week before your arrival."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are there restaurants nearby?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, there are several dining options in the surrounding area. We are happy to make reservations on your behalf upon request."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "May I bring my own food or drinks?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, you are most welcome to bring your own food and beverages."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the nearest station?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The nearest stations are Ichinokawa Station and Aso Station."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a shuttle service from Aso Station?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, complimentary pick-up is available with advance reservation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you arrange a taxi for me?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Of course. Please feel free to ask at the front desk and we will be happy to arrange one for you."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is cosplay photography permitted?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Please refer to our Photography & Filming page for full details."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is commercial photography permitted?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Fees vary depending on the nature of the shoot — please contact us so we can prepare a tailored quotation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is YouTube filming permitted?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Fees vary depending on the nature of the shoot — please contact us so we can prepare a tailored quotation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is drone filming permitted?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Fees vary depending on the nature of the shoot — please contact us in advance for details."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "May I bring my own filming equipment?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, you are welcome to bring your own equipment, provided it does not inconvenience other guests."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can the property be reserved for exclusive use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Exclusive bookings are available, with the full room charge plus a photography/filming usage fee."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are changing rooms available?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, changing rooms are provided. The specific room offered depends on the size of your group and our reservation status on the day."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is your cancellation policy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "• 7–4 days before arrival: 30% of the accommodation fee • 3–1 days before arrival: 50% of the accommodation fee • Day of arrival: 100% of the accommodation fee • No-show without notice: 100% of the accommodation fee"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What payment methods do you accept?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We accept cash, bank transfer, credit cards, and electronic money (e-money)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can a receipt be issued?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, receipts are available upon request — please feel free to let us know."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you accept group reservations?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, group bookings are most welcome. Please contact us in advance so that we can discuss the details together."
-          }
-        }
-      ]
     }
   ]
 }
@@ -530,382 +286,71 @@
 <!-- /MEIHODO-JSONLD -->
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="header-nav">
-                <div class="nav-left">
-                    <a href="/en/" class="nav-link">
-                        <img src="/images/Home.webp" alt="Home" class="nav-icon">
-                        <span>Home</span>
-                    </a>
-                    <a href="/en/experiences/" class="nav-link">
-                        <img src="/images/taiken.webp" alt="Experiences" class="nav-icon" loading="lazy">
-                        <span>Experiences</span>
-                    </a>
-                    <a href="/en/accommodations/" class="nav-link">
-                        <img src="/images/tatemono.webp" alt="Stay" class="nav-icon">
-                        <span>Stay</span>
-                    </a>
-                </div>
-                <div class="nav-center">
-                    <a href="/en/about/">
-                        <span class="nav-brand">鳴鳳堂</span>
-                        <p>MEIHODO</p>
-                    </a>
-                </div>
-                <div class="nav-right">
-                    <a href="/en/restaurant/" class="nav-link">
-                        <img src="/images/syokuzi.webp" alt="Dining" class="nav-icon">
-                        <span>Dining</span>
-                    </a>
-                    <a href="/en/location/" class="nav-link">
-                        <img src="/images/kamera.webp" alt="Photo &amp; film" class="nav-icon">
-                        <span>Photo &amp; film</span>
-                    </a>
-                    <a href="/en/access/" class="nav-link">
-                        <img src="/images/tizu.webp" alt="Access" class="nav-icon">
-                        <span>Access</span>
-                    </a>
-                </div>
-            </div>
-            <!-- Language Switcher -->
-            <div class="lang-switcher" id="lang-switcher">
-                <button class="lang-btn" id="lang-btn" aria-label="Change language" aria-expanded="false" aria-haspopup="true">
-                    <span class="lang-current" id="lang-current">EN</span>
-                    <svg class="lang-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <ul class="lang-dropdown" id="lang-dropdown" role="menu">
-                </ul>
-            </div>
-
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </label>
-        </div>
-    </nav>
-
-    <main class="faq-page-main">
-        <div class="container container--narrow">
-            <h1 class="faq-page-title">Frequently Asked Questions</h1>
-
-            <section class="faq-section" aria-labelledby="faq-about">
-                <h2 id="faq-about" class="faq-section__title">About Meihodo</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">What kind of place is Meihodo?</h3>
-                    <p class="faq-item__answer">Meihodo is a cultural estate in Aso, Kumamoto, dedicated to passing on Japanese culture and letting visitors experience it. On its 56,000 m² site of 41 buildings it offers a samurai experience; martial arts such as kyudo, kendo, karate and iaido; cultural arts such as tea ceremony, ikebana, bonseki and taiko; and takigyo. It also has whole-building lodging and a kaiseki restaurant, so a stay here centres on Japanese culture rather than on a conventional hotel.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can I book a cultural experience without staying overnight?</h3>
-                    <p class="faq-item__answer">Experience-only bookings are accepted for visitors who are not staying at Meihodo. All experiences are by advance reservation, so please contact us as soon as your dates are settled.</p>
-                </div>
-            </section>
-
-            <section class="faq-section" aria-labelledby="faq-stay">
-                <h2 id="faq-stay" class="faq-section__title">Accommodation</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">What are your check-in and check-out times?</h3>
-                    <p class="faq-item__answer">Check-in is from 3:00 PM, and check-out is by 11:00 AM.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is parking available?</h3>
-                    <p class="faq-item__answer">Complimentary parking is available, with ample space for all guests.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is Wi-Fi available?</h3>
-                    <p class="faq-item__answer">Complimentary Wi-Fi is available throughout the property.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are children welcome to stay?</h3>
-                    <p class="faq-item__answer">Yes, guests of all ages — including infants — are warmly welcomed.
-Bed guards and futon mattresses can be prepared upon request.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are pets allowed?</h3>
-                    <p class="faq-item__answer">We regret that pets are not permitted on the premises.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Do you have hot springs (onsen)?</h3>
-                    <p class="faq-item__answer">Each guest room is equipped with its own private bath; however, please note that the water is not from a natural hot spring.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are the baths private?</h3>
-                    <p class="faq-item__answer">Yes — every guest room features a private bath for your exclusive use.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are washing machines available?</h3>
-                    <p class="faq-item__answer">Washing machines are provided at Geihinkan and Kōrokan only.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are long-term stays possible?</h3>
-                    <p class="faq-item__answer">Yes, extended stays are most welcome.
-Please feel free to contact us by email to discuss your preferred dates.</p>
-                </div>
-            </section>
-
-            <section class="faq-section" aria-labelledby="faq-experiences">
-                <h2 id="faq-experiences" class="faq-section__title">Experiences</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">How do I book an experience?</h3>
-                    <p class="faq-item__answer">Use the “Reserve now” button on each experience page, or the “Experiences” booking button, to book online. You can also contact us by phone (+81-967-24-5090) or email (meihodoliving@gmail.com).</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can I book an experience on the day of my visit?</h3>
-                    <p class="faq-item__answer">Same-day reservations may be available depending on our schedule.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are English-language guides available?</h3>
-                    <p class="faq-item__answer">Yes — guidance and instruction are also available in English.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can complete beginners join?</h3>
-                    <p class="faq-item__answer">Absolutely. Most of our guests are first-time participants, and our instructors guide you through each step with great care so that you can enjoy your experience with complete confidence.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can children take part in the experiences?</h3>
-                    <p class="faq-item__answer">Some experiences have age restrictions, and certain programs may have additional safety requirements such as a minimum height.
-Please feel free to contact us in advance so that we can advise on the most suitable programs for your group.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">What should I wear?</h3>
-                    <p class="faq-item__answer">For martial arts experiences and the Waterfall Meditation Training, we provide traditional dōgi (training attire) — please wear something easy to change into.
-For cultural experiences, we recommend clothing that allows you to sit comfortably on the floor.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are experiences held on rainy days?</h3>
-                    <p class="faq-item__answer">Yes, all experiences are offered rain or shine.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">How long does each experience take?</h3>
-                    <p class="faq-item__answer">The Samurai Experience takes approximately 2 hours and 30 minutes; most other experiences are around 1 hour.
-Durations may vary slightly depending on the program — if you are on a tight schedule, please let us know in advance.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can I take part in several experiences on the same day?</h3>
-                    <p class="faq-item__answer">Yes — depending on availability, multiple experiences can be enjoyed on a single day.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are real bows used for Kyūdō (Japanese Archery)?</h3>
-                    <p class="faq-item__answer">We use the fiberglass bows commonly used in modern Kyūdō practice — they are both authentic in form and approachable for beginners.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Do I need to sit in seiza (formal kneeling) during the tea ceremony?</h3>
-                    <p class="faq-item__answer">Not at all. Low chairs are available for guests who find seiza uncomfortable.
-Please feel free to let us know upon arrival.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">May I take photos or videos during the experience?</h3>
-                    <p class="faq-item__answer">Yes, photography and video are welcome.
-After your experience, our staff will also be happy to take a group photo on your phone if you wish.</p>
-                </div>
-            </section>
-
-            <section class="faq-section" aria-labelledby="faq-dining">
-                <h2 id="faq-dining" class="faq-section__title">Dining</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Do you offer plans that include meals?</h3>
-                    <p class="faq-item__answer">You may choose from room-only, breakfast-included, dinner-included, or two-meal plans.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can you accommodate vegetarian diets?</h3>
-                    <p class="faq-item__answer">Yes, we are pleased to prepare vegetarian meals.
-Please note that our dashi (broth) is made with fish, so fully vegan options may not always be possible.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can you accommodate food allergies?</h3>
-                    <p class="faq-item__answer">We will do our utmost to accommodate any dietary requirements.
-Kindly notify us at least one week before your arrival.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are there restaurants nearby?</h3>
-                    <p class="faq-item__answer">Yes, there are several dining options in the surrounding area.
-We are happy to make reservations on your behalf upon request.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">May I bring my own food or drinks?</h3>
-                    <p class="faq-item__answer">Yes, you are most welcome to bring your own food and beverages.</p>
-                </div>
-            </section>
-
-            <section class="faq-section" aria-labelledby="faq-access">
-                <h2 id="faq-access" class="faq-section__title">Access</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">What is the nearest station?</h3>
-                    <p class="faq-item__answer">The nearest stations are Ichinokawa Station and Aso Station.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is there a shuttle service from Aso Station?</h3>
-                    <p class="faq-item__answer">Yes, complimentary pick-up is available with advance reservation.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can you arrange a taxi for me?</h3>
-                    <p class="faq-item__answer">Of course.
-Please feel free to ask at the front desk and we will be happy to arrange one for you.</p>
-                </div>
-            </section>
-
-            <section class="faq-section" aria-labelledby="faq-location">
-                <h2 id="faq-location" class="faq-section__title">Photography &amp; Filming</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is cosplay photography permitted?</h3>
-                    <p class="faq-item__answer">Yes.
-Please refer to our Photography &amp; Filming page for full details.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is commercial photography permitted?</h3>
-                    <p class="faq-item__answer">Yes. Fees vary depending on the nature of the shoot — please contact us so we can prepare a tailored quotation.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is YouTube filming permitted?</h3>
-                    <p class="faq-item__answer">Yes. Fees vary depending on the nature of the shoot — please contact us so we can prepare a tailored quotation.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Is drone filming permitted?</h3>
-                    <p class="faq-item__answer">Yes. Fees vary depending on the nature of the shoot — please contact us in advance for details.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">May I bring my own filming equipment?</h3>
-                    <p class="faq-item__answer">Yes, you are welcome to bring your own equipment, provided it does not inconvenience other guests.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can the property be reserved for exclusive use?</h3>
-                    <p class="faq-item__answer">Yes. Exclusive bookings are available, with the full room charge plus a photography/filming usage fee.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Are changing rooms available?</h3>
-                    <p class="faq-item__answer">Yes, changing rooms are provided.
-The specific room offered depends on the size of your group and our reservation status on the day.</p>
-                </div>
-            </section>
-
-            <section class="faq-section" aria-labelledby="faq-booking">
-                <h2 id="faq-booking" class="faq-section__title">Reservations &amp; Cancellations</h2>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">What is your cancellation policy?</h3>
-                    <p class="faq-item__answer">• 7–4 days before arrival: 30% of the accommodation fee
-• 3–1 days before arrival: 50% of the accommodation fee
-• Day of arrival: 100% of the accommodation fee
-• No-show without notice: 100% of the accommodation fee</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">What payment methods do you accept?</h3>
-                    <p class="faq-item__answer">We accept cash, bank transfer, credit cards, and electronic money (e-money).</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Can a receipt be issued?</h3>
-                    <p class="faq-item__answer">Yes, receipts are available upon request — please feel free to let us know.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3 class="faq-item__question">Do you accept group reservations?</h3>
-                    <p class="faq-item__answer">Yes, group bookings are most welcome.
-Please contact us in advance so that we can discuss the details together.</p>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>鳴鳳堂</h3>
-                    <p>Experience an authentic Japanese spirit in Aso’s volcanic highlands.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li>1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan</li>
-                        <li>TEL: 0967-24-5090</li>
-                        <li>Email: meihodoliving@gmail.com</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-social">
-                    <a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
-                    </a>
-                    <a href="https://www.facebook.com/p/%E9%B3%B4%E9%B3%B3%E5%A0%82-Meihodo-100081920688959/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                </div></div>
-        </div>
-    </footer>
-
-    <div class="fixed-buttons">
-        <div class="main-buttons">
-            <a href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467" class="vertical-btn accommodation-btn">
-                <span class="btn-text">Book stay</span>
-            </a>
-            <a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=en" class="vertical-btn experience-btn">
-                <span class="btn-text">Experiences</span>
-            </a>
-        </div>
-        <div class="language-buttons">
-            <a href="/ja/faq/" class="lang-btn" data-lang="jp">JP</a>
-            <a href="/en/faq/" class="lang-btn" data-lang="en">EN</a>
-            <a href="/zh-tw/faq/" class="lang-btn" data-lang="zh-tw">繁</a>
-            <a href="/zh-cn/faq/" class="lang-btn" data-lang="zh-cn">簡</a>
-        </div>
-    </div>
-
-    <script>
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (!navbar) return;
-            if (window.scrollY > 100) {
-                navbar.style.background = 'rgba(248, 246, 241, 0.98)';
-                navbar.style.boxShadow = '0 2px 20px rgba(139, 115, 85, 0.1)';
-            } else {
-                navbar.style.background = 'rgba(248, 246, 241, 0.95)';
-                navbar.style.boxShadow = '0 2px 20px rgba(139, 115, 85, 0.08)';
-            }
-        });
-    </script>
-    <script src="/lang-switcher.js" defer></script>
+<header class="top"><a href="/en/"><img src="/images/hp/logo-seal.webp" alt="Meihodo" width="499" height="208"></a><a class="back" href="/en/">← Top</a></header>
+<section class="ph2"><small>FAQ</small><h1>FAQ</h1></section><nav class="toc" aria-label="Question topics"><a href="#q0">About Meihodo</a><a href="#q1">Staying</a><a href="#q2">Experiences</a><a href="#q3">Meals</a><a href="#q4">Access</a><a href="#q5">Filming and photography</a><a href="#q6">Booking and cancellation</a></nav><main class="wrap fq"><h2 id="q0">About Meihodo</h2><details><summary>What kind of place is Meihodo?</summary><div class="a">A cultural centre in Aso City, Kumamoto, devoted to passing on Japanese culture and letting people experience it. On 56,000 m² of grounds with 41 buildings we offer the samurai experience; martial arts such as kyudo, kendo, karate and iaido; cultural experiences such as the tea ceremony, kado, bonseki and taiko; and takigyo. There are also private villas and a restaurant, so you can stay surrounded by Japanese culture.</div></details><details><summary>Can I take part in an experience without staying?</summary><div class="a">Yes. You can book an experience without staying overnight. All experiences require advance booking, so please contact us early once your dates are set.</div></details><h2 id="q1">Staying</h2><details><summary>What are the check-in and check-out times?</summary><div class="a">Check-in is from 15:00 and check-out is by 11:00.</div></details><details><summary>Is there parking?</summary><div class="a">Yes, there is plenty of free parking.</div></details><details><summary>Is there Wi-Fi?</summary><div class="a">Free Wi-Fi is available throughout.</div></details><details><summary>Can children stay?</summary><div class="a">Children of any age, from 0, are welcome. We can fit bed guards or provide futons on request.</div></details><details><summary>Can I bring pets?</summary><div class="a">We are sorry, but pets are not allowed.</div></details><details><summary>Is there a hot spring?</summary><div class="a">The baths use heated water from Aso (not a hot spring).</div></details><details><summary>Are the baths private?</summary><div class="a">Each villa has its own bath.</div></details><details><summary>Is there a washing machine?</summary><div class="a">Washing machines are available in Geihinkan and Kōrokan only.</div></details><details><summary>Can I stay for a long period?</summary><div class="a">Yes. Please email us with your preferred dates.</div></details><h2 id="q2">Experiences</h2><details><summary>How do I book an experience?</summary><div class="a">Book online with the button on each experience page or the “Book an experience” button. You can also contact us by phone (+81-967-24-5090) or email (meihodoliving@gmail.com).</div></details><details><summary>Can I book on the day?</summary><div class="a">Same-day bookings are possible depending on availability.</div></details><details><summary>Is guidance available in English?</summary><div class="a">Yes, guidance and instruction are available in English.</div></details><details><summary>Can beginners take part?</summary><div class="a">Most of our guests are trying the experience for the first time.</div></details><details><summary>Can children take part?</summary><div class="a">Some experiences have age limits, and for safety some have conditions such as height. Please ask us in advance.</div></details><details><summary>What should I wear?</summary><div class="a">For the martial arts and takigyo we provide training wear, so please come in clothes that are easy to change out of. For cultural experiences we recommend clothes that are comfortable to sit in.</div></details><details><summary>Can I take part on a rainy day?</summary><div class="a">Yes, all experiences can go ahead in the rain.</div></details><details><summary>How long do experiences take?</summary><div class="a">The samurai experience takes about 3 hours; other experiences about 1 hour. Times can vary, so please tell us in advance if you have time limits.</div></details><details><summary>Can I do several experiences on the same day?</summary><div class="a">Depending on availability, yes.</div></details><details><summary>Does the kyudo experience use real bows?</summary><div class="a">You use fibreglass bows, the kind commonly used in kyudo.</div></details><details><summary>Do I need to sit on my knees for the tea ceremony?</summary><div class="a">If that is difficult, we can provide a floor chair.</div></details><details><summary>Can I take photos and videos?</summary><div class="a">Yes. For simple photos, our staff can also take a group photo on your phone after the experience.</div></details><h2 id="q3">Meals</h2><details><summary>Are there plans with meals?</summary><div class="a">You can choose room only, with breakfast, with dinner, or with breakfast and dinner.</div></details><details><summary>Can you cater for vegetarians?</summary><div class="a">Yes. However, we use fish stock, so a fully vegan meal may be difficult.</div></details><details><summary>Can you cater for allergies?</summary><div class="a">We do our best. Please let us know at least one week in advance.</div></details><details><summary>Are there restaurants nearby?</summary><div class="a">Yes, there are restaurants in the area. We can book one for you on request.</div></details><details><summary>Can I bring my own food and drink?</summary><div class="a">Yes, you may bring your own food and drink.</div></details><h2 id="q4">Access</h2><details><summary>What is the nearest station?</summary><div class="a">JR Ichinokawa Station or JR Aso Station.</div></details><details><summary>Is there a pick-up from the station?</summary><div class="a">If you contact us in advance, we offer free pick-up from JR Ichinokawa Station or JR Aso Station.</div></details><details><summary>Can you arrange a taxi?</summary><div class="a">Yes. Please ask at the front desk.</div></details><h2 id="q5">Filming and photography</h2><details><summary>Can I do a cosplay shoot?</summary><div class="a">Yes. Please contact us by email or phone about the details and dates.</div></details><details><summary>Can I do commercial, YouTube or drone filming?</summary><div class="a">Yes. Fees depend on the content, so please contact us.</div></details><details><summary>Can I bring filming equipment?</summary><div class="a">Yes, as long as it does not disturb other guests.</div></details><details><summary>Can I book the whole site?</summary><div class="a">Yes, by paying for all villas plus the filming fee.</div></details><details><summary>Is there a changing room?</summary><div class="a">Yes. The room we provide depends on group size and bookings.</div></details><h2 id="q6">Booking and cancellation</h2><details><summary>What is the cancellation policy?</summary><div class="a">7–4 days before: 30% of the stay price<br>3–1 days before: 50%<br>On the day: 100%<br>No-show: 100%</div></details><details><summary>How can I pay?</summary><div class="a">Cash, bank transfer, credit card and electronic payment are accepted.</div></details><details><summary>Can I get a receipt?</summary><div class="a">Yes. Please ask.</div></details><details><summary>Can I make a group booking?</summary><div class="a">Yes, we accept group bookings. Please contact us in advance.</div></details></main><style>
+.sf{margin-top:40px;padding:46px 20px 110px;border-top:1px solid rgba(194,161,101,.18);text-align:center;color:rgba(167,157,137,.8);font-size:12.5px;letter-spacing:.08em;line-height:2}
+.sf nav{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.sf nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:13px;letter-spacing:.2em;color:#cfc6b4}
+.sf nav a+a{border-left:1px solid rgba(194,161,101,.2)}
+.sf nav a:hover{color:#ece4d3}
+.sf svg{width:16px;height:16px}
+.sf .nt{display:block;margin-top:10px;font-size:11px;opacity:.6}
+</style>
+<footer class="sf">
+  <nav aria-label="Guide"><a href="/en/information/">News</a><a href="/en/faq/">FAQ</a><a href="/en/access/">Access</a><a href="https://www.instagram.com/meihodo_manor/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a></nav>
+  Meihodo　1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan<br>TEL 0967-24-5090　meihodoliving@gmail.com
+  <span class="fl"><a href="/ja/faq/" hreflang="ja">JP</a><a aria-current="true">EN</a><a href="/zh-cn/faq/" hreflang="zh-cn">简</a><a href="/zh-tw/faq/" hreflang="zh-tw">繁</a><a href="/ko/faq/" hreflang="ko">한</a></span>
+</footer>
+<style>
+.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.bb.on{opacity:1;pointer-events:auto}
+.bb>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 11px/1.15 "Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button:hover,.bb.open>button{background:rgba(11,14,23,.85);border-color:#c2a165}
+.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .5s,transform .5s}
+.bb.open .menu{opacity:1;transform:none;pointer-events:auto}
+.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 16px;font:400 13px/1 "Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
+.bb .menu a i{display:block;width:16px;height:1px;background:#c2a165}
+.bb .menu a+a{border-top:1px solid rgba(194,161,101,.2)}
+.bb .menu a:hover{background:rgba(194,161,101,.1)}
+@media (prefers-reduced-motion:reduce){.bb,.bb .menu{transition:none}}
+</style>
+<div class="bb" id="bb">
+  <nav class="menu" id="bbm" aria-label="Booking"><a href="https://www.hpdsp.net/meihodo/hw/hwp3100/hww3101.do?yadNo=309467">Book a stay<i></i></a><a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=en">Book an experience<i></i></a></nav>
+  <button type="button" aria-expanded="false" aria-controls="bbm" aria-label="Booking">Book</button>
+</div>
+<script>
+{
+  const bb=document.getElementById('bb'),btn=bb.querySelector('button');
+  const lim=()=>innerHeight*(document.querySelector('.film')?0.9:0.35);
+  let t=false;
+  const f=()=>{t=false;const near=(innerHeight+scrollY)>=document.documentElement.scrollHeight-140;const on=scrollY>lim()&&!near;bb.classList.toggle('on',on);if(!on){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}};
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+  btn.addEventListener('click',e=>{e.stopPropagation();const o=bb.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!bb.contains(e.target)){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+}
+</script>
+<script>
+{
+  const els=[...document.querySelectorAll('.f')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+  
+}
+</script>
+<style>img.fi{opacity:0;transform:scale(1.035);transition:opacity 1.4s ease,transform 2s cubic-bezier(.2,.6,.2,1)!important}img.fi.ok{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){img.fi{opacity:1;transform:none}}</style>
+<script>
+{
+  const imgs=[...document.querySelectorAll('img')].filter(i=>!i.closest('.top')&&!i.closest('.lb'));
+  const go=i=>{if(i.dataset.seen&&i.complete&&i.naturalWidth)requestAnimationFrame(()=>i.classList.add('ok'))};
+  imgs.forEach(i=>{i.classList.add('fi');i.addEventListener('load',()=>go(i))});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen=1;go(e.target);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    imgs.forEach(i=>io.observe(i));
+  }else imgs.forEach(i=>{i.dataset.seen=1;go(i)});
+}
+</script>
 </body>
 </html>

@@ -9,58 +9,378 @@
     {
       "source": "/images/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/ja", "destination": "/", "statusCode": 301 },
-    { "source": "/ja/", "destination": "/", "statusCode": 301 },
-    { "source": "/ja/index.html", "destination": "/", "statusCode": 301 },
-
-    { "source": "/ja/seiseikan", "destination": "/ja/seiseisya", "statusCode": 301 },
-    { "source": "/ja/seiseikan/", "destination": "/ja/seiseisya", "statusCode": 301 },
-    { "source": "/ja/seiseikan/index.html", "destination": "/ja/seiseisya", "statusCode": 301 },
-    { "source": "/en/seiseikan", "destination": "/en/seiseisya", "statusCode": 301 },
-    { "source": "/en/seiseikan/", "destination": "/en/seiseisya", "statusCode": 301 },
-    { "source": "/en/seiseikan/index.html", "destination": "/en/seiseisya", "statusCode": 301 },
-    { "source": "/zh-cn/seiseikan", "destination": "/zh-cn/seiseisya", "statusCode": 301 },
-    { "source": "/zh-cn/seiseikan/", "destination": "/zh-cn/seiseisya", "statusCode": 301 },
-    { "source": "/zh-cn/seiseikan/index.html", "destination": "/zh-cn/seiseisya", "statusCode": 301 },
-    { "source": "/zh-tw/seiseikan", "destination": "/zh-tw/seiseisya", "statusCode": 301 },
-    { "source": "/zh-tw/seiseikan/", "destination": "/zh-tw/seiseisya", "statusCode": 301 },
-    { "source": "/zh-tw/seiseikan/index.html", "destination": "/zh-tw/seiseisya", "statusCode": 301 },
-
-    { "source": "/zh-hans/restaurant", "destination": "/zh-cn/restaurant", "statusCode": 301 },
-    { "source": "/zh-hans/restaurant/", "destination": "/zh-cn/restaurant", "statusCode": 301 },
-    { "source": "/zh-hans/restaurant.html", "destination": "/zh-cn/restaurant", "statusCode": 301 },
-    { "source": "/zh-hant/restaurant", "destination": "/zh-tw/restaurant", "statusCode": 301 },
-    { "source": "/zh-hant/restaurant/", "destination": "/zh-tw/restaurant", "statusCode": 301 },
-    { "source": "/zh-hant/restaurant.html", "destination": "/zh-tw/restaurant", "statusCode": 301 },
-
-    { "source": "/about-j", "destination": "/ja/about", "statusCode": 301 },
-    { "source": "/about-j/", "destination": "/ja/about", "statusCode": 301 },
-    { "source": "/about-j/index.html", "destination": "/ja/about", "statusCode": 301 },
-    { "source": "/access-j", "destination": "/ja/access", "statusCode": 301 },
-    { "source": "/access-j/", "destination": "/ja/access", "statusCode": 301 },
-    { "source": "/access-j/index.html", "destination": "/ja/access", "statusCode": 301 },
-    { "source": "/facilities-j", "destination": "/ja/accommodations", "statusCode": 301 },
-    { "source": "/facilities-j/", "destination": "/ja/accommodations", "statusCode": 301 },
-    { "source": "/facilities-j/index.html", "destination": "/ja/accommodations", "statusCode": 301 },
-    { "source": "/facilities-chinese", "destination": "/zh-cn/accommodations", "statusCode": 301 },
-    { "source": "/facilities-chinese/", "destination": "/zh-cn/accommodations", "statusCode": 301 },
-    { "source": "/facilities-chinese/index.html", "destination": "/zh-cn/accommodations", "statusCode": 301 },
-    { "source": "/experiences-j-1", "destination": "/ja/experiences", "statusCode": 301 },
-    { "source": "/experiences-j-1/", "destination": "/ja/experiences", "statusCode": 301 },
-    { "source": "/experiences-j-1/index.html", "destination": "/ja/experiences", "statusCode": 301 },
-    { "source": "/experiences", "destination": "/en/experiences", "statusCode": 301 },
-    { "source": "/experiences/", "destination": "/en/experiences", "statusCode": 301 },
-    { "source": "/experiences/index.html", "destination": "/en/experiences", "statusCode": 301 },
-    { "source": "/about", "destination": "/en/about", "statusCode": 301 },
-    { "source": "/about/", "destination": "/en/about", "statusCode": 301 },
-    { "source": "/about/index.html", "destination": "/en/about", "statusCode": 301 },
-    { "source": "/photography", "destination": "/ja/location", "statusCode": 301 },
-    { "source": "/photography/", "destination": "/ja/location", "statusCode": 301 },
-    { "source": "/photography/index.html", "destination": "/ja/location", "statusCode": 301 }
+    {
+      "source": "/ja",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/seiseikan",
+      "destination": "/ja/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/seiseikan/",
+      "destination": "/ja/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/seiseikan/index.html",
+      "destination": "/ja/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/seiseikan",
+      "destination": "/en/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/seiseikan/",
+      "destination": "/en/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/seiseikan/index.html",
+      "destination": "/en/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-cn/seiseikan",
+      "destination": "/zh-cn/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-cn/seiseikan/",
+      "destination": "/zh-cn/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-cn/seiseikan/index.html",
+      "destination": "/zh-cn/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-tw/seiseikan",
+      "destination": "/zh-tw/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-tw/seiseikan/",
+      "destination": "/zh-tw/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-tw/seiseikan/index.html",
+      "destination": "/zh-tw/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hans/restaurant",
+      "destination": "/zh-cn/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hans/restaurant/",
+      "destination": "/zh-cn/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hans/restaurant.html",
+      "destination": "/zh-cn/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hant/restaurant",
+      "destination": "/zh-tw/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hant/restaurant/",
+      "destination": "/zh-tw/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hant/restaurant.html",
+      "destination": "/zh-tw/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-j",
+      "destination": "/ja/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-j/",
+      "destination": "/ja/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-j/index.html",
+      "destination": "/ja/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/access-j",
+      "destination": "/ja/access",
+      "statusCode": 301
+    },
+    {
+      "source": "/access-j/",
+      "destination": "/ja/access",
+      "statusCode": 301
+    },
+    {
+      "source": "/access-j/index.html",
+      "destination": "/ja/access",
+      "statusCode": 301
+    },
+    {
+      "source": "/facilities-j",
+      "destination": "/ja/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/facilities-j/",
+      "destination": "/ja/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/facilities-j/index.html",
+      "destination": "/ja/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/facilities-chinese",
+      "destination": "/zh-cn/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/facilities-chinese/",
+      "destination": "/zh-cn/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/facilities-chinese/index.html",
+      "destination": "/zh-cn/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences-j-1",
+      "destination": "/ja/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences-j-1/",
+      "destination": "/ja/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences-j-1/index.html",
+      "destination": "/ja/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences",
+      "destination": "/en/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/",
+      "destination": "/en/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/index.html",
+      "destination": "/en/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/en/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/en/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/en/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/photography",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photography/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/photography/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/location",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/location/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/location/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/location",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/location/",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/location/index.html",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/things-to-do",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/things-to-do/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/things-to-do/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/things-to-do",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/things-to-do/",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/things-to-do/index.html",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/location/terms",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/location/terms.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/location/terms",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(en|zh-cn|zh-tw)/location/terms.html",
+      "destination": "/:lang",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/campaign/aso-fukkou",
+      "destination": "/:lang/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/campaign/aso-fukkou/",
+      "destination": "/:lang/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/campaign/aso-fukkou/index.html",
+      "destination": "/:lang/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/campaign",
+      "destination": "/:lang/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/campaign/",
+      "destination": "/:lang/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/campaign/index.html",
+      "destination": "/:lang/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/restaurant/:sub(access|breakfast|chef|drinks|faq|gallery|kaiseki|policy|private-dining|reservation|sushi)",
+      "destination": "/:lang/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/restaurant/:sub(access|breakfast|chef|drinks|faq|gallery|kaiseki|policy|private-dining|reservation|sushi).html",
+      "destination": "/:lang/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/stay/geihinkan",
+      "destination": "/:lang/geihinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/stay/geihinkan.html",
+      "destination": "/:lang/geihinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/stay",
+      "destination": "/:lang/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/:lang(ja|en|zh-cn|zh-tw)/stay/",
+      "destination": "/:lang/accommodations",
+      "statusCode": 301
+    }
   ]
 }
