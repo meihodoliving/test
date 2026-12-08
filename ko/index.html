@@ -866,10 +866,10 @@ a{color:inherit;text-decoration:none}
 }
 /* PC（901px以上）: 写真を額のように置き、写真の間に余白と小さな見出しを入れる（owner, 2026-12-08） */
 @media (min-width:901px){
- .ma{height:auto;min-height:0;overflow:visible;margin:clamp(150px,24vh,260px) auto 0;width:min(86vw,1480px)}
- .ma .bg{position:relative;inset:auto;height:clamp(480px,70vh,760px);-webkit-mask-image:none;mask-image:none}
+ .ma{height:auto;min-height:0;overflow:visible;margin:clamp(130px,20vh,220px) auto 0;width:100%}
+ .ma .bg{position:relative;inset:auto;height:clamp(560px,90vh,960px);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
  .ma::before{display:none}
- .ma .box{padding:clamp(60px,10vh,110px) clamp(36px,5vw,90px)}
+ .ma .box{padding:clamp(90px,15vh,170px) clamp(60px,9vw,170px)}
  .michi .box{padding-bottom:clamp(50px,8vh,90px)}
  .ma h2{font-size:clamp(84px,8vw,128px)}
  .ma .box>small{position:absolute;left:0;right:0;top:-96px;text-align:center;font-size:12px;letter-spacing:.6em;padding-left:.6em;display:block!important}
@@ -919,7 +919,7 @@ a{color:inherit;text-decoration:none}
 .access .acc-h{display:block;color:inherit;text-decoration:none}
 .access .acc-fig{position:relative;margin:0 auto 46px}
 .access .acc-ph{aspect-ratio:16/9;overflow:hidden}
-@media (min-width:901px){.access .acc-fig{width:min(86vw,1180px);margin-left:calc(50% - min(43vw,590px))}.access .acc-fig .acc2{bottom:34px}}
+@media (min-width:901px){.access{overflow:visible}.access .acc-fig{width:100vw;margin-left:calc(50% - 50vw)}.access .acc-ph{aspect-ratio:auto;height:clamp(520px,84vh,900px);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent)}.access .acc-fig::after{background:linear-gradient(0deg,rgba(11,14,23,.6),rgba(11,14,23,0) 50%)}.access .acc-fig .acc2{bottom:15%}}
 .access .acc-ph img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.9)}
 .access .acc-fig::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(11,14,23,.72),rgba(11,14,23,0) 55%)}
 .access .acc-fig .acc2{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);width:min(520px,calc(100% - 36px));margin:0;background:rgba(11,14,23,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-color:rgba(194,161,101,.55)}
