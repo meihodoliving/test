@@ -8,6 +8,7 @@ import html, math, urllib.parse
 
 MEI = (32.9235488, 131.0129356)
 
+# 2026-12-09: 「レストラン 藤屋」は公式サイトに長期休業とあるため一覧から外した(再開したら戻す)。
 ROWS = """
 s||阿蘇神社|Aso Shrine|阿蘇市 一の宮町|Ichinomiya, Aso City|阿蘇の総社として知られる古社。門前町の散策も楽しめます。|An old shrine, the head shrine of Aso. The street in front of it is good for a walk.||32.9481|131.1157|asojinja.or.jp/
 s||大観峰|Daikanbo|阿蘇市 北外輪山|Northern rim, Aso City|外輪山の展望所。阿蘇五岳とカルデラを一望できます。|A lookout on the outer rim, with a view over the five peaks of Aso and the caldera.||32.9964|131.0673|www.asocity-kanko.jp/spot/daikanbou/
@@ -18,50 +19,49 @@ s||白川水源|Shirakawa Suigen (spring)|南阿蘇村|Minamiaso Village|湧き�
 s||上色見熊野座神社|Kamishikimi Kumanoimasu Shrine|高森町|Takamori Town|杉木立の中に、石灯籠の参道が続く神社です。|A shrine with a path of stone lanterns through cedar trees.||32.8538|131.1585|
 s||押戸石の丘|Oshitoishi Hill|南小国町|Minamioguni Town|草原の丘に大きな石が並ぶ場所。カルデラとくじゅう連山を見渡せます。|Large stones on a grassy hill, with a view of the caldera and the Kuju mountains.||33.0308|131.0506|oshitoishi.net/
 s||菊池渓谷|Kikuchi Gorge|菊池市|Kikuchi City|渓流沿いに遊歩道が続く渓谷です。|A gorge with a walking path along the stream.||33.0029|130.9451|
-s||鍋ヶ滝公園|Nabegataki Falls|小国町|Oguni Town|滝の裏側を歩ける滝。事前の予約が必要な日があります。|A waterfall you can walk behind. Advance booking is needed on some days.||33.1376|131.0354|ogunitown.info/nabegataki/
+s||鍋ヶ滝公園|Nabegataki Falls|小国町|Oguni Town|滝の裏側を歩ける滝。入園は事前予約制です。|A waterfall you can walk behind. Entry is by advance reservation.||33.1376|131.0354|ogunitown.info/nabegataki/
 a|h|阿蘇うま牧場|Aso Uma Bokujo (horse ranch)|阿蘇市 永草|Nagakusa, Aso City|鳴鳳堂からいちばん近い乗馬の牧場です。|The horse-riding ranch closest to Meihodo.|4|32.9302|131.0234|aso-uma.com/
-a|h|阿蘇ハイランド乗馬クラブ|Aso Highland Riding Club|阿蘇市 乙姫|Otohime, Aso City|ガイドが馬を引くコースから遠乗りまであります。夜に星空の下を進むコースもあります。|Courses from guided pony rides to longer rides, including a night course under the stars.|8|32.9286|131.0419|www.frontierhorses.com/asohighlandridingclub
+a|h|阿蘇ハイランド乗馬クラブ|Aso Highland Riding Club|阿蘇市 乙姫|Otohime, Aso City|ガイドが馬を引くコースや、カルデラを眺めるコースがあります。夜に進むスターライトコースもあります。|Guide-led pony rides and a course with views of the caldera. There is also a night-time Starlight course.|8|32.9286|131.0419|www.frontierhorses.com/asohighlandridingclub
 a|h|夢★大地 グリーンバレー|Green Valley|阿蘇市 湯浦(北外輪山)|Yunoura, Aso City (northern rim)|大観峰に近い外輪山の上の乗馬クラブです。草原の中を馬で進む外乗りができます。|A riding club on the outer rim near Daikanbo. Ride out across the grasslands.|28|33.0143|131.0601|www.gv-aso.com/
 a|h|エル・パティオ牧場|El Patio Ranch|阿蘇市 一の宮町(やまなみハイウェイ沿い)|Ichinomiya, Aso City (Yamanami Highway)|阿蘇五岳とくじゅう連山を望む草原で、引き馬からホーストレッキングまであります。|Pony rides to horse trekking, on grasslands facing the Aso and Kuju mountains.|30|32.9915|131.1460|www.frontierhorses.com/elpatioranch
-a|k|阿蘇ネイチャーランド|Aso Nature Land|阿蘇市 内牧|Uchinomaki, Aso City|熱気球(早朝)とパラグライダーの体験ができます。どちらもインストラクターが付きます。|Hot-air balloon rides (early morning) and paragliding, with an instructor.|14|32.9698|131.0486|asonatureland.com/
-a|c|あそBe隊 E-MTBツアー|Aso Be-tai E-MTB tour|集合: 道の駅阿蘇(阿蘇市 黒川)|Meet at Michi-no-Eki Aso (Kurokawa)|阿蘇の自然を知るガイドと、電動アシスト付きのマウンテンバイクで走ります。|Ride electric-assist mountain bikes with a local guide.|12|32.9370|131.0808|www.aso-denku.jp/
+a|k|阿蘇ネイチャーランド|Aso Nature Land|阿蘇市 内牧|Uchinomaki, Aso City|熱気球(早朝)とパラグライダーの体験ができます。|Hot-air balloon rides (early morning) and paragliding experiences.|14|32.9698|131.0486|asonatureland.com/
+a|c|あそBe隊 E-MTBツアー|Aso Be-tai E-MTB tour|集合: 道の駅阿蘇(阿蘇市 黒川)|Meet at Michi-no-Eki Aso (Kurokawa)|阿蘇の自然を知るガイドと、電動アシスト付きの自転車で草原などを走るツアーです。冬は休みの期間があります。|Guided rides on electric-assist bikes through the grasslands. Closed for part of the winter.|12|32.9370|131.0808|asobe-tai.com/
 a|i|阿蘇健康農園|Aso Kenko Farm|南阿蘇村 河陽|Kawayo, Minamiaso|南阿蘇のいちご狩りの農園です。|A strawberry-picking farm in Minamiaso.|13|32.8929|131.0044|aso.farm/
 a|i|阿蘇いちご畑 木之内農園|Aso Strawberry Field (Kinouchi Farm)|南阿蘇村 立野|Tateno, Minamiaso|南阿蘇のいちご狩りの農園です。|A strawberry-picking farm in Minamiaso.|15|32.8785|130.9808|www.kinouchifarm.com/
-a|i|カップルズフルーツカントリー|Couples Fruit Country|阿蘇市 西町|Nishimachi, Aso City|阿蘇市のいちご狩りの農園です。|A strawberry-picking farm in Aso City.|16|32.9281|131.0990|copules.wixsite.com/my-site
+a|i|カップルズフルーツカントリー|Couples Fruit Country|阿蘇市 西町|Nishimachi, Aso City|季節の果物狩りができる農園です。公式サイトでは、ぶどう狩りとりんご狩りを案内しています。|A farm for seasonal fruit picking. Its website lists grape and apple picking.|16|32.9281|131.0990|copules.wixsite.com/my-site
 a|i|高藤農園|Takafuji Farm|阿蘇市 一の宮町宮地|Miyaji, Ichinomiya, Aso City|阿蘇市のいちご狩りの農園です。|A strawberry-picking farm in Aso City.|18|32.9318|131.1119|www.takafujinouen.com/
 a|i|心いちご園|Kokoro Strawberry Farm|南阿蘇村 中松|Nakamatsu, Minamiaso|土耕栽培のいちごを摘み取れる農園です。|Pick strawberries grown in the soil.|23|32.8365|131.0592|www.instagram.com/ko.ko.ro.15.en/
 a|i|南阿蘇ふれあい農園|Minamiaso Fureai Farm|南阿蘇村 一関|Ichinoseki, Minamiaso|時間無制限の食べ放題があるいちご狩りの農園です。予約不要(先着順)です。|Strawberry picking with an all-you-can-eat course. No booking needed (first come, first served).|24|32.8364|131.0693|fureainoen.net/
 a|i|南阿蘇 岩下さんちのいちご園|Iwashita Strawberry Farm|南阿蘇村 両併|Ryohei, Minamiaso|南阿蘇のいちご狩りの農園です。|A strawberry-picking farm in Minamiaso.|30|32.8170|131.1016|
 a|i|やっと見つけたとっておきのいちご畑|Yatto Mitsuketa Totteoki no Ichigo-batake|南阿蘇村 両併|Ryohei, Minamiaso|南阿蘇のいちご狩りの農園です。|A strawberry-picking farm in Minamiaso.|31|32.8171|131.0899|
 a|f|阿蘇カドリー・ドミニオン|Aso Cuddly Dominion|阿蘇市 黒川|Kurokawa, Aso City|クマや犬・猫、カピバラなどの動物とふれあえる施設です。|Meet bears, dogs, cats, capybaras and more.|9|32.9326|131.0669|www.cuddly.co.jp/
-a|f|ASO MILK FACTORY|ASO MILK FACTORY|阿蘇市 小里|Ozato, Aso City|チーズ工房・ジェラート・いちご園・バラ園がある牧場の施設です。|Cheese workshop, gelato, strawberry farm and rose garden.|16|32.9761|131.0511|asomilkfactory.com/
+a|f|ASO MILK FACTORY|ASO MILK FACTORY|阿蘇市 小里|Ozato, Aso City|チーズ工房・いちご狩り・バラ園がある牧場の施設です。|A dairy-farm facility with a cheese workshop, strawberry picking and a rose garden.|16|32.9761|131.0511|asomilkfactory.com/
 e|n|馬方そば屋|Umakata Sobaya|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, very close to Meihodo|石臼挽きの十割そば。山芋とろろそばや高菜を使ったそばのほか、そばとご飯物のセットもあります。|Stone-ground 100% buckwheat soba, including yam and takana soba, and set meals with rice.|4|32.9304|131.0208|
 e|n|文吾うどん|Bungo Udon|阿蘇市 西町|Nishimachi, Aso City|甘めの出汁ともちもちの麺。大きな海老天がのる一杯があります。|Sweet broth and chewy noodles, with a bowl topped by a large shrimp tempura.|15|32.9371|131.0968|www.instagram.com/bungo_udon/
 e|n|しんちゃんうどん|Shinchan Udon|阿蘇市 一の宮町|Ichinomiya, Aso City|古民家の雰囲気が残るうどん店。うどん定食や豆乳キムチうどんがあります。|An udon shop in an old house, with udon set meals and soy-milk kimchi udon.|20|32.9659|131.1148|
 e|n|産庵(うぶあん)|Ubuan|阿蘇市 一の宮町坂梨|Sakanashi, Ichinomiya|古民家のそば店。くるみ出汁との食べ比べができ、自家製漬物も味わえます。|Soba in an old farmhouse. Compare regular and walnut dipping broth, with homemade pickles.|22|32.9393|131.1471|
 e|n|久木野庵|Kugino-an|南阿蘇村|Minamiaso Village|地元・久木野の在来種のそば粉で打つ手打ちそばの店です。|Handmade soba from the native buckwheat of Kugino.|25|32.8236|131.0289|www.kuginoan.com/
-e|w|あそ路|Asoji|阿蘇市 的石(JR市ノ川駅前)|By JR Ichinokawa Station|郷土料理と馬肉料理の食堂。庭を眺める席もあります。|Local dishes and horse-meat cuisine, with garden-view seats.|4|32.9281|131.0081|asoji.com/
-e|w|創作料理 いちの川|Ichinokawa|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, next to Meihodo|古民家の店で、季節の懐石料理が味わえます。週末は混み合うため予約がおすすめです。|Seasonal kaiseki in an old farmhouse building. Booking is recommended on weekends.|5|32.9275|131.0125|www.aso-ichinokawa.com/
-e|w|日本料理 さか本|Japanese Cuisine Sakamoto|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, very close to Meihodo|会席料理から郷土料理、馬肉料理まであります。|Kaiseki, local dishes and horse-meat cuisine.|5|32.9347|131.0329|nihonryorisakamoto.com/ja/
-e|w|阿蘇料理 ひめ路|Himeji (Aso cuisine)|阿蘇市 乙姫|Otohime, Aso City|古民家風の店内の郷土料理店です。|A local-cuisine restaurant in a farmhouse-style building.|6|32.9345|131.0415|aso-himeji.jimdofree.com/
+e|w|あそ路|Asoji|阿蘇市 的石(JR市ノ川駅前)|By JR Ichinokawa Station|たかなめしで知られる、阿蘇の郷土料理の食堂です。|A diner for Aso local cuisine, known for takana-meshi (rice with pickled mustard greens).|4|32.9281|131.0081|asoji.com/
+e|w|創作料理 いちの川|Ichinokawa|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, next to Meihodo|季節の懐石料理の店です。|A restaurant serving seasonal kaiseki.|5|32.9275|131.0125|www.aso-ichinokawa.com/
+e|w|日本料理 さか本|Japanese Cuisine Sakamoto|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, very close to Meihodo|郷土料理や馬肉料理の膳がある日本料理店です。|A Japanese restaurant with set meals of local dishes and horse-meat cuisine.|5|32.9347|131.0329|nihonryorisakamoto.com/ja/
+e|w|阿蘇料理 ひめ路|Himeji (Aso cuisine)|阿蘇市 乙姫|Otohime, Aso City|高菜飯やだご汁など、阿蘇の郷土料理の店です。|Aso local cuisine such as takana-meshi and dago-jiru soup.|6|32.9345|131.0415|aso-himeji.jimdofree.com/
 e|w|梅くら|Umekura|阿蘇市|Aso City|和食のお店です。|A Japanese restaurant.|14|32.9426|131.0799|
 e|w|めしのやまいち|Meshino Yamaichi|阿蘇市 内牧温泉|Uchinomaki Onsen|漬物店直営の食堂。あか牛ステーキ丼や高菜めし、だご汁などの郷土料理が味わえます。|Run by a pickle shop: aka-ushi steak bowl, takana rice, dago-jiru and other local dishes.|15|32.9751|131.0395|
 e|w|いまきん食堂|Imakin Shokudo|阿蘇市 内牧温泉|Uchinomaki Onsen|「あか牛丼」で知られる食堂です。行列ができることもあります。|A diner known for its aka-ushi beef bowl. There may be a queue.|16|32.9750|131.0393|
 e|w|和み食堂|Nagomi Shokudo|阿蘇市 一の宮町宮地|Miyaji, Ichinomiya|定食や熊本の料理を味わえる食堂です。|A diner serving set meals and Kumamoto dishes.|16|32.9381|131.1112|nagomisyokudou.foodre.jp/
 e|w|古民家レストラン 阿蘇はなびし|Aso Hanabishi|阿蘇市 一の宮(阿蘇神社近く)|Ichinomiya, near Aso Shrine|古民家で味わう和食。あか牛を重箱でいただけます。|Japanese cuisine in an old house, including aka-ushi beef served in a lacquered box.|21|32.9493|131.1169|
 e|w|高森田楽の里|Takamori Dengaku-no-Sato|高森町|Takamori Town|囲炉裏で焼く田楽と、地鶏の炭火焼きのお店です。|Dengaku grilled at an irori hearth, and charcoal-grilled local chicken.|35|32.8363|131.1361|www.dengakunosato.com/
-e|w|高森田楽保存会|Takamori Dengaku Hozonkai|高森町|Takamori Town|囲炉裏を囲み、炭火で焼く田楽や串焼きを味わう古民家のお店です。|Dengaku skewers grilled over charcoal around an irori hearth in an old farmhouse.|39|32.8564|131.1579|dengaku-hozonkai.com/
+e|w|高森田楽保存会|Takamori Dengaku Hozonkai|高森町|Takamori Town|田楽などの郷土料理の店です。|A restaurant for local cuisine such as dengaku.|39|32.8564|131.1579|dengaku-hozonkai.com/
 e|g|田子山|Tagoyama|阿蘇市 外輪山(内牧から車で約5分)|Outer rim, 5 min from Uchinomaki|外輪山の眺めの良い場所にある焼肉店。あか牛の焼肉ランチがあります。|Yakiniku with a view from the outer rim, with aka-ushi beef lunch sets.|14|32.9669|131.0312|www.instagram.com/tangoyama_restaurant/
 e|g|大衆焼肉 月|Taishu Yakiniku Tsuki|阿蘇市 内牧温泉|Uchinomaki Onsen|内牧温泉街の焼肉店。あか牛の焼肉や馬刺しが味わえます。|A yakiniku restaurant in Uchinomaki Onsen serving aka-ushi beef and horse sashimi.|16|32.9747|131.0395|
-e|g|よかよか亭 あか牛館 宮地店|Yokayokatei Akaushikan Miyaji|阿蘇市 一の宮(JR宮地駅前)|By JR Miyaji Station|精肉店直営。あか牛丼とだご汁のセットや焼肉、郷土料理まで。|Run by a butcher: aka-ushi beef bowls, yakiniku and local dishes.|17|32.9379|131.1162|www.yokayoka-miyazi.com/
-e|g|レストラン 藤屋|Restaurant Fujiya|阿蘇市 一の宮|Ichinomiya, Aso City|あか牛の専門店。ステーキやハンバーグ、ハヤシライスなど。|An aka-ushi restaurant: steak, hamburg steak and hayashi rice.|18|32.9376|131.1177|fujiyakankou.wixsite.com/restaurantfujiya
+e|g|よかよか亭 あか牛館 宮地店|Yokayokatei Akaushikan Miyaji|阿蘇市 一の宮(JR宮地駅前)|By JR Miyaji Station|肉屋直営。あか牛丼や焼肉、郷土料理があります。|Run by a butcher. Aka-ushi beef bowls, yakiniku and local dishes.|17|32.9379|131.1162|www.yokayoka-miyazi.com/
 e|g|よかよか亭 坂梨本店|Yokayokatei Sakanashi|阿蘇市 一の宮町坂梨|Sakanashi, Ichinomiya|肉屋直営のあか牛料理のお店です。|Aka-ushi beef dishes from a butcher-run restaurant.|22|32.9413|131.1450|www.yokayoka-sakanashi.com/
-e|g|あか牛の館|Akaushi-no-Yakata|南阿蘇村(道の駅 敷地内)|Minamiaso roadside station|精肉店直営の焼肉店。ランチに焼肉定食があります。|Butcher-run yakiniku, with set meals at lunch.|26|32.8183|131.0405|www.aso-kugino.jp/akaushi.html
-e|r|乙姫ラーメン|Otohime Ramen|阿蘇市 乙姫(国道57号沿い)|Otohime, Route 57|昭和の雰囲気が残る、国道沿いの昔ながらのラーメン店です。|An old-fashioned roadside ramen shop with a Showa-era feel.|6|32.9346|131.0421|
+e|g|あか牛の館|Akaushi-no-Yakata|南阿蘇村(道の駅 敷地内)|Minamiaso roadside station|あか牛専門の焼肉レストラン。店頭で精肉も販売しています。|A yakiniku restaurant specialising in aka-ushi beef; it also sells fresh meat.|26|32.8183|131.0405|www.aso-kugino.jp/akaushi.html
+e|r|乙姫ラーメン|Otohime Ramen|阿蘇市 乙姫(国道57号沿い)|Otohime, Route 57|国道沿いのラーメン店。あっさりした豚骨スープに細麺です。|A roadside ramen shop with a light tonkotsu broth and thin noodles.|6|32.9346|131.0421|
 e|r|らーめん ぎゃん。|Ramen Gyan|阿蘇駅前(坊中温泉 夢の湯 敷地内)|By JR Aso Station|豚骨らーめんや魚豚つけめんなどがあるラーメン店。太麺・細麺を選べます。|A ramen shop. Tonkotsu ramen and fish-pork tsukemen, with thick or thin noodles.|12|32.9362|131.0792|www.instagram.com/ramen_gyan.gyan.gyaaan/
-e|r|大阿蘇ラーメン 火の国|Oaso Ramen Hinokuni|阿蘇市 黒川|Kurokawa, Aso City|昔ながらの熊本ラーメンが味わえます。|Classic Kumamoto-style ramen.|12|32.9339|131.0787|www.instagram.com/ooaso.ra_men.hinokuni/
+e|r|大阿蘇ラーメン 火の国|Oaso Ramen Hinokuni|阿蘇市 黒川|Kurokawa, Aso City|豚骨スープにニンニク油、中太麺の熊本ラーメンの店です。|Kumamoto-style ramen: tonkotsu broth with garlic oil and medium-thick noodles.|12|32.9339|131.0787|www.instagram.com/ooaso.ra_men.hinokuni/
 e|r|チュンチュンラーメン|Chun Chun Ramen|阿蘇市 内牧温泉|Uchinomaki Onsen|熊本ラーメンの店。豚骨スープに細麺、高菜めしとのセットもあります。|Kumamoto ramen: tonkotsu broth, thin noodles, and a set with takana rice.|15|32.9689|131.0460|
-e|r|尺間ラーメン|Shakuma Ramen|阿蘇市 西町|Nishimachi, Aso City|黒マー油ラーメンが看板。醤油ラーメンやちゃんぽんもあります。|Black garlic-oil ramen; also shoyu ramen and champon.|15|32.9379|131.1014|www.instagram.com/shakuma.ramen.aso/
+e|r|尺間ラーメン|Shakuma Ramen|阿蘇市 西町|Nishimachi, Aso City|濃厚な醤油豚骨のラーメンで知られる店です。|Known for its rich shoyu-tonkotsu ramen.|15|32.9379|131.1014|www.instagram.com/shakuma.ramen.aso/
 o||コスギリゾート 湯ら癒ら|Kosugi Resort Yurayura|阿蘇市 乙姫|Otohime, Aso City|貸切の家族風呂のある温泉施設です。|A hot spring with private family baths.|7|32.9334|131.0414|www.kosugiresort.com/spa/
 o||火の山温泉 どんどこ湯|Hinoyama Onsen Dondoko-yu|南阿蘇村 下野|Shimono, Minamiaso Village|阿蘇の山々を望む日帰り温泉です。|A day-use hot spring with views of the Aso mountains.|10|32.9045|130.9901|
 o||阿蘇坊中温泉 夢の湯|Aso Bochu Onsen Yume-no-Yu|阿蘇市 黒川(JR阿蘇駅前)|Kurokawa, by JR Aso Station|JR阿蘇駅前にある日帰り温泉です。|A day-use hot spring by JR Aso Station.|12|32.9365|131.0789|aso-yumenoyu.com/
@@ -91,14 +91,14 @@ T = {
             lead='鳴鳳堂の周りの観光、アクティビティ、食事、温泉、お店をご案内します。', asof='2026年12月時点の情報です。', fix='掲載内容の修正や取り下げのご希望は、鳴鳳堂までご連絡ください。', note='「約○km」は鳴鳳堂からの直線距離、「車で約○分」は鳴鳳堂からの目安です。営業日・営業時間・料金は、お出かけ前に各施設へご確認ください。',
             cat=dict(s='観光', a='アクティビティ', e='食事', o='周辺の日帰り温泉', p='お店', f='少し足をのばして'),
             chip=dict(s='観光', a='アクティビティ', e='食事', o='温泉', p='お店', f='少し遠くへ'),
-            sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り(冬〜春)', f='牧場・動物', n='そば・うどん', w='和食・郷土料理', g='あか牛・焼肉', r='ラーメン', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
+            sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り・果物狩り(いちごは冬〜春)', f='牧場・動物', n='そば・うどん', w='和食・郷土料理', g='あか牛・焼肉', r='ラーメン', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
             onsen='鳴鳳堂のお風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。温泉は周辺の施設をご利用ください。',
             dist='約{k}km', min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='「鳴」が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
  'en': dict(h='Around Meihodo', small='AROUND MEIHODO', foot='Around Meihodo',
             lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Distances are straight-line from Meihodo; driving times are approximate. Please check opening days, hours and prices with each place before you go.',
             cat=dict(s='Sightseeing', a='Activities', e='Dining', o='Day-use hot springs nearby', p='Shops', f='Further afield'),
             chip=dict(s='Sightseeing', a='Activities', e='Dining', o='Hot springs', p='Shops', f='Further afield'),
-            sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry picking (winter to spring)', f='Farms & animals', n='Soba & udon', w='Japanese & local cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
+            sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry & fruit picking (strawberries: winter to spring)', f='Farms & animals', n='Soba & udon', w='Japanese & local cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
             onsen='The baths at Meihodo use heated Aso water (they are not hot springs). For a hot spring, please visit one of the places nearby.',
             dist='About {k} km', min='About {m} min by car', map='Open map', site='Official website', mapbtn='See positions on a diagram', mapn='鳴 marks Meihodo. Numbers match the list below. North is up.', km='km', desc='Sightseeing, activities, dining, day-use hot springs and shops around Aso City, with driving times from Meihodo.'),
 }
