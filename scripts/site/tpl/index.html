@@ -154,7 +154,8 @@ a{color:inherit;text-decoration:none}
 }
 /* PC（901px以上）: 写真を額のように置き、写真の間に余白と小さな見出しを入れる（owner, 2026-12-08） */
 @media (min-width:901px){
- .ma{height:auto;min-height:0;overflow:visible;margin:clamp(130px,20vh,220px) auto 0;width:100%}
+ body{overflow-x:clip}
+ .ma{height:auto;min-height:0;overflow:visible;overflow-x:clip;margin:clamp(130px,20vh,220px) auto 0;width:100%}
  .ma .bg{position:relative;inset:auto;height:clamp(560px,90vh,960px);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
  .ma::before{display:none}
  .ma .box{padding:clamp(90px,15vh,170px) clamp(60px,9vw,170px)}
