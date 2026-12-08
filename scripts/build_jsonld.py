@@ -206,9 +206,18 @@ def page_image(src: str) -> str | None:
     return C.BASE + path
 
 
+# 2026-12 redesign: the generated pages mark up each Q&A as
+# <details><summary>Q</summary><div class="a">A</div></details>.
+FAQ_RE2 = re.compile(
+    r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>\s*<div class="a">(.*?)</div>\s*</details>',
+    re.S,
+)
+
+
 def faq_pairs(src: str) -> list[tuple[str, str]]:
     """Only Q&A a visitor can actually read on the page."""
-    return [(text_of(q), text_of(a)) for q, a in FAQ_RE.findall(src)]
+    pairs = FAQ_RE.findall(src) or FAQ_RE2.findall(src)
+    return [(text_of(q), text_of(a)) for q, a in pairs]
 
 
 def iso_duration(slug: str) -> str | None:

@@ -238,6 +238,7 @@ import legal as LEGAL
 import plans as PLANSM
 import extra as EXTRAM
 import near as NEARM
+import photo_alt as PALT
 
 # Google アナリティクス(GA4)。測定IDは公開情報。プライバシーポリシーの「アクセス解析」と対で入れている。
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VZCDHKERH"></script>
@@ -424,11 +425,13 @@ def build(lang):
     for o in ROOMS:
         others = ''.join(f'<a href="yado-{x["k"]}.html">{E(x["n"])}</a>' for x in ROOMS if x['k'] != o['k'])
         info = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in [(L['l_kashi'], L['v_kashi']), (L['l_max'], o['max'])] + o['info'] + [(L['l_time'], L['v_time'])])
-        gal = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(L["a_room_photo"].format(n=o["n"], i=i+1))}"><img src="{P}images/{o["d"]}/{p}" alt="" loading="lazy"></button>' for i, p in enumerate(o['photos']))
+        palt = PALT.alts(o['k'], o['n'], C['LANGKEY'], len(o['photos'])) or [L["a_room_photo"].format(n=o["n"], i=i+1) for i in range(len(o['photos']))]
+        gal = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(L["a_room_photo"].format(n=o["n"], i=i+1))}"><img src="{P}images/{o["d"]}/{p}" alt="{E(palt[i])}" loading="lazy"></button>' for i, p in enumerate(o['photos']))
         plans = ''.join(f'<button type="button" role="tab" data-i="{i}" aria-selected="{str(i==3).lower()}">{E(C["PLAN_SHORT"][i] if "PLAN_SHORT" in C else a.replace("（朝・夕）",""))}</button>' for i, (a, b) in enumerate(o['prices']))
         names = C.get('PLAN_NAMES', [a for a, b in o['prices']])
         pdata = json.dumps([{'l': names[i], 'p': b, 'd': C['PLAN_DESC'][a]} for i, (a, b) in enumerate(o['prices'])], ensure_ascii=False)
         photos = json.dumps([f'{P}images/{o["d"]}/{p}' for p in o['photos']])
+        palts = json.dumps(palt, ensure_ascii=False)
         s = H(o['n'], YADO_CSS) + top('yado.html', L['back_list_room'])
         s += f"""<section class="hero"><img src="{P}images/{o['d']}/{o['photos'][0]}" alt="{E(o['n'])}">
   <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['r_hero'].format(max=o['max']))}</p></div></section>
@@ -462,12 +465,12 @@ def build(lang):
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{L['a_photo']}"><img id="lbi" alt=""><button class="x" type="button" aria-label="{L['a_close']}">×</button><button class="pr" type="button" aria-label="{L['a_prev']}">‹</button><button class="nx" type="button" aria-label="{L['a_next']}">›</button></div>
 """
-        extra = ("const P=" + pdata + ",PH=" + photos + ",PER=" + json.dumps(L['per'], ensure_ascii=False) + """;
+        extra = ("const P=" + pdata + ",PH=" + photos + ",PA=" + palts + ",PER=" + json.dumps(L['per'], ensure_ascii=False) + """;
   const pv=document.getElementById('pv'),tabs=[...document.querySelectorAll('.plans button')];
   const show=i=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));pv.innerHTML='';const b=document.createElement('b');b.textContent=P[i].p;const sp=document.createElement('span');sp.textContent=P[i].l+'　'+PER;const p=document.createElement('p');p.textContent=P[i].d;pv.append(b,sp,p)};
   tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(3);
   const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=0;
-  const open=i=>{cur=(i+PH.length)%PH.length;lbi.src=PH[cur];lb.classList.add('on')};
+  const open=i=>{cur=(i+PH.length)%PH.length;lbi.src=PH[cur];lbi.alt=PA[cur]||'';lb.classList.add('on')};
   document.querySelectorAll('#gal button').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
   lb.querySelector('.x').addEventListener('click',()=>lb.classList.remove('on'));
   lb.querySelector('.pr').addEventListener('click',e=>{e.stopPropagation();open(cur-1)});
