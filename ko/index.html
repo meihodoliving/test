@@ -1055,5 +1055,18 @@ a{color:inherit;text-decoration:none}
   addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 }
 </script>
+<script>
+(function(){try{
+var N=function(p){return 'mh-y:'+p.replace(/\/(index\.html)?$/,'').replace(/\.html$/,'')},K=N(location.pathname),S=sessionStorage;
+var e=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],bf=e&&e.type==='back_forward';
+var want=S.getItem('mh-back')===K;S.removeItem('mh-back');
+var sv=function(){S.setItem(K,String(Math.round(scrollY)))};
+if(bf||want){var y=+S.getItem(K)||0;if(y>0){if(want&&'scrollRestoration' in history)history.scrollRestoration='manual';
+var n=0,go=function(){scrollTo({top:y,left:0,behavior:'instant'});if(++n<15&&Math.abs(scrollY-y)>2)setTimeout(go,70)};go();addEventListener('load',go)}}
+addEventListener('pagehide',sv);
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;sv();
+if(a.classList.contains('back')){try{S.setItem('mh-back',N(new URL(a.href).pathname))}catch(x){}}},true);
+}catch(x){}})();
+</script>
 </body>
 </html>

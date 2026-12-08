@@ -238,6 +238,22 @@ import legal as LEGAL
 import plans as PLANSM
 import extra as EXTRAM
 import near as NEARM
+
+# 戻ったときに、元のスクロール位置へ戻す(「← 入口へ」などの戻るリンクと、ブラウザの戻るの両方)。
+KEEP_Y = """<script>
+(function(){try{
+var N=function(p){return 'mh-y:'+p.replace(/\\/(index\\.html)?$/,'').replace(/\\.html$/,'')},K=N(location.pathname),S=sessionStorage;
+var e=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],bf=e&&e.type==='back_forward';
+var want=S.getItem('mh-back')===K;S.removeItem('mh-back');
+var sv=function(){S.setItem(K,String(Math.round(scrollY)))};
+if(bf||want){var y=+S.getItem(K)||0;if(y>0){if(want&&'scrollRestoration' in history)history.scrollRestoration='manual';
+var n=0,go=function(){scrollTo({top:y,left:0,behavior:'instant'});if(++n<15&&Math.abs(scrollY-y)>2)setTimeout(go,70)};go();addEventListener('load',go)}}
+addEventListener('pagehide',sv);
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;sv();
+if(a.classList.contains('back')){try{S.setItem('mh-back',N(new URL(a.href).pathname))}catch(x){}}},true);
+}catch(x){}})();
+</script>
+"""
 def cancel_block(C):
     K = LEGAL.CANCEL[C['LANGKEY']]
     ans = next((a for _, qs in C['FAQ'] for q, a in qs if K['q'].lower() in q.lower()), None)
@@ -312,6 +328,7 @@ def build(lang):
     cjk = C['CJK_NOWRAP']
     def WR(path, t):
         t = post(t, lang, os.path.basename(path))
+        t = t.replace('</body>', KEEP_Y + '</body>', 1)
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
             path = f'{REPO_ROOT}/{dest}'
