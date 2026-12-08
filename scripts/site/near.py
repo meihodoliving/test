@@ -8,18 +8,19 @@ import html, math, urllib.parse
 
 MEI = (32.9235488, 131.0129356)
 
+# 2026-12-09: 観光10件と「少し足をのばして」5件の車の時間は、Claude が道のりから見積もった目安(5分単位)。ゲストサービス由来ではない。
 # 2026-12-09: 「レストラン 藤屋」は公式サイトに長期休業とあるため一覧から外した(再開したら戻す)。
 ROWS = """
-s||阿蘇神社|Aso Shrine|阿蘇市 一の宮町|Ichinomiya, Aso City|阿蘇の総社として知られる古社。門前町の散策も楽しめます。|An old shrine, the head shrine of Aso. The street in front of it is good for a walk.||32.9481|131.1157|asojinja.or.jp/
-s||大観峰|Daikanbo|阿蘇市 北外輪山|Northern rim, Aso City|外輪山の展望所。阿蘇五岳とカルデラを一望できます。|A lookout on the outer rim, with a view over the five peaks of Aso and the caldera.||32.9964|131.0673|www.asocity-kanko.jp/spot/daikanbou/
-s||草千里ヶ浜|Kusasenri|阿蘇市|Aso City|草原と池が広がる景勝地です。|A wide grassland with ponds.||32.8818|131.0533|www.asocity-kanko.jp/spot/kusasenri/
-s||阿蘇山 中岳火口|Mt. Aso Nakadake crater|阿蘇市|Aso City|火山活動により見学が規制される日があります。出発前に最新の情報をご確認ください。|Access is restricted on some days because of volcanic activity. Please check the latest information before you go.||32.8847|131.0850|www.aso-volcano.jp/
-s||米塚|Komezuka|阿蘇市|Aso City|お椀をふせたような形の小さな火山。車窓から見られます。|A small volcano shaped like an upturned bowl. You can see it from the car.||32.9055|131.0445|www.asocity-kanko.jp/spot/komeduka/
-s||白川水源|Shirakawa Suigen (spring)|南阿蘇村|Minamiaso Village|湧き水の水源。水を汲むことができます。|A spring where the water wells up. You can fill a bottle.||32.8254|131.0953|www.vill.minamiaso.lg.jp/kiji0031111/index.html
-s||上色見熊野座神社|Kamishikimi Kumanoimasu Shrine|高森町|Takamori Town|杉木立の中に、石灯籠の参道が続く神社です。|A shrine with a path of stone lanterns through cedar trees.||32.8538|131.1585|
-s||押戸石の丘|Oshitoishi Hill|南小国町|Minamioguni Town|草原の丘に大きな石が並ぶ場所。カルデラとくじゅう連山を見渡せます。|Large stones on a grassy hill, with a view of the caldera and the Kuju mountains.||33.0308|131.0506|oshitoishi.net/
-s||菊池渓谷|Kikuchi Gorge|菊池市|Kikuchi City|渓流沿いに遊歩道が続く渓谷です。|A gorge with a walking path along the stream.||33.0029|130.9451|
-s||鍋ヶ滝公園|Nabegataki Falls|小国町|Oguni Town|滝の裏側を歩ける滝。入園は事前予約制です。|A waterfall you can walk behind. Entry is by advance reservation.||33.1376|131.0354|ogunitown.info/nabegataki/
+s||阿蘇神社|Aso Shrine|阿蘇市 一の宮町|Ichinomiya, Aso City|阿蘇の総社として知られる古社。門前町の散策も楽しめます。|An old shrine, the head shrine of Aso. The street in front of it is good for a walk.|20|32.9481|131.1157|asojinja.or.jp/
+s||大観峰|Daikanbo|阿蘇市 北外輪山|Northern rim, Aso City|外輪山の展望所。阿蘇五岳とカルデラを一望できます。|A lookout on the outer rim, with a view over the five peaks of Aso and the caldera.|25|32.9964|131.0673|www.asocity-kanko.jp/spot/daikanbou/
+s||草千里ヶ浜|Kusasenri|阿蘇市|Aso City|草原と池が広がる景勝地です。|A wide grassland with ponds.|25|32.8818|131.0533|www.asocity-kanko.jp/spot/kusasenri/
+s||阿蘇山 中岳火口|Mt. Aso Nakadake crater|阿蘇市|Aso City|火山活動により見学が規制される日があります。出発前に最新の情報をご確認ください。|Access is restricted on some days because of volcanic activity. Please check the latest information before you go.|35|32.8847|131.0850|www.aso-volcano.jp/
+s||米塚|Komezuka|阿蘇市|Aso City|お椀をふせたような形の小さな火山。車窓から見られます。|A small volcano shaped like an upturned bowl. You can see it from the car.|15|32.9055|131.0445|www.asocity-kanko.jp/spot/komeduka/
+s||白川水源|Shirakawa Suigen (spring)|南阿蘇村|Minamiaso Village|湧き水の水源。水を汲むことができます。|A spring where the water wells up. You can fill a bottle.|40|32.8254|131.0953|www.vill.minamiaso.lg.jp/kiji0031111/index.html
+s||上色見熊野座神社|Kamishikimi Kumanoimasu Shrine|高森町|Takamori Town|杉木立の中に、石灯籠の参道が続く神社です。|A shrine with a path of stone lanterns through cedar trees.|45|32.8538|131.1585|
+s||押戸石の丘|Oshitoishi Hill|南小国町|Minamioguni Town|草原の丘に大きな石が並ぶ場所。カルデラとくじゅう連山を見渡せます。|Large stones on a grassy hill, with a view of the caldera and the Kuju mountains.|45|33.0308|131.0506|oshitoishi.net/
+s||菊池渓谷|Kikuchi Gorge|菊池市|Kikuchi City|渓流沿いに遊歩道が続く渓谷です。|A gorge with a walking path along the stream.|40|33.0029|130.9451|
+s||鍋ヶ滝公園|Nabegataki Falls|小国町|Oguni Town|滝の裏側を歩ける滝。入園は事前予約制です。|A waterfall you can walk behind. Entry is by advance reservation.|55|33.1376|131.0354|ogunitown.info/nabegataki/
 a|h|阿蘇うま牧場|Aso Uma Bokujo (horse ranch)|阿蘇市 永草|Nagakusa, Aso City|鳴鳳堂からいちばん近い乗馬の牧場です。|The horse-riding ranch closest to Meihodo.|4|32.9302|131.0234|aso-uma.com/
 a|h|阿蘇ハイランド乗馬クラブ|Aso Highland Riding Club|阿蘇市 乙姫|Otohime, Aso City|ガイドが馬を引くコースや、カルデラを眺めるコースがあります。夜に進むスターライトコースもあります。|Guide-led pony rides and a course with views of the caldera. There is also a night-time Starlight course.|8|32.9286|131.0419|www.frontierhorses.com/asohighlandridingclub
 a|h|夢★大地 グリーンバレー|Green Valley|阿蘇市 湯浦(北外輪山)|Yunoura, Aso City (northern rim)|大観峰に近い外輪山の上の乗馬クラブです。草原の中を馬で進む外乗りができます。|A riding club on the outer rim near Daikanbo. Ride out across the grasslands.|28|33.0143|131.0601|www.gv-aso.com/
@@ -77,11 +78,11 @@ p|v|道の駅 阿蘇|Michi-no-Eki Aso (roadside station)|阿蘇市 黒川(JR阿�
 p|d|ドラッグストアコスモス 内牧店|Drugstore Cosmos Uchinomaki|阿蘇市 内牧|Uchinomaki, Aso City|医薬品・日用品・食品を扱うドラッグストアです。|A drugstore for medicines, daily goods and food.|16|32.9711|131.0478|www.cosmospc.co.jp/shop/kyushu/kumamoto/55604.html
 p|d|ドラッグストアコスモス 阿蘇一の宮店|Drugstore Cosmos Aso Ichinomiya|阿蘇市 一の宮町宮地|Miyaji, Ichinomiya|医薬品・日用品・食品を扱うドラッグストアです。|A drugstore for medicines, daily goods and food.|16|32.9384|131.1088|www.cosmospc.co.jp/shop/kyushu/kumamoto/18524.html
 p|d|ドラッグストアモリ 阿蘇一の宮店|Drugstore Mori Aso Ichinomiya|阿蘇市 一の宮町宮地|Miyaji, Ichinomiya|医薬品・日用品・食品を扱うドラッグストアです。|A drugstore for medicines, daily goods and food.|16|32.9387|131.1082|www.doramori.co.jp/store/8014.html
-f||黒川温泉|Kurokawa Onsen|南小国町|Minamioguni Town|露天風呂めぐりで知られる温泉地です。|A hot spring village known for going from one open-air bath to another.||33.0780|131.1416|www.kurokawaonsen.or.jp/
-f||熊本城|Kumamoto Castle|熊本市|Kumamoto City|熊本市の中心にある城。天守閣の中を見学できます。|The castle in the centre of Kumamoto City. You can go inside the main keep.||32.8062|130.7058|castle.kumamoto-guide.jp/
-f||高千穂峡|Takachiho Gorge|宮崎県 高千穂町|Takachiho, Miyazaki|柱のような岩の崖が続く峡谷。貸しボートがあります。|A gorge lined with cliffs of columnar rock. Rowing boats are for hire.||32.7013|131.3007|takachiho-kanko.info/
-f||湯布院|Yufuin|大分県 由布市|Yufu, Oita|由布岳のふもとの温泉地です。|A hot spring town at the foot of Mt. Yufu.||33.2667|131.3690|yufuin.gr.jp/
-f||別府|Beppu|大分県 別府市|Beppu, Oita|温泉地。「地獄めぐり」で知られます。|A hot spring city, known for the "Hells" tour of hot springs.||33.3168|131.4687|www.beppu-jigoku.com/
+f||黒川温泉|Kurokawa Onsen|南小国町|Minamioguni Town|露天風呂めぐりで知られる温泉地です。|A hot spring village known for going from one open-air bath to another.|50|33.0780|131.1416|www.kurokawaonsen.or.jp/
+f||熊本城|Kumamoto Castle|熊本市|Kumamoto City|熊本市の中心にある城。天守閣の中を見学できます。|The castle in the centre of Kumamoto City. You can go inside the main keep.|75|32.8062|130.7058|castle.kumamoto-guide.jp/
+f||高千穂峡|Takachiho Gorge|宮崎県 高千穂町|Takachiho, Miyazaki|柱のような岩の崖が続く峡谷。貸しボートがあります。|A gorge lined with cliffs of columnar rock. Rowing boats are for hire.|80|32.7013|131.3007|takachiho-kanko.info/
+f||湯布院|Yufuin|大分県 由布市|Yufu, Oita|由布岳のふもとの温泉地です。|A hot spring town at the foot of Mt. Yufu.|100|33.2667|131.3690|yufuin.gr.jp/
+f||別府|Beppu|大分県 別府市|Beppu, Oita|温泉地。「地獄めぐり」で知られます。|A hot spring city, known for the "Hells" tour of hot springs.|120|33.3168|131.4687|www.beppu-jigoku.com/
 """
 
 # 分類の見出しと小分類
