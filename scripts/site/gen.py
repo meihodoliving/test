@@ -290,6 +290,7 @@ def post(t, lang, fname):
             t = t.replace(f'<h2>{w}</h2>', f'<h2 lang="ja">{w}</h2>').replace(f'<h1 class="f">{w}</h1>', f'<h1 class="f" lang="ja">{w}</h1>')
         t = t.replace('</head>', '<style>[lang="ja"]{font-family:"Noto Serif JP",serif}' + ('body{word-break:keep-all;overflow-wrap:anywhere}' if lang == 'ko' else '') + '</style></head>', 1)
     t = linkify(t)
+    t = t.replace('</head>', '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/images/hp/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>', 1)
     a = []
     for code, lab in LANGS:
         if code == lang: a.append(f'<a aria-current="true">{lab}</a>')
