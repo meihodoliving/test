@@ -361,6 +361,8 @@ CRUMB = {
     "faq": {"ja": "よくある質問", "en": "FAQ", "zh-cn": "常见问题", "zh-tw": "常見問題"},
     "privacy": {"ja": "プライバシーポリシー", "en": "Privacy Policy", "zh-cn": "隐私政策", "zh-tw": "隱私權政策"},
     "plans": {"ja": "ご宿泊プラン", "en": "Stay Plans", "zh-cn": "住宿方案", "zh-tw": "住宿方案"},
+    "contact": {"ja": "お問い合わせ", "en": "Contact", "zh-cn": "联系我们", "zh-tw": "聯絡我們"},
+    "company": {"ja": "会社概要", "en": "Company", "zh-cn": "公司概要", "zh-tw": "公司概要"},
     "things-to-do": {
         "ja": "鳴鳳堂での過ごし方", "en": "Things to Do",
         "zh-cn": "鸣凤堂的度过方式", "zh-tw": "鳴鳳堂的度過方式",
@@ -897,7 +899,7 @@ PAGE_DESCRIPTIONS = {
 # 2026-12 redesign: location / things-to-do were retired (owner
 # decision). vercel.json 301s their URLs to each language's top page.
 SECTION_PAGES = (
-    "about", "access", "accommodations", "experiences", "faq", "restaurant", "privacy", "plans",
+    "about", "access", "accommodations", "experiences", "faq", "restaurant", "privacy", "plans", "contact", "company",
 )
 
 
@@ -1065,7 +1067,7 @@ _KO = {
                        "seiseisya": "세이세이샤", "hinokinoma": "히노키노마"},
     "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "대강당"},
     "CRUMB": {"home": "홈", "about": "소개", "access": "오시는 길", "accommodations": "숙소", "experiences": "체험",
-              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
+              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "contact": "문의", "company": "회사 개요", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
               "campaign-aso-fukkou": "아소 부흥 할인", "information": "공지사항",
               "news-aso-nakadake-alert-level-2": "아소산 나카다케 분화 경계 레벨 하향에 대하여",
               "news-kyushu-fukkowari-reservations": "규슈 부흥 할인 접수에 대하여"},
@@ -1141,6 +1143,12 @@ _PLANS_DESC = {
 }
 for _l, _v in _PLANS_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/plans/index.html"] = _v
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "site"))
+import extra as _EXTRA
+for _l, _v in _EXTRA.T.items():
+    PAGE_DESCRIPTIONS[_l + "/contact/index.html"] = _v["desc"]
+    PAGE_DESCRIPTIONS[_l + "/company/index.html"] = _v["co_desc"]
 for _l, _v in _ABOUT_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/about/index.html"] = _v
 for _l, _v in _RESTAURANT_DESC.items():

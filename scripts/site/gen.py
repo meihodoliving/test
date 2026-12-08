@@ -15,7 +15,7 @@ REPO = '--repo' in sys.argv
 REPO_ROOT = os.path.dirname(os.path.dirname(G))
 import posixpath, re
 TITLES = {}
-SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/',
+SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/', 'contact': 'contact/', 'company': 'company/',
        'oshirase': 'information/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
        'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
 def rurl(L, name):
@@ -236,6 +236,7 @@ def ph(text, cjk):
 
 import legal as LEGAL
 import plans as PLANSM
+import extra as EXTRAM
 def cancel_block(C):
     K = LEGAL.CANCEL[C['LANGKEY']]
     ans = next((a for _, qs in C['FAQ'] for q, a in qs if K['q'].lower() in q.lower()), None)
@@ -250,11 +251,31 @@ def page_parts(C, P):
         for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
         s = s.replace('{{privacy_foot}}', LEGAL.PRIVACY[C['LANGKEY']]['foot']).replace('{{cancel_block}}', cancel_block(C))
+        s = s.replace('{{contact_foot}}', EXTRAM.T[C['LANGKEY']]['c_foot']).replace('{{company_foot}}', EXTRAM.T[C['LANGKEY']]['co_foot']).replace('{{youtube}}', EXTRAM.YOUTUBE)
         s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
     bb = fill(open(f'{G}/tpl/bookbar.html').read())
     return fill, foot, bb
+
+TEL_RE = re.compile(r'0967-24-5090')
+MAIL_RE = re.compile(r'meihodoliving@gmail\.com')
+def linkify(t):
+    """Make the phone number and email tappable wherever they appear as visible text."""
+    out, skip, n = [], 0, 0
+    for tok in re.split(r'(<[^>]+>)', t):
+        if tok.startswith('<'):
+            m = re.match(r'<(/?)(script|style|title|a|head|textarea|button|select)\b', tok, re.I)
+            if m: skip += -1 if m.group(1) else 1
+        elif skip <= 0 and tok:
+            k = tok
+            tok = TEL_RE.sub('<a class="tl" href="tel:+81967245090">0967-24-5090</a>', tok)
+            tok = MAIL_RE.sub('<a class="tl" href="mailto:meihodoliving@gmail.com">meihodoliving@gmail.com</a>', tok)
+            n += tok != k
+        out.append(tok)
+    t = ''.join(out)
+    if n: t = t.replace('</head>', '<style>a.tl{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.5)}</style></head>', 1)
+    return t
 
 FONTS = {'zh-cn': 'Noto Serif SC', 'zh-tw': 'Noto Serif TC', 'ko': 'Noto Serif KR'}
 def post(t, lang, fname):
@@ -268,6 +289,7 @@ def post(t, lang, fname):
         for w in ['道', '宿', '食', '鳴鳳堂']:
             t = t.replace(f'<h2>{w}</h2>', f'<h2 lang="ja">{w}</h2>').replace(f'<h1 class="f">{w}</h1>', f'<h1 class="f" lang="ja">{w}</h1>')
         t = t.replace('</head>', '<style>[lang="ja"]{font-family:"Noto Serif JP",serif}' + ('body{word-break:keep-all;overflow-wrap:anywhere}' if lang == 'ko' else '') + '</style></head>', 1)
+    t = linkify(t)
     a = []
     for code, lab in LANGS:
         if code == lang: a.append(f'<a aria-current="true">{lab}</a>')
@@ -281,6 +303,7 @@ def post(t, lang, fname):
 
 def build(lang):
     C = load(lang); L = C['L']; P = '' if lang == 'ja' else '../'
+    _kq = C['FAQ'][2][1]; _kq[4] = (_kq[4][0], EXTRAM.T[lang]['kids'])  # 子どもの体験: 小学生以上（owner, 2026-12-08）
     out = ROOT if lang == 'ja' else f'{ROOT}/{lang}'
     if REPO: out = '/tmp/repo_stage/' + lang
     os.makedirs(out, exist_ok=True)
@@ -480,6 +503,28 @@ def build(lang):
     s = H(PV['h'], PAGE_CSS + PRIV_CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>{PV["small"]}</small><h1>{E(PV["h"])}</h1></section><main class="wrap pv">{body}</main>'
     WR(f'{out}/privacy.html', s + FOOT.replace('EXTRA', ''))
+    X = EXTRAM.T[C['LANGKEY']]
+    nmax = sum(int(re.sub(r'\D', '', o['max'])) for o in C['ROOMS'])
+    opts = ''.join(f'<option>{E(k)}</option>' for k in X['kinds'])
+    form = (f'<form id="cf" action="{EXTRAM.ENDPOINT}" method="post" data-ok="{E(X["ok"])}" data-ng="{E(X["ng"])}" data-sending="{E(X["sending"])}">'
+            f'<input type="hidden" name="form" value="hp-contact"><input type="hidden" name="lang" value="{lang}">'
+            f'<div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>'
+            f'<div><label for="c-kind">{E(X["kind"])}</label><select id="c-kind" name="kind">{opts}</select></div>'
+            f'<div><label for="c-name">{E(X["name"])}</label><input id="c-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>'
+            f'<div><label for="c-mail">{E(X["email"])}</label><input id="c-mail" name="email" type="email" required maxlength="200" autocomplete="email"></div>'
+            f'<div><label for="c-tel">{E(X["tel"])}<small>{E(X["opt"])}</small></label><input id="c-tel" name="tel" type="tel" maxlength="40" autocomplete="tel"></div>'
+            f'<div><label for="c-msg">{E(X["msg"])}</label><textarea id="c-msg" name="message" required maxlength="4000"></textarea></div>'
+            f'<button type="submit">{E(X["send"])}</button><p class="st" id="cst" role="status" aria-live="polite"></p>'
+            f'<p class="pvn">{E(X["pv"])}　<a href="privacy.html">{E(X["pv_link"])}</a></p></form>')
+    body = (f'<p class="lead">{E(X["lead"])}</p>{form}<h2 id="group">{E(X["g_h"])}</h2><p>{E(X["g_p"].format(n=len(C["ROOMS"]), max=nmax))}</p>'
+            f'<h2>{E(X["direct"])}</h2><p>TEL 0967-24-5090<br>meihodoliving@gmail.com</p>')
+    s = H(X['h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
+    s += f'<section class="ph2"><small>CONTACT</small><h1>{E(X["h"])}</h1></section><main class="wrap ct">{body}</main>'
+    WR(f'{out}/contact.html', s + EXTRAM.JS + FOOT.replace('EXTRA', ''))
+    rows = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in X['co_rows'])
+    s = H(X['co_h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
+    s += f'<section class="ph2"><small>COMPANY</small><h1>{E(X["co_h"])}</h1></section><main class="wrap co"><dl>{rows}</dl></main>'
+    WR(f'{out}/company.html', s + FOOT.replace('EXTRA', ''))
     PT = PLANSM.T[C['LANGKEY']]
     pbody = ''
     for pk, pcd, pimg in PLANSM.PLANS:
