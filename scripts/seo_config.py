@@ -762,7 +762,7 @@ PAGE_DESCRIPTIONS = {
         '熊本县阿苏市文化设施鸣凤堂的整栋包租住宿「桧木和室」。天然桧木的清香与木纹环绕，设有桧木室内浴与缘侧，最多可入住2位客人。在体验日本文化之余，享受阿苏自然环抱中的宁静时光。'
     ),
     "zh-tw/hinokinoma/index.html": (
-        '熊本縣阿蘇市文化設施鳴鳳堂的一棟包棟住宿「檜の間」。天然檜木的清香與木紋環繞，設有檜木室內浴池與緣側，最多可入住2位旅客。在體驗日本文化之餘，享受阿蘇自然環抱下的寧靜時光。'
+        '熊本縣阿蘇市文化設施鳴鳳堂的一棟包棟住宿「檜之間」。天然檜木的清香與木紋環繞，設有檜木室內浴池與緣側，最多可入住2位旅客。在體驗日本文化之餘，享受阿蘇自然環抱下的寧靜時光。'
     ),
     # things-to-do leads with the intent the page answers ("阿蘇 雨の日 観光",
     # "indoor activities in Aso") rather than with the brand, because that is

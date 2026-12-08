@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """各棟ページの写真の説明(alt)。2026-12-09、写真を1枚ずつ見て、写っているものだけを書いた。
 並びは content_ja.py の ROOMS[...]['photos'] と同じ。写真を入れ替えたら、ここも同じ順に直すこと。
-お風呂は温泉ではないので「温泉」と書かない。木の種類など、写真から断定できないことも書かない。
+お風呂は温泉ではないので「温泉」と書かない。木の浴槽は檜(増元さん確認 2026-12-09)。それ以外で写真から断定できないことは書かない。
 各行: (ja, en, zh-cn, ko)。zh-tw は zh-cn から自動変換。"""
 from opencc import OpenCC
 _S2T = OpenCC('s2tw')
@@ -14,15 +14,15 @@ ALT = {
  ('ベッドのある寝室', 'Bedroom with a bed', '设有床的卧室', '침대가 있는 침실'),
  ('ベッド2台の寝室', 'Bedroom with two beds', '设有两张床的卧室', '침대 2대가 있는 침실'),
  ('本棚と椅子のある窓辺', 'Window corner with a bookshelf and chair', '有书架和椅子的窗边', '책장과 의자가 있는 창가'),
- ('木の浴槽のある浴室', 'Bathroom with a wooden tub', '设有木制浴缸的浴室', '나무 욕조가 있는 욕실'),
+ ('檜の浴槽のある浴室', 'Bathroom with a hinoki cypress tub', '设有桧木浴缸的浴室', '히노키 욕조가 있는 욕실'),
  ('森に面した浴槽とデッキ', 'Bath and deck facing the forest', '面向森林的浴池与露台', '숲을 향한 욕조와 데크'),
 ],
 'korokan': [
- ('木の浴槽のある浴室', 'Bathroom with a wooden tub', '设有木制浴缸的浴室', '나무 욕조가 있는 욕실'),
+ ('檜の浴槽のある浴室', 'Bathroom with a hinoki cypress tub', '设有桧木浴缸的浴室', '히노키 욕조가 있는 욕실'),
  ('門と玄関', 'Gate and entrance', '大门与玄关', '대문과 현관'),
  ('畳敷きの寝室', 'Bedroom with tatami flooring', '铺榻榻米的卧室', '다다미가 깔린 침실'),
  ('円卓と赤い椅子の食卓', 'Dining table with a round table and red chairs', '圆桌与红色椅子的餐桌', '원탁과 빨간 의자가 있는 식탁'),
- ('木の浴槽', 'Wooden bathtub', '木制浴缸', '나무 욕조'),
+ ('檜の浴槽', 'Hinoki cypress bathtub', '桧木浴缸', '히노키 욕조'),
  ('ベッド2台の寝室', 'Bedroom with two beds', '设有两张床的卧室', '침대 2대가 있는 침실'),
  ('ベッドと食卓のある部屋', 'Room with beds and a dining table', '设有床和餐桌的房间', '침대와 식탁이 있는 방'),
  ('ベッドのある寝室', 'Bedroom with a bed', '设有床的卧室', '침대가 있는 침실'),
@@ -33,7 +33,7 @@ ALT = {
 'seiseisya': [
  ('丸窓のある和室', 'Japanese-style room with a round window', '有圆窗的和室', '둥근 창이 있는 일본식 방'),
  ('庭と外観', 'Garden and exterior', '庭园与外观', '정원과 외관'),
- ('木の浴槽のある浴室', 'Bathroom with a wooden tub', '设有木制浴缸的浴室', '나무 욕조가 있는 욕실'),
+ ('檜の浴槽のある浴室', 'Bathroom with a hinoki cypress tub', '设有桧木浴缸的浴室', '히노키 욕조가 있는 욕실'),
  ('ベッドのある寝室', 'Bedroom with a bed', '设有床的卧室', '침대가 있는 침실'),
  ('丸窓と障子のある和室', 'Japanese-style room with a round window and shoji screens', '有圆窗和障子的和室', '둥근 창과 장지문이 있는 일본식 방'),
  ('庭に面したカウンター席', 'Counter seats facing the garden', '面向庭园的吧台座位', '정원을 향한 카운터석'),
@@ -55,7 +55,7 @@ ALT = {
  ('かまどと自在鉤のある土間', 'Earthen-floor room with a kamado stove and hearth hook', '有灶台和自在钩的土间', '아궁이와 화로 걸이가 있는 흙바닥 공간'),
  ('丸い浴槽のある浴室', 'Bathroom with a round tub', '设有圆形浴缸的浴室', '둥근 욕조가 있는 욕실'),
  ('ベッドのある寝室', 'Bedroom with a bed', '设有床的卧室', '침대가 있는 침실'),
- ('木の浴槽のある浴室', 'Bathroom with a wooden tub', '设有木制浴缸的浴室', '나무 욕조가 있는 욕실'),
+ ('檜の浴槽のある浴室', 'Bathroom with a hinoki cypress tub', '设有桧木浴缸的浴室', '히노키 욕조가 있는 욕실'),
  ('座卓のある和室', 'Japanese-style room with a low table', '设有矮桌的和室', '좌탁이 있는 일본식 방'),
  ('囲炉裏のある部屋', 'Room with an irori hearth', '设有地炉的房间', '이로리(화로)가 있는 방'),
  ('タイル張りの流し台', 'Tiled sink', '铺瓷砖的水槽', '타일로 된 개수대'),
@@ -65,7 +65,7 @@ ALT = {
 'hinokinoma': [
  ('ベッドのある寝室', 'Bedroom with a bed', '设有床的卧室', '침대가 있는 침실'),
  ('外観', 'Exterior', '外观', '외관'),
- ('木の浴槽のある浴室', 'Bathroom with a wooden tub', '设有木制浴缸的浴室', '나무 욕조가 있는 욕실'),
+ ('檜の浴槽のある浴室', 'Bathroom with a hinoki cypress tub', '设有桧木浴缸的浴室', '히노키 욕조가 있는 욕실'),
  ('ソファと座卓', 'Sofa and low table', '沙发与矮桌', '소파와 좌탁'),
  ('格天井の広間とベッド', 'Main room with a coffered ceiling and beds', '格子天花板的大厅与床', '격자 천장의 넓은 방과 침대'),
  ('格天井の広間（ソファとベッド）', 'Main room with a coffered ceiling (sofa and beds)', '格子天花板的大厅（沙发与床）', '격자 천장의 넓은 방(소파와 침대)'),
