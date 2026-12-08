@@ -303,6 +303,6 @@ ABOUT = dict(
   ('koro', 'KORO', 'Drum Tower', 'A tower on high ground looking over the grounds. A drum is kept here.'),
  ],
  h_next='At Meihodo', n_michi='Experiences', n_yado='Villas', n_shoku='Restaurant', n_access='Access',
- top_txt='<p>The setting for all of this is here, in the forest of Aso.</p>\n      <p>Its 41 buildings were built one by one over some forty years.</p>',
+ top_txt='<p><span class="nw">Some 56,000 m² of grounds,</span> <span class="nw">and 41 Japanese buildings.</span></p>\n      <p><span class="nw">Here we run Japanese cultural experiences,</span> <span class="nw">places to stay and a restaurant.</span></p>',
  go='About Meihodo',
 )
