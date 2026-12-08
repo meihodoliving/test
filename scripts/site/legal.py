@@ -3,9 +3,9 @@
 Facts only: operator name/address/contact as shown in the footer; the
 cancellation figures themselves come from each language's FAQ entry."""
 
-DATE = {'ja': '2024年4月1日 制定　2026年12月8日 改定', 'en': 'Established 1 April 2024. Revised 8 December 2026.',
-        'zh-cn': '2024年4月1日 制定　2026年12月8日 修订', 'zh-tw': '2024年4月1日 制定　2026年12月8日 修訂',
-        'ko': '2024년 4월 1일 제정　2026년 12월 8일 개정'}
+DATE = {'ja': '2024年4月1日 制定　2026年12月9日 改定', 'en': 'Established 1 April 2024. Revised 9 December 2026.',
+        'zh-cn': '2024年4月1日 制定　2026年12月9日 修订', 'zh-tw': '2024年4月1日 制定　2026年12月9日 修訂',
+        'ko': '2024년 4월 1일 제정　2026년 12월 9일 개정'}
 
 PRIVACY = {
 'ja': dict(h='プライバシーポリシー', small='PRIVACY POLICY', foot='プライバシーポリシー',
@@ -18,6 +18,7 @@ PRIVACY = {
  ('業務の委託', ['予約の受付や決済などの業務を外部の事業者に委託する場合があります。その場合は、必要な範囲の情報だけを預け、適切に管理されるよう監督します。']),
  ('管理', ['個人情報は、漏えい、紛失、改ざんが起きないよう管理し、不要になった情報は適切な方法で消去します。']),
  ('開示・訂正・削除のご請求', ['ご自身の個人情報の開示、訂正、利用の停止、削除を希望される場合は、下記の窓口までご連絡ください。ご本人であることを確認したうえで対応します。']),
+ ('アクセス解析', ['当サイトでは、サイトの利用状況を把握して改善に役立てるため、Google LLC のアクセス解析サービス「Google アナリティクス」を利用しています。Google アナリティクスは Cookie を使って、閲覧したページや利用環境などの情報を収集します。この情報には、お名前やご連絡先など、個人を特定する情報は含まれません。', '収集された情報は、Google のプライバシーポリシーにもとづいて管理されます。ブラウザの設定で Cookie を無効にするか、Google が提供するオプトアウト用のアドオンを使うことで、収集を止めることができます。']),
  ('改定', ['この内容は、法令の変更などに応じて見直すことがあります。変更した場合は、このページでお知らせします。']),
  ],
  contact_h='お問い合わせ窓口', contact='株式会社鳴鳳堂<br>〒869-2231 熊本県阿蘇市永草1943-28<br>TEL 0967-24-5090<br>meihodoliving@gmail.com',
@@ -32,6 +33,7 @@ PRIVACY = {
  ('Outsourcing', ['We may entrust tasks such as taking bookings and processing payments to outside providers. In that case we pass on only the information needed and supervise its handling.']),
  ('Safekeeping', ['We manage personal information so that it is not leaked, lost or altered, and erase information we no longer need by appropriate means.']),
  ('Requests to see, correct or delete', ['To ask to see, correct, stop the use of or delete your personal information, please contact us at the address below. We will respond after confirming your identity.']),
+ ('Access analytics', ['This site uses Google Analytics, a service of Google LLC, to understand how the site is used and to improve it. Google Analytics uses cookies to collect information such as the pages viewed and the browsing environment. This information does not include your name, contact details or other information that identifies you.', "The information collected is handled under Google's privacy policy. You can stop the collection by disabling cookies in your browser settings or by using the opt-out browser add-on provided by Google."]),
  ('Changes', ['We may revise this policy when laws change or for similar reasons. Changes will be posted on this page.']),
  ],
  contact_h='Contact', contact='Meihodo Co., Ltd.<br>1943-28 Nagakusa, Aso City, Kumamoto 869-2231, Japan<br>TEL +81 967-24-5090<br>meihodoliving@gmail.com',
@@ -46,6 +48,7 @@ PRIVACY = {
  ('业务委托', ['预约受理、支付结算等业务可能委托给外部经营者。届时仅提供必要范围内的信息，并对其管理进行监督。']),
  ('管理', ['我们对个人信息进行管理，防止泄露、丢失和篡改；不再需要的信息将以适当方式删除。']),
  ('查询、更正与删除', ['如需查询、更正、停止使用或删除本人的个人信息，请联系以下窗口。我们将在确认本人身份后处理。']),
+ ('访问分析', ['为了解网站的使用情况并加以改进，本网站使用 Google LLC 的访问分析服务“Google Analytics”。Google Analytics 通过 Cookie 收集所浏览的页面、使用环境等信息。这些信息不包含姓名、联系方式等可识别个人的信息。', '所收集的信息依据 Google 的隐私政策进行管理。您可以在浏览器设置中停用 Cookie，或使用 Google 提供的停用加载项来停止收集。']),
  ('修订', ['本政策可能因法律法规变更等原因进行修订。如有变更，将在本页面公布。']),
  ],
  contact_h='咨询窗口', contact='株式会社鸣凤堂<br>〒869-2231 熊本县阿苏市永草1943-28<br>TEL +81 967-24-5090<br>meihodoliving@gmail.com',
@@ -60,6 +63,7 @@ PRIVACY = {
  ('業務委託', ['預約受理、付款結算等業務可能委託外部業者辦理。屆時僅提供必要範圍內的資料，並監督其管理。']),
  ('管理', ['我們對個人資料進行管理，防止外洩、遺失與竄改；不再需要的資料將以適當方式刪除。']),
  ('查詢、更正與刪除', ['如需查詢、更正、停止利用或刪除本人的個人資料，請聯絡以下窗口。我們將於確認本人身分後處理。']),
+ ('存取分析', ['為了解網站的使用情況並加以改善，本網站使用 Google LLC 的存取分析服務「Google Analytics」。Google Analytics 透過 Cookie 收集所瀏覽的頁面、使用環境等資訊。這些資訊不包含姓名、聯絡方式等可識別個人的資訊。', '所收集的資訊依據 Google 的隱私權政策進行管理。您可以在瀏覽器設定中停用 Cookie，或使用 Google 提供的停用外掛程式來停止收集。']),
  ('修訂', ['本政策可能因法令變更等原因進行修訂。如有變更，將於本頁公告。']),
  ],
  contact_h='洽詢窗口', contact='株式會社鳴鳳堂<br>〒869-2231 熊本縣阿蘇市永草1943-28<br>TEL +81 967-24-5090<br>meihodoliving@gmail.com',
@@ -74,6 +78,7 @@ PRIVACY = {
  ('업무 위탁', ['예약 접수나 결제 등의 업무를 외부 사업자에게 위탁하는 경우가 있습니다. 이 경우 필요한 범위의 정보만 맡기고 적절히 관리되도록 감독합니다.']),
  ('관리', ['개인정보가 유출, 분실, 변조되지 않도록 관리하며, 필요 없게 된 정보는 적절한 방법으로 삭제합니다.']),
  ('열람·정정·삭제 요청', ['본인의 개인정보 열람, 정정, 이용 정지, 삭제를 원하시는 경우 아래 창구로 연락해 주세요. 본인 확인 후 처리합니다.']),
+ ('접속 분석', ["이 사이트는 이용 현황을 파악하고 개선하기 위해 Google LLC의 접속 분석 서비스 'Google 애널리틱스'를 이용하고 있습니다. Google 애널리틱스는 쿠키를 사용하여 열람한 페이지와 이용 환경 등의 정보를 수집합니다. 이 정보에는 성함이나 연락처 등 개인을 식별하는 정보는 포함되지 않습니다.", '수집된 정보는 Google의 개인정보처리방침에 따라 관리됩니다. 브라우저 설정에서 쿠키를 사용 중지하거나 Google이 제공하는 차단 부가 기능을 사용하여 수집을 중단할 수 있습니다.']),
  ('개정', ['이 내용은 법령 변경 등에 따라 수정될 수 있습니다. 변경 시 이 페이지에서 알려 드립니다.']),
  ],
  contact_h='문의 창구', contact='주식회사 메이호도<br>〒869-2231 구마모토현 아소시 나가쿠사 1943-28<br>TEL +81 967-24-5090<br>meihodoliving@gmail.com',

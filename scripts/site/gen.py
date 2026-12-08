@@ -239,6 +239,11 @@ import plans as PLANSM
 import extra as EXTRAM
 import near as NEARM
 
+# Google アナリティクス(GA4)。測定IDは公開情報。プライバシーポリシーの「アクセス解析」と対で入れている。
+GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VZCDHKERH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2VZCDHKERH');</script>
+"""
+
 # 戻ったときに、元のスクロール位置へ戻す(「← 入口へ」などの戻るリンクと、ブラウザの戻るの両方)。
 KEEP_Y = """<script>
 (function(){try{
@@ -329,6 +334,7 @@ def build(lang):
     def WR(path, t):
         t = post(t, lang, os.path.basename(path))
         t = t.replace('</body>', KEEP_Y + '</body>', 1)
+        t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
             path = f'{REPO_ROOT}/{dest}'
