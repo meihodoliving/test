@@ -256,10 +256,26 @@ if(bf||want){var y=+S.getItem(K)||0;if(y>0){if(want&&'scrollRestoration' in hist
 var n=0,go=function(){scrollTo({top:y,left:0,behavior:'instant'});if(++n<15&&Math.abs(scrollY-y)>2)setTimeout(go,70)};go();addEventListener('load',go)}}
 addEventListener('pagehide',sv);
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;sv();
-if(a.classList.contains('back')){try{S.setItem('mh-back',N(new URL(a.href).pathname))}catch(x){}}},true);
+if(a.classList.contains('back')||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
 """
+TAP_CSS = """<style>
+a,button,summary,label,select{-webkit-tap-highlight-color:rgba(194,161,101,.2);touch-action:manipulation}
+a:active,button:active,summary:active{opacity:.55!important;transition:none!important}
+.sf .fl a,.lang a,.sf .nt a,a.tl,a.back{position:relative}
+.sf .fl a::before,.lang a::before,.sf .nt a::before,a.tl::before,a.back::before{content:"";position:absolute;inset:-13px -9px}
+.nr-ln a{min-height:44px}
+</style>
+"""
+_HOV = re.compile(r'([^{}]+:hover[^{}]*\{[^{}]*\})')
+def _hov1(h):
+    r = h.group(1); sel = r.split('{', 1)[0]
+    if sel.lstrip().startswith('@') or not all(':hover' in x for x in sel.split(',')): return r
+    return '@media (hover:hover){' + r.strip() + '}'
+def hover_only(t):
+    """:hover は、マウスのある端末だけに効かせる(スマホで押した後に色が残る・反応が鈍く感じるのを防ぐ)"""
+    return re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + _HOV.sub(_hov1, m.group(2)) + m.group(3), t, flags=re.S)
 def cancel_block(C):
     K = LEGAL.CANCEL[C['LANGKEY']]
     ans = next((a for _, qs in C['FAQ'] for q, a in qs if K['q'].lower() in q.lower()), None)
@@ -334,7 +350,8 @@ def build(lang):
     cjk = C['CJK_NOWRAP']
     def WR(path, t):
         t = post(t, lang, os.path.basename(path))
-        t = t.replace('</body>', KEEP_Y + '</body>', 1)
+        t = hover_only(t)
+        t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
         t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
