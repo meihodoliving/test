@@ -148,7 +148,7 @@ S = dict(
  shoku_go='檢視料亭',
  acc_h='交通', acc_addr_l='地址', acc_addr='〒869-2231<br>熊本縣阿蘇市永草1943-28', acc_st_l='最近車站',
  acc_st='JR市之川站／JR阿蘇站<br><small>提前聯絡可免費到車站接送。</small>',
- acc_air_l='從機場', acc_air='從熊本機場駕車約40分鐘', acc_ct_l='諮詢', acc_map='在Google地圖中開啟', acc_more='交通指南',
+ acc_air_l='從機場', acc_air='從熊本機場駕車約40分鐘', acc_ct_l='諮詢', acc_map='在Google地圖中開啟', acc_more='交通指南', acc_alt='從空中俯瞰鳴鳳堂園區',
  michi_title='體驗｜鳴鳳堂', back_top='首頁', back_top2='返回首頁',
  mh_lead='<p class="f"><span class="nw">從武道，</span><span class="nw">到茶道・盆石・華道・和太鼓。</span></p>\n  <p class="f"><span class="nw">親身接觸</span><span class="nw">日本文化的精神與舉止。</span></p>\n  <p class="f"><span class="nw">不住宿的客人，</span><span class="nw">也可以只預約體驗。</span></p>',
  a_sam='手持刀劍的侍體驗', sam_n='侍體驗', sam_txt='<span class="nw">居合道・茶道・弓道・大太鼓，</span><span class="nw">約3小時連續體驗。</span>',

@@ -246,7 +246,7 @@ S = dict(  # 入口・一覧の決まった言葉
  shoku_go='料亭はこちら',
  acc_h='アクセス', acc_addr_l='住所', acc_addr='〒869-2231<br>熊本県阿蘇市永草1943-28', acc_st_l='最寄り駅',
  acc_st='JR市ノ川駅／JR阿蘇駅<br><small>事前にご連絡いただければ、駅まで無料で送迎いたします。</small>',
- acc_air_l='空港から', acc_air='熊本空港から車で約40分', acc_ct_l='お問い合わせ', acc_map='Googleマップで開く', acc_more='アクセスのご案内',
+ acc_air_l='空港から', acc_air='熊本空港から車で約40分', acc_ct_l='お問い合わせ', acc_map='Googleマップで開く', acc_more='アクセスのご案内', acc_alt='上空から見た鳴鳳堂の敷地',
  michi_title='道 体験のご案内 鳴鳳堂', back_top='入口へ', back_top2='入口へ戻る',
  mh_lead='<p class="f"><span class="nw">武道から、</span><span class="nw">茶道・盆石・華道・和太鼓まで。</span></p>\n  <p class="f"><span class="nw">日本文化の精神と所作に、</span><span class="nw">身をもって触れていただけます。</span></p>\n  <p class="f"><span class="nw">ご宿泊されない方も、</span><span class="nw">体験のみご予約いただけます。</span></p>',
  a_sam='刀を手にする侍体験の様子', sam_n='侍体験', sam_txt='<span class="nw">居合道・茶の湯・弓道・大太鼓を、</span><span class="nw">約3時間で通して体験します。</span>',

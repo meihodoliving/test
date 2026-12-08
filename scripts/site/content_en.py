@@ -149,7 +149,7 @@ S = dict(
  shoku_go='See the restaurant',
  acc_h='Access', acc_addr_l='Address', acc_addr='1943-28 Nagakusa, Aso City,<br>Kumamoto 869-2231, Japan', acc_st_l='Nearest stations',
  acc_st='JR Ichinokawa Station / JR Aso Station<br><small>Free pick-up from the station if you contact us in advance.</small>',
- acc_air_l='From the airport', acc_air='About 40 minutes by car from Kumamoto Airport', acc_ct_l='Contact', acc_map='Open in Google Maps', acc_more='Access guide',
+ acc_air_l='From the airport', acc_air='About 40 minutes by car from Kumamoto Airport', acc_ct_l='Contact', acc_map='Open in Google Maps', acc_more='Access guide', acc_alt='Aerial view of the Meihodo grounds',
  michi_title='Experiences | Meihodo', back_top='Top', back_top2='Back to top',
  mh_lead='<p class="f">From the martial arts to the tea ceremony, bonseki, kado and taiko.</p>\n  <p class="f">Meet the spirit and movements of Japanese culture in person.</p>\n  <p class="f">You can book an experience without staying overnight.</p>',
  a_sam='A samurai experience participant holding a sword', sam_n='Samurai Experience', sam_txt='Iaido, the tea ceremony, kyudo and the great taiko drum, taken together in about three hours.',

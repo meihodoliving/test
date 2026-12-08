@@ -148,7 +148,7 @@ S = dict(
  shoku_go='查看料亭',
  acc_h='交通', acc_addr_l='地址', acc_addr='〒869-2231<br>熊本县阿苏市永草1943-28', acc_st_l='最近车站',
  acc_st='JR市之川站／JR阿苏站<br><small>提前联系可免费到车站接送。</small>',
- acc_air_l='从机场', acc_air='从熊本机场驾车约40分钟', acc_ct_l='咨询', acc_map='在Google地图中打开', acc_more='交通指南',
+ acc_air_l='从机场', acc_air='从熊本机场驾车约40分钟', acc_ct_l='咨询', acc_map='在Google地图中打开', acc_more='交通指南', acc_alt='从空中俯瞰鸣凤堂园区',
  michi_title='体验｜鸣凤堂', back_top='首页', back_top2='返回首页',
  mh_lead='<p class="f"><span class="nw">从武道，</span><span class="nw">到茶道・盆石・花道・和太鼓。</span></p>\n  <p class="f"><span class="nw">亲身接触</span><span class="nw">日本文化的精神与举止。</span></p>\n  <p class="f"><span class="nw">不住宿的客人，</span><span class="nw">也可以只预约体验。</span></p>',
  a_sam='手持刀剑的武士体验', sam_n='武士体验', sam_txt='<span class="nw">居合道・茶道・弓道・大太鼓，</span><span class="nw">约3小时连续体验。</span>',

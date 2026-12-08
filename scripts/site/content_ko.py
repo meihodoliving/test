@@ -148,7 +148,7 @@ S = dict(
  shoku_go='요정 보기',
  acc_h='오시는 길', acc_addr_l='주소', acc_addr='〒869-2231<br>구마모토현 아소시 나가쿠사 1943-28', acc_st_l='가까운 역',
  acc_st='JR 이치노카와역 / JR 아소역<br><small>미리 연락 주시면 역까지 무료로 송영해 드립니다.</small>',
- acc_air_l='공항에서', acc_air='구마모토 공항에서 차로 약 40분', acc_ct_l='문의', acc_map='Google 지도에서 열기', acc_more='오시는 길 안내',
+ acc_air_l='공항에서', acc_air='구마모토 공항에서 차로 약 40분', acc_ct_l='문의', acc_map='Google 지도에서 열기', acc_more='오시는 길 안내', acc_alt='하늘에서 본 메이호도 부지',
  michi_title='체험 | 메이호도', back_top='처음으로', back_top2='처음으로 돌아가기',
  mh_lead='<p class="f">무도부터 다도・본세키・가도・와다이코까지.</p>\n  <p class="f">일본 문화의 정신과 몸가짐을 직접 접해 보실 수 있습니다.</p>\n  <p class="f">숙박하지 않으셔도 체험만 예약하실 수 있습니다.</p>',
  a_sam='칼을 든 사무라이 체험 모습', sam_n='사무라이 체험', sam_txt='이아이도・다도・궁도・대북을 약 3시간 동안 이어서 체험합니다.',
