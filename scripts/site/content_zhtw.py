@@ -158,7 +158,7 @@ S = dict(
  yh_lead='<p class="f"><span class="nw">被阿蘇自然環繞的，</span><span class="nw">獨棟住宿。</span></p>\n  <p class="f"><span class="nw">可從日本建築的</span><span class="nw">住宿中選擇。</span></p>',
  a_rooms='住宿', yh_end='<p><span class="nw">入住 15:00</span>　<span class="nw">退房 11:00</span></p>\n  <p><span class="nw">浴池使用加熱的阿蘇之水，</span><span class="nw">（並非溫泉）。</span></p>',
  bk_stay='預約住宿', max_pre='最多', room_more='${esc(o.n)} 詳情・預約', l_kashi='包棟', v_kashi='獨棟包租', l_max='最多',
- a_guide='指南', news='公告', faq='常見問題', foot_addr='鳴鳳堂　〒869-2231 熊本縣阿蘇市永草1943-28', proto='© 2024–2026 Meihodo Co., Ltd.',
+ a_guide='指南', news='公告', faq='常見問題', foot_addr='鳴鳳堂　〒869-2231 熊本縣阿蘇市永草1943-28', proto='© 2018–2026 Meihodo Co., Ltd.',
  a_book='預約', bk_btn='預<br>約',
 )
 L = dict(
