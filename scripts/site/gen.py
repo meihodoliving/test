@@ -350,7 +350,7 @@ def build(lang):
     def item(s):
         o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s]]
     for f in ['index.html', 'michi.html', 'yado.html']:
-        t = open(f'{G}/tpl/{f}').read().replace('{{langnav}}', langnav())
+        t = open(f'{G}/tpl/{f}').read().replace('{{langnav}}', langnav()).replace('{{sitefoot}}', open(f'{G}/tpl/foot.html').read())
         t = t.replace('{{BU}}', json.dumps([item(s) for s in BU], ensure_ascii=False)).replace('{{GEI}}', json.dumps([item(s) for s in GEI], ensure_ascii=False))
         rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k']) for o in ROOMS]
         t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')

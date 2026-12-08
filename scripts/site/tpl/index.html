@@ -150,6 +150,20 @@ a{color:inherit;text-decoration:none}
  .meiho .txt{max-width:none}.meiho .txt p{text-wrap:balance}
  .meiho .go{left:50%;transform:translateX(-50%)}
 }
+/* PC（901px以上）: 写真を額のように置き、写真の間に余白と小さな見出しを入れる（owner, 2026-12-08） */
+@media (min-width:901px){
+ .ma{height:auto;min-height:0;overflow:visible;margin:clamp(150px,24vh,260px) auto 0;width:min(86vw,1480px)}
+ .ma .bg{position:relative;inset:auto;height:clamp(480px,70vh,760px);-webkit-mask-image:none;mask-image:none}
+ .ma::before{display:none}
+ .ma .box{padding:clamp(60px,10vh,110px) clamp(36px,5vw,90px)}
+ .michi .box{padding-bottom:clamp(50px,8vh,90px)}
+ .ma h2{font-size:clamp(84px,8vw,128px)}
+ .ma .box>small{position:absolute;left:0;right:0;top:-96px;text-align:center;font-size:12px;letter-spacing:.6em;padding-left:.6em;display:block!important}
+ .ma .box>small::after{content:"";display:block;width:1px;height:46px;margin:18px auto 0;background:linear-gradient(rgba(194,161,101,.7),transparent)}
+ .meiho .en{display:none}
+ .kin-line{display:none}
+ .access{padding-top:clamp(140px,22vh,240px)}
+}
 </style>
 <section class="ma michi" id="michi">
   <div class="bg" role="img" aria-label="{{a_michi}}"></div>
@@ -234,19 +248,8 @@ a{color:inherit;text-decoration:none}
 @media (max-width:600px){.foot nav a{padding:10px 9px;letter-spacing:.18em}}
 </style>
 <style>
-.sf{margin-top:40px;padding:46px 20px 110px;border-top:1px solid rgba(194,161,101,.18);text-align:center;color:rgba(167,157,137,.8);font-size:12.5px;letter-spacing:.08em;line-height:2}
-.sf nav{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
-.sf nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:13px;letter-spacing:.2em;color:#cfc6b4}
-.sf nav a+a{border-left:1px solid rgba(194,161,101,.2)}
-.sf nav a:hover{color:#ece4d3}
-.sf svg{width:16px;height:16px}
-.sf .nt{display:block;margin-top:10px;font-size:11px;opacity:.6}
 </style>
-<footer class="sf">
-  <nav aria-label="{{a_guide}}"><a href="oshirase.html">{{news}}</a><a href="faq.html">{{faq}}</a><a href="access.html">{{acc_foot}}</a><a href="privacy.html">{{privacy_foot}}</a><a href="contact.html">{{contact_foot}}</a><a href="https://www.instagram.com/meihodo_manor/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="{{youtube}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.6-2.6z" fill="currentColor" stroke="none"/></svg>YouTube</a></nav>
-  {{foot_addr}}<br>TEL 0967-24-5090　meihodoliving@gmail.com
-  <span class="nt"><a href="company.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">{{company_foot}}</a>　{{proto}}</span>
-</footer>
+{{sitefoot}}
 
 
 <script>
