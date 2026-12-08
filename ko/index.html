@@ -917,6 +917,13 @@ a{color:inherit;text-decoration:none}
 <style>
 .access{max-width:720px;margin:0 auto;padding:clamp(80px,13vh,140px) 22px 0;text-align:center}
 .access+.sf,.access~.sf{margin-top:0;border-top:0}
+.access~.sf{padding-top:0}.access~.sf .fh,.access~.sf>nav{display:none}.access~.sf .sns{margin-top:0}.access .acc-fig{margin-bottom:34px}
+.access .acc6{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;margin:0 0 30px;border-top:1px solid rgba(194,161,101,.3);border-left:1px solid rgba(194,161,101,.3);background:rgba(11,14,23,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.access .acc6 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:16px 8px;border-right:1px solid rgba(194,161,101,.3);border-bottom:1px solid rgba(194,161,101,.3);font-size:14px;letter-spacing:.14em;line-height:1.5;color:#e2d9c6;text-decoration:none;transition:background .5s,color .5s}
+.access .acc6 a:hover{background:rgba(194,161,101,.1);color:#f3ecdc}
+.access .acc6 .gi{width:24px;height:24px;fill:none;stroke:#c2a165;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s}
+.access .acc6 a:hover .gi{transform:translateY(-2px)}
+@media (min-width:901px){.access .acc6{grid-template-columns:repeat(3,1fr);width:min(86vw,1040px);margin:-190px 0 40px calc(50% - min(43vw,520px))}.access .acc6 a{min-height:118px;font-size:15px}}
 .access .acc-h{display:block;color:inherit;text-decoration:none}
 .access .acc-fig{position:relative;margin:0 auto 46px}
 .access .acc-ph{aspect-ratio:16/9;overflow:hidden}
@@ -946,21 +953,13 @@ a{color:inherit;text-decoration:none}
 @media (max-width:600px){.access dl div{grid-template-columns:6em minmax(0,1fr);gap:10px}.access dd{font-size:14px}}
 </style>
 <section class="access rv" id="access">
-  <a class="acc-h" href="/ko/access/"><small>ACCESS</small>
-  <h2>오시는 길</h2></a>
+  <div class="acc-h"><small>GUIDE</small>
+  <h2>안내</h2></div>
   <div class="acc-fig">
   <div class="acc-ph"><img src="/images/hp/shikichi.webp" alt="하늘에서 본 메이호도 부지" width="2000" height="1125" loading="lazy" decoding="async"></div>
-  <nav class="acc2" aria-label="오시는 길">
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Google 지도에서 열기</span></a>
-    <a href="/ko/access/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z"/></svg><span>오시는 길 안내</span></a>
-  </nav>
   </div>
-  <dl>
-    <div><dt>주소</dt><dd>〒869-2231<br>구마모토현 아소시 나가쿠사 1943-28</dd></div>
-    <div><dt>가까운 역</dt><dd>JR 이치노카와역 / JR 아소역<br><small>미리 연락 주시면 역까지 무료로 송영해 드립니다.</small></dd></div>
-    <div><dt>공항에서</dt><dd>구마모토 공항에서 차로 약 40분</dd></div>
-    <div><dt>문의</dt><dd>TEL <a class="tl" href="tel:+81967245090">0967-24-5090</a><br><a class="tl" href="mailto:meihodoliving@gmail.com">meihodoliving@gmail.com</a></dd></div>
-  </dl>
+  <nav class="acc6" aria-label="안내"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Google 지도에서 열기</span></a>
+    <a href="/ko/access/"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z"/></svg><span>오시는 길 안내</span></a><a href="/ko/information/"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h8l3 3v14h-11z"/><path d="M14.5 3.5v3h3M9 11h6M9 14h6M9 17h4"/></svg><span>공지사항</span></a><a href="/ko/faq/"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.3 1-1.3 2"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/></svg><span>자주 묻는 질문</span></a><a href="/ko/around/"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z"/></svg><span>주변 정보</span></a><a href="/ko/contact/"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1"/><path d="M4 7l8 6 8-6"/></svg><span>문의</span></a></nav>
 </section>
 
 
@@ -990,12 +989,13 @@ a{color:inherit;text-decoration:none}
 .sf nav .gi{width:24px;height:24px;fill:none;stroke:#c2a165;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s}
 .sf nav a:hover .gi{transform:translateY(-2px)}
 .sf .ad p{display:flex;justify-content:center;align-items:flex-start;gap:10px;margin:0;text-align:left}
-.sf .ad .ai{flex:none;width:15px;height:15px;margin-top:.62em;fill:none;stroke:#c2a165;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sf .ad .ai{flex:none;width:17px;height:17px;margin-top:.62em;fill:none;stroke:#c2a165;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .sf .ad p:first-child span{color:#e2d9c6}
-.sf .ad{margin-top:38px;padding-top:30px;border-top:1px solid rgba(194,161,101,.14);font-size:12.5px;line-height:2.1}
+.sf .ad{margin-top:38px;padding-top:30px;border-top:1px solid rgba(194,161,101,.14);font-size:15px;line-height:2.1}
 .sf .ad a{color:#e2d9c6}
+@media (max-width:600px){.sf .ad{font-size:13.5px;letter-spacing:.04em}}
 .sf .fl{margin:26px auto 6px!important}
-.sf .nt{display:block;margin-top:8px;font-size:11px;line-height:2.2;opacity:.75}
+.sf .nt{display:block;margin-top:12px;font-size:13px;line-height:2.2;opacity:.75}
 .sf .nt a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 9px}
 .sf .nt i{display:block;font-style:normal;opacity:.75}
 </style>
