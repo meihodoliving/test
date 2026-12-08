@@ -15,7 +15,7 @@ REPO = '--repo' in sys.argv
 REPO_ROOT = os.path.dirname(os.path.dirname(G))
 import posixpath, re
 TITLES = {}
-SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/', 'contact': 'contact/', 'company': 'company/',
+SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/', 'contact': 'contact/', 'company': 'company/', 'around': 'around/',
        'oshirase': 'information/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
        'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
 def rurl(L, name):
@@ -237,6 +237,7 @@ def ph(text, cjk):
 import legal as LEGAL
 import plans as PLANSM
 import extra as EXTRAM
+import near as NEARM
 def cancel_block(C):
     K = LEGAL.CANCEL[C['LANGKEY']]
     ans = next((a for _, qs in C['FAQ'] for q, a in qs if K['q'].lower() in q.lower()), None)
@@ -251,7 +252,7 @@ def page_parts(C, P):
         for k, v in S.items(): s = s.replace('{{'+k+'}}', v)
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
         s = s.replace('{{privacy_foot}}', LEGAL.PRIVACY[C['LANGKEY']]['foot']).replace('{{cancel_block}}', cancel_block(C))
-        s = s.replace('{{contact_foot}}', EXTRAM.T[C['LANGKEY']]['c_foot']).replace('{{company_foot}}', EXTRAM.T[C['LANGKEY']]['co_foot']).replace('{{youtube}}', EXTRAM.YOUTUBE)
+        s = s.replace('{{contact_foot}}', EXTRAM.T[C['LANGKEY']]['c_foot']).replace('{{company_foot}}', EXTRAM.T[C['LANGKEY']]['co_foot']).replace('{{youtube}}', EXTRAM.YOUTUBE).replace('{{around_foot}}', NEARM.T[C['LANGKEY']]['foot'])
         s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
@@ -526,6 +527,10 @@ def build(lang):
     s = H(X['co_h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>COMPANY</small><h1>{E(X["co_h"])}</h1></section><main class="wrap co"><dl>{rows}</dl></main>'
     WR(f'{out}/company.html', s + FOOT.replace('EXTRA', ''))
+    NT_, nbody = NEARM.render(C['LANGKEY'])
+    s = H(NT_['h'], PAGE_CSS + EXTRAM.CSS + NEARM.CSS) + top('index.html', L['back_top'])
+    s += f'<section class="ph2"><small>{NT_["small"]}</small><h1>{E(NT_["h"])}</h1></section><main class="wrap nr">{nbody}</main>'
+    WR(f'{out}/around.html', s + FOOT.replace('EXTRA', ''))
     PT = PLANSM.T[C['LANGKEY']]
     pbody = ''
     for pk, pcd, pimg in PLANSM.PLANS:
