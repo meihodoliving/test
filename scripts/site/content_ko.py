@@ -158,7 +158,7 @@ S = dict(
  yh_lead='<p class="f">아소의 자연에 둘러싸인 독채 숙소.</p>\n  <p class="f">일본 건축의 숙소 중에서 고르실 수 있습니다.</p>',
  a_rooms='숙소', yh_end='<p>체크인 15:00　체크아웃 11:00</p>\n  <p>욕실 물은 아소의 물을 데운 것입니다(온천이 아닙니다).</p>',
  bk_stay='숙박 예약', max_pre='최대 ', room_more='${esc(o.n)} 자세한 안내・예약', l_kashi='이용', v_kashi='독채 전용', l_max='최대',
- a_guide='안내', news='공지사항', faq='자주 묻는 질문', foot_addr='메이호도　〒869-2231 구마모토현 아소시 나가쿠사 1943-28', proto='© 2026 Meihodo Co., Ltd.',
+ a_guide='안내', news='공지사항', faq='자주 묻는 질문', foot_addr='메이호도　〒869-2231 구마모토현 아소시 나가쿠사 1943-28', proto='© 2024–2026 Meihodo Co., Ltd.',
  a_book='예약', bk_btn='예약',
 )
 L = dict(

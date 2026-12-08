@@ -360,6 +360,7 @@ CRUMB = {
     "location": {"ja": "撮影施設", "en": "Photography", "zh-cn": "拍摄场地", "zh-tw": "拍攝場地"},
     "faq": {"ja": "よくある質問", "en": "FAQ", "zh-cn": "常见问题", "zh-tw": "常見問題"},
     "privacy": {"ja": "プライバシーポリシー", "en": "Privacy Policy", "zh-cn": "隐私政策", "zh-tw": "隱私權政策"},
+    "plans": {"ja": "ご宿泊プラン", "en": "Stay Plans", "zh-cn": "住宿方案", "zh-tw": "住宿方案"},
     "things-to-do": {
         "ja": "鳴鳳堂での過ごし方", "en": "Things to Do",
         "zh-cn": "鸣凤堂的度过方式", "zh-tw": "鳴鳳堂的度過方式",
@@ -896,7 +897,7 @@ PAGE_DESCRIPTIONS = {
 # 2026-12 redesign: location / things-to-do were retired (owner
 # decision). vercel.json 301s their URLs to each language's top page.
 SECTION_PAGES = (
-    "about", "access", "accommodations", "experiences", "faq", "restaurant", "privacy",
+    "about", "access", "accommodations", "experiences", "faq", "restaurant", "privacy", "plans",
 )
 
 
@@ -1064,7 +1065,7 @@ _KO = {
                        "seiseisya": "세이세이샤", "hinokinoma": "히노키노마"},
     "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "대강당"},
     "CRUMB": {"home": "홈", "about": "소개", "access": "오시는 길", "accommodations": "숙소", "experiences": "체험",
-              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
+              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
               "campaign-aso-fukkou": "아소 부흥 할인", "information": "공지사항",
               "news-aso-nakadake-alert-level-2": "아소산 나카다케 분화 경계 레벨 하향에 대하여",
               "news-kyushu-fukkowari-reservations": "규슈 부흥 할인 접수에 대하여"},
@@ -1131,6 +1132,15 @@ _PRIVACY_DESC = {
 }
 for _l, _v in _PRIVACY_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/privacy/index.html"] = _v
+_PLANS_DESC = {
+    'ja': '鳴鳳堂（熊本県阿蘇市）のご宿泊プランの一覧です。鮨割烹コースまたは割烹コースの夕食付き、和朝食付き、お食事なしの5つのプランから選び、6棟の一棟貸しの宿泊棟ごとに空室と料金を確認して予約できます。',
+    'en': 'Stay plans at Meihodo in Aso, Kumamoto: five plans with a sushi kappo or kappo dinner, a Japanese breakfast, or no meals. Choose one of six private buildings and check availability and price to book.',
+    'zh-cn': '鸣凤堂（熊本县阿苏市）的住宿方案一览。可从含寿司割烹或割烹晚餐、含日式早餐、不含餐的5个方案中选择，并按6栋包栋住宿分别查看空房与价格后预约。',
+    'zh-tw': '鳴鳳堂（熊本縣阿蘇市）的住宿方案一覽。可從含壽司割烹或割烹晚餐、含日式早餐、不含餐的5個方案中選擇，並依6棟包棟住宿分別查看空房與價格後預約。',
+    'ko': '메이호도(구마모토현 아소시)의 숙박 플랜 목록입니다. 스시 갓포 또는 갓포 코스 석식 포함, 일본식 조식 포함, 식사 없음의 5개 플랜 중에서 선택하고, 독채 6동별로 빈 객실과 요금을 확인해 예약할 수 있습니다.',
+}
+for _l, _v in _PLANS_DESC.items():
+    PAGE_DESCRIPTIONS[_l + "/plans/index.html"] = _v
 for _l, _v in _ABOUT_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/about/index.html"] = _v
 for _l, _v in _RESTAURANT_DESC.items():

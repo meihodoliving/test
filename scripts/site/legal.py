@@ -3,8 +3,9 @@
 Facts only: operator name/address/contact as shown in the footer; the
 cancellation figures themselves come from each language's FAQ entry."""
 
-DATE = {'ja': '2026年12月8日 制定', 'en': 'Established 8 December 2026', 'zh-cn': '2026年12月8日 制定',
-        'zh-tw': '2026年12月8日 制定', 'ko': '2026년 12월 8일 제정'}
+DATE = {'ja': '2024年4月1日 制定　2026年12月8日 改定', 'en': 'Established 1 April 2024. Revised 8 December 2026.',
+        'zh-cn': '2024年4月1日 制定　2026年12月8日 修订', 'zh-tw': '2024年4月1日 制定　2026年12月8日 修訂',
+        'ko': '2024년 4월 1일 제정　2026년 12월 8일 개정'}
 
 PRIVACY = {
 'ja': dict(h='プライバシーポリシー', small='PRIVACY POLICY', foot='プライバシーポリシー',

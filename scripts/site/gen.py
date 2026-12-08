@@ -15,7 +15,7 @@ REPO = '--repo' in sys.argv
 REPO_ROOT = os.path.dirname(os.path.dirname(G))
 import posixpath, re
 TITLES = {}
-SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/',
+SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/',
        'oshirase': 'information/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
        'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
 def rurl(L, name):
@@ -235,6 +235,7 @@ def ph(text, cjk):
     return ''.join(f'<span class="nw">{E(p)}</span>' for p in parts)
 
 import legal as LEGAL
+import plans as PLANSM
 def cancel_block(C):
     K = LEGAL.CANCEL[C['LANGKEY']]
     ans = next((a for _, qs in C['FAQ'] for q, a in qs if K['q'].lower() in q.lower()), None)
@@ -479,6 +480,17 @@ def build(lang):
     s = H(PV['h'], PAGE_CSS + PRIV_CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>{PV["small"]}</small><h1>{E(PV["h"])}</h1></section><main class="wrap pv">{body}</main>'
     WR(f'{out}/privacy.html', s + FOOT.replace('EXTRA', ''))
+    PT = PLANSM.T[C['LANGKEY']]
+    pbody = ''
+    for pk, pcd, pimg in PLANSM.PLANS:
+        lab, pname, pdesc = PT['p'][pk]
+        rows = ''.join(f'<a class="rm" href="{PLANSM.BOOK.format(plan=pcd, room=o["rt"])}" target="_blank" rel="noopener"><img src="{P}images/yado/{o["k"]}-0s.webp" alt="" loading="lazy" width="76" height="56"><span class="n">{E(o["n"])}<small>{E(PT["upto"].format(o["max"]))}</small></span><span class="p">{E(PT["see"])}<i></i></span></a>' for o in C['ROOMS'])
+        pbody += f'<section class="pl f" id="p-{pk}"><div class="ph" role="img" aria-label="{E(pname)}" style="background-image:url({P}{pimg})"></div><div class="tx"><small>{E(lab)}</small><h2>{E(pname)}</h2><p>{E(pdesc)}</p></div><div class="rms"><div class="rh">{E(PT["pick"])}</div>{rows}</div></section>'
+    pnav = ''.join(f'<a href="#p-{pk}">{E(PT["p"][pk][1])}</a>' for pk, _, _ in PLANSM.PLANS)
+    s = H(PT['h'], PAGE_CSS + PLANSM.CSS + CXL_CSS) + top('yado.html', L['back_list_room'])
+    s += f'<section class="ph2"><small>PLANS</small><h1>{E(PT["h"])}</h1></section><p class="plead">{E(PT["lead"])}</p><nav class="pnav" aria-label="{E(PT["nav"])}">{pnav}</nav><main>{pbody}</main>'
+    s += cancel_block(C) + '<p class="pnote">' + '<br>'.join(E(x) for x in PT['note']) + '</p>'
+    WR(f'{out}/plans.html', s + FOOT.replace('EXTRA', ''))
 
     # ---- アクセス
     A = C['ACCESS']
@@ -555,6 +567,16 @@ ABOUT_CSS = """<style>
  .fac figure{aspect-ratio:4/3}.fac div{padding:0 26px;text-align:center}.fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
 </style>
 """
+CXL_CSS = """<style>
+.cxl{max-width:640px;margin:0 auto;padding:clamp(50px,9vh,100px) 22px clamp(30px,6vh,60px);text-align:center}
+.cxl small{display:block;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.55em;padding-left:.55em;color:var(--kin);margin-bottom:14px}
+.cxl h2{margin:0 0 18px;font-weight:300;font-size:clamp(22px,3vw,28px);letter-spacing:.24em;padding-left:.24em}
+.cxl p{margin:0 0 22px;font-size:14px;letter-spacing:.06em;color:var(--kami2);line-height:2}
+.cxl dl{margin:0;border-top:1px solid var(--line);text-align:left}
+.cxl dl div{display:flex;justify-content:space-between;gap:18px;padding:15px 4px;border-bottom:1px solid var(--line);font-size:14.5px;letter-spacing:.05em}
+.cxl dt{color:var(--kami)}.cxl dd{margin:0;color:var(--kami2);text-align:right}
+.cxl .more{display:inline-block;margin-top:24px;min-height:44px;line-height:44px;font-size:13px;letter-spacing:.14em;color:var(--kin)}
+</style>"""
 PRIV_CSS = """<style>
 .pv{padding-bottom:40px}.pv h2{margin:46px 0 12px;font-weight:400;font-size:15px;letter-spacing:.24em;color:var(--kin)}
 .pv p,.pv li{font-size:14.5px;line-height:2.1;letter-spacing:.05em;color:var(--kami2)}.pv p{margin:0 0 10px}
