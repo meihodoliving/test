@@ -218,6 +218,16 @@
       "statusCode": 301
     },
     {
+      "source": "/restaurant",
+      "destination": "/en/restaurant",
+      "statusCode": 301
+    },
+    {
+      "source": "/restaurant.html",
+      "destination": "/en/restaurant",
+      "statusCode": 301
+    },
+    {
       "source": "/about/",
       "destination": "/en/about",
       "statusCode": 301
