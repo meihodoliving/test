@@ -88,19 +88,19 @@ f||別府|Beppu|大分県 別府市|Beppu, Oita|温泉地。「地獄めぐり�
 CATS = [('s', 'SIGHTSEEING'), ('a', 'ACTIVITIES'), ('e', 'DINING'), ('o', 'HOT SPRINGS'), ('p', 'SHOPS'), ('f', 'FURTHER AFIELD')]
 T = {
  'ja': dict(h='周辺情報', small='AROUND MEIHODO', foot='周辺情報',
-            lead='鳴鳳堂の周りの観光、アクティビティ、食事、温泉、お店をご案内します。', asof='2026年12月時点の情報です。', fix='掲載内容の修正や取り下げのご希望は、鳴鳳堂までご連絡ください。', note='「車で約○分」は鳴鳳堂からの目安です。営業日・営業時間・料金は、お出かけ前に各施設へご確認ください。',
+            lead='鳴鳳堂の周りの観光、アクティビティ、食事、温泉、お店をご案内します。', asof='2026年12月時点の情報です。', fix='掲載内容の修正や取り下げのご希望は、鳴鳳堂までご連絡ください。', note='「約○km」は鳴鳳堂からの直線距離、「車で約○分」は鳴鳳堂からの目安です。営業日・営業時間・料金は、お出かけ前に各施設へご確認ください。',
             cat=dict(s='観光', a='アクティビティ', e='食事', o='周辺の日帰り温泉', p='お店', f='少し足をのばして'),
             chip=dict(s='観光', a='アクティビティ', e='食事', o='温泉', p='お店', f='少し遠くへ'),
             sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り(冬〜春)', f='牧場・動物', n='そば・うどん', w='和食・郷土料理', g='あか牛・焼肉', r='ラーメン', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
             onsen='鳴鳳堂のお風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。温泉は周辺の施設をご利用ください。',
-            min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='「鳴」が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
+            dist='約{k}km', min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='「鳴」が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
  'en': dict(h='Around Meihodo', small='AROUND MEIHODO', foot='Around Meihodo',
-            lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Driving times are approximate, from Meihodo. Please check opening days, hours and prices with each place before you go.',
+            lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Distances are straight-line from Meihodo; driving times are approximate. Please check opening days, hours and prices with each place before you go.',
             cat=dict(s='Sightseeing', a='Activities', e='Dining', o='Day-use hot springs nearby', p='Shops', f='Further afield'),
             chip=dict(s='Sightseeing', a='Activities', e='Dining', o='Hot springs', p='Shops', f='Further afield'),
             sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry picking (winter to spring)', f='Farms & animals', n='Soba & udon', w='Japanese & local cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
             onsen='The baths at Meihodo use heated Aso water (they are not hot springs). For a hot spring, please visit one of the places nearby.',
-            min='About {m} min by car', map='Open map', site='Official website', mapbtn='See positions on a diagram', mapn='鳴 marks Meihodo. Numbers match the list below. North is up.', km='km', desc='Sightseeing, activities, dining, day-use hot springs and shops around Aso City, with driving times from Meihodo.'),
+            dist='About {k} km', min='About {m} min by car', map='Open map', site='Official website', mapbtn='See positions on a diagram', mapn='鳴 marks Meihodo. Numbers match the list below. North is up.', km='km', desc='Sightseeing, activities, dining, day-use hot springs and shops around Aso City, with driving times from Meihodo.'),
 }
 import near_tr as TR
 from opencc import OpenCC
@@ -148,7 +148,7 @@ CSS = """<style>
 .nr-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .nr-hd b{font-weight:500;font-size:16.5px;letter-spacing:.06em;line-height:1.6}
 .nr-hd b i{display:inline-block;min-width:1.5em;margin-right:8px;font:500 14px/1 "Cormorant Garamond",serif;color:#c2a165;font-style:normal}
-.nr-mn{flex:none;font-size:11.5px;color:#c2a165;letter-spacing:.06em;white-space:nowrap}
+.nr-mn{flex:none;text-align:right;line-height:1.6;font-size:11.5px;color:#c2a165;letter-spacing:.06em;white-space:nowrap}
 .nr-ar{display:block;font-size:12px;color:#a99f8c;margin-top:2px}
 .nr-jn{display:block;font-size:12px;color:#a99f8c;margin-top:2px}
 .nr-l p{margin:8px 0 0;font-size:13.5px;color:#d9d0be;line-height:1.95}
@@ -244,7 +244,9 @@ def render(lang):
             sec += '<ul class="nr-l">'
             for n, o, i in G:
                 q = urllib.parse.quote(o['n']['ja'] + ' ' + o['a']['ja'].split('(')[0])
-                mm = f'<span class="nr-mn">{E(t["min"].format(m=o["m"]))}</span>' if o['m'] else ''
+                dx, dy = km_xy(o['ll']); kd = math.hypot(dx, dy)
+                ks = f'{kd:.1f}' if round(kd, 1) < 10 else f'{kd:.0f}'
+                mm = '<span class="nr-mn">' + E(t['dist'].format(k=ks)) + (('<br>' + E(t['min'].format(m=o['m']))) if o['m'] else '') + '</span>'
                 jn = f'<span class="nr-jn" lang="{sk}">{E(o["n"][sk])}</span>' if lang != 'ja' and o['n']['ja'] != o['n']['en'] else ''
                 site = f'<a href="https://{E(o["u"])}" rel="noopener">{E(t["site"])}<i></i></a>' if o['u'] else ''
                 sec += (f'<li id="{i}"><div class="nr-hd"><b><i>{n}</i>{E(o["n"][nk])}</b>{mm}</div>{jn}<span class="nr-ar">{E(o["a"][lang])}</span>'
