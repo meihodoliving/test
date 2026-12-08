@@ -145,7 +145,7 @@ S = dict(
  michi_go='See the experiences', a_yado='A woman making tea by the round window of Seiseisya',
  yado_txt='<p>Geihinkan, Kōrokan, Seiseisya, Bunshinkan, Edokan and Hinokinoma.</p>\n      <p>Choose from private villas in Japanese architecture.</p>',
  yado_go='See the villas', a_shoku='A chef cutting tuna',
- shoku_txt='<p>Ryōtei Meihodo serves kappo cuisine made with ingredients of the four seasons.</p>\n      <p>Our head chef has more than forty years of experience as a Japanese cook.</p>',
+ shoku_txt='<p>Ryōtei Meihodo serves kappo cuisine made with ingredients of the four seasons.</p>',
  shoku_go='See the restaurant',
  acc_h='Access', acc_addr_l='Address', acc_addr='1943-28 Nagakusa, Aso City,<br>Kumamoto 869-2231, Japan', acc_st_l='Nearest stations',
  acc_st='JR Ichinokawa Station / JR Aso Station<br><small>Free pick-up from the station if you contact us in advance.</small>',

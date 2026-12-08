@@ -144,7 +144,7 @@ S = dict(
  michi_go='檢視體驗', a_yado='在清靜舍圓窗前泡茶的女性',
  yado_txt='<p><span class="nw">迎賓館・鴻臚館・清靜舍・</span><span class="nw">文心館・江戶館・檜之間。</span></p>\n      <p><span class="nw">可從日本建築的</span><span class="nw">獨棟住宿中選擇。</span></p>',
  yado_go='檢視住宿', a_shoku='廚師切分鮪魚的手',
- shoku_txt='<p><span class="nw">料亭 鳴鳳堂。</span><span class="nw">提供使用四季食材的</span><span class="nw">割烹料理。</span></p>\n      <p><span class="nw">主廚作為和食廚師，</span><span class="nw">擁有四十年以上的經驗。</span></p>',
+ shoku_txt='<p><span class="nw">料亭 鳴鳳堂。</span><span class="nw">提供使用四季食材的</span><span class="nw">割烹料理。</span></p>',
  shoku_go='檢視料亭',
  acc_h='交通', acc_addr_l='地址', acc_addr='〒869-2231<br>熊本縣阿蘇市永草1943-28', acc_st_l='最近車站',
  acc_st='JR市之川站／JR阿蘇站<br><small>提前聯絡可免費到車站接送。</small>',

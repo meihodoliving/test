@@ -242,7 +242,7 @@ S = dict(  # 入口・一覧の決まった言葉
  michi_go='体験はこちら', a_yado='清静舎の丸窓の前でお茶を淹れる人',
  yado_txt='<p><span class="nw">迎賓館・鴻臚館・清静舎・</span><span class="nw">文心館・江戸館・檜の間。</span></p>\n      <p><span class="nw">日本建築の一棟貸しの宿泊棟から、</span><span class="nw">お選びいただけます。</span></p>',
  yado_go='お宿の一覧はこちら', a_shoku='料理人がまぐろを切り分ける手元',
- shoku_txt='<p><span class="nw">料亭 鳴鳳堂。</span><span class="nw">四季の食材を生かした</span><span class="nw">割烹料理をご用意しています。</span></p>\n      <p><span class="nw">料理長は、和食の職人として</span><span class="nw">四十年以上の経験があります。</span></p>',
+ shoku_txt='<p><span class="nw">料亭 鳴鳳堂。</span><span class="nw">四季の食材を生かした</span><span class="nw">割烹料理をご用意しています。</span></p>',
  shoku_go='料亭はこちら',
  acc_h='アクセス', acc_addr_l='住所', acc_addr='〒869-2231<br>熊本県阿蘇市永草1943-28', acc_st_l='最寄り駅',
  acc_st='JR市ノ川駅／JR阿蘇駅<br><small>事前にご連絡いただければ、駅まで無料で送迎いたします。</small>',
