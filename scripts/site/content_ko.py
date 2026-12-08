@@ -137,8 +137,8 @@ PLAN_DESC = {'素泊まり': '객실만 이용하는 플랜입니다.',
 
 S = dict(
  htmllang='ko', site_title='메이호도', a_film='메이호도와 아소의 영상', a_logo='메이호도 MEIHODO', a_about='메이호도 소개',
- rinen_h='<span class="l">일본 문화와 함께,</span><span class="l">시간을 보내다.</span>',
- rinen_body='<p class="dan"><span class="l">메이호도는 아소의 자연 속에 자리한,</span><span class="l">일본 문화의 계승과 체험을 소중히 하는</span><span class="l">문화 시설입니다.</span></p>\n    <p class="dan"><span class="l">궁도와 이아이도 같은 전통 무도,</span><span class="l">다도와 본세키를 비롯한 문화 예술,</span><span class="l">그리고 일본의 미의식이 살아 있는 건축과 정원.</span></p>\n    <p class="dan"><span class="l">이곳에서는 일본 문화를 감상하는 데 그치지 않고,</span><span class="l">그 정신과 몸가짐을 접하며 오감으로</span><span class="l">일본의 전통을 체험하시도록 합니다.</span></p>\n    <p class="dan"><span class="l">또한 문화로 둘러싸인 공간에서</span><span class="l">여유롭게 시간을 보내실 수 있도록</span><span class="l">숙소도 준비해 두었습니다.</span></p>',
+ rinen_h='<span class="l">일본 문화와 함께</span>',
+ rinen_body='<p class="dan"><span class="l">봉황이 울 때, 세상에 평화가 찾아온다.</span><span class="l">메이호도(鳴鳳堂)라는 이름에는 그 바람을 담았습니다.</span></p>\n    <p class="dan"><span class="l">약 사십 년의 세월.</span><span class="l">웅대한 아소에 안긴 이 땅에,</span><span class="l">한 채, 또 한 채 지어 왔습니다.</span></p>\n    <p class="dan"><span class="l">궁도와 이아이도를 비롯한 무도.</span><span class="l">다도와 본세키를 비롯한 문화 예술.</span><span class="l">그리고 일본의 미의식이 살아 있는 건축과 정원.</span></p>\n    <p class="dan"><span class="l">이곳은 일본 문화를 중심으로,</span><span class="l">세계의 사람들이 모여 서로 배우는 곳을</span><span class="l">지향합니다.</span></p>',
  a_michi='궁도장에서 활 잡는 법을 배우는 사람',
  michi_txt='<p>궁도・이아이도・검도・다도・가도・와다이코 등.</p>\n      <p>숙박하지 않으셔도 체험만 예약하실 수 있습니다.</p>',
  michi_go='체험 보기', a_yado='세이세이샤의 둥근 창 앞에서 차를 우리는 사람',

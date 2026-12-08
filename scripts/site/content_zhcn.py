@@ -137,8 +137,8 @@ PLAN_DESC = {'素泊まり': '仅含客房的方案。',
 
 S = dict(
  htmllang='zh-CN', site_title='鸣凤堂', a_film='鸣凤堂与阿苏的影像', a_logo='鸣凤堂 MEIHODO', a_about='关于鸣凤堂',
- rinen_h='<span class="l">与日本文化一起，</span><span class="l">度过时光。</span>',
- rinen_body='<p class="dan"><span class="l">鸣凤堂是坐落于阿苏自然之中、</span><span class="l">致力于传承与体验日本文化的</span><span class="l">文化设施。</span></p>\n    <p class="dan"><span class="l">弓道、居合道等传统武道，</span><span class="l">茶道、盆石等文化艺术，</span><span class="l">以及体现日本审美的建筑与庭园。</span></p>\n    <p class="dan"><span class="l">在这里，不仅是观赏日本文化，</span><span class="l">更希望您接触其精神与举止，</span><span class="l">用五感去体验日本的传统。</span></p>\n    <p class="dan"><span class="l">我们也准备了住宿，</span><span class="l">让您在文化环绕的空间里，</span><span class="l">从容地度过时光。</span></p>',
+ rinen_h='<span class="l">与日本文化同在</span>',
+ rinen_body='<p class="dan"><span class="l">凤凰鸣叫之时，世间迎来和平。</span><span class="l">鸣凤堂之名，寄托着这份心愿。</span></p>\n    <p class="dan"><span class="l">约四十年的岁月。</span><span class="l">在雄伟的阿苏环抱的这片土地上，</span><span class="l">一栋又一栋地建造至今。</span></p>\n    <p class="dan"><span class="l">以弓道、居合道为代表的武道。</span><span class="l">以茶道、盆石为代表的文化艺术。</span><span class="l">以及体现日本审美的建筑与庭园。</span></p>\n    <p class="dan"><span class="l">这里以日本文化为中心，</span><span class="l">致力于成为世界各地的人们</span><span class="l">相聚、相互学习的地方。</span></p>',
  a_michi='在弓道场学习持弓方法的学员',
  michi_txt='<p><span class="nw">弓道・居合道・剑道・</span><span class="nw">茶道・花道・和太鼓等。</span></p>\n      <p><span class="nw">不住宿的客人，</span><span class="nw">也可以只预约体验。</span></p>',
  michi_go='查看体验', a_yado='在清静舍圆窗前泡茶的女性',

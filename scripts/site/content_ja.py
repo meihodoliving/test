@@ -235,8 +235,8 @@ ROOM_ALT = {
 }
 S = dict(  # 入口・一覧の決まった言葉
  htmllang='ja', site_title='鳴鳳堂', a_film='鳴鳳堂と阿蘇の映像', a_logo='鳴鳳堂 MEIHODO', a_about='鳴鳳堂について',
- rinen_h='<span class="l">日本文化とともに、</span><span class="l">時を過ごす。</span>',
- rinen_body='<p class="dan"><span class="l">鳴鳳堂は、阿蘇の自然に抱かれた、</span><span class="l">日本文化の継承と体験を大切にする</span><span class="l">文化施設です。</span></p>\n    <p class="dan"><span class="l">弓道や居合道などの伝統武道、</span><span class="l">茶道や盆石をはじめとする文化芸術、</span><span class="l">そして日本の美意識が息づく建築や庭園。</span></p>\n    <p class="dan"><span class="l">ここでは、日本文化を鑑賞するだけでなく、</span><span class="l">その精神や所作に触れ、五感を通じて</span><span class="l">日本の伝統を体験していただくことを</span><span class="l">大切にしています。</span></p>\n    <p class="dan"><span class="l">また、文化に囲まれた空間で</span><span class="l">ゆっくりと時を過ごしていただけるよう、</span><span class="l">宿泊の場もご用意しております。</span></p>',
+ rinen_h='<span class="l">日本文化とともに</span>',
+ rinen_body='<p class="dan"><span class="l">鳳凰が鳴くとき、世に平和が訪れる。</span><span class="l">鳴鳳堂の名には、その願いを込めています。</span></p>\n    <p class="dan"><span class="l">およそ四十年の歳月。</span><span class="l">雄大な阿蘇に抱かれたこの地に、</span><span class="l">一棟、また一棟と築いてまいりました。</span></p>\n    <p class="dan"><span class="l">弓道、居合道をはじめとする武道。</span><span class="l">茶道、盆石をはじめとする文化芸術。</span><span class="l">そして、日本の美意識が息づく建築と庭園。</span></p>\n    <p class="dan"><span class="l">ここは、日本文化を中心に、</span><span class="l">世界の人々が集い、学び合う場所を</span><span class="l">目指しています。</span></p>',
  a_michi='弓道場で弓の持ち方を教わる人',
  michi_txt='<p><span class="nw">弓道・居合道・剣道・</span><span class="nw">茶道・華道・和太鼓など。</span></p>\n      <p><span class="nw">ご宿泊されない方も、</span><span class="nw">体験のみご予約いただけます。</span></p>',
  michi_go='体験はこちら', a_yado='清静舎の丸窓の前でお茶を淹れる人',
