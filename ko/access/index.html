@@ -113,6 +113,21 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 @media (max-width:600px){.kv div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 <style>
+.accmap{position:relative;width:min(1240px,94vw);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start;margin:26px 0 8px}
+.accmap figure{margin:0}.accmap img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.am-lg p{margin:22px 0 6px;color:var(--kin);letter-spacing:.24em;font-size:15px}
+.am-lg ul{list-style:none;margin:0;padding:0}
+.am-lg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.am-lg b{display:block;font-weight:400;color:var(--kami);font-size:14.5px;letter-spacing:.06em;margin-bottom:3px}
+.am-lg span{display:block;color:var(--kami2);font-size:13px;line-height:1.8;letter-spacing:.04em}
+.am-lg .ln{display:block;height:0;margin-top:.75em;border-top:2px solid var(--kin)}
+.am-lg .ln.air{border-top:2px dashed var(--kin)}
+.am-lg .ln.hw{height:5px;border:2px solid var(--kin);border-left:0;border-right:0;margin-top:.6em}
+.am-lg .ln.rail{height:3px;border:0;margin-top:.7em;background:repeating-linear-gradient(90deg,#ece4d3 0 6px,#0b0e17 6px 12px);box-shadow:0 0 0 1px #ece4d3}
+.am-lg .ln.liner{border-top:2px dashed #d98c5f}
+.am-lg .ln.pick{border-top:3px dotted var(--kin)}
+@media (max-width:900px){.accmap{grid-template-columns:minmax(0,1fr);width:auto;left:auto;transform:none;margin-left:-6px;margin-right:-6px}}
+
 .mapw{position:relative;aspect-ratio:4/3;max-height:460px;width:100%;margin:0 0 22px;border:1px solid rgba(194,161,101,.25);background:#05070c;overflow:hidden}
 .mapw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) brightness(.88)}
 .mapb{text-align:center;margin:0 0 10px}
@@ -304,7 +319,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <h2 class="h f">위치</h2>
   <dl class="kv f"><div><dt>주소</dt><dd>〒869-2231 구마모토현 아소시 나가쿠사 1943-28</dd></div><div><dt>전화</dt><dd><a href="tel:+81967245090">0967-24-5090</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:meihodoliving@gmail.com">meihodoliving@gmail.com</a></dd></div></dl>
   <h2 class="h f">지도</h2>
-  <div class="mapw f"><iframe title="메이호도 지도" src="https://maps.google.com/maps?q=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo%20%E9%98%BF%E8%98%87&amp;ll=32.9235488,131.0129356&amp;z=14&amp;output=embed&amp;hl=ko" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="accmap f"><figure class="am-main"><img src="/images/hp/accmap-ko-main.svg" alt="규슈 지도: 메이호도의 위치와 오시는 길" width="900" height="1185" loading="lazy"></figure><div class="am-side"><figure class="am-zoom"><img src="/images/hp/accmap-ko-zoom.svg" alt="구마모토〜아소 확대 지도" width="520" height="327" loading="lazy"></figure><div class="am-lg"><p>메이호도 오시는 길</p><ul><li><i class="ln air" aria-hidden="true"></i><div><b>비행기</b><span>도쿄(하네다 공항)에서 아소 구마모토 공항까지　약 1시간 30분<br>오사카(이타미 공항)에서 아소 구마모토 공항까지　약 1시간 10분</span></div></li><li><i class="ln hw" aria-hidden="true"></i><div><b>고속도로(규슈 자동차도)</b><span>후쿠오카에서 구마모토 IC까지　약 1시간 30분</span></div></li><li><i class="ln road" aria-hidden="true"></i><div><b>일반도로(국도 57호)</b><span>구마모토 IC에서 메이호도까지　약 1시간<br>구마모토 시내에서 메이호도까지　약 1시간<br>아소 구마모토 공항에서 메이호도까지(자동차·렌터카)　약 40분</span></div></li><li><i class="ln rail" aria-hidden="true"></i><div><b>JR(가고시마 본선·호히 본선)</b><span>구마모토역에서 이치노카와역까지　약 1시간 30분</span></div></li><li><i class="ln liner" aria-hidden="true"></i><div><b>공항 리무진버스</b><span>공항 리무진버스로 JR 히고오즈역까지, 거기서 이치노카와역까지　약 15분＋약 40분</span></div></li><li><i class="ln pick" aria-hidden="true"></i><div><b>무료 송영(사전 연락)</b><span>미리 연락 주시면 이치노카와역·아소역까지 무료로 송영해 드립니다.</span></div></li></ul></div></div></div>
   <p class="mapb f"><a class="bk" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI">Google 지도에서 열기<i></i></a></p>
   <h2 class="h f">자동차로</h2>
   <dl class="kv f"><div><dt>후쿠오카에서 구마모토 IC까지</dt><dd>약 1시간 30분</dd></div><div><dt>구마모토 IC에서 메이호도까지</dt><dd>약 1시간</dd></div><div><dt>구마모토 시내에서 메이호도까지</dt><dd>약 1시간</dd></div></dl><ul class="notes f"><li>무료 주차장이 있습니다.</li></ul>

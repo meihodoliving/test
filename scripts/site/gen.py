@@ -588,6 +588,26 @@ def build(lang):
 
     # ---- アクセス
     A = C['ACCESS']
+    AML = {'ja': 'ja', 'en': 'en', 'zh-CN': 'zh-cn', 'zh-TW': 'zh-tw', 'ko': 'ko'}.get(C['HTMLLANG'], 'en')
+    AMN = {
+     'ja': ('鳴鳳堂までの行き方', '飛行機', '高速道路（九州自動車道）', '一般道（国道57号）', 'JR（鹿児島本線・豊肥本線）', '空港ライナー', '無料送迎（要連絡）', '九州の中の鳴鳳堂の位置と行き方の地図', '熊本〜阿蘇の拡大図'),
+     'en': ('How to get to Meihodo', 'Flights', 'Expressway (Kyushu Expressway)', 'Road (Route 57)', 'JR (Kagoshima & Hōhi lines)', 'Airport Liner bus', 'Free pick-up (contact us)', 'Map of Kyushu showing where Meihodo is and how to get there', 'Close-up map of Kumamoto to Aso'),
+     'zh-cn': ('前往鸣凤堂的交通方式', '飞机', '高速公路（九州自动车道）', '一般道路（国道57号）', 'JR（鹿儿岛本线・丰肥本线）', '机场巴士', '免费接送（需提前联系）', '九州地图：鸣凤堂的位置与交通方式', '熊本〜阿苏放大图'),
+     'zh-tw': ('前往鳴鳳堂的交通方式', '飛機', '高速公路（九州自動車道）', '一般道路（國道57號）', 'JR（鹿兒島本線・豐肥本線）', '機場巴士', '免費接送（需提前聯絡）', '九州地圖：鳴鳳堂的位置與交通方式', '熊本〜阿蘇放大圖'),
+     'ko': ('메이호도 오시는 길', '비행기', '고속도로(규슈 자동차도)', '일반도로(국도 57호)', 'JR(가고시마 본선・호히 본선)', '공항 리무진버스', '무료 송영(사전 연락)', '규슈 지도: 메이호도의 위치와 오시는 길', '구마모토〜아소 확대 지도'),
+    }[AML]
+    def accmap(A):
+        def t(row): return f'{E(row[0])}　{E(row[1])}'
+        rows = [('air', AMN[1], t(A['air'][0]) + '<br>' + t(A['air'][1])),
+                ('hw', AMN[2], t(A['car'][0])),
+                ('road', AMN[3], t(A['car'][1]) + '<br>' + t(A['car'][2]) + '<br>' + t(A['air'][2])),
+                ('rail', AMN[4], t(A['train'][0])),
+                ('liner', AMN[5], t(A['air'][3])),
+                ('pick', AMN[6], E(A['train_n'][0]) if A['train_n'] else '')]
+        lg = ''.join(f'<li><i class="ln {k}" aria-hidden="true"></i><div><b>{E(n)}</b><span>{x}</span></div></li>' for k, n, x in rows)
+        return (f'<div class="accmap f"><figure class="am-main"><img src="{P}images/zz/accmap-{AML}-main.svg" alt="{E(AMN[7])}" width="900" height="1185" loading="lazy"></figure>'
+                f'<div class="am-side"><figure class="am-zoom"><img src="{P}images/zz/accmap-{AML}-zoom.svg" alt="{E(AMN[8])}" width="520" height="327" loading="lazy"></figure>'
+                f'<div class="am-lg"><p>{E(AMN[0])}</p><ul>{lg}</ul></div></div></div>')
     MAPQ = '%E7%86%8A%E6%9C%AC%E7%9C%8C%E9%98%BF%E8%98%87%E5%B8%82%E6%B0%B8%E8%8D%891943-28'
     def kv(rows): return '<dl class="kv f">' + ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in rows) + '</dl>'
     def nt(xs): return ('<ul class="notes f">' + ''.join(f'<li>{E(x)}</li>' for x in xs) + '</ul>') if xs else ''
@@ -600,7 +620,7 @@ def build(lang):
   <h2 class="h f">{A['h_addr']}</h2>
   <dl class="kv f"><div><dt>{A['addr_l']}</dt><dd>{E(A['addr'])}</dd></div><div><dt>{A['tel_l']}</dt><dd><a href="tel:+81967245090">0967-24-5090</a></dd></div><div><dt>{A['mail_l']}</dt><dd><a href="mailto:meihodoliving@gmail.com">meihodoliving@gmail.com</a></dd></div></dl>
   <h2 class="h f">{A['h_map']}</h2>
-  <div class="mapw f"><iframe title="{E(A['a_map'])}" src="https://maps.google.com/maps?q=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo%20%E9%98%BF%E8%98%87&amp;ll=32.9235488,131.0129356&amp;z=14&amp;output=embed&amp;hl={C['HTMLLANG']}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  {accmap(A)}
   <p class="mapb f"><a class="bk" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI">{E(A['map_btn'])}<i></i></a></p>
   <h2 class="h f">{A['h_car']}</h2>
   {kv(A['car'])}{nt(A['car_n'])}
@@ -690,6 +710,21 @@ PRIV_CSS = """<style>
 @media (max-width:600px){.ph2 h1{letter-spacing:.16em;padding-left:.16em;font-size:26px}}
 </style>"""
 ACCESS_CSS = """<style>
+.accmap{position:relative;width:min(1240px,94vw);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start;margin:26px 0 8px}
+.accmap figure{margin:0}.accmap img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.am-lg p{margin:22px 0 6px;color:var(--kin);letter-spacing:.24em;font-size:15px}
+.am-lg ul{list-style:none;margin:0;padding:0}
+.am-lg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.am-lg b{display:block;font-weight:400;color:var(--kami);font-size:14.5px;letter-spacing:.06em;margin-bottom:3px}
+.am-lg span{display:block;color:var(--kami2);font-size:13px;line-height:1.8;letter-spacing:.04em}
+.am-lg .ln{display:block;height:0;margin-top:.75em;border-top:2px solid var(--kin)}
+.am-lg .ln.air{border-top:2px dashed var(--kin)}
+.am-lg .ln.hw{height:5px;border:2px solid var(--kin);border-left:0;border-right:0;margin-top:.6em}
+.am-lg .ln.rail{height:3px;border:0;margin-top:.7em;background:repeating-linear-gradient(90deg,#ece4d3 0 6px,#0b0e17 6px 12px);box-shadow:0 0 0 1px #ece4d3}
+.am-lg .ln.liner{border-top:2px dashed #d98c5f}
+.am-lg .ln.pick{border-top:3px dotted var(--kin)}
+@media (max-width:900px){.accmap{grid-template-columns:minmax(0,1fr);width:auto;left:auto;transform:none;margin-left:-6px;margin-right:-6px}}
+
 .mapw{position:relative;aspect-ratio:4/3;max-height:460px;width:100%;margin:0 0 22px;border:1px solid rgba(194,161,101,.25);background:#05070c;overflow:hidden}
 .mapw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) brightness(.88)}
 .mapb{text-align:center;margin:0 0 10px}
