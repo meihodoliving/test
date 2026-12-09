@@ -236,7 +236,7 @@ ROOM_ALT = {
 S = dict(  # 入口・一覧の決まった言葉
  htmllang='ja', site_title='鳴鳳堂', a_film='鳴鳳堂と阿蘇の映像', a_logo='鳴鳳堂 MEIHODO', a_about='鳴鳳堂について',
  rinen_h='<span class="l">鳴鳳堂</span>',
- rinen_yomi='めいほうどう',
+ rinen_yomi='',
  rinen_tag='日本文化を、世界の人々と',
  rinen_body='<p class="dan"><span class="l">鳳凰が鳴くとき、世に平和が訪れる。</span><span class="l">その願いを込めて、鳴鳳堂と名付けられました。</span></p>\n    <p class="dan"><span class="l">およそ四十年の歳月。</span><span class="l">雄大な阿蘇に抱かれたこの地に、</span><span class="l">一棟、また一棟と築いてまいりました。</span></p>\n    <p class="dan"><span class="l">弓道、居合道をはじめとする武道。</span><span class="l">茶道、盆石をはじめとする文化芸術。</span><span class="l">そして、日本の美意識が息づく建築と庭園。</span></p>\n    <p class="dan"><span class="l">ここは、日本文化を中心に、</span><span class="l">世界の人々が集い、学び合う場所を</span><span class="l">目指しています。</span></p>',
  a_michi='弓道場で弓の持ち方を教わる人',
