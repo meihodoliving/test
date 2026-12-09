@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<div class="bar"><span>お部屋のご案内（A4）</span><button type="button" onclick="window.print()">印刷する / PDFに保存</button><small id="iph" style="display:none;flex-basis:100%;text-align:center;font-size:12px;line-height:1.5;color:#e9dcb4">印刷の画面が出ないときは、業務管理をSafariかChromeで開いてから、もう一度印刷のボタンを押してください<br>（ホーム画面のアイコンから開いた業務管理では印刷できません）</small></div><script>try{if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var h=document.getElementById("iph");h.style.display="block";h.parentNode.style.flexWrap="wrap";}}catch(e){}</script>
+<div class="bar"><span>お部屋のご案内（A4）</span><a id="pdfb" href="#" onclick="return pdfGo()" style="display:inline-block;font-size:15px;font-weight:700;padding:10px 22px;border-radius:999px;background:#d4af37;color:#1c1c1c;text-decoration:none">📄 PDFを作っています…</a><button type="button" onclick="window.print()" style="background:#3a3a3a;color:#f3ecdc">印刷する</button><small id="iph" style="display:none;flex-basis:100%;text-align:center;font-size:12px;line-height:1.5;color:#e9dcb4">印刷の画面が出ないときは、業務管理をSafariかChromeで開いてから、もう一度印刷のボタンを押してください<br>（ホーム画面のアイコンから開いた業務管理では印刷できません）</small></div><script>try{if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var h=document.getElementById("iph");h.style.display="block";h.parentNode.style.flexWrap="wrap";}}catch(e){}</script>
 <div id="pages"></div>
 <script>
 /* 2026-12-06 施設長: チェックインの「お部屋の鍵」画面から、パスコードをA4で印刷してお客様に渡す。
@@ -70,6 +70,24 @@ else{document.getElementById("pages").innerHTML='<section class="pg"><div class=
 '<p class="kn">お部屋のドアのパスコードです。ご滞在中はこの番号でお入りください。<span>This is the passcode for your room door. Please use it during your stay.</span><span>这是房门的密码，入住期间请使用此密码。</span></p></div>'+
 '<div class="cd"><p class="kn" style="margin:0">この紙は大切に保管し、ほかの方に見せないようにしてください。<span>Please keep this sheet safe and do not share the passcode.</span><span>请妥善保管此纸，不要将密码告诉他人。</span></p></div>'+
 '<footer><div class="ad">文化施設 鳴鳳堂 ・ 熊本県阿蘇市永草1943-28</div></footer></div></section>';}
+</script>
+<script src="/guest/h2c.js" defer></script><script src="/guest/jspdf.js" defer></script>
+<script>
+(function(){var URLP=null,busy=false;
+function lbl(t){var b=document.getElementById("pdfb");if(b)b.textContent=t;}
+function ready(){var ps=document.querySelectorAll("#pages .pg");if(!ps.length)return false;var im=document.querySelectorAll("#pages img");for(var i=0;i<im.length;i++)if(!im[i].complete)return false;return !!(window.html2canvas&&window.jspdf);}
+async function make(){if(busy||URLP)return;busy=true;try{try{await document.fonts.ready;}catch(e){}
+  var ps=[].slice.call(document.querySelectorAll("#pages .pg")),pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});
+  document.body.classList.add("pdfing");
+  for(var i=0;i<ps.length;i++){var c=await html2canvas(ps[i],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",0.92),"JPEG",0,0,210,297);}
+  document.body.classList.remove("pdfing");
+  URLP=URL.createObjectURL(pdf.output("blob"));lbl("📄 PDFを開く（印刷・保存）");
+  var b=document.getElementById("pdfb");if(b){b.href=URLP;}
+  if(/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){location.href=URLP;}
+ }catch(e){busy=false;lbl("📄 PDFを作れませんでした（印刷するを押してください）");}}
+window.pdfGo=function(){if(URLP){return true;}make();return false;};
+var n=0,t=setInterval(function(){n++;if(ready()){clearInterval(t);setTimeout(make,300);}else if(n>60){clearInterval(t);lbl("📄 PDFを作る");}},250);
+})();
 </script>
 </body>
 </html>
