@@ -587,7 +587,7 @@ h1{letter-spacing:.08em}
 .rf-done{margin-top:6px;font-size:12px;color:var(--todo,#857c6e);display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .rf-u{text-decoration:underline;cursor:pointer}
 .rf-done{min-height:64px}
-.rf-st{margin:6px 4px 6px auto;transform:rotate(-10deg);border:5px solid #b5392b;color:#b5392b;border-radius:12px;padding:2px 12px 2px 18px;font-family:var(--display);font-weight:700;font-size:clamp(34px,9vw,46px);letter-spacing:.2em;line-height:1.2;white-space:nowrap}@media(max-width:760px){html body .io-r3:has(.rf-st) .io-eta>.hanko{top:62px!important;bottom:auto!important;left:auto!important;right:8px!important;transform:rotate(-8deg)!important}html body .io-r3:has(.rf-st) .io-eta>.hanko:has(+.hanko){right:auto!important;left:38%!important}}
+.rf-st{margin:6px 4px 6px auto;transform:rotate(-10deg);border:5px solid #b5392b;color:#b5392b;border-radius:12px;padding:2px 12px 2px 18px;font-family:var(--display);font-weight:700;font-size:clamp(34px,9vw,46px);letter-spacing:.2em;line-height:1.2;white-space:nowrap}@media(max-width:760px){html body .io-r3:has(.rf-st) .io-eta>.hanko{top:62px!important;bottom:auto!important;left:auto!important;right:8px!important;transform:rotate(-8deg)!important}html body .io-r3:has(.rf-st) .io-eta>.hanko:has(+.hanko){right:auto!important;left:38%!important}}#ci-ov .fr-tmb{white-space:nowrap!important}
 .io-memo{margin-top:8px}
 .io-memo.on{border:2px solid #d99a1e;background:rgba(255,196,60,.14);border-radius:10px;padding:8px 44px 8px 12px;position:relative}
 .io-mt{display:inline-block;background:#d99a1e;color:#fff;font-size:12px;border-radius:6px;padding:1px 8px;margin-bottom:4px;letter-spacing:.1em}
@@ -3077,7 +3077,7 @@ setTimeout(go,350);if(window.visualViewport){var vr=function(){window.visualView
 
   window.ciOpen=function(k,by){
     var p=String(k).split("|"),was=CI.k===k;if(p[2]==="i"&&!by&&!document.getElementById("ci-ov")&&(S.staffList||[]).length){window.ciPick(k);return;}if(!was){CI.guests=[];CI.n=0;CI.by="";CI.ts=0;CI.kc=void 0;CI.ke=0;CI.kl=0;}if(by)CI.by=by;CI.k=k;CI.d=p[0];CI.bid=p[1];CI.io=p[2];CI.x=stayOf(p[0],p[1],p[2]);
-    var c=(S.ci||{})[k]||{};CI.n=Math.max(was?CI.n:0,num(CI.x.n)||c.n||1,1);
+    var c=(S.ci||{})[k]||{};CI.n=Math.max(was?CI.n:0,(function(v){var t=String(v||"").replace(/[０-９]/g,function(q){return String.fromCharCode(q.charCodeAt(0)-0xfee0);}),s=0,m,re=/(\d+)\s*[名人]/g;while((m=re.exec(t)))s+=+m[1];return s||num(v);})(CI.x.n)||c.n||1,1);
     if(CI.io==="o")return coDraw();
     ciDraw();try{if(window.mbAsk)window.mbAsk();}catch(e){}
     var r=api();if(!r)return;
@@ -3226,7 +3226,7 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
         pendDone(k);})
      .withFailureHandler(function(e){
         if(CI.k===k)CI.guests=CI.guests.filter(function(g){return g!==loc;});delete AFTER[k];pendDone(k);
-        alert("保存できませんでした。もう一度入力してください / Could not save, please try again: "+(e&&e.message||e));
+        try{toast("保存できませんでした。もう一度入力してください / Could not save, please try again");}catch(x){}
         if(CI.k===k){if(!document.querySelector("#ci-ov .ci-f")){F=Fs;fDraw();}}})
      .ciSaveGuest(pay);
   };
@@ -3250,7 +3250,9 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
       if(!k&&/宿泊|stay|room|accommodation/i.test(n))k=L3("宿泊","Stay","住宿");
       if(!k)return n.replace(/\.pdf$/i,"")||L3("請求書","Invoice","账单");return k+(d?L3("（"+d+"）"," ("+d+")","（"+d+"）"):"");}
     function amt(f){if(f.inf&&+f.inf.t>0)return +f.inf.t;var v=+CO.amt[f.id];return v>0?v:0;}
-    function total(){var s=0;fs.forEach(function(f){s+=amt(f);});return s;}
+    CO.ex=CO.ex||[];function exT(){var s=0;CO.ex.forEach(function(x){s+=+x.a>0?+x.a:0;});return s;}window.__coExT=exT;
+    function total(){var s=exT();fs.forEach(function(f){s+=amt(f);});return s;}
+    function exH(){var r='<div class="co-inv" style="border-style:dashed"><div class="co-ir"><b>'+L3("追加料金（その場で）","Extra charges (today)","追加费用（现场）")+'</b><span id="co-ext">'+(exT()>0?yen(exT()):"")+'</span></div>';CO.ex.forEach(function(x,j){r+='<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="text" placeholder="'+L3("品目（例: ドリンク）","Item (e.g. drinks)","项目（例：饮品）")+'" value="'+E(x.n||"")+'" oninput="coEx('+j+',\'n\',this.value)" style="flex:1;min-width:0;box-sizing:border-box;border:1px solid #d9cdb3;border-radius:8px;padding:9px;font:inherit;font-size:15px"><label class="co-in" style="flex:0 0 auto">¥<input type="number" inputmode="numeric" min="0" placeholder="0" value="'+E(x.a||"")+'" oninput="coEx('+j+',\'a\',this.value)" style="width:96px"></label><button type="button" onclick="coExDel('+j+')" aria-label="削除" style="flex:0 0 auto;border:1px solid #d9cdb3;background:#fff;border-radius:8px;width:36px;height:36px;font-size:16px;color:#8a7a5c">×</button></div>';});r+='<button type="button" onclick="coExAdd()" style="margin-top:10px;width:100%;border:1px dashed #b8933f;background:#fffdf7;color:#8a6a24;border-radius:10px;padding:10px;font:inherit;font-size:15px;font-weight:700">＋ '+L3("追加料金を足す","Add an extra charge","添加追加费用")+'</button></div>';return r;}
     var h,o=ov();
     if(CO.st===2){
       h=ghead(true,L3("ありがとうございました","Thank you","谢谢"))+'<div class="ci-th" lang="'+LG()+'"><div class="th-in"><span class="th-eye">MEIHODO · ASO</span><i class="th-ln"></i><h2>'+L3("ありがとう<br>ございました","Thank you<br>for staying with us","衷心感谢<br>您的光临")+'</h2><p class="th-1">'+L3("チェックアウトが完了しました","Your check-out is complete","退房手续已完成")+'</p><p class="th-3">'+L3("鳴鳳堂でのご滞在に、心より御礼申し上げます。<br>どうぞお気をつけてお帰りください。","We are grateful for your stay at Meihodo.<br>We wish you a safe journey home.","衷心感谢您入住鸣凤堂。<br>祝您归途平安。")+'</p><i class="th-ln"></i><p class="th-ret">'+L3("タブレットをスタッフへお返しください。","Please return the tablet to our staff.","请将平板电脑交还给工作人员。")+'</p><button type="button" class="th-home" onclick="coHome()">'+L3("業務管理へ戻る","Back to main page (staff)","返回业务管理（工作人员）")+"</button></div></div>";
@@ -3274,10 +3276,10 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
       if(!fs.length)h+='<div class="ci-card co-none">'+L3("請求書がまだ上がっていません。業務管理のカードの「請求書を追加・確認」から添付してください。","No invoice has been uploaded yet. Add it from the card on the home screen.","尚未上传账单，请在首页卡片中添加。")+'</div>';
       fs.forEach(function(f,i){var a=f.inf&&+f.inf.t>0?+f.inf.t:0;
         h+='<div class="co-inv"><div class="co-ir"><b>'+L3("請求書","Invoice","账单")+' '+(i+1)+"　"+E(coNm(f))+"</b>"+(a?"<span>"+yen(a)+"</span>":!f.inf?'<span class="co-ld">'+L3("読み取り中…","Reading…","读取中…")+'</span>':'<label class="co-in">¥<input type="number" inputmode="numeric" min="0" placeholder="'+L3("金額を入力","Enter amount","输入金额")+'" value="'+(CO.amt[f.id]||"")+'" oninput="coAmt(\''+E(f.id)+'\',this.value)"></label>')+'</div>'+(f.inf&&f.inf.it&&f.inf.it.length?'<div class="co-its">'+f.inf.it.map(function(x){return '<div class="pv-r"><span>'+E(x.n)+(x.q?' <i>× '+x.q+'</i>':'')+'</span><b>'+yen(x.a)+'</b></div>';}).join('')+'</div>':'')+'<details class="pv-prev" open><summary style="display:none"></summary><div class="pv-pv" data-pvid="'+E(f.id)+'" style="margin-top:8px;border:1px solid #e7dcc2;border-radius:8px;background:#fff;overflow:hidden;min-height:60px"></div></details>'+(a||!f.inf?"":'<div class="co-nt">'+L3("金額を読み取れなかったため、請求書を見て入力してください","Amount could not be read. Please check the invoice and enter it.","未能读取金额，请查看账单后输入。")+'</div>')+"</div>";});
-      h+='<div class="co-tot"><span>'+L3("合計（税込）","Total (tax incl.)","合计（含税）")+'</span><b id="co-tot">'+(fs.length?yen(total()):"—")+'</b></div><button type="button" class="ci-b dk co-go" onclick="coStep(1)">'+L3("精算へ進む ›","Continue to payment ›","前往支付 ›")+'</button>';
+      h+=exH();h+='<div class="co-tot"><span>'+L3("合計（税込）","Total (tax incl.)","合计（含税）")+'</span><b id="co-tot">'+(total()>0?yen(total()):"—")+'</b></div><button type="button" class="ci-b dk co-go" onclick="coStep(1)">'+L3("精算へ進む ›","Continue to payment ›","前往支付 ›")+'</button>';
     }else{
       var st0=C[pk+"paydoneo"]?L3("精算済み","Paid","已结算"):C[pk+"paylatero"]?L3("後日請求書払い","Pay later by invoice","日后凭账单支付"):L3("精算はありません","Nothing to pay","无需结算");
-      h+='<div class="co-ok">'+E(st0)+'</div><button type="button" class="ci-b dk co-go" onclick="coPay(\'none\')">'+L3("✓ チェックアウト完了","✓ Check-out complete","✓ 完成退房")+'</button>';
+      window.__coLb={go:L3("精算へ進む ›","Continue to payment ›","前往支付 ›"),dn:L3("✓ チェックアウト完了","✓ Check-out complete","✓ 完成退房")};h+='<div class="co-ok">'+E(st0)+'</div>'+exH()+'<div class="co-tot" id="co-xt"'+(exT()>0?'':' style="display:none"')+'><span>'+L3("追加料金の合計（税込）","Extra charges total (tax incl.)","追加费用合计（含税）")+'</span><b id="co-xtv">'+yen(exT())+'</b></div><button type="button" class="ci-b dk co-go" id="co-gx" onclick="coGx()">'+(exT()>0?window.__coLb.go:window.__coLb.dn)+'</button>';
     }
     var on=String(c.chk||"").split("・");
     h+='<details class="co-more"><summary>'+L3("スタッフメモ（気になった点があれば）","Staff notes","员工备注")+'</summary><div class="ci-card" style="padding:4px 12px'+(CO_ITEMS.length?"":";display:none")+'">';
@@ -3288,7 +3290,11 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
   function coKeep(){var CO=window.__CO;if(!CO)return;var chk=[];CO_ITEMS.forEach(function(t,j){var e=document.getElementById("co-"+j);if(e&&e.checked)chk.push(t);});if(document.getElementById("co-memo")){CO.chk=chk.join("・");CO.memo=document.getElementById("co-memo").value||"";}}
   window.coStep=function(n){coKeep();window.__CO.st=n;coDraw();};
   window.coPick=function(m){window.__CO.m=m;coDraw();};
-  window.coAmt=function(id,v){var CO=window.__CO;CO.amt[id]=String(v||"").replace(/[^0-9]/g,"");var s=0,pk=CI.d+"|"+CI.bid+"|";(((S.payFiles||{})[pk+"payfileo"])||[]).forEach(function(f){if(f.paid&&(f.paid.ci||f.paid.inv))return;s+=f.inf&&+f.inf.t>0?+f.inf.t:(+CO.amt[f.id]||0);});var el=document.getElementById("co-tot");if(el)el.textContent=s>0?"¥"+String(s).replace(/\B(?=(\d{3})+(?!\d))/g,","):"—";};
+  window.coGx=function(){if(window.__coExT&&window.__coExT()>0)coStep(1);else coPay("none");};
+  window.coExAdd=function(){coKeep();var CO=window.__CO;CO.ex=CO.ex||[];CO.ex.push({n:"",a:""});coDraw();var ins=document.querySelectorAll('#ci-ov .co-inv input[type="text"]');if(ins.length)try{ins[ins.length-1].focus();}catch(e){}};
+  window.coExDel=function(j){coKeep();var CO=window.__CO;CO.ex.splice(j,1);coDraw();};
+  window.coEx=function(j,f,v){var CO=window.__CO,x=CO&&CO.ex&&CO.ex[j];if(!x)return;x[f]=f==="a"?String(v||"").replace(/[^0-9]/g,""):v;if(f!=="a")return;var t=window.__coExT?window.__coExT():0,y=function(n){return n>0?"¥"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","):"";},g=function(id){return document.getElementById(id);};if(g("co-ext"))g("co-ext").textContent=y(t);if(g("co-gx")){if(g("co-xt"))g("co-xt").style.display=t>0?"":"none";if(g("co-xtv"))g("co-xtv").textContent=y(t);var lb=window.__coLb||{};g("co-gx").textContent=t>0?lb.go:lb.dn;}else if(window.coAmt)window.coAmt("__",(CO.amt||{})["__"]||"");};
+  window.coAmt=function(id,v){var CO=window.__CO;CO.amt[id]=String(v||"").replace(/[^0-9]/g,"");var s=0,pk=CI.d+"|"+CI.bid+"|";(((S.payFiles||{})[pk+"payfileo"])||[]).forEach(function(f){if(f.paid&&(f.paid.ci||f.paid.inv))return;s+=f.inf&&+f.inf.t>0?+f.inf.t:(+CO.amt[f.id]||0);});s+=window.__coExT?window.__coExT():0;var el=document.getElementById("co-tot");if(el)el.textContent=s>0?"¥"+String(s).replace(/\B(?=(\d{3})+(?!\d))/g,","):"—";};
   window.coPay=function(mode){
     coKeep();var CO=window.__CO,m=mode||CO.m,r=api();if(!r||!m)return;if(CO.busy)return;CO.busy=1;
     var k=CI.k,pk=CI.d+"|"+CI.bid+"|",who=S.staff||"",keys=[];
@@ -3297,7 +3303,7 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
      
     var fail=function(){CO.busy=0;toast("保存できませんでした。もう一度押してください");if(CI.k===k&&window.__CO===CO){CO.st=1;coDraw();}};
     var step=function(i){if(i<keys.length){api().withSuccessHandler(function(){step(i+1);}).withFailureHandler(fail).tickExp({key:keys[i],on:true,who:who});return;}fin();};
-    var fin=function(){api().withSuccessHandler(function(st){CO.busy=0;try{apply(st);}catch(e){}}).withFailureHandler(fail).ciDone({key:k,who:who,chk:CO.chk||"",memo:CO.memo||"",undo:false});};
+    var fin=function(){var xl=(CO.ex||[]).filter(function(x){return +x.a>0;}).map(function(x){return (x.n||"追加")+" ¥"+String(+x.a).replace(/\B(?=(\d{3})+(?!\d))/g,",");}),mm=(CO.memo||"")+(xl.length?((CO.memo?"\n":"")+"追加料金: "+xl.join("、")+(m==="cash"?"（現金）":m==="card"?"（カード）":m==="inv"?"（後日請求書）":"")):"");api().withSuccessHandler(function(st){CO.busy=0;try{apply(st);}catch(e){}}).withFailureHandler(fail).ciDone({key:k,who:who,chk:CO.chk||"",memo:mm,undo:false});};
      
     CO.st=2;coDraw();step(0);
   };
@@ -3306,7 +3312,7 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
     var chk=[];CO_ITEMS.forEach(function(t,j){var e=document.getElementById("co-"+j);if(e&&e.checked)chk.push(t);});
     var memo=(document.getElementById("co-memo")||{}).value||"",r=api();if(!r)return;var k=CI.k;
     if(!undo&&chk.length<CO_ITEMS.length&&!confirm("確認に付いていない項目があります。このまま完了にしますか？"))return;
-    r.withSuccessHandler(function(st){try{apply(st);}catch(e){}if(CI.k===k)ciOpen(k);}).withFailureHandler(function(e){alert("保存できませんでした: "+(e&&e.message||e));}).ciDone({key:k,who:S.staff||"",chk:chk.join("・"),memo:memo,undo:!!undo});
+    r.withSuccessHandler(function(st){try{apply(st);}catch(e){}if(CI.k===k)ciOpen(k);}).withFailureHandler(function(e){try{toast("保存できませんでした。もう一度押してください");}catch(x){}}).ciDone({key:k,who:S.staff||"",chk:chk.join("・"),memo:memo,undo:!!undo});
   };
   
   function reRender(){try{if(typeof S!=="undefined"&&S&&S.buildings&&S.buildings.length)renderAll();}catch(e){}}
