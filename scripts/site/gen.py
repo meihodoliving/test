@@ -590,11 +590,11 @@ def build(lang):
     A = C['ACCESS']
     AML = {'ja': 'ja', 'en': 'en', 'zh-CN': 'zh-cn', 'zh-TW': 'zh-tw', 'ko': 'ko'}.get(C['HTMLLANG'], 'en')
     AMN = {
-     'ja': ('鳴鳳堂までの行き方', '飛行機', '高速道路（九州自動車道）', '一般道（国道57号）', 'JR（鹿児島本線・豊肥本線）', '空港ライナー', '無料送迎（要連絡）', '九州の中の鳴鳳堂の位置と行き方の地図', '熊本〜阿蘇の拡大図'),
-     'en': ('How to get to Meihodo', 'Flights', 'Expressway (Kyushu Expressway)', 'Road (Route 57)', 'JR (Kagoshima & Hōhi lines)', 'Airport Liner bus', 'Free pick-up (contact us)', 'Map of Kyushu showing where Meihodo is and how to get there', 'Close-up map of Kumamoto to Aso'),
-     'zh-cn': ('前往鸣凤堂的交通方式', '飞机', '高速公路（九州自动车道）', '一般道路（国道57号）', 'JR（鹿儿岛本线・丰肥本线）', '机场巴士', '免费接送（需提前联系）', '九州地图：鸣凤堂的位置与交通方式', '熊本〜阿苏放大图'),
-     'zh-tw': ('前往鳴鳳堂的交通方式', '飛機', '高速公路（九州自動車道）', '一般道路（國道57號）', 'JR（鹿兒島本線・豐肥本線）', '機場巴士', '免費接送（需提前聯絡）', '九州地圖：鳴鳳堂的位置與交通方式', '熊本〜阿蘇放大圖'),
-     'ko': ('메이호도 오시는 길', '비행기', '고속도로(규슈 자동차도)', '일반도로(국도 57호)', 'JR(가고시마 본선・호히 본선)', '공항 리무진버스', '무료 송영(사전 연락)', '규슈 지도: 메이호도의 위치와 오시는 길', '구마모토〜아소 확대 지도'),
+     'ja': ('鳴鳳堂までの行き方', '飛行機', '高速道路（九州自動車道）', '一般道（国道57号）', 'JR（九州新幹線・鹿児島本線・豊肥本線）', '空港ライナー', '無料送迎（要連絡）', '九州の中の鳴鳳堂の位置と行き方の地図', '熊本〜阿蘇の拡大図', '福岡空港から', '地下鉄で博多駅へ。博多駅からJR（九州新幹線・鹿児島本線）で熊本駅へ、または車で九州自動車道を通って熊本ICへ', '国際線', '福岡空港：韓国・台湾・香港・中国・東南アジアなど<br>阿蘇くまもと空港：韓国・台湾<br>（主な就航先です。最新の運航は各空港でご確認ください）'),
+     'en': ('How to get to Meihodo', 'Flights', 'Expressway (Kyushu Expressway)', 'Road (Route 57)', 'JR (Kyushu Shinkansen, Kagoshima & Hōhi lines)', 'Airport Liner bus', 'Free pick-up (contact us)', 'Map of Kyushu showing where Meihodo is and how to get there', 'Close-up map of Kumamoto to Aso', 'From Fukuoka Airport', 'Subway to Hakata Station, then JR (Kyushu Shinkansen or Kagoshima Line) to Kumamoto Station, or drive the Kyushu Expressway to Kumamoto IC', 'International flights', 'Fukuoka Airport: Korea, Taiwan, Hong Kong, China, Southeast Asia and more<br>Aso Kumamoto Airport: Korea, Taiwan<br>(Main destinations. Please check each airport for current schedules.)'),
+     'zh-cn': ('前往鸣凤堂的交通方式', '飞机', '高速公路（九州自动车道）', '一般道路（国道57号）', 'JR（九州新干线・鹿儿岛本线・丰肥本线）', '机场巴士', '免费接送（需提前联系）', '九州地图：鸣凤堂的位置与交通方式', '熊本〜阿苏放大图', '从福冈机场出发', '乘地铁至博多站，再乘JR（九州新干线・鹿儿岛本线）至熊本站；或自驾经九州自动车道至熊本IC', '国际航线', '福冈机场：韩国・台湾・香港・中国大陆・东南亚等<br>阿苏熊本机场：韩国・台湾<br>（主要航线。最新航班请向各机场确认）'),
+     'zh-tw': ('前往鳴鳳堂的交通方式', '飛機', '高速公路（九州自動車道）', '一般道路（國道57號）', 'JR（九州新幹線・鹿兒島本線・豐肥本線）', '機場巴士', '免費接送（需提前聯絡）', '九州地圖：鳴鳳堂的位置與交通方式', '熊本〜阿蘇放大圖', '從福岡機場出發', '搭地鐵至博多站，再搭JR（九州新幹線・鹿兒島本線）至熊本站；或自駕經九州自動車道至熊本IC', '國際航線', '福岡機場：韓國・台灣・香港・中國大陸・東南亞等<br>阿蘇熊本機場：韓國・台灣<br>（主要航線。最新航班請向各機場確認）'),
+     'ko': ('메이호도 오시는 길', '비행기', '고속도로(규슈 자동차도)', '일반도로(국도 57호)', 'JR(규슈 신칸센・가고시마 본선・호히 본선)', '공항 리무진버스', '무료 송영(사전 연락)', '규슈 지도: 메이호도의 위치와 오시는 길', '구마모토〜아소 확대 지도', '후쿠오카 공항에서', '지하철로 하카타역까지, 하카타역에서 JR(규슈 신칸센・가고시마 본선)로 구마모토역까지, 또는 차로 규슈 자동차도를 거쳐 구마모토 IC까지', '국제선', '후쿠오카 공항: 한국・대만・홍콩・중국・동남아시아 등<br>아소 구마모토 공항: 한국・대만<br>(주요 취항지입니다. 최신 운항 정보는 각 공항에서 확인해 주세요.)'),
     }[AML]
     def accmap(A):
         def t(row): return f'{E(row[0])}　{E(row[1])}'
@@ -603,7 +603,9 @@ def build(lang):
                 ('road', AMN[3], t(A['car'][1]) + '<br>' + t(A['car'][2]) + '<br>' + t(A['air'][2])),
                 ('rail', AMN[4], t(A['train'][0])),
                 ('liner', AMN[5], t(A['air'][3])),
-                ('pick', AMN[6], E(A['train_n'][0]) if A['train_n'] else '')]
+                ('pick', AMN[6], E(A['train_n'][0]) if A['train_n'] else ''),
+                ('fuk', AMN[9], E(AMN[10])),
+                ('intl', AMN[11], AMN[12])]
         lg = ''.join(f'<li><i class="ln {k}" aria-hidden="true"></i><div><b>{E(n)}</b><span>{x}</span></div></li>' for k, n, x in rows)
         return (f'<div class="accmap f"><figure class="am-main"><img src="{P}images/zz/accmap-{AML}-main.svg" alt="{E(AMN[7])}" width="900" height="1185" loading="lazy"></figure>'
                 f'<div class="am-side"><figure class="am-zoom"><img src="{P}images/zz/accmap-{AML}-zoom.svg" alt="{E(AMN[8])}" width="520" height="327" loading="lazy"></figure>'
@@ -723,6 +725,8 @@ ACCESS_CSS = """<style>
 .am-lg .ln.rail{height:3px;border:0;margin-top:.7em;background:repeating-linear-gradient(90deg,#ece4d3 0 6px,#0b0e17 6px 12px);box-shadow:0 0 0 1px #ece4d3}
 .am-lg .ln.liner{border-top:2px dashed #d98c5f}
 .am-lg .ln.pick{border-top:3px dotted var(--kin)}
+.am-lg .ln.fuk{border-top:2px dashed var(--kin);width:22px;height:22px;border:1.5px solid var(--kin);border-radius:50%;margin-top:0}
+.am-lg .ln.intl{border-top:2px dotted #9db4c8}
 @media (max-width:900px){.accmap{grid-template-columns:minmax(0,1fr);width:auto;left:auto;transform:none;margin-left:-6px;margin-right:-6px}}
 
 .mapw{position:relative;aspect-ratio:4/3;max-height:460px;width:100%;margin:0 0 22px;border:1px solid rgba(194,161,101,.25);background:#05070c;overflow:hidden}
