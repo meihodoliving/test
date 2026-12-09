@@ -632,7 +632,6 @@ def build(lang):
   <i class="sen" aria-hidden="true"></i>
   <dl class="nums f">{facts}</dl>
   <h2 class="h f">{B['h_fac']}</h2>
-  <figure class="smap f"><img src="{P}images/guest/map5-{MAPL}.webp" alt="{E(B['h_fac'])}" loading="lazy"></figure>
 </main>
 <section class="facs">{facs}</section>
 <main class="wrap">
