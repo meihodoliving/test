@@ -138,8 +138,10 @@ PLAN_DESC = {'素泊まり': 'The room only.',
 
 S = dict(
  htmllang='en', site_title='Meihodo', a_film='Footage of Meihodo and Aso', a_logo='Meihodo', a_about='About Meihodo',
- rinen_h='<span class="l">Together with Japanese culture</span>',
- rinen_body='<p class="dan"><span class="l">When the phoenix sings, peace comes to the world.</span><span class="l">The name Meihodo carries that wish.</span></p>\n    <p class="dan"><span class="l">Some forty years.</span><span class="l">On this land, held in the vast landscape of Aso,</span><span class="l">we have built one building, and then another.</span></p>\n    <p class="dan"><span class="l">Martial arts such as kyudo and iaido.</span><span class="l">Cultural arts such as the tea ceremony and bonseki.</span><span class="l">And architecture and gardens</span><span class="l">shaped by Japanese aesthetics.</span></p>\n    <p class="dan"><span class="l">With Japanese culture at its centre,</span><span class="l">we aim to be a place where people</span><span class="l">from around the world gather</span><span class="l">and learn from one another.</span></p>',
+ rinen_h='<span class="l">鳴鳳堂</span>',
+ rinen_yomi='',
+ rinen_tag='Japanese culture, shared with the world',
+ rinen_body='<p class="dan"><span class="l">When the phoenix sings, peace comes to the world.</span><span class="l">Meihodo was named with that wish.</span></p>\n    <p class="dan"><span class="l">Some forty years.</span><span class="l">On this land, held in the vast landscape of Aso,</span><span class="l">we have built one building, and then another.</span></p>\n    <p class="dan"><span class="l">Martial arts such as kyudo and iaido.</span><span class="l">Cultural arts such as the tea ceremony and bonseki.</span><span class="l">And architecture and gardens</span><span class="l">shaped by Japanese aesthetics.</span></p>\n    <p class="dan"><span class="l">With Japanese culture at its centre,</span><span class="l">we aim to be a place where people</span><span class="l">from around the world gather</span><span class="l">and learn from one another.</span></p>',
  a_michi='A student learning to hold the bow in the kyudo hall',
  michi_txt='<p>Kyudo, iaido, kendo, the tea ceremony, kado, taiko and more.</p>\n      <p>You can book an experience without staying overnight.</p>',
  michi_go='See the experiences', a_yado='A woman making tea by the round window of Seiseisya',

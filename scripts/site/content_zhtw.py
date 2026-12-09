@@ -137,8 +137,10 @@ PLAN_DESC = {'素泊まり': '僅含客房的方案。',
 
 S = dict(
  htmllang='zh-TW', site_title='鳴鳳堂', a_film='鳴鳳堂與阿蘇的影像', a_logo='鳴鳳堂 MEIHODO', a_about='關於鳴鳳堂',
- rinen_h='<span class="l">與日本文化同在</span>',
- rinen_body='<p class="dan"><span class="l">鳳凰鳴叫之時，世間迎來和平。</span><span class="l">鳴鳳堂之名，寄託著這份心願。</span></p>\n    <p class="dan"><span class="l">約四十年的歲月。</span><span class="l">在雄偉的阿蘇環抱的這片土地上，</span><span class="l">一棟又一棟地建造至今。</span></p>\n    <p class="dan"><span class="l">以弓道、居合道為代表的武道。</span><span class="l">以茶道、盆石為代表的文化藝術。</span><span class="l">以及體現日本審美的建築與庭園。</span></p>\n    <p class="dan"><span class="l">這裡以日本文化為中心，</span><span class="l">致力於成為世界各地的人們</span><span class="l">相聚、相互學習的地方。</span></p>',
+ rinen_h='<span class="l">鳴鳳堂</span>',
+ rinen_yomi='',
+ rinen_tag='與世界各地的人們，共享日本文化',
+ rinen_body='<p class="dan"><span class="l">鳳凰鳴叫之時，世間迎來和平。</span><span class="l">懷著這份心願，取名為鳴鳳堂。</span></p>\n    <p class="dan"><span class="l">約四十年的歲月。</span><span class="l">在雄偉的阿蘇環抱的這片土地上，</span><span class="l">一棟又一棟地建造至今。</span></p>\n    <p class="dan"><span class="l">以弓道、居合道為代表的武道。</span><span class="l">以茶道、盆石為代表的文化藝術。</span><span class="l">以及體現日本審美的建築與庭園。</span></p>\n    <p class="dan"><span class="l">這裡以日本文化為中心，</span><span class="l">致力於成為世界各地的人們</span><span class="l">相聚、相互學習的地方。</span></p>',
  a_michi='在弓道場學習持弓方法的學員',
  michi_txt='<p><span class="nw">弓道・居合道・劍道・</span><span class="nw">茶道・華道・和太鼓等。</span></p>\n      <p><span class="nw">不住宿的客人，</span><span class="nw">也可以只預約體驗。</span></p>',
  michi_go='檢視體驗', a_yado='在清靜舍圓窗前泡茶的女性',
