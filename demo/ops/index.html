@@ -10,7 +10,7 @@ var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var DD=Math.round((today-b)/864e5),MS=DD*864e5;
 function sd(s){return s.replace(/(\d{4})-(\d{2})-(\d{2})/g,function(m,y,mo,d){var x=new Date(+y,+mo-1,+d+DD);return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());});}
 function walk(v){if(Array.isArray(v))return v.map(walk);if(v&&typeof v==="object"){var o={};for(var k in v)o[sd(k)]=walk(v[k]);return o}if(typeof v==="string")return sd(v);if(typeof v==="number"&&v>1.7e12&&v<1.9e12)return v+MS;return v}
-var STATE=walk(RAW);delete STATE.ownSame;STATE.own=STATE.own||{};STATE.at=Date.now();STATE.ledgerAt=Date.now();
+var STATE=walk(RAW);delete STATE.ownSame;STATE.own=STATE.own||{};STATE.gmsg=STATE.gmsg||{};STATE.gmsg.qr=(STATE.buildings||[]).map(function(b){return {b:b.id,url:"https://www.meihodo.com/demo/guest"}});STATE.at=Date.now();STATE.ledgerAt=Date.now();
 function wx(){var o={};for(var i=-1;i<4;i++){var x=new Date(today.getTime()+i*864e5);o[x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())]={c:[1,2,3,1,0][i+1],hi:[12,11,13,10,12][i+1],lo:[3,2,4,1,3][i+1],p:[10,20,30,10,0][i+1]};}return o}
 function toast(m){var d=document.getElementById("demo-toast");if(!d){d=document.createElement("div");d.id="demo-toast";d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a44;color:#f3dc9a;padding:10px 18px;border-radius:999px;font:600 13px/1.4 sans-serif;z-index:2147483647;box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .3s";document.body.appendChild(d);}d.textContent=m;d.style.opacity=1;clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity=0},2200)}
 window.__demoToast=toast;
@@ -1137,7 +1137,7 @@ function a4Doc(pages){return '<!DOCTYPE html><html lang="ja"><head><meta charset
 
 
 function a4GU(u){return String(u||"").replace(/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec/,"https://www.meihodo.com/guest");}
-var A4WIFI={s:"Meihodo",p:"meihodor30515"};
+var A4WIFI={s:"Meihodo-Demo",p:"demo-wifi-0000"};
 function a4QrData(text,cb){gmQrLib(function(){var d=document.createElement("div");d.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(d);try{new QRCode(d,{text:text,width:640,height:640,correctLevel:QRCode.CorrectLevel.M});}catch(e){}setTimeout(function(){var c=d.querySelector("canvas"),im=d.querySelector("img"),s="";try{s=c?c.toDataURL("image/png"):(im?im.src:"");}catch(e){}d.remove();cb(s);},60);});}
 function a4WifiEsc(s){return String(s||"").replace(/([\;,:"])/g,"\\$1");}
 function a4Item(q){var k=(String(q.url).match(/[?&]k=([^&]+)/)||[])[1]||"";return encodeURIComponent(q.name)+"~"+encodeURIComponent(q.b)+"~"+k;}
@@ -2983,7 +2983,7 @@ setTimeout(go,350);if(window.visualViewport){var vr=function(){window.visualView
   var MBA = {};
   window.mbAsk = function () { var x = CI.x || {}; if (!x.ci || !CI.bid || CI.io !== "i" || isT(CI.bid)) return; var k = x.ci + "|" + CI.bid; if (MBA[k]) return; if (window.mbDue({ ci: x.ci, b: CI.bid })) return; MBA[k] = 1; var r = api(); if (!r) return; r.withSuccessHandler(function (st) { if (st) { try { apply(st); } catch (e) {} } if (CI.bid && document.querySelector("#ci-ov .ci-ts") && window.mbDue({ ci: x.ci, b: CI.bid })) { try { thDraw(); } catch (e) {} } }).withFailureHandler(function () { MBA[k] = 0; }).ciMailInvoice({ b: CI.bid, ci: x.ci, co: x.co || "", g: x.g || "" }); };
    
-  window.CIWIFI = { s: "Meihodo", p: "meihodor30515" };
+  window.CIWIFI = { s: "Meihodo-Demo", p: "demo-wifi-0000" };
   window.tsOpenG = function (u) { try { var o = document.getElementById("ts-gv"); if (o) o.remove(); o = document.createElement("div"); o.id = "ts-gv"; o.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#f6f3ec;display:flex;flex-direction:column"; var bar = document.createElement("div"); bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#1c2a4a;color:#fff;flex:none"; var bk = document.createElement("button"); bk.type = "button"; bk.textContent = "‹ チェックインに戻る / Back"; bk.style.cssText = "font-size:17px;font-weight:700;padding:12px 20px;border-radius:999px;border:0;background:#d4af37;color:#1c2a4a;cursor:pointer"; bk.onclick = function () { o.remove(); }; var nt = document.createElement("a"); nt.href = u; nt.target = "_blank"; nt.rel = "noopener"; nt.textContent = "新しいタブで開く"; nt.style.cssText = "color:#e8dcb5;font-size:13px"; bar.appendChild(bk); bar.appendChild(nt); var f = document.createElement("iframe"); f.src = u; f.style.cssText = "flex:1;width:100%;border:0;background:#fff"; f.setAttribute("allow", "clipboard-write"); o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); } catch (e) { window.open(u, "_blank"); } };
   function rqPre(x) { try { var p = frPay(x || {}); return !!(p && p[1] === "事前支払い済み"); } catch (e) { return false; } }
   function rqStaffH(x) {
