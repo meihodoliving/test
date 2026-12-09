@@ -712,7 +712,7 @@ PRIV_CSS = """<style>
 @media (max-width:600px){.ph2 h1{letter-spacing:.16em;padding-left:.16em;font-size:26px}}
 </style>"""
 ACCESS_CSS = """<style>
-.accmap{position:relative;width:min(1240px,94vw);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start;margin:26px 0 8px}
+.accmap{position:relative;width:min(1240px,94vw);margin-left:calc(50% - min(1240px,94vw) / 2);margin-top:26px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);align-items:start}
 .accmap figure{margin:0}.accmap img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .am-lg p{margin:22px 0 6px;color:var(--kin);letter-spacing:.24em;font-size:15px}
 .am-lg ul{list-style:none;margin:0;padding:0}
