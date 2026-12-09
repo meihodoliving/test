@@ -15,7 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-<div class="bar"><span id="cnt"></span><a id="pdfb" href="#" onclick="return pdfGo()" style="display:inline-block;font-size:15px;font-weight:700;padding:10px 22px;border-radius:999px;background:#d4af37;color:#1c1c1c;text-decoration:none">📄 PDFを作っています…</a><button type="button" onclick="window.print()" style="background:#3a3a3a;color:#f3ecdc">印刷する</button></div>
+<div class="bar"><span id="cnt"></span><a id="pdfb" href="#" onclick="return pdfGo()" style="display:inline-block;font-size:15px;font-weight:700;padding:10px 22px;border-radius:999px;background:#d4af37;color:#1c1c1c;text-decoration:none">📄 PDFを作っています…</a><button type="button" id="prb" onclick="window.print()" style="background:#3a3a3a;color:#f3ecdc">印刷する</button><script>try{if(/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.getElementById("prb").style.display="none";}catch(e){}</script></div>
 <div id="pages"></div>
 <script>
 function a4Esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
