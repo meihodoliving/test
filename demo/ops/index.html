@@ -3197,9 +3197,12 @@ function kcPre(){try{if(!CI||!CI.k||CI.kc!==undefined||CI.kl)return;var kbid=CI.
   });
   window.ciPhoto=function(inp){
     keep();var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();
-    rd.onload=function(){var im=new Image();im.onload=function(){var m=1600,w=im.width,h=im.height,s=Math.min(1,m/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.round(w*s);cv.height=Math.round(h*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);F.prev=cv.toDataURL("image/jpeg",0.82);F.photo=F.prev.split(",")[1];fDraw();if((F.i>1&&F.same)||(F.addr&&F.tel)){setTimeout(function(){try{window.ciSave();}catch(e){}},80);}else{try{toast("撮影しました。ご住所・ご連絡先を入れて「保存」を押してください");}catch(e){}}};im.src=rd.result;};
+    rd.onload=function(){var im=new Image();im.onload=function(){var m=1600,w=im.width,h=im.height,s=Math.min(1,m/Math.max(w,h)),cv=document.createElement("canvas");cv.width=Math.round(w*s);cv.height=Math.round(h*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);F.prev=cv.toDataURL("image/jpeg",0.82);F.photo=F.prev.split(",")[1];fDraw();ciPhConfirm();};im.src=rd.result;};
     rd.readAsDataURL(f);
   };
+window.ciPhConfirm=function(){var o=document.getElementById("ci-phc");if(o)o.remove();o=document.createElement("div");o.id="ci-phc";o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(10,14,24,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px";o.innerHTML='<div style="color:#fff;font-size:20px;text-align:center;line-height:1.6">この写真でよろしいですか？<br><small style="font-size:14px;opacity:.8">Is this photo OK? / 这张照片可以吗？</small></div><img src="'+F.prev+'" style="max-width:92vw;max-height:58vh;border-radius:10px;background:#fff">'+'<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center"><button type="button" id="ci-phc-re" style="font-size:19px;padding:16px 26px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff">↺ 撮り直す / Retake</button><button type="button" id="ci-phc-ok" style="font-size:19px;padding:16px 26px;border-radius:12px;border:0;background:#c9a24a;color:#1a1a1a;font-weight:700">✓ これでOK・保存 / OK</button></div>';document.body.appendChild(o);
+document.getElementById("ci-phc-re").onclick=function(){o.remove();F.photo=null;F.prev=null;fDraw();window.ciCam();};
+document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.same)||(F.addr&&F.tel)){try{window.ciSave();}catch(e){}}else{try{toast("ご住所・ご連絡先を入れて「保存」を押してください");}catch(e){}}};};
   window.ciSave=function(){
     keep();var i=F.i,same=i>1&&F.same;
     if(F.jp===false&&!F.photo&&!F.had){alert("パスポートを撮影してください / Please take a photo of your passport.");return;}
