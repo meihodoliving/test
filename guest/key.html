@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>鳴鳳堂 お部屋の鍵 印刷用</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/guest/qrgen.js"></script>
 <style>
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#1c1c1c;color:#f3ecdc;font-family:sans-serif;font-size:14px}
 .bar button{font-size:15px;font-weight:700;padding:10px 22px;border:0;border-radius:999px;background:#d4af37;color:#1c1c1c;cursor:pointer}
@@ -27,7 +27,7 @@ var P=new URLSearchParams((location.hash||"").replace(/^#/,""));
 var n=P.get("n")||"",g=P.get("g")||"",d=P.get("d")||"",c=P.get("c")||"";
 /* 2026-12-07 施設長: チェックインの最後の画面から「鍵・お部屋のQR・Wi-Fi」を1枚のA4でまとめて印刷。q=ゲストサービスのURL、ws/wp=フロントのWi-Fi。これも # の後ろだけ */
 var q=P.get("q")||"",ws=P.get("ws")||"",wp=P.get("wp")||"";
-function qrURL(text,px){var dv=document.createElement("div");dv.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(dv);try{new QRCode(dv,{text:text,width:px||560,height:px||560,correctLevel:QRCode.CorrectLevel.M});}catch(x){}var cv=dv.querySelector("canvas"),u=cv?cv.toDataURL("image/png"):((dv.querySelector("img")||{}).src||"");dv.remove();return u;}
+function qrURL(text,px){try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];var q=qrcode(0,"M");q.addData(String(text),"Byte");q.make();var n=q.getModuleCount(),m=2,s=Math.max(2,Math.floor((px||560)/(n+m*2))),c=document.createElement("canvas");c.width=c.height=s*(n+m*2);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#000";for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);return c.toDataURL("image/png");}catch(e){return "";}}
 function wEsc(x){return String(x||"").replace(/([\\;,:"])/g,"\\$1");}
 try{history.replaceState(null,"",location.pathname);}catch(x){}
 var EN={"迎賓館":"Geihinkan","鴻臚館":"Korokan","文心館":"Bunshinkan","清静舎":"Seiseisha","江戸館":"Edokan","檜の間":"Hinokinoma","水響":"Suikyo","清禅":"Seizen"};
