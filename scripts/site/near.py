@@ -14,7 +14,7 @@ ROWS = """
 s||阿蘇神社|Aso Shrine|阿蘇市 一の宮町|Ichinomiya, Aso City|阿蘇の総社として知られる古社。門前町の散策も楽しめます。|An old shrine, the head shrine of Aso. The street in front of it is good for a walk.|20|32.9481|131.1157|asojinja.or.jp/
 s||大観峰|Daikanbo|阿蘇市 北外輪山|Northern rim, Aso City|外輪山の展望所。阿蘇五岳とカルデラを一望できます。|A lookout on the outer rim, with a view over the five peaks of Aso and the caldera.|25|32.9964|131.0673|www.asocity-kanko.jp/spot/daikanbou/
 s||草千里ヶ浜|Kusasenri|阿蘇市|Aso City|草原と池が広がる景勝地です。|A wide grassland with ponds.|25|32.8818|131.0533|www.asocity-kanko.jp/spot/kusasenri/
-s||阿蘇山 中岳火口|Mt. Aso Nakadake crater|阿蘇市|Aso City|火山活動により見学が規制される日があります。出発前に最新の情報をご確認ください。|Access is restricted on some days because of volcanic activity. Please check the latest information before you go.|35|32.8847|131.0850|www.aso-volcano.jp/
+s||阿蘇山 中岳火口|Mt. Aso Nakadake crater|阿蘇市|Aso City|火山活動により見学が規制される日があります。出発前に最新の情報をご確認ください。|On certain days, access is restricted because of volcanic activity. Please check the latest information before you go.|35|32.8847|131.0850|www.aso-volcano.jp/
 s||米塚|Komezuka|阿蘇市|Aso City|お椀をふせたような形の小さな火山。車窓から見られます。|A small volcano shaped like an upturned bowl. You can see it from the car.|15|32.9055|131.0445|www.asocity-kanko.jp/spot/komeduka/
 s||白川水源|Shirakawa Suigen (spring)|南阿蘇村|Minamiaso Village|湧き水の水源。水を汲むことができます。|A spring where the water wells up. You can fill a bottle.|40|32.8254|131.0953|www.vill.minamiaso.lg.jp/kiji0031111/index.html
 s||上色見熊野座神社|Kamishikimi Kumanoimasu Shrine|高森町|Takamori Town|杉木立の中に、石灯籠の参道が続く神社です。|A shrine with a path of stone lanterns through cedar trees.|45|32.8538|131.1585|

@@ -184,7 +184,7 @@ SHOKU = dict(
  c2=('Kappo Omakase Course', 'Kappo dishes with tempura and small plates', '', '2–3 seasonal small dishes / seasonal sashimi / grilled dish / fried dish / steamed dish / dessert'),
  c3=('Japanese Breakfast', 'A Japanese breakfast tray', 'Advance booking required.', ''),
  notes=['All courses are by reservation only. Depending on availability, we may not be able to accept your preferred time.', 'For groups, please contact us in advance.', 'Contents and prices may change depending on the ingredients available.', 'Please tell us about allergies or foods you cannot eat when you book. Changes on the day may not be possible.', 'Dinner for staying guests can be changed to the sushi and kappo course (+¥16,500 per person, tax and service included).'],
- book_p='Some stay plans include meals.', book_btn='See the villas', contact='Contact　TEL +81-967-24-5090',
+ book_p='Meals are included in certain stay plans.', book_btn='See the villas', contact='Contact　TEL +81-967-24-5090',
 )
 
 NEWS = [
@@ -244,7 +244,7 @@ FAQ = [
   ('Can I book on the day?', 'Same-day bookings are possible depending on availability.'),
   ('Is guidance available in English?', 'Yes, guidance and instruction are available in English.'),
   ('Can beginners take part?', 'Most of our guests are trying the experience for the first time.'),
-  ('Can children take part?', 'Some experiences have age limits, and for safety some have conditions such as height. Please ask us in advance.'),
+  ('Can children take part?', 'Age limits apply to certain experiences, and for safety, height and other conditions apply to others. Please ask us in advance.'),
   ('What should I wear?', 'For the martial arts and takigyo we provide training wear, so please come in clothes that are easy to change out of. For cultural experiences we recommend clothes that are comfortable to sit in.'),
   ('Can I take part on a rainy day?', 'Yes, all experiences can go ahead in the rain.'),
   ('How long do experiences take?', 'The samurai experience takes about 3 hours; other experiences about 1 hour. Times can vary, so please tell us in advance if you have time limits.'),
@@ -305,6 +305,6 @@ ABOUT = dict(
   ('koro', 'KORO', 'Drum Tower', 'A tower on high ground looking over the grounds. A drum is kept here.'),
  ],
  h_next='At Meihodo', n_michi='Experiences', n_yado='Villas', n_shoku='Restaurant', n_access='Access',
- top_txt='<p>Some 56,000 m² of grounds<br>and 41 Japanese buildings.</p>\n      <p>We run cultural experiences,<br>places to stay and a restaurant.</p>',
+ top_txt='<p>About 56,000 m² of grounds<br>and 41 Japanese buildings.</p>\n      <p>We run cultural experiences,<br>places to stay and a restaurant.</p>',
  go='About Meihodo',
 )
