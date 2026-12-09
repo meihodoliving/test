@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<div class="bar"><span>お部屋の鍵（A4）</span><button type="button" onclick="window.print()">印刷する / PDFに保存</button></div>
+<div class="bar"><span>お部屋のご案内（A4）</span><button type="button" onclick="window.print()">印刷する / PDFに保存</button><small id="iph" style="display:none;flex-basis:100%;text-align:center;font-size:12px;line-height:1.5;color:#e9dcb4">印刷の画面が出ないときは、Safariで開き直してから押してください<br>（アプリの中の画面では印刷できません。右下の🧭、または共有→「Safariで開く」）</small></div><script>try{if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var h=document.getElementById("iph");h.style.display="block";h.parentNode.style.flexWrap="wrap";}}catch(e){}</script>
 <div id="pages"></div>
 <script>
 /* 2026-12-06 施設長: チェックインの「お部屋の鍵」画面から、パスコードをA4で印刷してお客様に渡す。
