@@ -86,17 +86,27 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
 .nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}
-.facs{max-width:1180px;margin:0 auto;padding:10px 22px 0}
-.fac{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin:0 0 clamp(60px,11vh,120px)}
-.fac:nth-child(even) figure{order:2}
-.fac figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
-.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.9)}
+.smap{margin:34px auto 10px;max-width:980px}
+.smap img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.facs{padding:clamp(30px,6vh,60px) 0 0}
+.fac{position:relative;min-height:clamp(440px,52vw,760px);margin:0 0 clamp(36px,6vh,70px);overflow:hidden}
+.fac figure{position:absolute;top:0;bottom:0;left:0;width:74%;margin:0;background:#05070c}
+.fac figure::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+.fac:nth-child(even) figure{left:auto;right:0}
+.fac:nth-child(even) figure::after{background:linear-gradient(270deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
+.fac>div{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(34%,440px);z-index:1}
+.fac:nth-child(even)>div{right:auto;left:6%}
 .fac small{display:block;font-size:11px;letter-spacing:.42em;color:var(--kin);margin-bottom:14px}
-.fac h3{margin:0;font-weight:300;font-size:clamp(22px,2.6vw,30px);letter-spacing:.22em}
+.fac h3{margin:0;font-weight:300;font-size:clamp(24px,2.8vw,34px);letter-spacing:.22em}
 .fac div>i{display:block;width:34px;height:1px;background:var(--kin);margin:22px 0}
-.fac p{margin:0;font-size:14.5px;line-height:2.2;color:#d6cdbb}
-@media (max-width:760px){.facs{padding:0}.fac{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:72px}.fac:nth-child(even) figure{order:0}
- .fac figure{aspect-ratio:4/3}.fac div{padding:0 26px;text-align:center}.fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
+.fac p{margin:0;font-size:15px;line-height:2.2;color:#d6cdbb}
+@media (max-width:760px){.smap{margin:26px -6px 4px}
+ .fac{min-height:0;margin-bottom:56px}
+ .fac figure,.fac:nth-child(even) figure{position:relative;left:auto;right:auto;width:100%;aspect-ratio:4/3}
+ .fac figure::after,.fac:nth-child(even) figure::after{background:linear-gradient(180deg,rgba(11,14,23,0) 55%,var(--yami) 100%)}
+ .fac>div,.fac:nth-child(even)>div{position:relative;top:auto;left:auto;right:auto;transform:none;width:auto;margin-top:-34px;padding:0 26px;text-align:center}
+ .fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
 </style>
 <style>[lang="ja"]{font-family:"Noto Serif JP",serif}</style><style>a.tl{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.5)}</style><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/images/hp/favicon-192.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-2VZCDHKERH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2VZCDHKERH');</script>
@@ -282,8 +292,9 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <i class="sen" aria-hidden="true"></i>
   <dl class="nums f"><div><dt>占地面积</dt><dd>56,000平方米</dd></div><div><dt>建筑</dt><dd>41栋</dd></div><div><dt>所在地</dt><dd>熊本县阿苏市</dd></div></dl>
   <h2 class="h f">园区内的设施</h2>
+  <figure class="smap f"><img src="/images/guest/map5-zh.webp" alt="园区内的设施" loading="lazy"></figure>
 </main>
-<section class="facs"><article class="fac f"><figure><img class="fi" src="/images/top/budojo.webp" alt="武道场" loading="lazy"></figure><div><small>BUDOJO</small><h3>武道场</h3><i aria-hidden="true"></i><p>用于空手道、剑道等武道练习的武道场。这里还陈列着铠甲、武具和武道相关资料。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/kyudojo.webp" alt="弓道场" loading="lazy"></figure><div><small>KYUDOJO</small><h3>弓道场</h3><i aria-hidden="true"></i><p>进行弓道体验和练习的弓道场。在安静中拉弓，向箭靶放箭。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/odaiko.webp" alt="鸣凤堂大太鼓" loading="lazy"></figure><div><small>ODAIKO</small><h3>鸣凤堂大太鼓</h3><i aria-hidden="true"></i><p>安放在太鼓堂内的大太鼓。太鼓堂前的广场在举办演奏会时也作为舞台。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/seirensya.webp" alt="茶室（青莲舍）" loading="lazy"></figure><div><small>SEIRENSHA</small><h3>茶室（青莲舍）</h3><i aria-hidden="true"></i><p>进行茶道体验的茶室。建筑前方是开阔的庭院。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/daikodo.webp" alt="大讲堂" loading="lazy"></figure><div><small>DAIKODO</small><h3>大讲堂</h3><i aria-hidden="true"></i><p>曾作为道场使用的建筑。现在在这里进行盆石等体验。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/taki.webp" alt="瀑布修行场" loading="lazy"></figure><div><small>OTAKIBA</small><h3>瀑布修行场</h3><i aria-hidden="true"></i><p>利用阿苏火山形成的地形建成的瀑布修行场。瀑布修行体验在这里进行。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/koro.webp" alt="鼓楼" loading="lazy"></figure><div><small>KORO</small><h3>鼓楼</h3><i aria-hidden="true"></i><p>位于高处、可以眺望园区的楼阁。楼内安放着太鼓。</p></div></article></section>
+<section class="facs"><article class="fac f"><figure><img class="fi" src="/images/top/budojo2.webp" alt="武道场" loading="lazy"></figure><div><small>BUDOJO</small><h3>武道场</h3><i aria-hidden="true"></i><p>用于空手道、剑道等武道练习的武道场。这里还陈列着铠甲、武具和武道相关资料。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/kyudojo2.webp" alt="弓道场" loading="lazy"></figure><div><small>KYUDOJO</small><h3>弓道场</h3><i aria-hidden="true"></i><p>进行弓道体验和练习的弓道场。在安静中拉弓，向箭靶放箭。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/odaiko2.webp" alt="鸣凤堂大太鼓" loading="lazy"></figure><div><small>ODAIKO</small><h3>鸣凤堂大太鼓</h3><i aria-hidden="true"></i><p>安放在太鼓堂内的大太鼓。太鼓堂前的广场在举办演奏会时也作为舞台。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/seirensya.webp" alt="茶室（青莲舍）" loading="lazy"></figure><div><small>SEIRENSHA</small><h3>茶室（青莲舍）</h3><i aria-hidden="true"></i><p>进行茶道体验的茶室。建筑前方是开阔的庭院。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/daikodo.webp" alt="大讲堂" loading="lazy"></figure><div><small>DAIKODO</small><h3>大讲堂</h3><i aria-hidden="true"></i><p>曾作为道场使用的建筑。现在在这里进行盆石等体验。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/taki.webp" alt="瀑布修行场" loading="lazy"></figure><div><small>OTAKIBA</small><h3>瀑布修行场</h3><i aria-hidden="true"></i><p>利用阿苏火山形成的地形建成的瀑布修行场。瀑布修行体验在这里进行。</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/koro.webp" alt="鼓楼" loading="lazy"></figure><div><small>KORO</small><h3>鼓楼</h3><i aria-hidden="true"></i><p>位于高处、可以眺望园区的楼阁。楼内安放着太鼓。</p></div></article></section>
 <main class="wrap">
   <h2 class="h f">在鸣凤堂</h2>
   <nav class="others f" aria-label="在鸣凤堂"><a href="/zh-cn/experiences/">体验</a><a href="/zh-cn/accommodations/">住宿</a><a href="/zh-cn/restaurant/">料亭</a><a href="/zh-cn/access/">交通</a></nav>

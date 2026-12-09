@@ -619,7 +619,9 @@ def build(lang):
     # ---- 鳴鳳堂について（施設紹介）
     B = C['ABOUT']
     facts = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in B['facts'])
-    facs = ''.join(f'<article class="fac f"><figure><img class="fi" src="{P}images/top/{k}.webp" alt="{E(n)}" loading="lazy"></figure>'
+    NEWIMG = {'budojo': 'budojo2', 'kyudojo': 'kyudojo2', 'odaiko': 'odaiko2'}  # 2026-12-09 写真の差し替え(施設長)
+    MAPL = {'ja': 'ja', 'en': 'en', 'zh-CN': 'zh', 'zh-TW': 'zh-TW', 'ko': 'ko'}.get(C['HTMLLANG'], 'en')
+    facs = ''.join(f'<article class="fac f"><figure><img class="fi" src="{P}images/top/{NEWIMG.get(k, k)}.webp" alt="{E(n)}" loading="lazy"></figure>'
                    f'<div><small>{r}</small><h3>{E(n)}</h3><i aria-hidden="true"></i><p>{E(d)}</p></div></article>' for k, r, n, d in B['items'])
     nxt = ''.join(f'<a href="{h}">{E(B[k])}</a>' for h, k in [('michi.html', 'n_michi'), ('yado.html', 'n_yado'), ('shoku.html', 'n_shoku'), ('access.html', 'n_access')])
     s = H(B['title'], ABOUT_CSS) + top('index.html', L['back_top'])
@@ -630,6 +632,7 @@ def build(lang):
   <i class="sen" aria-hidden="true"></i>
   <dl class="nums f">{facts}</dl>
   <h2 class="h f">{B['h_fac']}</h2>
+  <figure class="smap f"><img src="{P}images/guest/map5-{MAPL}.webp" alt="{E(B['h_fac'])}" loading="lazy"></figure>
 </main>
 <section class="facs">{facs}</section>
 <main class="wrap">
@@ -648,17 +651,27 @@ ABOUT_CSS = """<style>
 .nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
 .nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}
-.facs{max-width:1180px;margin:0 auto;padding:10px 22px 0}
-.fac{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin:0 0 clamp(60px,11vh,120px)}
-.fac:nth-child(even) figure{order:2}
-.fac figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
-.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.9)}
+.smap{margin:34px auto 10px;max-width:980px}
+.smap img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.facs{padding:clamp(30px,6vh,60px) 0 0}
+.fac{position:relative;min-height:clamp(440px,52vw,760px);margin:0 0 clamp(36px,6vh,70px);overflow:hidden}
+.fac figure{position:absolute;top:0;bottom:0;left:0;width:74%;margin:0;background:#05070c}
+.fac figure::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+.fac:nth-child(even) figure{left:auto;right:0}
+.fac:nth-child(even) figure::after{background:linear-gradient(270deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
+.fac>div{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(34%,440px);z-index:1}
+.fac:nth-child(even)>div{right:auto;left:6%}
 .fac small{display:block;font-size:11px;letter-spacing:.42em;color:var(--kin);margin-bottom:14px}
-.fac h3{margin:0;font-weight:300;font-size:clamp(22px,2.6vw,30px);letter-spacing:.22em}
+.fac h3{margin:0;font-weight:300;font-size:clamp(24px,2.8vw,34px);letter-spacing:.22em}
 .fac div>i{display:block;width:34px;height:1px;background:var(--kin);margin:22px 0}
-.fac p{margin:0;font-size:14.5px;line-height:2.2;color:#d6cdbb}
-@media (max-width:760px){.facs{padding:0}.fac{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:72px}.fac:nth-child(even) figure{order:0}
- .fac figure{aspect-ratio:4/3}.fac div{padding:0 26px;text-align:center}.fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
+.fac p{margin:0;font-size:15px;line-height:2.2;color:#d6cdbb}
+@media (max-width:760px){.smap{margin:26px -6px 4px}
+ .fac{min-height:0;margin-bottom:56px}
+ .fac figure,.fac:nth-child(even) figure{position:relative;left:auto;right:auto;width:100%;aspect-ratio:4/3}
+ .fac figure::after,.fac:nth-child(even) figure::after{background:linear-gradient(180deg,rgba(11,14,23,0) 55%,var(--yami) 100%)}
+ .fac>div,.fac:nth-child(even)>div{position:relative;top:auto;left:auto;right:auto;transform:none;width:auto;margin-top:-34px;padding:0 26px;text-align:center}
+ .fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
 </style>
 """
 CXL_CSS = """<style>

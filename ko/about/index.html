@@ -86,17 +86,27 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:44px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:22px 6px;text-align:center}.nums div+div{border-left:1px solid var(--line)}
 .nums dt{font-size:11px;letter-spacing:.3em;color:var(--kin);margin-bottom:8px}.nums dd{margin:0;font-size:clamp(14px,3.9vw,19px);letter-spacing:.08em}
-.facs{max-width:1180px;margin:0 auto;padding:10px 22px 0}
-.fac{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin:0 0 clamp(60px,11vh,120px)}
-.fac:nth-child(even) figure{order:2}
-.fac figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
-.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.9)}
+.smap{margin:34px auto 10px;max-width:980px}
+.smap img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.facs{padding:clamp(30px,6vh,60px) 0 0}
+.fac{position:relative;min-height:clamp(440px,52vw,760px);margin:0 0 clamp(36px,6vh,70px);overflow:hidden}
+.fac figure{position:absolute;top:0;bottom:0;left:0;width:74%;margin:0;background:#05070c}
+.fac figure::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+.fac:nth-child(even) figure{left:auto;right:0}
+.fac:nth-child(even) figure::after{background:linear-gradient(270deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+.fac img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
+.fac>div{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(34%,440px);z-index:1}
+.fac:nth-child(even)>div{right:auto;left:6%}
 .fac small{display:block;font-size:11px;letter-spacing:.42em;color:var(--kin);margin-bottom:14px}
-.fac h3{margin:0;font-weight:300;font-size:clamp(22px,2.6vw,30px);letter-spacing:.22em}
+.fac h3{margin:0;font-weight:300;font-size:clamp(24px,2.8vw,34px);letter-spacing:.22em}
 .fac div>i{display:block;width:34px;height:1px;background:var(--kin);margin:22px 0}
-.fac p{margin:0;font-size:14.5px;line-height:2.2;color:#d6cdbb}
-@media (max-width:760px){.facs{padding:0}.fac{grid-template-columns:minmax(0,1fr);gap:26px;margin-bottom:72px}.fac:nth-child(even) figure{order:0}
- .fac figure{aspect-ratio:4/3}.fac div{padding:0 26px;text-align:center}.fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
+.fac p{margin:0;font-size:15px;line-height:2.2;color:#d6cdbb}
+@media (max-width:760px){.smap{margin:26px -6px 4px}
+ .fac{min-height:0;margin-bottom:56px}
+ .fac figure,.fac:nth-child(even) figure{position:relative;left:auto;right:auto;width:100%;aspect-ratio:4/3}
+ .fac figure::after,.fac:nth-child(even) figure::after{background:linear-gradient(180deg,rgba(11,14,23,0) 55%,var(--yami) 100%)}
+ .fac>div,.fac:nth-child(even)>div{position:relative;top:auto;left:auto;right:auto;transform:none;width:auto;margin-top:-34px;padding:0 26px;text-align:center}
+ .fac div>i{margin:20px auto}.fac p{font-size:14px;line-height:2.1}}
 </style>
 <style>[lang="ja"]{font-family:"Noto Serif JP",serif}body{word-break:keep-all;overflow-wrap:anywhere}</style><style>a.tl{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.5)}</style><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/images/hp/favicon-192.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-2VZCDHKERH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2VZCDHKERH');</script>
@@ -282,8 +292,9 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <i class="sen" aria-hidden="true"></i>
   <dl class="nums f"><div><dt>부지 면적</dt><dd>56,000㎡</dd></div><div><dt>건물</dt><dd>41동</dd></div><div><dt>위치</dt><dd>구마모토현 아소시</dd></div></dl>
   <h2 class="h f">부지 안의 시설</h2>
+  <figure class="smap f"><img src="/images/guest/map5-ko.webp" alt="부지 안의 시설" loading="lazy"></figure>
 </main>
-<section class="facs"><article class="fac f"><figure><img class="fi" src="/images/top/budojo.webp" alt="무도장" loading="lazy"></figure><div><small>BUDOJO</small><h3>무도장</h3><i aria-hidden="true"></i><p>가라테와 검도 등 무도 수련에 쓰는 무도장입니다. 갑옷과 무구, 무도 관련 자료도 전시하고 있습니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/kyudojo.webp" alt="궁도장" loading="lazy"></figure><div><small>KYUDOJO</small><h3>궁도장</h3><i aria-hidden="true"></i><p>궁도 체험과 수련을 하는 궁도장입니다. 고요함 속에서 활을 당겨 과녁을 향해 화살을 쏩니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/odaiko.webp" alt="메이호도 대북" loading="lazy"></figure><div><small>ODAIKO</small><h3>메이호도 대북</h3><i aria-hidden="true"></i><p>다이코당에 놓인 대북입니다. 다이코당 앞 광장은 연주회 때 무대가 되기도 합니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/seirensya.webp" alt="다실(세이렌샤)" loading="lazy"></figure><div><small>SEIRENSHA</small><h3>다실(세이렌샤)</h3><i aria-hidden="true"></i><p>다도 체험을 하는 다실입니다. 건물 앞에는 정원이 펼쳐져 있습니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/daikodo.webp" alt="대강당" loading="lazy"></figure><div><small>DAIKODO</small><h3>대강당</h3><i aria-hidden="true"></i><p>예전에 도장으로 쓰던 건물입니다. 지금은 본세키 등의 체험을 하고 있습니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/taki.webp" alt="폭포 수행장" loading="lazy"></figure><div><small>OTAKIBA</small><h3>폭포 수행장</h3><i aria-hidden="true"></i><p>아소 화산이 만든 지형을 살린 폭포 수행장입니다. 폭포 수행 체험은 이곳에서 합니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/koro.webp" alt="고루" loading="lazy"></figure><div><small>KORO</small><h3>고루</h3><i aria-hidden="true"></i><p>부지를 내려다볼 수 있는 높은 곳에 있는 누각입니다. 북이 놓여 있습니다.</p></div></article></section>
+<section class="facs"><article class="fac f"><figure><img class="fi" src="/images/top/budojo2.webp" alt="무도장" loading="lazy"></figure><div><small>BUDOJO</small><h3>무도장</h3><i aria-hidden="true"></i><p>가라테와 검도 등 무도 수련에 쓰는 무도장입니다. 갑옷과 무구, 무도 관련 자료도 전시하고 있습니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/kyudojo2.webp" alt="궁도장" loading="lazy"></figure><div><small>KYUDOJO</small><h3>궁도장</h3><i aria-hidden="true"></i><p>궁도 체험과 수련을 하는 궁도장입니다. 고요함 속에서 활을 당겨 과녁을 향해 화살을 쏩니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/odaiko2.webp" alt="메이호도 대북" loading="lazy"></figure><div><small>ODAIKO</small><h3>메이호도 대북</h3><i aria-hidden="true"></i><p>다이코당에 놓인 대북입니다. 다이코당 앞 광장은 연주회 때 무대가 되기도 합니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/seirensya.webp" alt="다실(세이렌샤)" loading="lazy"></figure><div><small>SEIRENSHA</small><h3>다실(세이렌샤)</h3><i aria-hidden="true"></i><p>다도 체험을 하는 다실입니다. 건물 앞에는 정원이 펼쳐져 있습니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/daikodo.webp" alt="대강당" loading="lazy"></figure><div><small>DAIKODO</small><h3>대강당</h3><i aria-hidden="true"></i><p>예전에 도장으로 쓰던 건물입니다. 지금은 본세키 등의 체험을 하고 있습니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/taki.webp" alt="폭포 수행장" loading="lazy"></figure><div><small>OTAKIBA</small><h3>폭포 수행장</h3><i aria-hidden="true"></i><p>아소 화산이 만든 지형을 살린 폭포 수행장입니다. 폭포 수행 체험은 이곳에서 합니다.</p></div></article><article class="fac f"><figure><img class="fi" src="/images/top/koro.webp" alt="고루" loading="lazy"></figure><div><small>KORO</small><h3>고루</h3><i aria-hidden="true"></i><p>부지를 내려다볼 수 있는 높은 곳에 있는 누각입니다. 북이 놓여 있습니다.</p></div></article></section>
 <main class="wrap">
   <h2 class="h f">메이호도에서</h2>
   <nav class="others f" aria-label="메이호도에서"><a href="/ko/experiences/">체험</a><a href="/ko/accommodations/">숙소</a><a href="/ko/restaurant/">요정</a><a href="/ko/access/">오시는 길</a></nav>
