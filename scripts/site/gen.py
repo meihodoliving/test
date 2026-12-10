@@ -561,7 +561,7 @@ def build(lang):
             f'<div><label for="c-msg">{E(X["msg"])}</label><textarea id="c-msg" name="message" required maxlength="4000"></textarea></div>'
             f'<button type="submit">{E(X["send"])}</button><p class="st" id="cst" role="status" aria-live="polite"></p>'
             f'<p class="pvn">{E(X["pv"])}　<a href="privacy.html">{E(X["pv_link"])}</a></p></form>')
-    body = (f'<p class="lead">{E(X["lead"])}</p>{form}<h2 id="group">{E(X["g_h"])}</h2><p>{E(X["g_p"].format(n=len(C["ROOMS"]), max=nmax))}</p>'
+    body = (f'<p class="lead">{E(X["lead"])}</p><p class="ns">{E(X["ns"])}</p>{form}<h2 id="group">{E(X["g_h"])}</h2><p>{E(X["g_p"].format(n=len(C["ROOMS"]), max=nmax))}</p>'
             f'<h2>{E(X["direct"])}</h2><p>TEL 0967-24-5090<br>meihodoliving@gmail.com</p>')
     s = H(X['h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>CONTACT</small><h1>{E(X["h"])}</h1></section><main class="wrap ct">{body}</main>'
