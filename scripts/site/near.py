@@ -334,7 +334,7 @@ def render(lang):
         sec = f'<section class="nr-sec" id="nr-{c}"><small>{en}</small><h2>{E(t["cat"][c])}</h2>'
         if c == 'o':
             sec += f'<p class="nr-on">{E(t["onsen"])}</p>'
-        sec += f'<details class="nr-map"><summary>{E(t["mapbtn"])}</summary>{svg_map(num, t, c, lang)}<p>{E(t["mapn"])}</p><p class="nr-cr">{E(MAPX[lang]["credit"])}</p></details>'
+        sec += f'<div class="nr-map">{svg_map(num, t, c, lang)}<p>{E(t["mapn"])}</p><p class="nr-cr">{E(MAPX[lang]["credit"])}</p></div>'
         for s, G in groups:
             if s:
                 sec += f'<h3>{E(t["sub"][s])}</h3>'
