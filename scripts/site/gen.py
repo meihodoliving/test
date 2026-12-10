@@ -398,8 +398,8 @@ def build(lang):
         t = t.replace('{{BU}}', json.dumps([item(s) for s in BU], ensure_ascii=False)).replace('{{GEI}}', json.dumps([item(s) for s in GEI], ensure_ascii=False))
         rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k']) for o in ROOMS]
         t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')
-        if f == 'yado.html' and C.get('CMP_H') and all(len(o['info']) >= 5 for o in ROOMS):
-            rows = ''.join(f'<tr><th><a href="yado-{o["k"]}.html">{E(o["n"])}</a></th><td>{E(o["max"])}</td>' + ''.join(f'<td>{E(o["info"][i][1])}</td>' for i in (1, 2, 3, 4)) + '</tr>' for o in ROOMS)
+        if f == 'yado.html' and C.get('CMP_H') and all(len(o['info']) >= 6 for o in ROOMS):
+            rows = ''.join(f'<tr><th><a href="yado-{o["k"]}.html">{E(o["n"])}</a></th><td>{E(o["max"])}</td>' + ''.join(f'<td>{E(o["info"][i][1])}</td>' for i in (2, 3, 4, 5)) + '</tr>' for o in ROOMS)
             cmp = ('<style>.cmp{max-width:1100px;margin:0 auto;padding:clamp(40px,7vh,80px) 22px 10px}.cmp h2{font-family:var(--serif,serif);font-weight:400;letter-spacing:.2em;font-size:clamp(18px,2.2vw,24px);text-align:center;margin:0 0 26px;color:var(--kami,#e8e0cf)}'
                    '.cmp .sc{overflow-x:auto}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7}.cmp th,.cmp td{border-bottom:1px solid var(--line,rgba(255,255,255,.12));padding:12px 10px;text-align:left;vertical-align:top;color:#ddd4c2}'
                    '.cmp thead th{font-size:12px;letter-spacing:.18em;color:var(--kin,#b89b5e);font-weight:400}.cmp tbody th a{color:var(--kami,#e8e0cf);text-decoration:none;border-bottom:1px solid var(--kin,#b89b5e);white-space:nowrap}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp td:nth-child(6){white-space:nowrap}</style>'
