@@ -87,6 +87,8 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .info div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
 .info dt{font-size:12px;letter-spacing:.2em;color:var(--kin);padding-top:3px}
 .info dd{margin:0;font-size:14.5px;line-height:1.85;color:#ddd4c2}
+.madori{display:block;background:#f4f1ea;padding:14px;margin:8px 0 6px;cursor:zoom-in}.madori img{display:block;width:100%;max-height:620px;object-fit:contain}
+.mnote{font-size:12px;color:var(--kami2,#a79d89);margin:0 0 10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .tags li{padding:6px 12px;border:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:#d6cdbb}
 .sub{margin:28px 0 12px;font-size:13px;letter-spacing:.24em;color:var(--kin)}
@@ -337,7 +339,10 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <h2 class="h f">写真</h2>
   <div class="gal f" id="gal"><button type="button" data-i="0" aria-label="迎賓館の写真 1"><img src="/images/geihinkan/geihinkan.webp" alt="迎賓館：森に面した浴槽" loading="lazy"></button><button type="button" data-i="1" aria-label="迎賓館の写真 2"><img src="/images/geihinkan/DSC01288-HDR.webp" alt="迎賓館：外観" loading="lazy"></button><button type="button" data-i="2" aria-label="迎賓館の写真 3"><img src="/images/geihinkan/DSC00569.webp" alt="迎賓館：屏風絵のある和室" loading="lazy"></button><button type="button" data-i="3" aria-label="迎賓館の写真 4"><img src="/images/geihinkan/T6A0122.webp" alt="迎賓館：ベッドのある寝室" loading="lazy"></button><button type="button" data-i="4" aria-label="迎賓館の写真 5"><img src="/images/geihinkan/_T6A0133.webp" alt="迎賓館：ベッド2台の寝室" loading="lazy"></button><button type="button" data-i="5" aria-label="迎賓館の写真 6"><img src="/images/geihinkan/DSC00435-HDR.webp" alt="迎賓館：本棚と椅子のある窓辺" loading="lazy"></button><button type="button" data-i="6" aria-label="迎賓館の写真 7"><img src="/images/geihinkan/DSC02381-HDR.webp" alt="迎賓館：檜の浴槽のある浴室" loading="lazy"></button><button type="button" data-i="7" aria-label="迎賓館の写真 8"><img src="/images/geihinkan/DSC02798-HDR.webp" alt="迎賓館：森に面した浴槽とデッキ" loading="lazy"></button></div>
   <h2 class="h f">客室</h2>
-  <dl class="info f"><div><dt>貸切</dt><dd>一棟貸し</dd></div><div><dt>最大</dt><dd>8名様</dd></div><div><dt>間取り</dt><dd>（右）リビング＋バスルーム／（左）リビング＋和室寝室＋バスルーム</dd></div><div><dt>ベッド</dt><dd>キングサイズ×3（追加で布団2組）</dd></div><div><dt>お風呂</dt><dd>（右）檜の内風呂／（左）ユニットバス＋露天風呂</dd></div><div><dt>時刻</dt><dd>チェックイン 15:00　チェックアウト 11:00</dd></div></dl>
+  <dl class="info f"><div><dt>貸切</dt><dd>一棟貸し</dd></div><div><dt>最大</dt><dd>8名様</dd></div><div><dt>間取り</dt><dd>（右）リビング＋バスルーム／（左）リビング＋和室寝室＋バスルーム</dd></div><div><dt>寝室</dt><dd>2室</dd></div><div><dt>ベッド</dt><dd>キングサイズ×3（追加で布団2組）</dd></div><div><dt>お風呂</dt><dd>（右）檜の内風呂／（左）ユニットバス＋露天風呂</dd></div><div><dt>トイレ</dt><dd>2か所</dd></div><div><dt>時刻</dt><dd>チェックイン 15:00　チェックアウト 11:00</dd></div></dl>
+  <p class="sub f">間取り図</p>
+  <a class="madori f" href="/images/geihinkan/madori.webp" target="_blank" rel="noopener"><img src="/images/geihinkan/madori.webp" alt="迎賓館 間取り図" loading="lazy"></a>
+  <p class="mnote f">家具の配置は変わることがあります。</p>
   <p class="sub f">客室設備</p>
   <ul class="tags f"><li>エアコン</li><li>冷蔵庫</li><li>洗濯機</li><li>珈琲マシーン（ジニアス）</li><li>ウォシュレット</li><li>ドライヤー</li><li>テレビ</li><li>無料Wi-Fi</li><li>ウォーターサーバー</li><li>ケトル</li><li>傘</li><li>室内履き</li></ul>
   <p class="sub f">アメニティ</p>
@@ -349,7 +354,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
     <div class="plans" role="tablist" aria-label="料金プラン"><button type="button" role="tab" data-i="0" aria-selected="false">素泊まり</button><button type="button" role="tab" data-i="1" aria-selected="false">朝食付き</button><button type="button" role="tab" data-i="2" aria-selected="false">夕食付き</button><button type="button" role="tab" data-i="3" aria-selected="true">2食付</button></div>
     <div class="pv" id="pv" aria-live="polite"></div>
   </div>
-  <ul class="notes f"><li>料金は1室8名様利用時の1名様の価格です。</li><li>税込・サービス料込です。</li><li>季節により料金が変わる場合があります。</li></ul>
+  <ul class="notes f"><li>料金は1室8名様利用時の1名様の価格です。</li><li>税込・サービス料込です。</li><li>季節により料金が変わる場合があります。</li><li>お子様は1名様1泊あたり、小学生8,800円、幼児（布団あり）3,300円、幼児（布団・お食事なし）無料です。お子様のお食事は大人と同じ料金です。</li></ul>
   <section class="book f">
     <p><span class="nw">空室の確認から、</span><span class="nw">そのままご予約いただけます。</span></p>
     <a class="bk" href="https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?screenId=HWW3601&taxType=0&otherPlanInRoomListCount=3&roomCount=1&dateUndecided=1&adultNum=2&planCd=L2979886&roomTypeCd=0583890&roomCrack=200000&yadNo=309467&rootCd=g&recommendType=E&stayCount=1">迎賓館を予約する<i></i></a>

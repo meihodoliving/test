@@ -149,6 +149,8 @@ YADO_CSS = '''<style>
 .info div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
 .info dt{font-size:12px;letter-spacing:.2em;color:var(--kin);padding-top:3px}
 .info dd{margin:0;font-size:14.5px;line-height:1.85;color:#ddd4c2}
+.madori{display:block;background:#f4f1ea;padding:14px;margin:8px 0 6px;cursor:zoom-in}.madori img{display:block;width:100%;max-height:620px;object-fit:contain}
+.mnote{font-size:12px;color:var(--kami2,#a79d89);margin:0 0 10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .tags li{padding:6px 12px;border:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:#d6cdbb}
 .sub{margin:28px 0 12px;font-size:13px;letter-spacing:.24em;color:var(--kin)}
@@ -396,6 +398,13 @@ def build(lang):
         t = t.replace('{{BU}}', json.dumps([item(s) for s in BU], ensure_ascii=False)).replace('{{GEI}}', json.dumps([item(s) for s in GEI], ensure_ascii=False))
         rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k']) for o in ROOMS]
         t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')
+        if f == 'yado.html' and C.get('CMP_H') and all(len(o['info']) >= 5 for o in ROOMS):
+            rows = ''.join(f'<tr><th><a href="yado-{o["k"]}.html">{E(o["n"])}</a></th><td>{E(o["max"])}</td>' + ''.join(f'<td>{E(o["info"][i][1])}</td>' for i in (1, 2, 3, 4)) + '</tr>' for o in ROOMS)
+            cmp = ('<style>.cmp{max-width:1100px;margin:0 auto;padding:clamp(40px,7vh,80px) 22px 10px}.cmp h2{font-family:var(--serif,serif);font-weight:400;letter-spacing:.2em;font-size:clamp(18px,2.2vw,24px);text-align:center;margin:0 0 26px;color:var(--kami,#e8e0cf)}'
+                   '.cmp .sc{overflow-x:auto}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7}.cmp th,.cmp td{border-bottom:1px solid var(--line,rgba(255,255,255,.12));padding:12px 10px;text-align:left;vertical-align:top;color:#ddd4c2}'
+                   '.cmp thead th{font-size:12px;letter-spacing:.18em;color:var(--kin,#b89b5e);font-weight:400}.cmp tbody th a{color:var(--kami,#e8e0cf);text-decoration:none;border-bottom:1px solid var(--kin,#b89b5e);white-space:nowrap}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp td:nth-child(6){white-space:nowrap}</style>'
+                   f'<section class="cmp f" id="compare" aria-label="{E(C["CMP_H"])}"><h2>{E(C["CMP_H"])}</h2><div class="sc"><table><thead><tr>' + ''.join(f'<th>{E(x)}</th>' for x in C['CMP_COLS']) + f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
+            t = t.replace('<div id="list"></div>', '<div id="list"></div>\n' + cmp, 1)
         t = fill(t)
         if not cjk:
             t = t.replace('</head>', '<style>html:not([lang="ja"]) .nw{white-space:normal!important;display:inline!important}html:not([lang="ja"]) .dan .l{white-space:normal}</style></head>', 1)
@@ -449,6 +458,10 @@ def build(lang):
         pdata = json.dumps([{'l': names[i], 'p': b, 'd': C['PLAN_DESC'][a]} for i, (a, b) in enumerate(o['prices'])], ensure_ascii=False)
         photos = json.dumps([f'{P}images/{o["d"]}/{p}' for p in o['photos']])
         palts = json.dumps(palt, ensure_ascii=False)
+        madori = ''
+        if o.get('madori') and L.get('madori_h'):
+            mu = f'{P}images/{o["d"]}/{o["madori"]}'
+            madori = f'  <p class="sub f">{E(L["madori_h"])}</p>\n  <a class="madori f" href="{mu}" target="_blank" rel="noopener"><img src="{mu}" alt="{E(o["n"])} {E(L["madori_h"])}" loading="lazy"></a>\n  <p class="mnote f">{E(L["madori_note"])}</p>\n'
         s = H(o['n'], YADO_CSS) + top('yado.html', L['back_list_room'])
         s += f"""<section class="hero"><img src="{P}images/{o['d']}/{o['photos'][0]}" alt="{E(o['n'])}">
   <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['r_hero'].format(max=o['max']))}</p></div></section>
@@ -460,7 +473,7 @@ def build(lang):
   <div class="gal f" id="gal">{gal}</div>
   <h2 class="h f">{L['room']}</h2>
   <dl class="info f">{info}</dl>
-  <p class="sub f">{L['eq']}</p>
+{madori}  <p class="sub f">{L['eq']}</p>
   <ul class="tags f">{''.join(f'<li>{E(x)}</li>' for x in o['eq'])}</ul>
   <p class="sub f">{L['amen']}</p>
   <ul class="tags f">{''.join(f'<li>{E(x)}</li>' for x in C['AMEN'])}</ul>
@@ -471,7 +484,7 @@ def build(lang):
     <div class="plans" role="tablist" aria-label="{L['a_plans']}">{plans}</div>
     <div class="pv" id="pv" aria-live="polite"></div>
   </div>
-  <ul class="notes f"><li>{E(L['basis'].format(basis=o['basis']))}</li><li>{L['taxsvc']}</li><li>{L['season']}</li></ul>
+  <ul class="notes f"><li>{E(L['basis'].format(basis=o['basis']))}</li><li>{L['taxsvc']}</li><li>{L['season']}</li>{('<li>' + E(L['child_note']) + '</li>') if L.get('child_note') else ''}</ul>
   <section class="book f">
     <p>{L['book_room_p']}</p>
     <a class="bk" href="{HDURL.format(o['rt'])}">{E(L['book_btn'].format(n=o['n']))}<i></i></a>

@@ -87,6 +87,8 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .info div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
 .info dt{font-size:12px;letter-spacing:.2em;color:var(--kin);padding-top:3px}
 .info dd{margin:0;font-size:14.5px;line-height:1.85;color:#ddd4c2}
+.madori{display:block;background:#f4f1ea;padding:14px;margin:8px 0 6px;cursor:zoom-in}.madori img{display:block;width:100%;max-height:620px;object-fit:contain}
+.mnote{font-size:12px;color:var(--kami2,#a79d89);margin:0 0 10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .tags li{padding:6px 12px;border:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:#d6cdbb}
 .sub{margin:28px 0 12px;font-size:13px;letter-spacing:.24em;color:var(--kin)}
@@ -337,7 +339,10 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <h2 class="h f">照片</h2>
   <div class="gal f" id="gal"><button type="button" data-i="0" aria-label="江户馆 照片1"><img src="/images/edokan/DSC01275.webp" alt="江户馆：生着火的灶台" loading="lazy"></button><button type="button" data-i="1" aria-label="江户馆 照片2"><img src="/images/edokan/edokan.webp" alt="江户馆：有灶台和自在钩的土间" loading="lazy"></button><button type="button" data-i="2" aria-label="江户馆 照片3"><img src="/images/edokan/DSC02977-HDR.webp" alt="江户馆：设有圆形浴缸的浴室" loading="lazy"></button><button type="button" data-i="3" aria-label="江户馆 照片4"><img src="/images/edokan/_T6A7014.webp" alt="江户馆：设有床的卧室" loading="lazy"></button><button type="button" data-i="4" aria-label="江户馆 照片5"><img src="/images/edokan/DSC02962.webp" alt="江户馆：设有桧木浴缸的浴室" loading="lazy"></button><button type="button" data-i="5" aria-label="江户馆 照片6"><img src="/images/edokan/DSC02968.webp" alt="江户馆：设有矮桌的和室" loading="lazy"></button><button type="button" data-i="6" aria-label="江户馆 照片7"><img src="/images/edokan/DSC03029-HDR.webp" alt="江户馆：设有地炉的房间" loading="lazy"></button><button type="button" data-i="7" aria-label="江户馆 照片8"><img src="/images/edokan/DSC03044-HDR.webp" alt="江户馆：铺瓷砖的水槽" loading="lazy"></button><button type="button" data-i="8" aria-label="江户馆 照片9"><img src="/images/edokan/DSC03560-HDR.webp" alt="江户馆：有灶台的土间" loading="lazy"></button><button type="button" data-i="9" aria-label="江户馆 照片10"><img src="/images/edokan/_T6A7020.webp" alt="江户馆：设有床的卧室" loading="lazy"></button></div>
   <h2 class="h f">客房</h2>
-  <dl class="info f"><div><dt>包栋</dt><dd>独栋包租</dd></div><div><dt>最多</dt><dd>4位</dd></div><div><dt>格局</dt><dd>客厅＋卧室×2＋浴室＋五右卫门浴＋江户风格厨房</dd></div><div><dt>床</dt><dd>双人床×2（可应要求提供被褥2套）</dd></div><div><dt>浴室</dt><dd>桧木室内浴池＋五右卫门浴</dd></div><div><dt>时间</dt><dd>入住 15:00　退房 11:00</dd></div></dl>
+  <dl class="info f"><div><dt>包栋</dt><dd>独栋包租</dd></div><div><dt>最多</dt><dd>4位</dd></div><div><dt>格局</dt><dd>客厅＋卧室×2＋浴室＋五右卫门浴＋江户风格厨房</dd></div><div><dt>卧室</dt><dd>2间</dd></div><div><dt>床</dt><dd>双人床×2（可应要求提供被褥2套）</dd></div><div><dt>浴室</dt><dd>桧木室内浴池＋五右卫门浴</dd></div><div><dt>厕所</dt><dd>1间</dd></div><div><dt>时间</dt><dd>入住 15:00　退房 11:00</dd></div></dl>
+  <p class="sub f">平面图</p>
+  <a class="madori f" href="/images/edokan/madori.webp" target="_blank" rel="noopener"><img src="/images/edokan/madori.webp" alt="江户馆 平面图" loading="lazy"></a>
+  <p class="mnote f">家具摆放可能会有变动。</p>
   <p class="sub f">客房设备</p>
   <ul class="tags f"><li>空调</li><li>冰箱</li><li>智能马桶</li><li>吹风机</li><li>免费Wi-Fi</li><li>饮水机</li><li>电热水壶</li><li>咖啡机（Genius）</li><li>雨伞</li><li>室内拖鞋</li></ul>
   <p class="sub f">洗漱用品</p>
@@ -349,7 +354,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
     <div class="plans" role="tablist" aria-label="价格方案"><button type="button" role="tab" data-i="0" aria-selected="false">仅住宿</button><button type="button" role="tab" data-i="1" aria-selected="false">含早餐</button><button type="button" role="tab" data-i="2" aria-selected="false">含晚餐</button><button type="button" role="tab" data-i="3" aria-selected="true">含早晚餐</button></div>
     <div class="pv" id="pv" aria-live="polite"></div>
   </div>
-  <ul class="notes f"><li>价格为1栋2位入住时每位的价格。</li><li>已含税及服务费。</li><li>价格可能因季节而变动。</li></ul>
+  <ul class="notes f"><li>价格为1栋2位入住时每位的价格。</li><li>已含税及服务费。</li><li>价格可能因季节而变动。</li><li>儿童每人每晚：小学生8,800日元；需要被褥的幼儿3,300日元；不需要被褥和餐食的幼儿免费。儿童餐费与成人相同。</li></ul>
   <section class="book f">
     <p><span class="nw">查看空房，</span><span class="nw">即可直接预约。</span></p>
     <a class="bk" href="https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?screenId=HWW3601&taxType=0&otherPlanInRoomListCount=3&roomCount=1&dateUndecided=1&adultNum=2&planCd=L2979886&roomTypeCd=0583898&roomCrack=200000&yadNo=309467&rootCd=g&recommendType=E&stayCount=1">预约江户馆<i></i></a>

@@ -93,32 +93,32 @@ ROOMS_T = {
  'geihinkan': dict(n='Geihinkan', max='8 guests',
    lead=['A private residence with two wings.', 'One wing has an open-air bath.'],
    body=['The right wing has a living room and bathroom; the left wing has a living room, a Japanese-style bedroom and a bathroom. It suits families and groups.', 'The left wing has an open-air bath.'],
-   info=[('Layout', '(Right) living room + bathroom / (Left) living room + Japanese-style bedroom + bathroom'), ('Beds', 'King-size × 3 (plus 2 futon sets)'), ('Baths', '(Right) indoor hinoki bath / (Left) unit bath + open-air bath')],
+   info=[('Layout', '(Right) living room + bathroom / (Left) living room + Japanese-style bedroom + bathroom'), ('Bedrooms', '2'), ('Beds', 'King-size × 3 (plus 2 futon sets)'), ('Baths', '(Right) indoor hinoki bath / (Left) unit bath + open-air bath'), ('Toilets', '2')], madori='madori.webp',
    basis='per person when 8 guests share the villa.'),
  'korokan': dict(n='Kōrokan', max='8 guests',
    lead=['A quiet villa', 'with a large hinoki bath.'],
    body=['A living room that doubles as a bedroom sits in the centre, with a bedroom on each side, so it suits larger groups.', 'The right side has a large hinoki bath.'],
-   info=[('Layout', '(Centre) living room + (Right) Japanese-style room + bathroom / (Left) wooden-floor room + bathroom'), ('Beds', 'King-size × 4'), ('Baths', '(Right) hinoki bath / (Left) unit bath')],
+   info=[('Layout', '(Centre) living room with beds + (Right) Japanese-style room + bathroom / (Left) wooden-floor bedroom + bathroom'), ('Bedrooms', '3'), ('Beds', 'King-size × 4'), ('Baths', '(Right) large hinoki bath / (Left) unit bath'), ('Toilets', '2')], madori='madori.webp',
    basis='per person when 8 guests share the villa.'),
  'seiseisya': dict(n='Seiseisya', max='4 guests',
    lead=['A quiet space of natural materials,', 'with a round window and a hinoki bath.'],
    body=['A calm space built with natural materials. The round window of the tatami room looks out on the green of the garden.', 'The bath is made of hinoki cypress.'],
-   info=[('Layout', 'Living room + bedroom + bathroom'), ('Beds', 'King-size × 1 (2 futon sets on request)'), ('Baths', 'Hinoki bath')],
+   info=[('Layout', 'Living room (zashiki) + bedroom + bathroom'), ('Bedrooms', '1'), ('Beds', 'King-size × 1 (2 futon sets on request)'), ('Baths', 'Hinoki bath'), ('Toilets', '1')], madori='madori.webp',
    basis='per person when 4 guests share the villa.'),
  'bunshinkan': dict(n='Bunshinkan', max='4 guests',
    lead=['A quiet villa with a Japanese room and a living room,', 'suited to reading and meditation.'],
    body=['A villa with a Japanese-style room and a living room. The living room is enclosed by glass doors that open onto the engawa veranda.'],
-   info=[('Layout', 'Japanese-style room + living room + bathroom'), ('Beds', 'King-size × 1 (2 futon sets on request)'), ('Baths', 'Unit bath')],
+   info=[('Layout', 'Japanese-style room + living room with bed + bathroom'), ('Bedrooms', '1'), ('Beds', 'King-size × 1 (2 futon sets in the Japanese-style room on request)'), ('Baths', 'Unit bath'), ('Toilets', '1')], madori='madori.webp',
    basis='per person when 4 guests share the villa.'),
  'edokan': dict(n='Edokan', max='4 guests',
    lead=['A kitchen recreating an Edo-period kitchen, an irori hearth,', 'and a goemon-buro bath you can really use.'],
    body=['This villa has a kitchen recreating an Edo-period kitchen, an irori hearth, and a goemon-buro (iron-cauldron bath) that guests can use.', 'The living quarters have been renovated, with a tatami living room and a Western-style bedroom with beds.'],
-   info=[('Layout', 'Living room + 2 bedrooms + bathroom + goemon-buro + Edo-style kitchen'), ('Beds', 'Double × 2 (2 futon sets on request)'), ('Baths', 'Indoor hinoki bath + goemon-buro')],
+   info=[('Layout', 'Living room + 2 bedrooms + bathroom + goemon-buro + Edo-style kitchen'), ('Bedrooms', '2'), ('Beds', 'Double × 2 (2 futon sets on request)'), ('Baths', 'Indoor hinoki bath + goemon-buro'), ('Toilets', '1')], madori='madori.webp',
    basis='per person when 2 guests share the villa.'),
  'hinokinoma': dict(n='Hinokinoma', max='2 guests',
    lead=['Surrounded by the scent and grain of natural hinoki,', 'with an indoor hinoki bath and an engawa veranda.'],
    body=['A villa built with natural hinoki cypress. It has an indoor hinoki bath and an engawa veranda.'],
-   info=[('Layout', 'Japanese-style room + engawa + bathroom'), ('Beds', 'King-size × 1'), ('Baths', 'Indoor hinoki bath')],
+   info=[('Layout', 'Japanese-style room + engawa + bathroom'), ('Bedrooms', '1 (Japanese-style room)'), ('Beds', 'King-size × 1'), ('Baths', 'Indoor hinoki bath'), ('Toilets', '1')], madori='madori.webp',
    basis='per person when 2 guests share the villa.'),
 }
 ROOM_ALT = {
@@ -172,7 +172,7 @@ L = dict(
  r_hero='Private villa　up to {max}', bath_note='The baths use heated water from Aso (not a hot spring).', photos='Photos', room='The villa',
  eq='Facilities', amen='Amenities', amen_req='On request', l_kashi='Use', v_kashi='Private villa', l_max='Up to', l_time='Times',
  v_time='Check-in 15:00　Check-out 11:00', a_plans='Rate plans', per='per person', basis='Prices are {basis}', taxsvc='Tax and service charge are included.',
- season='Prices may vary by season.', book_room_p='Check availability and book directly.',
+ child_note='Children, per child per night: elementary school age ¥8,800; preschool children who need a futon ¥3,300; preschool children who need no futon or meals, free. Children\'s meals cost the same as adults\'.', madori_h='Floor plan', madori_note='Furniture layout may change.', season='Prices may vary by season.', book_room_p='Check availability and book directly.',
  book_hd='Bookings are handled by Meihodo’s booking page on the Jalan booking system.', others_room='Other villas', a_photo='Photo', a_close='Close',
  a_prev='Previous photo', a_next='Next photo', a_room_photo='{n} photo {i}', news_h='News', faq_h='FAQ', a_faq_toc='Question topics', back_news2='Back to all news',
 )
@@ -234,6 +234,8 @@ FAQ = [
   ('Is there parking?', 'Yes, there is plenty of free parking.'),
   ('Is there Wi-Fi?', 'Free Wi-Fi is available throughout.'),
   ('Can children stay?', 'Children of any age, from 0, are welcome. We can fit bed guards or provide futons on request.'),
+  ('How much does it cost for children?', 'Per child per night (tax included): elementary school age ¥8,800; preschool children who need a futon ¥3,300; preschool children who need no futon or meals, free. From junior high school age, the adult rate applies. Children\'s meals cost the same as adults\': breakfast ¥2,750, kaiseki dinner ¥16,500, sushi and kappo course dinner ¥33,000 (tax included).'),
+  ('How many bedrooms, beds, baths and toilets does each villa have?', 'The Villas page has a table comparing all six villas. Each villa\'s page shows its floor plan and the number of bedrooms, beds, baths and toilets.'),
   ('Can I bring pets?', 'We are sorry, but pets are not allowed.'),
   ('Is there a hot spring?', 'The baths use heated water from Aso (not a hot spring).'),
   ('Are the baths private?', 'Each villa has its own bath.'),
@@ -272,7 +274,8 @@ FAQ = [
   ('What is the cancellation policy?', '7–4 days before: 30% of the stay price<br>3–1 days before: 50%<br>On the day: 100%<br>No-show: 100%'),
   ('How can I pay?', 'Cash, bank transfer, credit card and electronic payment are accepted.'),
   ('Can I get a receipt?', 'Yes. Please ask.'),
-  ('Can I make a group booking?', 'Yes, we accept group bookings. Please contact us in advance.')]),
+  ('Can I make a group booking?', 'Yes, we accept group bookings. Please contact us in advance.'),
+  ('We are a travel agency. Can we arrange stays?', 'Yes. We will send you our materials for travel agencies (floor plans, rates and terms). Please contact us by email at meihodoliving@gmail.com.')]),
 ]
 
 ACCESS = dict(
@@ -308,3 +311,6 @@ ABOUT = dict(
  top_txt='<p>About 56,000 m² of grounds<br>and 41 Japanese buildings.</p>\n      <p>We run cultural experiences,<br>places to stay and a restaurant.</p>',
  go='About Meihodo',
 )
+
+CMP_H = 'Compare the six villas'
+CMP_COLS = ['Villa', 'Up to', 'Bedrooms', 'Beds', 'Baths', 'Toilets']

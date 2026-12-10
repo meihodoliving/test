@@ -87,6 +87,8 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .info div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
 .info dt{font-size:12px;letter-spacing:.2em;color:var(--kin);padding-top:3px}
 .info dd{margin:0;font-size:14.5px;line-height:1.85;color:#ddd4c2}
+.madori{display:block;background:#f4f1ea;padding:14px;margin:8px 0 6px;cursor:zoom-in}.madori img{display:block;width:100%;max-height:620px;object-fit:contain}
+.mnote{font-size:12px;color:var(--kami2,#a79d89);margin:0 0 10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .tags li{padding:6px 12px;border:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:#d6cdbb}
 .sub{margin:28px 0 12px;font-size:13px;letter-spacing:.24em;color:var(--kin)}
@@ -337,7 +339,10 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <h2 class="h f">照片</h2>
   <div class="gal f" id="gal"><button type="button" data-i="0" aria-label="迎賓館 照片1"><img src="/images/geihinkan/geihinkan.webp" alt="迎賓館：面向森林的浴池" loading="lazy"></button><button type="button" data-i="1" aria-label="迎賓館 照片2"><img src="/images/geihinkan/DSC01288-HDR.webp" alt="迎賓館：外觀" loading="lazy"></button><button type="button" data-i="2" aria-label="迎賓館 照片3"><img src="/images/geihinkan/DSC00569.webp" alt="迎賓館：有屏風畫的和室" loading="lazy"></button><button type="button" data-i="3" aria-label="迎賓館 照片4"><img src="/images/geihinkan/T6A0122.webp" alt="迎賓館：設有床的臥室" loading="lazy"></button><button type="button" data-i="4" aria-label="迎賓館 照片5"><img src="/images/geihinkan/_T6A0133.webp" alt="迎賓館：設有兩張床的臥室" loading="lazy"></button><button type="button" data-i="5" aria-label="迎賓館 照片6"><img src="/images/geihinkan/DSC00435-HDR.webp" alt="迎賓館：有書架和椅子的窗邊" loading="lazy"></button><button type="button" data-i="6" aria-label="迎賓館 照片7"><img src="/images/geihinkan/DSC02381-HDR.webp" alt="迎賓館：設有檜木浴缸的浴室" loading="lazy"></button><button type="button" data-i="7" aria-label="迎賓館 照片8"><img src="/images/geihinkan/DSC02798-HDR.webp" alt="迎賓館：面向森林的浴池與露臺" loading="lazy"></button></div>
   <h2 class="h f">客房</h2>
-  <dl class="info f"><div><dt>包棟</dt><dd>獨棟包租</dd></div><div><dt>最多</dt><dd>8位</dd></div><div><dt>格局</dt><dd>（右）客廳＋浴室／（左）客廳＋和室臥室＋浴室</dd></div><div><dt>床</dt><dd>特大床×3（另加被褥2套）</dd></div><div><dt>浴室</dt><dd>（右）檜木室內浴池／（左）整體浴室＋露天浴池</dd></div><div><dt>時間</dt><dd>入住 15:00　退房 11:00</dd></div></dl>
+  <dl class="info f"><div><dt>包棟</dt><dd>獨棟包租</dd></div><div><dt>最多</dt><dd>8位</dd></div><div><dt>格局</dt><dd>（右）客廳＋浴室／（左）客廳＋和室臥室＋浴室</dd></div><div><dt>臥室</dt><dd>2間</dd></div><div><dt>床</dt><dd>特大床×3（另加被褥2套）</dd></div><div><dt>浴室</dt><dd>（右）檜木室內浴池／（左）整體浴室＋露天浴池</dd></div><div><dt>廁所</dt><dd>2間</dd></div><div><dt>時間</dt><dd>入住 15:00　退房 11:00</dd></div></dl>
+  <p class="sub f">平面圖</p>
+  <a class="madori f" href="/images/geihinkan/madori.webp" target="_blank" rel="noopener"><img src="/images/geihinkan/madori.webp" alt="迎賓館 平面圖" loading="lazy"></a>
+  <p class="mnote f">家具擺設可能會有變動。</p>
   <p class="sub f">客房裝置</p>
   <ul class="tags f"><li>空調</li><li>冰箱</li><li>洗衣機</li><li>咖啡機（Genius）</li><li>免治馬桶</li><li>吹風機</li><li>電視</li><li>免費Wi-Fi</li><li>飲水機</li><li>快煮壺</li><li>雨傘</li><li>室內拖鞋</li></ul>
   <p class="sub f">洗漱用品</p>
@@ -349,7 +354,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
     <div class="plans" role="tablist" aria-label="價格方案"><button type="button" role="tab" data-i="0" aria-selected="false">僅住宿</button><button type="button" role="tab" data-i="1" aria-selected="false">含早餐</button><button type="button" role="tab" data-i="2" aria-selected="false">含晚餐</button><button type="button" role="tab" data-i="3" aria-selected="true">含早晚餐</button></div>
     <div class="pv" id="pv" aria-live="polite"></div>
   </div>
-  <ul class="notes f"><li>價格為1棟8位入住時每位的價格。</li><li>已含稅及服務費。</li><li>價格可能因季節而變動。</li></ul>
+  <ul class="notes f"><li>價格為1棟8位入住時每位的價格。</li><li>已含稅及服務費。</li><li>價格可能因季節而變動。</li><li>兒童每人每晚：小學生8,800日元；需要被褥的幼兒3,300日元；不需要被褥和餐食的幼兒免費。兒童餐費與成人相同。</li></ul>
   <section class="book f">
     <p><span class="nw">檢視空房，</span><span class="nw">即可直接預約。</span></p>
     <a class="bk" href="https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?screenId=HWW3601&taxType=0&otherPlanInRoomListCount=3&roomCount=1&dateUndecided=1&adultNum=2&planCd=L2979886&roomTypeCd=0583890&roomCrack=200000&yadNo=309467&rootCd=g&recommendType=E&stayCount=1">預約迎賓館<i></i></a>
