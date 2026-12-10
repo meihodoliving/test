@@ -171,7 +171,7 @@ L = dict(
  r_hero='独栋包租　最多{max}', bath_note='浴池使用加热的阿苏之水（并非温泉）。', photos='照片', room='客房',
  eq='客房设备', amen='洗漱用品', amen_req='可按需提供', l_kashi='包栋', v_kashi='独栋包租', l_max='最多', l_time='时间',
  v_time='入住 15:00　退房 11:00', a_plans='价格方案', per='每位', basis='价格为{basis}', taxsvc='已含税及服务费。',
- child_note='儿童每人每晚：小学生8,800日元；需要被褥的幼儿3,300日元；不需要被褥和餐食的幼儿免费。儿童餐费与成人相同。', madori_h='平面图', madori_note='家具摆放可能会有变动。1叠约为1.62平方米。', season='价格可能因季节而变动。', book_room_p='<span class="nw">查看空房，</span><span class="nw">即可直接预约。</span>',
+ child_note='儿童每人每晚：小学生8,800日元；需要被褥的幼儿3,300日元；不需要被褥和餐食的幼儿免费。儿童餐费与成人相同。', madori_h='平面图', madori_note='平面图中的家具摆放等可能与实际不同。1叠约为1.62平方米。', season='价格可能因季节而变动。', book_room_p='<span class="nw">查看空房，</span><span class="nw">即可直接预约。</span>',
  book_hd='预约通过Jalan预约系统（鸣凤堂预约页面）受理。', others_room='其他住宿', a_photo='照片', a_close='关闭',
  a_prev='上一张', a_next='下一张', a_room_photo='{n} 照片{i}', news_h='公告', faq_h='常见问题', a_faq_toc='问题分类', back_news2='返回公告一览',
 )

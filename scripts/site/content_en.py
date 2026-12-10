@@ -172,7 +172,7 @@ L = dict(
  r_hero='Private villa　up to {max}', bath_note='The baths use heated water from Aso (not a hot spring).', photos='Photos', room='The villa',
  eq='Facilities', amen='Amenities', amen_req='On request', l_kashi='Use', v_kashi='Private villa', l_max='Up to', l_time='Times',
  v_time='Check-in 15:00　Check-out 11:00', a_plans='Rate plans', per='per person', basis='Prices are {basis}', taxsvc='Tax and service charge are included.',
- child_note='Children, per child per night: elementary school age ¥8,800; preschool children who need a futon ¥3,300; preschool children who need no futon or meals, free. Children\'s meals cost the same as adults\'.', madori_h='Floor plan', madori_note='Furniture layout may change. One tatami mat is about 1.62 m².', season='Prices may vary by season.', book_room_p='Check availability and book directly.',
+ child_note='Children, per child per night: elementary school age ¥8,800; preschool children who need a futon ¥3,300; preschool children who need no futon or meals, free. Children\'s meals cost the same as adults\'.', madori_h='Floor plan', madori_note='The furniture layout and other details in the floor plan may differ from the actual room. One tatami mat is about 1.62 m².', season='Prices may vary by season.', book_room_p='Check availability and book directly.',
  book_hd='Bookings are handled by Meihodo’s booking page on the Jalan booking system.', others_room='Other villas', a_photo='Photo', a_close='Close',
  a_prev='Previous photo', a_next='Next photo', a_room_photo='{n} photo {i}', news_h='News', faq_h='FAQ', a_faq_toc='Question topics', back_news2='Back to all news',
 )

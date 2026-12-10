@@ -171,7 +171,7 @@ L = dict(
  r_hero='獨棟包租　最多{max}', bath_note='浴池使用加熱的阿蘇之水（並非溫泉）。', photos='照片', room='客房',
  eq='客房裝置', amen='洗漱用品', amen_req='可按需提供', l_kashi='包棟', v_kashi='獨棟包租', l_max='最多', l_time='時間',
  v_time='入住 15:00　退房 11:00', a_plans='價格方案', per='每位', basis='價格為{basis}', taxsvc='已含稅及服務費。',
- child_note='兒童每人每晚：小學生8,800日元；需要被褥的幼兒3,300日元；不需要被褥和餐食的幼兒免費。兒童餐費與成人相同。', madori_h='平面圖', madori_note='家具擺設可能會有變動。1疊約為1.62平方公尺。', season='價格可能因季節而變動。', book_room_p='<span class="nw">檢視空房，</span><span class="nw">即可直接預約。</span>',
+ child_note='兒童每人每晚：小學生8,800日元；需要被褥的幼兒3,300日元；不需要被褥和餐食的幼兒免費。兒童餐費與成人相同。', madori_h='平面圖', madori_note='平面圖中的家具擺設等可能與實際不同。1疊約為1.62平方公尺。', season='價格可能因季節而變動。', book_room_p='<span class="nw">檢視空房，</span><span class="nw">即可直接預約。</span>',
  book_hd='預約透過Jalan預約系統（鳴鳳堂預約頁面）受理。', others_room='其他住宿', a_photo='照片', a_close='關閉',
  a_prev='上一張', a_next='下一張', a_room_photo='{n} 照片{i}', news_h='公告', faq_h='常見問題', a_faq_toc='問題分類', back_news2='返回公告一覽',
 )
