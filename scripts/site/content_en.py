@@ -237,6 +237,8 @@ FAQ = [
   ('How much does it cost for children?', 'Per child per night (tax included): elementary school age ¥8,800; preschool children who need a futon ¥3,300; preschool children who need no futon or meals, free. From junior high school age, the adult rate applies. Children\'s meals cost the same as adults\': breakfast ¥2,750, kaiseki dinner ¥16,500, sushi and kappo course dinner ¥33,000 (tax included).'),
   ('How many bedrooms, beds, baths and toilets does each villa have?', 'The Villas page has a table comparing all six villas. Each villa\'s page shows its floor plan and the number of bedrooms, beds, baths and toilets.'),
   ('Can I bring pets?', 'We are sorry, but pets are not allowed.'),
+  ('Can I smoke?', 'Smoking is not allowed inside the villas. You may smoke outdoors.'),
+  ('Do your staff speak English or Chinese?', 'We have staff who speak English and Chinese.'),
   ('Is there a hot spring?', 'The baths use heated water from Aso (not a hot spring).'),
   ('Are the baths private?', 'Each villa has its own bath.'),
   ('Is there a washing machine?', 'Washing machines are available in Geihinkan and Kōrokan only.'),
@@ -257,7 +259,8 @@ FAQ = [
  ('Meals', [
   ('Are there plans with meals?', 'You can choose room only, with breakfast, with dinner, or with breakfast and dinner.'),
   ('Can you cater for vegetarians?', 'Yes. However, we use fish stock, so a fully vegan meal may be difficult.'),
-  ('Can you cater for allergies?', 'We do our best. Please let us know at least one week in advance.'),
+  ('What are the meal times, and where are meals served?', 'Breakfast is from 7:30 to 9:00 and dinner from 18:30 to 20:00. Meals are generally served at the ryotei (our restaurant). Please book meal plans at least 3 days before your stay.'),
+  ('Can you cater for allergies?', 'We do our best. Please let us know at least 3 days before your stay.'),
   ('Are there restaurants nearby?', 'Yes, there are restaurants in the area. We can book one for you on request.'),
   ('Can I bring my own food and drink?', 'Yes, you may bring your own food and drink.')]),
  ('Access', [
