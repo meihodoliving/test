@@ -96,14 +96,14 @@ T = {
             chip=dict(s='観光', a='アクティビティ', e='食事', o='温泉', p='お店', f='少し遠くへ'),
             sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り・果物狩り(いちごは冬〜春)', f='牧場・動物', n='そば・うどん', w='和食・郷土料理', g='あか牛・焼肉', r='ラーメン', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
             onsen='鳴鳳堂のお風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。温泉は周辺の施設をご利用ください。',
-            dist='約{k}km', min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='「鳴」が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
+            dist='約{k}km', min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='ロゴマークの場所が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
  'en': dict(h='Around Meihodo', small='AROUND MEIHODO', foot='Around Meihodo',
             lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Distances are straight-line from Meihodo; driving times are approximate. Please check opening days, hours and prices with each place before you go.',
             cat=dict(s='Sightseeing', a='Activities', e='Dining', o='Day-use hot springs nearby', p='Shops', f='Further afield'),
             chip=dict(s='Sightseeing', a='Activities', e='Dining', o='Hot springs', p='Shops', f='Further afield'),
             sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry & fruit picking (strawberries: winter to spring)', f='Farms & animals', n='Soba & udon', w='Japanese & local cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
             onsen='The baths at Meihodo use heated Aso water (they are not hot springs). For a hot spring, please visit one of the places nearby.',
-            dist='About {k} km', min='About {m} min by car', map='Open map', site='Official website', mapbtn='See positions on a diagram', mapn='鳴 marks Meihodo. Numbers match the list below. North is up.', km='km', desc='Sightseeing, activities, dining, day-use hot springs and shops around Aso City, with driving times from Meihodo.'),
+            dist='About {k} km', min='About {m} min by car', map='Open map', site='Official website', mapbtn='See positions on a diagram', mapn='The logo marks Meihodo. Numbers match the list below. North is up.', km='km', desc='Sightseeing, activities, dining, day-use hot springs and shops around Aso City, with driving times from Meihodo.'),
 }
 import near_tr as TR
 from opencc import OpenCC
@@ -136,14 +136,19 @@ CSS = """<style>
 .nr-map summary::-webkit-details-marker{display:none}
 .nr-map summary::after{content:"";width:8px;height:8px;border-right:1px solid #c2a165;border-bottom:1px solid #c2a165;transform:rotate(45deg) translateY(-3px);transition:transform .4s}
 .nr-map[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
-.nr-map svg{display:block;width:100%;max-width:560px;height:auto;margin:18px auto 0;background:radial-gradient(circle at 50% 50%,rgba(194,161,101,.07),rgba(194,161,101,0) 70%);border:1px solid rgba(194,161,101,.2)}
+.nr-map svg{display:block;width:100%;max-width:640px;height:auto;margin:18px auto 0;background:#5d5a3c;border:1px solid rgba(194,161,101,.45)}
+.nr-map .nr-cr{font-size:10.5px;line-height:1.7;margin-top:4px;color:#8f8672}
+.nr-map .nm{font-size:13px;font-weight:700;fill:#0b0e17;stroke:#fff;stroke-width:3.6px;stroke-linejoin:round;paint-order:stroke;font-family:sans-serif}
+.nr-map .mn{font-size:14.5px;font-weight:700;fill:#b3101e;stroke:#fff;stroke-width:4px;stroke-linejoin:round;paint-order:stroke;font-family:sans-serif}
+.nr-map .ar{font-size:16.5px;font-weight:700;letter-spacing:4px;text-anchor:middle;fill:rgba(59,42,18,.82);stroke:rgba(255,255,255,.72);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;font-family:sans-serif}
+.nr-map .sc path{fill:none;stroke:#0b0e17;stroke-width:2}.nr-map .sc text{font-size:11.5px;font-weight:700;text-anchor:middle;fill:#0b0e17;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:sans-serif}
 .nr-map p{font-size:11.5px;color:#a99f8c;margin:10px 0 0;line-height:1.9}
 .nr-map .rg{fill:none;stroke:rgba(194,161,101,.28);stroke-width:1;stroke-dasharray:3 5}
 .nr-map .rl{fill:#8f8672;font-size:11px;font-family:"Cormorant Garamond",serif;letter-spacing:.1em}
-.nr-map .pt circle{fill:#0b0e17;stroke:#c2a165;stroke-width:1.2}
-.nr-map .pt text{fill:#ece4d3;font-size:13.5px;text-anchor:middle;font-family:"Cormorant Garamond",serif}
+.nr-map .pt circle{fill:#0b0e17;stroke:#fff;stroke-width:1.8}
+.nr-map .pt text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;font-family:sans-serif}
 .nr-map .pt:hover circle{fill:#c2a165}.nr-map .pt:hover text{fill:#0b0e17}
-.nr-map .me circle{fill:#c2a165;stroke:none}.nr-map .me text{fill:#0b0e17;font-size:13px;text-anchor:middle}
+.nr-map .me>circle{fill:#fff;stroke:#c8102e;stroke-width:2.4}
 .nr-sec h3{margin:36px 0 0;text-align:left;font-weight:400;font-size:14px;letter-spacing:.26em;color:#c2a165;padding-bottom:10px;border-bottom:1px solid rgba(194,161,101,.4)}
 .nr-l{list-style:none;margin:0;padding:0;text-align:left}
 .nr-l li{padding:18px 2px;border-bottom:1px solid rgba(194,161,101,.16);scroll-margin-top:16px}
@@ -190,29 +195,118 @@ def km_xy(ll):
     return dx, dy
 
 
-def svg_map(L, t):
-    """鳴鳳堂を中心にした位置の図。L = [(番号, item, id)]"""
-    pts = [(n, km_xy(o['ll']), i) for n, o, i in L]
-    R = max(max(abs(x), abs(y)) for _, (x, y), _ in pts) * 1.12 + 0.6
-    S = 280 / R
-    rings = [r for r in (2, 5, 10, 20, 40, 80) if R * 0.22 <= r <= R * 1.02][-3:]
-    g = ''.join(f'<circle class="rg" cx="300" cy="300" r="{r*S:.1f}"/><text class="rl" x="{300+r*S*0.7071+4:.1f}" y="{300-r*S*0.7071-4:.1f}">{r}{t["km"]}</text>' for r in rings)
-    # 重なった番号を少しずらす
-    pos = []
-    for n, (x, y), i in pts:
-        px, py = 300 + x * S, 300 - y * S
+# 2026-12-10 施設長の指示: 位置の図は、阿蘇の地形が分かる色付きの地図にする(見本を見せて決定)。
+# 下地は国土地理院の地理院タイル(色別標高図+陰影起伏図)を重ねて画像にしたもの。出典を図の下に書く。
+# 「少し足をのばして」だけ広い範囲の図。それ以外は阿蘇のカルデラが1枚に入る範囲。
+BASES = {
+    'aso': dict(img='/images/hp/aso-chikei.webp', clat=32.925, clon=131.075, R=20.0, bar=10),
+    'wide': dict(img='/images/hp/aso-kouiki-chikei.webp', clat=33.01, clon=131.09, R=42.0, bar=20),
+}
+AREAS = [  # 緯度, 経度, 名前(ja, en, zh-cn, ko)
+    (32.862, 131.100, '阿蘇五岳', 'Five peaks of Aso', '阿苏五岳', '아소 오악'),
+    (33.025, 131.165, '北外輪山', 'Northern rim', '北外轮山', '북쪽 외륜산'),
+    (32.968, 131.140, '阿蘇谷', 'Aso Valley', '阿苏谷', '아소다니'),
+    (32.800, 131.030, '南郷谷', 'Nango Valley', '南乡谷', '난고다니'),
+    (32.762, 131.120, '南外輪山', 'Southern rim', '南外轮山', '남쪽 외륜산'),
+]
+MAPX = {
+    'ja': dict(me='鳴鳳堂', off='この先', ai=2, credit='地図：地理院タイル（色別標高図・陰影起伏図）を加工して作成。海域部は海上保安庁海洋情報部の資料を使用して作成。'),
+    'en': dict(me='Meihodo', off='beyond', ai=3, credit='Map: made by processing GSI Tiles (colour elevation map and shaded relief map) of the Geospatial Information Authority of Japan. Sea areas use data from the Hydrographic and Oceanographic Department, Japan Coast Guard.'),
+    'zh-cn': dict(me='鳴鳳堂', off='图外', ai=4, credit='地图：根据日本国土地理院的地理院瓦片（分色标高图、阴影起伏图）加工制作。海域部分使用日本海上保安厅海洋情报部的资料制作。'),
+    'ko': dict(me='Meihodo', off='지도 밖', ai=5, credit='지도: 일본 국토지리원의 지리원 타일(색별 표고도·음영 기복도)을 가공하여 작성. 해역 부분은 일본 해상보안청 해양정보부 자료를 사용하여 작성.'),
+}
+MAPX['zh-tw'] = dict(me='鳴鳳堂', off=_S2T.convert('图外'), ai=4, credit=_S2T.convert(MAPX['zh-cn']['credit']), tw=1)
+NAMED = ('s', 'o', 'f')   # 件数が少ない分類は、名前を図に直接書く。多い分類は番号だけ(重なるため)
+
+
+def _merc(lat, lon, z=12):
+    n = 2 ** z
+    return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+
+def _proj(B):
+    kt = 40075.017 * math.cos(math.radians(B['clat'])) / 2 ** 12
+    half = B['R'] / kt
+    cx, cy = _merc(B['clat'], B['clon'])
+    return lambda ll: ((_merc(ll[0], ll[1])[0] - (cx - half)) / (2 * half) * 600, (_merc(ll[0], ll[1])[1] - (cy - half)) / (2 * half) * 600)
+
+
+def _tw_(s):
+    return sum(13.6 if ord(ch) > 0x2E7F else 7.4 for ch in s)
+
+
+def svg_map(L, t, c='s', lang='ja'):
+    """阿蘇の地形図の上に場所を置いた図。L = [(番号, item, id)]"""
+    E = html.escape
+    X = MAPX[lang]
+    B = BASES['wide' if c == 'f' else 'aso']
+    P = _proj(B)
+    nk = 'ja' if lang in ('ja', 'zh-cn', 'zh-tw') else 'en'
+    g = f'<image href="{B["img"]}" x="0" y="0" width="600" height="600" preserveAspectRatio="none"/>'
+    boxes = []   # 文字や丸が占めている四角 (x0, y0, x1, y1)
+
+    def free(b):
+        return b[0] >= 3 and b[1] >= 3 and b[2] <= 597 and b[3] <= 597 and not any(b[0] < q[2] and b[2] > q[0] and b[1] < q[3] and b[3] > q[1] for q in boxes)
+
+    mx, my = P(MEI)
+    # 丸の位置を先に決める(重なりは少しずらす)
+    pos = [(mx, my)]
+    boxes.append((mx - 26, my - 26, mx + 26, my + 26))
+    pins = []
+    for n, o, i in L:
+        px, py = P(o['ll'])
+        off = px < 14 or px > 586 or py < 14 or py > 586
+        px, py = min(max(px, 16), 584), min(max(py, 16), 584)
         for _ in range(80):
-            hit = [(qx, qy) for qx, qy in pos if (px - qx) ** 2 + (py - qy) ** 2 < 26 ** 2]
+            hit = [(qx, qy) for qx, qy in pos if (px - qx) ** 2 + (py - qy) ** 2 < (39 if (qx, qy) == (mx, my) else 25) ** 2]
             if not hit:
                 break
             qx, qy = hit[0]
             ang = math.atan2(py - qy, px - qx) if (px, py) != (qx, qy) else 0.9 * len(pos)
             px, py = px + 9 * math.cos(ang), py + 9 * math.sin(ang)
         px, py = min(max(px, 16), 584), min(max(py, 16), 584)
-        pos.append((px, py))
-        g += f'<a class="pt" href="#{i}"><circle cx="{px:.1f}" cy="{py:.1f}" r="12.5"/><text x="{px:.1f}" y="{py+4.5:.1f}">{n}</text></a>'
-    g += '<g class="me"><circle cx="300" cy="300" r="12"/><text x="300" y="304.5">鳴</text></g>'
-    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{html.escape(t["mapbtn"])}">{g}</svg>'
+        pos.append((px, py)); pins.append((n, o, i, px, py, off))
+    for qx, qy in pos:
+        boxes.append((qx - 13, qy - 13, qx + 13, qy + 13))
+    lab = ''
+    # 鳴鳳堂の名前
+    w = _tw_(X['me']) * 1.1
+    for bx, an, tx in ((mx - 29 - w, 'end', mx - 29), (mx + 29, 'start', mx + 29)):
+        b = (bx, my - 10, bx + w, my + 9)
+        if free(b):
+            boxes.append(b); lab += f'<text class="mn" x="{tx:.1f}" y="{my+5:.1f}" text-anchor="{an}">{E(X["me"])}</text>'
+            break
+    # 場所の名前(件数の少ない分類だけ)
+    if c in NAMED:
+        for n, o, i, px, py, off in pins:
+            nm = o['n'][nk] + (f'（{X["off"]}）' if off and nk == 'ja' else f' ({X["off"]})' if off else '')
+            w = _tw_(nm)
+            for bx, by, an, tx, ty in ((px + 17, py - 9, 'start', px + 17, py + 4.5), (px - 17 - w, py - 9, 'end', px - 17, py + 4.5),
+                                       (px - w / 2, py + 15, 'middle', px, py + 28), (px - w / 2, py - 33, 'middle', px, py - 19)):
+                b = (bx, by, bx + w, by + 18)
+                if free(b):
+                    boxes.append(b); lab += f'<text class="nm" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{an}">{E(nm)}</text>'
+                    break
+    # 地域の名前(阿蘇の図だけ)。場所の名前と重なるときは出さない
+    ar = ''
+    if B is BASES['aso']:
+        for a in AREAS:
+            nm = a[X['ai']]
+            if X.get('tw'):
+                nm = _S2T.convert(nm)
+            ax, ay = P((a[0], a[1])); w = _tw_(nm) * 1.25 + 4 * len(nm)
+            b = (ax - w / 2, ay - 16, ax + w / 2, ay + 6)
+            if free(b):
+                boxes.append(b); ar += f'<text class="ar" x="{ax:.1f}" y="{ay:.1f}">{E(nm)}</text>'
+    g += ar + lab
+    for n, o, i, px, py, off in pins:
+        g += f'<a class="pt" href="#{i}"><circle cx="{px:.1f}" cy="{py:.1f}" r="12"/><text x="{px:.1f}" y="{py+4.5:.1f}">{n}</text></a>'
+    # 2026-12-10 施設長の指示: 鳴鳳堂の印は鳴鳳堂のロゴマークにする
+    g += (f'<g class="me"><circle cx="{mx:.1f}" cy="{my:.1f}" r="25"/><clipPath id="nrlg-{c}"><circle cx="{mx:.1f}" cy="{my:.1f}" r="23"/></clipPath>'
+          f'<image href="/images/hp/meihodo-logo-mark.webp" x="{mx-23:.1f}" y="{my-23:.1f}" width="46" height="46" clip-path="url(#nrlg-{c})"/></g>')
+    bl = B['bar'] / (2 * B['R']) * 600
+    g += f'<g class="sc"><path d="M14 585v-6M14 582h{bl:.1f}M{14+bl:.1f} 585v-6"/><text x="{14+bl/2:.1f}" y="575">{B["bar"]}{t["km"]}</text></g>'
+    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{E(t["mapbtn"])}">{g}</svg>'
 
 
 def render(lang):
@@ -240,7 +334,7 @@ def render(lang):
         sec = f'<section class="nr-sec" id="nr-{c}"><small>{en}</small><h2>{E(t["cat"][c])}</h2>'
         if c == 'o':
             sec += f'<p class="nr-on">{E(t["onsen"])}</p>'
-        sec += f'<details class="nr-map"><summary>{E(t["mapbtn"])}</summary>{svg_map(num, t)}<p>{E(t["mapn"])}</p></details>'
+        sec += f'<details class="nr-map"><summary>{E(t["mapbtn"])}</summary>{svg_map(num, t, c, lang)}<p>{E(t["mapn"])}</p><p class="nr-cr">{E(MAPX[lang]["credit"])}</p></details>'
         for s, G in groups:
             if s:
                 sec += f'<h3>{E(t["sub"][s])}</h3>'
