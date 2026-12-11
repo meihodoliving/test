@@ -29,7 +29,7 @@ EXP_T = {
    learn=[('Handling the sword', 'How to hold and handle the sword correctly and safely.'), ('Basic forms', 'The basic forms of drawing and sheathing.'), ('Etiquette', 'The etiquette at the core of iaido.')],
    price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
    notes=['Martial arts wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
- 'kendo': dict(n='Kendo', r='JAPANESE FENCING',
+ 'kendo': dict(flow=[('Reception', 'You check in at the front desk.'), ('Change into training wear', 'You change into training wear and move to the martial arts hall.'), ('About kendo', 'An explanation of kendo.'), ('Sword handling and etiquette', 'You learn the basic sword handling (toho) and sword etiquette (torei) of kendo.'), ('Practice in armour', 'At the end, you put on the armour and practise.')], n='Kendo', r='JAPANESE FENCING',
    lead=['Kendo with bamboo swords,', 'training etiquette and inner strength.'],
    body=['Using bamboo swords (shinai) and armour, an instructor teaches the basic techniques, footwork and etiquette of kendo in order.', 'It takes place in the indoor dojo, so you can join on rainy days too.'],
    learn=[('Basic movement', 'Correct posture and how to swing the shinai.'), ('Footwork', 'The footwork that kendo is built on.'), ('Etiquette', 'The etiquette at the core of kendo.')],
