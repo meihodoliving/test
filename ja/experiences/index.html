@@ -511,11 +511,11 @@ html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
  .it:nth-child(even) .ph::after{background:linear-gradient(270deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
  .it .ko{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(34%,440px);z-index:1}
  .it:nth-child(even) .ko{right:auto;left:6%}
- /* 侍体験は真ん中の枠のまま(施設長の指示 2026-12-12)。写真を少し広く、枠を少し大きくして、ほかの体験と大きさをそろえる */
- .sam{max-width:1120px;margin-top:52px}
- .sam img{width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);filter:saturate(.92) brightness(.88)}
- .sam::after{background:linear-gradient(90deg,rgba(11,14,23,.9),rgba(11,14,23,.25) 58%,rgba(11,14,23,0));box-shadow:inset 0 0 0 1px rgba(194,161,101,.32)}
- .sam div{left:clamp(28px,6%,72px);max-width:40%}
+ /* 侍体験: 枠に収めず、画面の横いっぱいに。刀が見えるように写真を広く出す(施設長の指示 2026-12-12) */
+ .sam{max-width:none;margin:52px -22px 0;aspect-ratio:auto;height:clamp(460px,46vw,700px)}
+ .sam img{width:78%;object-position:50% 46%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%);filter:saturate(.92) brightness(.9)}
+ .sam::after{box-shadow:none;background:linear-gradient(90deg,var(--yami) 14%,rgba(11,14,23,.55) 34%,rgba(11,14,23,0) 56%)}
+ .sam div{left:6%;max-width:min(30%,420px)}
  .sam small{font-size:11px;margin-bottom:16px}
  .sam p{font-size:14.5px!important;margin-bottom:20px!important}
 }
