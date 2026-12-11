@@ -53,7 +53,7 @@ EXP_T = {
    learn=[('Basic temae', 'The basic preparation of tea and its movements.'), ('Guest manners', 'How to receive and drink the tea.'), ('Ichigo ichie', 'The mind of the host and of the guest.')],
    price=[('Adult (1 person)', 10000), ('Child (7–12, elementary school)', 5000)],
    notes=['Kimono rental: ¥5,000 (tax incl.). Depending on the availability of our kimono dresser, we may not be able to offer it. Please tell us when you book if you would like it.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Chairs are available if sitting on your knees is difficult.']),
- 'kado': dict(n='Kado', r='FLOWER ARRANGING',
+ 'kado': dict(flow=[('Reception', 'You check in at the front desk.'), ('To Seirensha', 'You move to Seirensha, where kado is held.'), ('About kado', 'The instructor explains kado, the way of flowers.'), ('Demonstration by the instructor', 'The instructor arranges flowers to show you how.'), ('Arranging flowers', 'You arrange flowers yourself.'), ('Viewing', 'Everyone views the finished arrangements together.')], n='Kado', r='FLOWER ARRANGING',
    lead=['Through ikebana,', 'you meet seasonal flowers and Japanese aesthetics.'],
    body=['In the kado experience you learn the basics of arranging flowers with seasonal materials. It is quiet time spent looking at the flowers and deciding how to place them.'],
    learn=[('Basic arranging', 'The basics, such as the direction and height of each stem.'), ('Seasonal flowers', 'Arranging with the flowers of the season.'), ('Quiet time', 'Time with the flowers to settle the mind.')],
