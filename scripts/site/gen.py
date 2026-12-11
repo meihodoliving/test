@@ -18,6 +18,9 @@ TITLES = {}
 SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/', 'contact': 'contact/', 'company': 'company/', 'around': 'around/',
        'oshirase': 'information/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
        'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
+# 2026-12-12 施設長の指示: 当日の流れの下に、内容が変わる場合があることを書く
+FLOW_NOTE = {'ja': '※ 状況により、体験の内容や順番が一部変わる場合があります。', 'en': '* Depending on circumstances, parts of the content or order may change.', 'zh-cn': '※ 视情况，体验的内容或顺序可能会有部分调整。', 'zh-tw': '※ 視情況，體驗的內容或順序可能會有部分調整。', 'ko': '※ 상황에 따라 체험 내용이나 순서가 일부 바뀔 수 있습니다.'}
+
 def rurl(L, name):
     if name.startswith('taiken-'): p = 'experiences/' + name[7:] + '/'
     elif name.startswith('yado-'): p = name[5:] + '/'
@@ -108,6 +111,7 @@ html:not([lang="ja"]) .nw{{white-space:normal;display:inline}}
 .flow li{{background:var(--yami);padding:18px 6px;text-align:center;font-size:13.5px;letter-spacing:.04em;white-space:nowrap}}
 .flow2{{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}}
 .flow2 li{{display:grid;grid-template-columns:54px 1fr;gap:6px 18px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line)}}
+.flown{{margin:14px 4px 0;font-size:12.5px;line-height:1.9;color:rgba(255,255,255,.62)}}
 .flow2 b{{font:500 26px/1 "Cormorant Garamond",serif;color:var(--kin);text-align:center}}
 .flow2 strong{{display:block;font-weight:500;font-size:17px;letter-spacing:.14em;margin-bottom:6px}}
 .flow2 span{{display:block;font-size:14px;line-height:1.95;color:rgba(255,255,255,.78)}}
@@ -570,7 +574,7 @@ def build(lang):
             if not isinstance(o['flow'][0], tuple):
                 flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow f">' + ''.join(f'<li><b>{i+1}</b>{E(x)}</li>' for i, x in enumerate(o['flow'])) + '</ol>'
             else:   # 2026-12-12 施設長の指示: 当日の流れを、順番ごとに説明つきで丁寧に書く
-                flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow2 f">' + ''.join(f'<li><b>{i+1}</b><div><strong>{E(a)}</strong><span>{E(b)}</span></div></li>' for i, (a, b) in enumerate(o['flow'])) + '</ol>'
+                flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow2 f">' + ''.join(f'<li><b>{i+1}</b><div><strong>{E(a)}</strong><span>{E(b)}</span></div></li>' for i, (a, b) in enumerate(o['flow'])) + '</ol>' + f'<p class="flown f">{E(FLOW_NOTE[lang])}</p>'
         s = H(o['n']) + top('michi.html', L['back_list_exp'])
         s += f"""<section class="hero" style="--p:{o['p']}"><img src="{P}images/experience/{o['img']}" alt="{E(L['a_exp_photo'].format(n=o['n']))}">
   <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['hero_fact'].format(dur=dur))}</p></div></section>
