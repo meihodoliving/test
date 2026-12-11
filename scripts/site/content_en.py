@@ -65,7 +65,7 @@ EXP_T = {
    learn=[('Basic strokes', 'The correct stance and how to use the sticks (bachi).'), ('Rhythm', 'Playing in time with a rhythm.'), ('Playing together', 'Matching your sound with others in a group.')],
    price=[('Adult (1 person)', 12000), ('Child (7–12, elementary school)', 6000)],
    notes=['Please book about 3 days ahead.', 'Taiko wear can be rented.', 'Please wear clothes that are easy to move in.']),
- 'takigyo': dict(n='Takigyo', r='WATERFALL PRACTICE',
+ 'takigyo': dict(flow=[('Reception', 'You check in at the front desk.'), ('Changing', 'You change into takigyo wear in the changing room.'), ('Greeting and explanation', 'A greeting in the martial arts hall, followed by an explanation of takigyo.'), ('To the waterfall', 'You move to the waterfall.'), ('The instructor goes first', 'The instructor first shows how to enter the waterfall.'), ('Entering the waterfall', 'You enter the waterfall yourself and spend time settling your mind.')], n='Takigyo', r='WATERFALL PRACTICE',
    lead=['Stand under a waterfall', 'to settle your breath and focus.'],
    body=['You stand in the cold water of a waterfall and settle your breathing and focus. It takes place at a waterfall within the grounds, among trees and rocks.'],
    learn=[('Breath', 'Settling your breathing and calming the mind.'), ('Focus', 'Turning your attention to one point amid the cold and the sound of the water.'), ('Nature', 'Time with yourself, surrounded by the falls and trees.')],
