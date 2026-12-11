@@ -55,7 +55,6 @@ e|w|和み食堂|Nagomi Shokudo|阿蘇市 一の宮町宮地|Miyaji, Ichinomiya|
 e|w|古民家レストラン 阿蘇はなびし|Aso Hanabishi|阿蘇市 一の宮(阿蘇神社近く)|Ichinomiya, near Aso Shrine|古民家で味わう和食。あか牛を重箱でいただけます。|Japanese cuisine in an old house, including aka-ushi beef served in a lacquered box.|21|32.9493|131.1169|
 e|y|高森田楽の里|Takamori Dengaku-no-Sato|高森町|Takamori Town|囲炉裏で焼く田楽と、地鶏の炭火焼きのお店です。|Dengaku grilled at an irori hearth, and charcoal-grilled local chicken.|35|32.8363|131.1361|www.dengakunosato.com/
 e|y|高森田楽保存会|Takamori Dengaku Hozonkai|高森町|Takamori Town|田楽などの郷土料理の店です。|A restaurant for local cuisine such as dengaku.|39|32.8564|131.1579|dengaku-hozonkai.com/
-e|g|田子山|Tagoyama|阿蘇市 外輪山(内牧から車で約5分)|Outer rim, 5 min from Uchinomaki|外輪山の眺めの良い場所にある焼肉店。あか牛の焼肉ランチがあります。|Yakiniku with a view from the outer rim, with aka-ushi beef lunch sets.|14|32.9669|131.0312|www.instagram.com/tangoyama_restaurant/
 e|g|大衆焼肉 月|Taishu Yakiniku Tsuki|阿蘇市 内牧温泉|Uchinomaki Onsen|内牧温泉街の焼肉店。あか牛の焼肉や馬刺しが味わえます。|A yakiniku restaurant in Uchinomaki Onsen serving aka-ushi beef and horse sashimi.|16|32.9747|131.0395|
 e|g|よかよか亭 あか牛館 宮地店|Yokayokatei Akaushikan Miyaji|阿蘇市 一の宮(JR宮地駅前)|By JR Miyaji Station|肉屋直営。あか牛丼や焼肉、郷土料理があります。|Run by a butcher. Aka-ushi beef bowls, yakiniku and local dishes.|17|32.9379|131.1162|www.yokayoka-miyazi.com/
 e|g|よかよか亭 坂梨本店|Yokayokatei Sakanashi|阿蘇市 一の宮町坂梨|Sakanashi, Ichinomiya|肉屋直営のあか牛料理のお店です。|Aka-ushi beef dishes from a butcher-run restaurant.|22|32.9413|131.1450|www.yokayoka-sakanashi.com/
@@ -164,7 +163,7 @@ CSS = """<style>
 .nr-hd b{font-weight:500;font-size:16.5px;letter-spacing:.06em;line-height:1.6}
 .nr-hd b i{display:inline-block;min-width:1.5em;margin-right:8px;font:500 14px/1 "Cormorant Garamond",serif;color:#c2a165;font-style:normal}
 .nr-mn{flex:none;text-align:right;line-height:1.6;font-size:11.5px;color:#c2a165;letter-spacing:.06em;white-space:nowrap}
-.nr-ar{display:block;font-size:12px;color:#a99f8c;margin-top:2px}
+.nr-cl{display:inline-block;margin:8px 0 0;padding:3px 10px;border:1px solid rgba(201,169,110,.55);color:#e6cf9c;font-size:11.5px;letter-spacing:.08em}.nr-ar{display:block;font-size:12px;color:#a99f8c;margin-top:2px}
 .nr-jn{display:block;font-size:12px;color:#a99f8c;margin-top:2px}
 .nr-l p{margin:8px 0 0;font-size:13.5px;color:#d9d0be;line-height:1.95}
 .nr-ln{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:10px}
@@ -254,7 +253,6 @@ ROAD = {
     '古民家レストラン 阿蘇はなびし': (12.7, 20),
     '高森田楽の里': (26, 30),
     '高森田楽保存会': (29.2, 35),
-    '田子山': (8.6, 15),
     '大衆焼肉 月': (9.2, 15),
     'よかよか亭 あか牛館 宮地店': (10.8, 15),
     'よかよか亭 坂梨本店': (15.2, 20),
@@ -333,7 +331,6 @@ GPOS = {
     '古民家レストラン 阿蘇はなびし': (12, 129, 245),
     '高森田楽の里': (11, 216, 114),
     '高森田楽保存会': (11, 194, 120),
-    '田子山': (12, 237, 279),
     '大衆焼肉 月': (12, 241, 289),
     'よかよか亭 あか牛館 宮地店': (12, 130, 225),
     'よかよか亭 坂梨本店': (11, 184, 215),
@@ -375,6 +372,10 @@ ROUTE_F = {'ja': '鳴鳳堂から', 'en': 'From Meihodo', 'zh-cn': '从鸣凤堂
 ALL_T = {'ja': 'すべて', 'en': 'All', 'zh-cn': '全部', 'zh-tw': '全部', 'ko': '전체'}
 ROUTE_A = {'ja': '鳴鳳堂からの車の道順(Googleマップ)', 'en': 'Driving route from Meihodo (Google Maps)', 'zh-cn': '从鸣凤堂出发的行车路线(Google地图)', 'zh-tw': '從鳴鳳堂出發的行車路線(Google地圖)', 'ko': '메이호도에서 가는 자동차 경로(Google 지도)'}
 
+
+# 2026-12-12 施設長の指示: 閉業した店は載せない。臨時休業の店は「臨時休業」と記す(Googleマップの表示で確認)。
+CLOSED = {'阿蘇うま牧場', 'しんちゃんうどん'}
+CLOSED_T = {'ja': '臨時休業中(2026年12月時点)', 'en': 'Temporarily closed (as of December 2026)', 'zh-cn': '临时停业中(截至2026年12月)', 'zh-tw': '臨時停業中(截至2026年12月)', 'ko': '임시 휴업 중(2026년 12월 기준)'}
 
 def items():
     out = []
@@ -588,9 +589,10 @@ def render(lang):
                 gbox = lambda cls: f'<div class="nr-gw {cls}"><div class="nr-gs"><iframe data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe><img class="nr-me" src="/images/hp/meihodo-logo-mark.webp" alt="" width="46" height="46" loading="lazy" style="left:{gx}px;top:{gy}px">{glab}</div></div>'
                 gmap = gbox('nr-gm') + f'<details class="nr-rt"><summary>{E(ROUTE_T[lang])}</summary>{gbox("nr-gd")}</details>'
                 jn = f'<span class="nr-jn" lang="{sk}">{E(o["n"][sk])}</span>' if lang != 'ja' and o['n']['ja'] != o['n']['en'] else ''
+                cl = f'<span class="nr-cl">{E(CLOSED_T[lang])}</span>' if o['n']['ja'] in CLOSED else ''
                 site = f'<a href="https://{E(o["u"])}" rel="noopener">{E(t["site"])}<i></i></a>' if o['u'] else ''
                 sec += (f'<li id="{i}">{gmap}<div class="nr-hd"><b><i>{n}</i>{E(o["n"][nk])}</b>{mm}</div>{jn}<span class="nr-ar">{E(o["a"][lang])}</span>'
-                        f'<p>{E(o["d"][lang])}</p><div class="nr-ln"><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener">{E(t["map"])}<i></i></a>{site}</div></li>')
+                        f'{cl}<p>{E(o["d"][lang])}</p><div class="nr-ln"><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener">{E(t["map"])}<i></i></a>{site}</div></li>')
             sec += '</ul></div>'
         body += sec + '</section>'
     body += f'<p class="nr-note nr-end">{E(t["asof"])}<br>{E(t["fix"])}</p>'

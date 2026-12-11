@@ -12,8 +12,8 @@ COMMON_NOTES = ['Children cannot take part on their own. A parent or guardian mu
 EXP_T = {
  'samurai': dict(n='Samurai Experience', r='SAMURAI EXPERIENCE', dur='About 3 hours',
    lead=['Iaido, the tea ceremony, kyudo and the great taiko drum,', 'taken together in about three hours.'],
-   body=['A programme modelled on the training of Edo-period samurai. You change into training wear, then take part in iaido, the tea ceremony, kyudo and the great taiko drum in turn, and finish with a closing ceremony.'],
-   flow=['Change into training wear', 'Iaido', 'Tea ceremony', 'Kyudo', 'Great taiko drum', 'Closing ceremony'],
+   body=['A programme for experiencing the martial arts and culture that people of the Edo period learned and handed down. You change into training wear, then take part in iaido, the tea ceremony, kyudo and the great taiko drum in turn.'],
+   flow=['Change into training wear', 'Iaido', 'Tea ceremony', 'Kyudo', 'Great taiko drum'],
    learn=[('The martial way', 'Handling the sword and the bow, and the etiquette of iaido and kyudo.'), ('Tea', 'How to receive and drink a bowl of tea.'), ('The great drum', 'Striking the great taiko and feeling its sound through your body.')],
    price=[('Adult (1 person)', 35000), ('Child (7–12, elementary school)', 17500)],
    notes=['Instruction is available in Japanese, English and Chinese.', 'Advance booking is required.', 'Training wear is provided.', 'Please wear clothes that are easy to change out of.']),

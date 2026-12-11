@@ -554,6 +554,8 @@ def build(lang):
         if o.get('more'):
             mw = 'max-width:520px;margin-left:auto;margin-right:auto;' if len(o['more']) == 1 and o.get('more_tall') else ''
             img2 += f'<div class="f" style="display:grid;grid-template-columns:repeat({len(o["more"])},1fr);gap:12px;margin:12px 0 0;{mw}">' + ''.join(f'<img src="{P}images/experience/{x}" alt="{E(L["a_exp_photo"].format(n=o["n"]))}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.9)">' for x in o['more']) + '</div>'
+        if o.get('more4'):
+            img2 += '<div class="f m4" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:40px 0 0">' + ''.join(f'<img src="{P}images/experience/{x}" alt="{E(L["a_exp_photo"].format(n=o["n"]))}" loading="lazy" style="display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.92) brightness(.9)">' for x in o['more4']) + '</div>'
         flow = ''
         if o.get('flow'):
             flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow f">' + ''.join(f'<li><b>{i+1}</b>{E(x)}</li>' for i, x in enumerate(o['flow'])) + '</ol>'
