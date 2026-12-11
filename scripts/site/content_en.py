@@ -35,7 +35,7 @@ EXP_T = {
    learn=[('Basic movement', 'Correct posture and how to swing the shinai.'), ('Footwork', 'The footwork that kendo is built on.'), ('Etiquette', 'The etiquette at the core of kendo.')],
    price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
    notes=['Kendo wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
- 'karate': dict(n='Karate', r='KARATE',
+ 'karate': dict(flow=[('Reception', 'You check in at the front desk.'), ('Change into karate wear', 'You change into karate wear and move to the martial arts hall.'), ('About karate', 'An explanation of karate.'), ('Demonstration', 'The instructor gives a demonstration.'), ('Etiquette', 'You learn the etiquette of karate.'), ('Basic movements and punches', 'You learn basic movements such as the punch and move your whole body.'), ('Kata', 'At the end, you learn a karate kata (form).')], n='Karate', r='KARATE',
    lead=['Karate, born in Okinawa:', 'basic movements and kata for body and mind.'],
    body=['An instructor teaches the basic techniques and kata of karate in order.', 'It takes place in the indoor dojo where armour and weapons are displayed, so you can join on rainy days too.'],
    learn=[('Basic movement', 'Correct posture, punches and kicks.'), ('Kata', 'Practising kata and the focus it brings.'), ('Etiquette', 'The etiquette at the core of karate.')],
