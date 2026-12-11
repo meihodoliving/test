@@ -171,6 +171,14 @@ CSS = """<style>
 .nr-ln a{display:inline-flex;align-items:center;gap:10px;min-height:32px;font-size:12px;letter-spacing:.18em;color:#c2a165;text-decoration:none}
 .nr-ln a i{display:block;width:22px;height:1px;background:#c2a165;transition:width .5s}.nr-ln a:hover i{width:38px}
 @media (min-width:700px){.nr-chips{grid-template-columns:repeat(6,1fr)}}
+.nr-map svg{background:#0b0e17;border:1px solid rgba(194,161,101,.55)}
+.nr-map .nm{fill:#f4ecda;stroke:#0b0e17;stroke-width:3.6px;font-family:"Noto Serif JP",serif;font-weight:500;font-size:14px}
+.nr-map .mn{fill:#e9cf96;stroke:#0b0e17;font-family:"Noto Serif JP",serif}
+.nr-map .ar{fill:rgba(236,228,211,.6);stroke:rgba(11,14,23,.6);stroke-width:3px;font-family:"Noto Serif JP",serif;font-weight:400;letter-spacing:8px}
+.nr-map .pt circle{fill:#c2a165;stroke:#0b0e17;stroke-width:1.6}.nr-map .pt text{fill:#0b0e17}
+.nr-map .pt:hover circle{fill:#fff}
+.nr-map .me>circle{fill:#fff;stroke:#c2a165;stroke-width:2.4}
+.nr-map .sc path{stroke:#ece4d3}.nr-map .sc text{fill:#ece4d3;stroke:#0b0e17}
 .nr-gw{position:relative;overflow:hidden;border:1px solid rgba(194,161,101,.4);background:#1a1f2b}
 .nr-gs{position:absolute;left:0;top:0;width:560px;height:400px;transform:scale(.75);transform-origin:0 0}
 .nr-gs iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
@@ -411,11 +419,12 @@ def km_xy(ll):
 
 
 # 2026-12-10 施設長の指示: 位置の図は、阿蘇の地形が分かる色付きの地図にする(見本を見せて決定)。
+# 2026-12-12 施設長の指示: 色のはっきりした地形図は怖く見えるので、見本3案から「藍の濃淡」に決定(同じ地理院タイルの図を藍色の濃淡に塗り直したもの。-ai.webp)。
 # 下地は国土地理院の地理院タイル(色別標高図+陰影起伏図)を重ねて画像にしたもの。出典を図の下に書く。
 # 「少し足をのばして」だけ広い範囲の図。それ以外は阿蘇のカルデラが1枚に入る範囲。
 BASES = {
-    'aso': dict(img='/images/hp/aso-chikei.webp', clat=32.925, clon=131.075, R=20.0, bar=10),
-    'wide': dict(img='/images/hp/aso-kouiki-chikei.webp', clat=33.01, clon=131.09, R=42.0, bar=20),
+    'aso': dict(img='/images/hp/aso-chikei-ai.webp', clat=32.925, clon=131.075, R=20.0, bar=10),
+    'wide': dict(img='/images/hp/aso-kouiki-chikei-ai.webp', clat=33.01, clon=131.09, R=42.0, bar=20),
 }
 AREAS = [  # 緯度, 経度, 名前(ja, en, zh-cn, ko)
     (32.862, 131.100, '阿蘇五岳', 'Five peaks of Aso', '阿苏五岳', '아소 오악'),
