@@ -59,7 +59,7 @@ EXP_T = {
    learn=[('Basic arranging', 'The basics, such as the direction and height of each stem.'), ('Seasonal flowers', 'Arranging with the flowers of the season.'), ('Quiet time', 'Time with the flowers to settle the mind.')],
    price=[('Adult (1 person)', 22500), ('Adults (2–3 people), per person', 22500), ('Adults (4–8 people), per person', 12500)],
    notes=['Kimono rental: ¥5,000 (tax incl.). Depending on the availability of our kimono dresser, we may not be able to offer it. Please tell us when you book if you would like it.', 'We recommend booking 10 days ahead (same-day booking is sometimes possible).', 'Seasonal flowers are used, so the content changes through the year.']),
- 'taiko': dict(n='Taiko', r='JAPANESE DRUMS',
+ 'taiko': dict(flow=[('Reception', 'You check in at the front desk.'), ('To the taiko hall', 'You move to the taiko hall.'), ('About taiko', 'An explanation of the taiko drum and its history.'), ('Basic strokes', 'You learn the basic way of striking, including the stance and how to use the sticks.'), ('Striking the great drum', 'You learn how to strike the great taiko drum.'), ('Sounding the great drum', 'At the end, you strike the great taiko drum.')], n='Taiko', r='JAPANESE DRUMS',
    lead=['Play Japanese drums yourself', 'and feel their sound and rhythm.'],
    body=['You play Japanese taiko drums and feel the sound through your body. First-timers can take part.'],
    learn=[('Basic strokes', 'The correct stance and how to use the sticks (bachi).'), ('Rhythm', 'Playing in time with a rhythm.'), ('Playing together', 'Matching your sound with others in a group.')],
