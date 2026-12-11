@@ -370,7 +370,9 @@ SIDE_CSS = """<style id="hmcss">
 .tp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);z-index:40;min-width:60px;height:44px;padding:0 10px;border-radius:22px;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .45s;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .tp.on{opacity:1;pointer-events:auto}
 @media (min-width:1025px){
-.tp{min-width:84px;height:48px;border-radius:24px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 98px);font-size:13.5px}
+.tp{min-width:84px;height:48px;border-radius:24px;bottom:max(18px,env(safe-area-inset-bottom));font-size:13.5px}
+.bb{display:none!important}
+.gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
 .gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
 .gn.s{opacity:1}
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
@@ -406,8 +408,8 @@ def side_menu(t, C):
          + '<div class="gap"></div><b>FOLLOW</b>'
          + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
          + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
-         # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。上へ戻るボタンは予約ボタンの上。
-         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}">' + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
+         # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
+         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
          + f'<a class="rsv" href="plans.html">{E(T["n_book"])}</a></nav>'
          + f'<button class="tp" id="tp" type="button" aria-label="{E(T["a_up"])}">↑ {E(T["up"])}</button>' + SIDE_JS + TOP_JS)
     return t.replace('</body>', h + '</body>', 1)

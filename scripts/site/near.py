@@ -4,7 +4,7 @@
 営業時間・料金は変わるので載せない(地図と公式サイトへのリンクにする)。誇張した言い方はHPの決まりに合わせて直してある。
 行の形: 分類|小分類|名前ja|名前en|場所ja|場所en|説明ja|説明en|車の分|緯度|経度|公式サイト(https://を除く)
 """
-import html, math, urllib.parse
+import html, math, re, urllib.parse
 
 MEI = (32.9235488, 131.0129356)
 
@@ -91,14 +91,14 @@ f||別府|Beppu|大分県 別府市|Beppu, Oita|温泉地。「地獄めぐり�
 CATS = [('s', 'SIGHTSEEING'), ('a', 'ACTIVITIES'), ('e', 'DINING'), ('o', 'HOT SPRINGS'), ('p', 'SHOPS'), ('f', 'FURTHER AFIELD')]
 T = {
  'ja': dict(h='周辺情報', small='AROUND MEIHODO', foot='周辺情報',
-            lead='鳴鳳堂の周りの観光、アクティビティ、食事、温泉、お店をご案内します。', asof='2026年12月時点の情報です。', fix='掲載内容の修正や取り下げのご希望は、鳴鳳堂までご連絡ください。', note='「約○km」は鳴鳳堂からの直線距離、「車で約○分」は鳴鳳堂からの目安です。営業日・営業時間・料金は、お出かけ前に各施設へご確認ください。',
+            lead='鳴鳳堂の周りの観光、アクティビティ、食事、温泉、お店をご案内します。', asof='2026年12月時点の情報です。', fix='掲載内容の修正や取り下げのご希望は、鳴鳳堂までご連絡ください。', note='「約○km」と「車で約○分」は、鳴鳳堂からの車の道のりの目安です。営業日・営業時間・料金は、お出かけ前に各施設へご確認ください。',
             cat=dict(s='観光', a='アクティビティ', e='食事', o='周辺の日帰り温泉', p='お店', f='少し足をのばして'),
             chip=dict(s='観光', a='アクティビティ', e='食事', o='温泉', p='お店', f='少し遠くへ'),
             sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り・果物狩り(いちごは冬〜春)', f='牧場・動物', n='そば・うどん', w='和食・郷土料理', g='あか牛・焼肉', r='ラーメン', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
             onsen='鳴鳳堂のお風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。温泉は周辺の施設をご利用ください。',
             dist='約{k}km', min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='ロゴマークの場所が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
  'en': dict(h='Around Meihodo', small='AROUND MEIHODO', foot='Around Meihodo',
-            lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Distances are straight-line from Meihodo; driving times are approximate. Please check opening days, hours and prices with each place before you go.',
+            lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Distances and driving times are approximate, by road from Meihodo. Please check opening days, hours and prices with each place before you go.',
             cat=dict(s='Sightseeing', a='Activities', e='Dining', o='Day-use hot springs nearby', p='Shops', f='Further afield'),
             chip=dict(s='Sightseeing', a='Activities', e='Dining', o='Hot springs', p='Shops', f='Further afield'),
             sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry & fruit picking (strawberries: winter to spring)', f='Farms & animals', n='Soba & udon', w='Japanese & local cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
@@ -169,6 +169,13 @@ CSS = """<style>
 .nr-gs iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
 .nr-go{position:absolute;left:5px;top:5px;width:304px;height:94px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 20px;background:#0b0e17;border:1px solid rgba(194,161,101,.6);color:#ece4d3;font:400 21px/1.2 "Noto Serif JP",serif;letter-spacing:.06em;white-space:nowrap}
 .nr-go b{font-weight:400;font-size:15px;letter-spacing:.2em;color:#c2a165}.nr-go i{font-style:normal;margin:0 .5em;color:#8f8672}
+.nr-me{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;border:2px solid #c2a165;box-shadow:0 1px 6px rgba(0,0,0,.45);box-sizing:border-box;object-fit:cover}
+.nr-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 26px}
+.nr-sub button{min-height:42px;padding:0 16px;border:1px solid rgba(194,161,101,.45);background:none;color:#ece4d3;font:400 13px/1.3 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;touch-action:manipulation}
+.nr-sub button.on{background:#c2a165;border-color:#c2a165;color:#0b0e17}
+.nr-chips a.on{background:rgba(194,161,101,.9);color:#0b0e17}
+.nr-js .nr-sec{display:none}.nr-js .nr-sec.on{display:block;padding-top:48px}
+.nr-g[hidden]{display:none}
 .nr-gm{display:none}
 .nr-l li{display:flex;flex-direction:column}.nr-l li .nr-rt{order:9;margin-top:10px}
 .nr-rt summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(194,161,101,.45);font-size:12.5px;letter-spacing:.18em;color:#c2a165;cursor:pointer;list-style:none}
@@ -177,7 +184,7 @@ CSS = """<style>
 .nr-rt[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
 .nr-gd{height:300px;margin-top:10px}
 @media (min-width:1025px){.wrap.nr{max-width:1160px}.nr-l li{display:block;position:relative;padding:26px 452px 26px 4px;min-height:352px;box-sizing:border-box}
-.nr-l li .nr-gm{display:block;position:absolute;right:4px;top:26px;width:420px;height:300px}.nr-l li .nr-rt{display:none}
+.nr-l li .nr-gm{display:block;position:absolute;right:4px;top:26px;width:420px;height:300px}.nr-chips{scroll-margin-top:86px}.nr-l li{scroll-margin-top:86px}.nr-l li .nr-rt{display:none}
 .nr-hd b{font-size:22px}.nr-hd b i{font-size:18px}.nr-mn{font-size:14.5px}.nr-l p{font-size:16px;line-height:2}.nr-ar{font-size:14px}.nr-ln a{font-size:14px}.nr-sec h3{font-size:19px}}
 </style>"""
 
@@ -263,6 +270,7 @@ ROAD = {
 GM_HL = {'ja': 'ja', 'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'ko': 'ko'}
 ROUTE_T = {'ja': '道順を見る', 'en': 'Show the route', 'zh-cn': '查看路线', 'zh-tw': '查看路線', 'ko': '경로 보기'}
 ROUTE_F = {'ja': '鳴鳳堂から', 'en': 'From Meihodo', 'zh-cn': '从鸣凤堂出发', 'zh-tw': '從鳴鳳堂出發', 'ko': '메이호도에서'}
+ALL_T = {'ja': 'すべて', 'en': 'All', 'zh-cn': '全部', 'zh-tw': '全部', 'ko': '전체'}
 ROUTE_A = {'ja': '鳴鳳堂からの車の道順(Googleマップ)', 'en': 'Driving route from Meihodo (Google Maps)', 'zh-cn': '从鸣凤堂出发的行车路线(Google地图)', 'zh-tw': '從鳴鳳堂出發的行車路線(Google地圖)', 'ko': '메이호도에서 가는 자동차 경로(Google 지도)'}
 
 
@@ -286,6 +294,22 @@ def items():
         o['d'].update({'zh-cn': TR.ZH_D[i], 'zh-tw': _S2T.convert(TR.ZH_D[i]), 'ko': TR.KO_D[i]})
         o['a'].update({'zh-cn': TR.ZH_A[j], 'zh-tw': _S2T.convert(TR.ZH_A[j]), 'ko': TR.KO_A[j]})
     return out
+
+
+def gview(ll):
+    """Googleマップの枠(中は触れない)の中心と縮尺を決め、鳴鳳堂が枠の中心から何pxの所に来るかを返す。
+    2026-12-12 施設長の指示: 鳴鳳堂の位置は、丸く小さくしたロゴで示す。枠の中の位置を知るために、地図の中心(ll)と縮尺(z)をこちらで決める。
+    使える範囲は 横340×縦190px(左上の札と下のGoogleの表示を避ける)。その真ん中は枠の中心より35px下。"""
+    for z in range(15, 6, -1):
+        ax, ay = _merc(MEI[0], MEI[1], z); bx, by = _merc(ll[0], ll[1], z)
+        ax, ay, bx, by = ax * 256, ay * 256, bx * 256, by * 256
+        if abs(ax - bx) <= 340 and abs(ay - by) <= 190:
+            break
+    cx, cy = (ax + bx) / 2, (ay + by) / 2 - 35
+    n = 256 * 2 ** z
+    clon = cx / n * 360 - 180
+    clat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * cy / n))))
+    return clat, clon, z, ax - cx, ay - cy
 
 
 def km_xy(ll):
@@ -415,7 +439,7 @@ def render(lang):
     nk = 'ja' if lang in ('ja', 'zh-cn', 'zh-tw') else 'en'   # 名前: 中国語は日本語の表記(漢字)を主に、英語を添える。英語・韓国語は英語を主に、日本語を添える
     sk = 'en' if nk == 'ja' else 'ja'
     IT = items()
-    chips = ''.join(f'<a href="#nr-{c}">{E(t["chip"][c])}</a>' for c, _ in CATS)
+    chips = ''.join(f'<a href="#nr-{c}" data-c="{c}">{E(t["chip"][c])}</a>' for c, _ in CATS)
     body = f'<p class="nr-lead">{E(t["lead"])}</p><p class="nr-note">{E(t["note"])}</p><nav class="nr-chips" aria-label="{E(t["h"])}">{chips}</nav>'
     for c, en in CATS:
         L = [o for o in IT if o['c'] == c]
@@ -431,10 +455,15 @@ def render(lang):
                 G.append((k, o, f'nr-{c}{k}'))
             groups.append((s, G)); num += G
         sec = f'<section class="nr-sec" id="nr-{c}"><small>{en}</small><h2>{E(t["cat"][c])}</h2>'
-        if c == 'o':
-            sec += f'<p class="nr-on">{E(t["onsen"])}</p>'
+        # 2026-12-12 施設長の指示: 分類のボタンを押すとその分類だけを出す。アクティビティ・食事・お店は、ゲストサービスと同じ種類ごとのボタンで絞れるようにする。
+        subs = [s for s, _ in groups if s]
+        if subs:
+            short = lambda x: re.split(r'[(（]', x)[0]
+            sec += (f'<div class="nr-sub" role="group"><button type="button" class="on" data-s="">{E(ALL_T[lang])}</button>'
+                    + ''.join(f'<button type="button" data-s="{s}">{E(short(t["sub"][s]))}</button>' for s in subs) + '</div>')
         sec += f'<div class="nr-map">{svg_map(num, t, c, lang)}<p>{E(t["mapn"])}</p><p class="nr-cr">{E(MAPX[lang]["credit"])}</p></div>'
         for s, G in groups:
+            sec += f'<div class="nr-g" data-s="{s}">'
             if s:
                 sec += f'<h3>{E(t["sub"][s])}</h3>'
             sec += '<ul class="nr-l">'
@@ -452,10 +481,16 @@ def render(lang):
                 site = f'<a href="https://{E(o["u"])}" rel="noopener">{E(t["site"])}<i></i></a>' if o['u'] else ''
                 sec += (f'<li id="{i}">{gmap}<div class="nr-hd"><b><i>{n}</i>{E(o["n"][nk])}</b>{mm}</div>{jn}<span class="nr-ar">{E(o["a"][lang])}</span>'
                         f'<p>{E(o["d"][lang])}</p><div class="nr-ln"><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener">{E(t["map"])}<i></i></a>{site}</div></li>')
-            sec += '</ul>'
+            sec += '</ul></div>'
         body += sec + '</section>'
     body += f'<p class="nr-note nr-end">{E(t["asof"])}<br>{E(t["fix"])}</p>'
-    body += '''<script>{const mq=matchMedia('(min-width:1025px)');let io=null;
+    body += '''<script>{const W=document.querySelector('.wrap.nr')||document.body,S=[...document.querySelectorAll('.nr-sec')],C=[...document.querySelectorAll('.nr-chips a')];
+const show=(c,jump)=>{if(!S.some(x=>x.id==='nr-'+c))c='s';S.forEach(x=>x.classList.toggle('on',x.id==='nr-'+c));C.forEach(a=>{const o=a.dataset.c===c;a.classList.toggle('on',o);if(o)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+if(jump){const el=jump===1?document.querySelector('.nr-chips'):jump;if(el)el.scrollIntoView({block:'start'})}};
+const fromHash=(first)=>{const h=location.hash.slice(1),m=/^nr-([a-z])(\\d*)$/.exec(h);const it=m&&m[2]?document.getElementById(h):null;show(m?m[1]:'s',it||(first&&!m?0:1))};
+W.classList.add('nr-js');fromHash(true);addEventListener('hashchange',()=>fromHash(false));
+C.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#nr-'+a.dataset.c);show(a.dataset.c,1)}));
+document.querySelectorAll('.nr-sub').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));n.parentNode.querySelectorAll('.nr-g').forEach(g=>{g.hidden=!!b.dataset.s&&g.dataset.s!==b.dataset.s})}));}</script><script>{const mq=matchMedia('(min-width:1025px)');let io=null;
 const pc=()=>{if(!mq.matches||io)return;io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const f=e.target.querySelector('iframe');if(!f.src)f.src=f.dataset.src;io.unobserve(e.target)}})},{rootMargin:'600px 0px'});document.querySelectorAll('.nr-gm').forEach(f=>io.observe(f))};
 pc();mq.addEventListener('change',pc);
 document.querySelectorAll('.nr-rt').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src}));}</script>'''
