@@ -179,6 +179,8 @@ CSS = """<style>
 .nr-map .pt:hover circle{fill:#fff}
 .nr-map .me>circle{fill:#fff;stroke:#c2a165;stroke-width:2.4}
 .nr-map .sc path{stroke:#ece4d3}.nr-map .sc text{fill:#ece4d3;stroke:#0b0e17}
+.nr-map svg.yk{display:none}
+@media (min-width:1025px){.nr-map svg.hy{display:none}.nr-map svg.yk{display:block;max-width:none;width:min(94vw,1560px);position:relative;left:50%;transform:translateX(-50%)}.nr-map svg.sq{max-width:820px}}
 .nr-gw{position:relative;overflow:hidden;border:1px solid rgba(194,161,101,.4);background:#1a1f2b}
 .nr-gs{position:absolute;left:0;top:0;width:560px;height:400px;transform:scale(.75);transform-origin:0 0}
 .nr-gs iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
@@ -423,8 +425,10 @@ def km_xy(ll):
 # 下地は国土地理院の地理院タイル(色別標高図+陰影起伏図)を重ねて画像にしたもの。出典を図の下に書く。
 # 「少し足をのばして」だけ広い範囲の図。それ以外は阿蘇のカルデラが1枚に入る範囲。
 BASES = {
-    'aso': dict(img='/images/hp/aso-chikei-ai.webp', clat=32.925, clon=131.075, R=20.0, bar=10),
+    'aso': dict(img='/images/hp/aso-chikei-ai.webp', clat=32.925, clon=131.075, R=20.0, bar=10, areas=1),
     'wide': dict(img='/images/hp/aso-kouiki-chikei-ai.webp', clat=33.01, clon=131.09, R=42.0, bar=20),
+    # 2026-12-12 施設長の指示: パソコンでは大きな地図を横いっぱいに見せる。横長(16:9)の図は、阿蘇の図と同じ縮尺で左右を広域の図から足したもの。
+    'asoL': dict(img='/images/hp/aso-chikei-yoko-ai.webp', clat=32.925, clon=131.075, R=20.0, bar=10, W=1067, areas=1),
 }
 AREAS = [  # 緯度, 経度, 名前(ja, en, zh-cn, ko)
     (32.862, 131.100, '阿蘇五岳', 'Five peaks of Aso', '阿苏五岳', '아소 오악'),
@@ -452,25 +456,27 @@ def _proj(B):
     kt = 40075.017 * math.cos(math.radians(B['clat'])) / 2 ** 12
     half = B['R'] / kt
     cx, cy = _merc(B['clat'], B['clon'])
-    return lambda ll: ((_merc(ll[0], ll[1])[0] - (cx - half)) / (2 * half) * 600, (_merc(ll[0], ll[1])[1] - (cy - half)) / (2 * half) * 600)
+    W = B.get('W', 600)
+    return lambda ll: ((_merc(ll[0], ll[1])[0] - cx) / (2 * half) * 600 + W / 2, (_merc(ll[0], ll[1])[1] - (cy - half)) / (2 * half) * 600)
 
 
 def _tw_(s):
     return sum(13.6 if ord(ch) > 0x2E7F else 7.4 for ch in s)
 
 
-def svg_map(L, t, c='s', lang='ja'):
+def svg_map(L, t, c='s', lang='ja', yoko=False):
     """阿蘇の地形図の上に場所を置いた図。L = [(番号, item, id)]"""
     E = html.escape
     X = MAPX[lang]
-    B = BASES['wide' if c == 'f' else 'aso']
+    B = BASES['wide' if c == 'f' else 'asoL' if yoko else 'aso']
+    W = B.get('W', 600)
     P = _proj(B)
     nk = 'ja' if lang in ('ja', 'zh-cn', 'zh-tw') else 'en'
-    g = f'<image href="{B["img"]}" x="0" y="0" width="600" height="600" preserveAspectRatio="none"/>'
+    g = f'<image href="{B["img"]}" x="0" y="0" width="{W}" height="600" preserveAspectRatio="none"/>'
     boxes = []   # 文字や丸が占めている四角 (x0, y0, x1, y1)
 
     def free(b):
-        return b[0] >= 3 and b[1] >= 3 and b[2] <= 597 and b[3] <= 597 and not any(b[0] < q[2] and b[2] > q[0] and b[1] < q[3] and b[3] > q[1] for q in boxes)
+        return b[0] >= 3 and b[1] >= 3 and b[2] <= W - 3 and b[3] <= 597 and not any(b[0] < q[2] and b[2] > q[0] and b[1] < q[3] and b[3] > q[1] for q in boxes)
 
     mx, my = P(MEI)
     # 丸の位置を先に決める(重なりは少しずらす)
@@ -479,8 +485,8 @@ def svg_map(L, t, c='s', lang='ja'):
     pins = []
     for n, o, i in L:
         px, py = P(o['ll'])
-        off = px < 14 or px > 586 or py < 14 or py > 586
-        px, py = min(max(px, 16), 584), min(max(py, 16), 584)
+        off = px < 14 or px > W - 14 or py < 14 or py > 586
+        px, py = min(max(px, 16), W - 16), min(max(py, 16), 584)
         for _ in range(80):
             hit = [(qx, qy) for qx, qy in pos if (px - qx) ** 2 + (py - qy) ** 2 < (39 if (qx, qy) == (mx, my) else 25) ** 2]
             if not hit:
@@ -488,7 +494,7 @@ def svg_map(L, t, c='s', lang='ja'):
             qx, qy = hit[0]
             ang = math.atan2(py - qy, px - qx) if (px, py) != (qx, qy) else 0.9 * len(pos)
             px, py = px + 9 * math.cos(ang), py + 9 * math.sin(ang)
-        px, py = min(max(px, 16), 584), min(max(py, 16), 584)
+        px, py = min(max(px, 16), W - 16), min(max(py, 16), 584)
         pos.append((px, py)); pins.append((n, o, i, px, py, off))
     for qx, qy in pos:
         boxes.append((qx - 13, qy - 13, qx + 13, qy + 13))
@@ -513,7 +519,7 @@ def svg_map(L, t, c='s', lang='ja'):
                     break
     # 地域の名前(阿蘇の図だけ)。場所の名前と重なるときは出さない
     ar = ''
-    if B is BASES['aso']:
+    if B.get('areas'):
         for a in AREAS:
             nm = a[X['ai']]
             if X.get('tw'):
@@ -526,11 +532,11 @@ def svg_map(L, t, c='s', lang='ja'):
     for n, o, i, px, py, off in pins:
         g += f'<a class="pt" href="#{i}"><circle cx="{px:.1f}" cy="{py:.1f}" r="12"/><text x="{px:.1f}" y="{py+4.5:.1f}">{n}</text></a>'
     # 2026-12-10 施設長の指示: 鳴鳳堂の印は鳴鳳堂のロゴマークにする
-    g += (f'<g class="me"><circle cx="{mx:.1f}" cy="{my:.1f}" r="25"/><clipPath id="nrlg-{c}"><circle cx="{mx:.1f}" cy="{my:.1f}" r="23"/></clipPath>'
-          f'<image href="/images/hp/meihodo-logo-mark.webp" x="{mx-23:.1f}" y="{my-23:.1f}" width="46" height="46" clip-path="url(#nrlg-{c})"/></g>')
+    g += (f'<g class="me"><circle cx="{mx:.1f}" cy="{my:.1f}" r="25"/><clipPath id="nrlg-{c}{'y' if yoko else ''}"><circle cx="{mx:.1f}" cy="{my:.1f}" r="23"/></clipPath>'
+          f'<image href="/images/hp/meihodo-logo-mark.webp" x="{mx-23:.1f}" y="{my-23:.1f}" width="46" height="46" clip-path="url(#nrlg-{c}{'y' if yoko else ''})"/></g>')
     bl = B['bar'] / (2 * B['R']) * 600
     g += f'<g class="sc"><path d="M14 585v-6M14 582h{bl:.1f}M{14+bl:.1f} 585v-6"/><text x="{14+bl/2:.1f}" y="575">{B["bar"]}{t["km"]}</text></g>'
-    return f'<svg viewBox="0 0 600 600" role="img" aria-label="{E(t["mapbtn"])}">{g}</svg>'
+    return f'<svg class="{"yk" if yoko else "sq" + ("" if c == "f" else " hy")}" viewBox="0 0 {W} 600" role="img" aria-label="{E(t["mapbtn"])}">{g}</svg>'
 
 
 def render(lang):
@@ -564,7 +570,7 @@ def render(lang):
             short = lambda x: re.split(r'[(（]', x)[0]
             sec += (f'<div class="nr-sub" role="group"><button type="button" class="on" data-s="">{E(ALL_T[lang])}</button>'
                     + ''.join(f'<button type="button" data-s="{s}">{E(short(t["sub"][s]))}</button>' for s in subs) + '</div>')
-        sec += f'<div class="nr-map">{svg_map(num, t, c, lang)}<p>{E(t["mapn"])}</p><p class="nr-cr">{E(MAPX[lang]["credit"])}</p></div>'
+        sec += f'<div class="nr-map">{svg_map(num, t, c, lang)}{svg_map(num, t, c, lang, yoko=True) if c != "f" else ""}<p>{E(t["mapn"])}</p><p class="nr-cr">{E(MAPX[lang]["credit"])}</p></div>'
         for s, G in groups:
             sec += f'<div class="nr-g" data-s="{s}">'
             if s:
