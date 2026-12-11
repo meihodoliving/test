@@ -96,12 +96,21 @@ html:not([lang="ja"]) .nw{{white-space:normal;display:inline}}
 .h::before,.h::after{{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.6))}}
 .h::after{{transform:scaleX(-1)}}
 .body p{{margin:0 0 1.1em;font-size:15px;line-height:2.15;letter-spacing:.05em;color:#d9d0be}}
-.learn{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}}
-.learn div{{background:var(--yami);padding:24px 20px}}
-.learn b{{display:block;font-weight:500;font-size:15px;letter-spacing:.14em;margin-bottom:10px}}
-.learn span{{font-size:13.5px;line-height:1.95;color:#cfc6b4}}
+.learn{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;counter-reset:mn;margin-top:8px}}
+.learn div{{position:relative;padding:0 6px;text-align:center;counter-increment:mn}}
+.learn div::before{{content:counter(mn,cjk-ideographic);display:block;font:400 30px/1 "Noto Serif JP",serif;color:var(--kin);opacity:.9;margin-bottom:16px}}
+.learn div+div::after{{content:"";position:absolute;left:-17px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,transparent,var(--line) 25%,var(--line) 75%,transparent)}}
+.learn b{{display:block;font-weight:500;font-size:16.5px;letter-spacing:.2em;padding-left:.2em;margin-bottom:14px}}
+.learn b::after{{content:"";display:block;width:26px;height:1px;background:var(--kin);margin:14px auto 0;opacity:.7}}
+.learn span{{display:block;font-size:13.5px;line-height:2.05;color:#cfc6b4}}
+@media (max-width:760px){{.learn{{grid-template-columns:1fr;gap:34px 0}}.learn div+div::after{{display:none}}}}
 .flow{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line)}}
 .flow li{{background:var(--yami);padding:18px 6px;text-align:center;font-size:13.5px;letter-spacing:.04em;white-space:nowrap}}
+.flow2{{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}}
+.flow2 li{{display:grid;grid-template-columns:54px 1fr;gap:6px 18px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line)}}
+.flow2 b{{font:500 26px/1 "Cormorant Garamond",serif;color:var(--kin);text-align:center}}
+.flow2 strong{{display:block;font-weight:500;font-size:17px;letter-spacing:.14em;margin-bottom:6px}}
+.flow2 span{{display:block;font-size:14px;line-height:1.95;color:rgba(255,255,255,.78)}}
 .flow b{{display:block;font:500 12px/1 "Cormorant Garamond",serif;color:var(--kin);margin-bottom:8px}}
 .price{{border-top:1px solid var(--line)}}
 .price div{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}}
@@ -544,7 +553,7 @@ def build(lang):
     # ---- 体験
     for o in EXP:
         others = ''.join(f'<a href="taiken-{x["s"]}.html">{E(x["n"])}</a>' for x in EXP if x['s'] != o['s'])
-        learn = ''.join(f'<div><b>{E(a)}</b><span>{ph(b, cjk)}</span></div>' for a, b in o['learn'])
+        learn = ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in o['learn'])
         price = ''.join(f'<div><dt>{E(a)}</dt><dd>¥{v:,}<small>{L["tax"]}</small></dd></div>' for a, v in o['price'])
         notes = ''.join(f'<li>{E(x)}</li>' for x in o['notes'] + C['COMMON_NOTES'])
         dur = o.get('dur', L['dur_def'])
@@ -558,7 +567,10 @@ def build(lang):
             img2 += '<div class="f m4" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:40px 0 0">' + ''.join(f'<img src="{P}images/experience/{x}" alt="{E(L["a_exp_photo"].format(n=o["n"]))}" loading="lazy" style="display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(.92) brightness(.9)">' for x in o['more4']) + '</div>'
         flow = ''
         if o.get('flow'):
-            flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow f">' + ''.join(f'<li><b>{i+1}</b>{E(x)}</li>' for i, x in enumerate(o['flow'])) + '</ol>'
+            if not isinstance(o['flow'][0], tuple):
+                flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow f">' + ''.join(f'<li><b>{i+1}</b>{E(x)}</li>' for i, x in enumerate(o['flow'])) + '</ol>'
+            else:   # 2026-12-12 施設長の指示: 当日の流れを、順番ごとに説明つきで丁寧に書く
+                flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow2 f">' + ''.join(f'<li><b>{i+1}</b><div><strong>{E(a)}</strong><span>{E(b)}</span></div></li>' for i, (a, b) in enumerate(o['flow'])) + '</ol>'
         s = H(o['n']) + top('michi.html', L['back_list_exp'])
         s += f"""<section class="hero" style="--p:{o['p']}"><img src="{P}images/experience/{o['img']}" alt="{E(L['a_exp_photo'].format(n=o['n']))}">
   <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['hero_fact'].format(dur=dur))}</p></div></section>

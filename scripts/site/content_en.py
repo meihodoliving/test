@@ -13,7 +13,7 @@ EXP_T = {
  'samurai': dict(n='Samurai Experience', r='SAMURAI EXPERIENCE', dur='About 3 hours',
    lead=['Iaido, the tea ceremony, kyudo and the great taiko drum,', 'taken together in about three hours.'],
    body=['A programme for experiencing the martial arts and culture that people of the Edo period learned and handed down. You change into training wear, then take part in iaido, the tea ceremony, kyudo and the great taiko drum in turn.'],
-   flow=['Change into training wear', 'Iaido', 'Tea ceremony', 'Kyudo', 'Great taiko drum'],
+   flow=[('Change into training wear', 'You change into the training wear we provide.'), ('Iaido', 'You learn the etiquette and how to hold and handle the sword, then practise the basic forms of drawing and sheathing under an instructor.'), ('Tea ceremony', 'You learn the manners of tea and drink a bowl of tea.'), ('Kyudo', 'You learn how to hold the bow, the posture and the draw in turn, then draw the bow under an instructor.'), ('Great taiko drum', 'You learn the stance and how to use the sticks, then strike the great taiko and feel its sound through your body.')],
    learn=[('The martial way', 'Handling the sword and the bow, and the etiquette of iaido and kyudo.'), ('Tea', 'How to receive and drink a bowl of tea.'), ('The great drum', 'Striking the great taiko and feeling its sound through your body.')],
    price=[('Adult (1 person)', 35000), ('Child (7–12, elementary school)', 17500)],
    notes=['Instruction is available in Japanese, English and Chinese.', 'Advance booking is required.', 'Training wear is provided.', 'Please wear clothes that are easy to change out of.']),
