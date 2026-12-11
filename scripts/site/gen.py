@@ -396,6 +396,7 @@ if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['c
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
+N_AROUND = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
 TOP_JS = """<script>{const g=document.getElementById('gn'),r=document.getElementById('rinen'),w=g.querySelector('.rsvw'),b=w.querySelector('button'),lg=g.querySelector('.lg');
 const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
 const shut=()=>{w.classList.remove('open');b.setAttribute('aria-expanded','false')};
@@ -418,7 +419,7 @@ def side_menu(t, C, fname='index.html'):
          + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
          + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
          # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す(押すと一番上の動画へ)。「上へ」ボタンはやめた。ご予約は押すと宿泊/体験を選べる。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
-         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
+         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine']) + a('around.html', N_AROUND[k])
          + '<span class="gl" role="group" aria-label="Language">' + ''.join(
              (f'<a href="#" aria-current="true">{lb}</a>' if lk == k else f'<a href="{("" if k == "ja" else "../") + ("" if lk == "ja" else lk + "/") + fname}" hreflang="{lk}">{lb}</a>')
              for lk, lb in (('ja', 'JP'), ('en', 'EN'), ('zh-cn', '简'), ('zh-tw', '繁'), ('ko', '한'))) + '</span>'   # 2026-12-12 施設長の指示: 上のボタンに言語の切り替えも置く
