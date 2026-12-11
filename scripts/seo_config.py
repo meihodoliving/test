@@ -140,10 +140,10 @@ KNOWS_ABOUT = [
 
 # Amenities visible on ja/about/index.html's facility map.
 AMENITIES = {
-    "ja": ["武道場", "弓道場", "茶室（青蓮舎）", "大講堂", "太鼓堂", "お滝場", "鼓楼", "料亭", "無料駐車場", "Wi-Fi"],
-    "en": ["Martial arts hall", "Kyudo (archery) range", "Tea house (Seirensha)", "Great hall", "Taiko hall", "Waterfall training site", "Drum tower", "Restaurant", "Free parking", "Wi-Fi"],
-    "zh-cn": ["武道场", "弓道场", "茶室（青莲舍）", "大讲堂", "太鼓堂", "瀑布修行场", "鼓楼", "料亭", "免费停车场", "Wi-Fi"],
-    "zh-tw": ["武道場", "弓道場", "茶室（青蓮舍）", "大講堂", "太鼓堂", "瀑布修行場", "鼓樓", "料亭", "免費停車場", "Wi-Fi"],
+    "ja": ["武道場", "弓道場", "茶室（青蓮舎）", "柔術堂", "太鼓堂", "お滝場", "鼓楼", "料亭", "無料駐車場", "Wi-Fi"],
+    "en": ["Martial arts hall", "Kyudo (archery) range", "Tea house (Seirensha)", "Jujutsu hall", "Taiko hall", "Waterfall training site", "Drum tower", "Restaurant", "Free parking", "Wi-Fi"],
+    "zh-cn": ["武道场", "弓道场", "茶室（青莲舍）", "柔术堂", "太鼓堂", "瀑布修行场", "鼓楼", "料亭", "免费停车场", "Wi-Fi"],
+    "zh-tw": ["武道場", "弓道場", "茶室（青蓮舍）", "柔術堂", "太鼓堂", "瀑布修行場", "鼓樓", "料亭", "免費停車場", "Wi-Fi"],
 }
 
 # ---------------------------------------------------------------------------
@@ -227,7 +227,7 @@ EXPERIENCE_CATEGORY = {
 # tag a visitor reads and the `location` the graph asserts cannot drift apart.
 # This table only names the venues, and every name below is one the site
 # already prints - see AMENITIES above and the ttd-rainy section of
-# */things-to-do/, which lists 茶室 青蓮舎 / 大講堂 / 武道場 by name.
+# */things-to-do/, which lists 茶室 青蓮舎 / 柔術堂 / 武道場 by name.
 # ---------------------------------------------------------------------------
 INDOOR_VENUES = {
     "budojo": {
@@ -239,8 +239,8 @@ INDOOR_VENUES = {
         "zh-cn": "茶室 青莲舍", "zh-tw": "茶室 青蓮舍",
     },
     "daikodo": {
-        "ja": "大講堂", "en": "Great hall",
-        "zh-cn": "大讲堂", "zh-tw": "大講堂",
+        "ja": "柔術堂", "en": "Jujutsu hall",
+        "zh-cn": "柔术堂", "zh-tw": "柔術堂",
     },
 }
 
@@ -267,20 +267,20 @@ INDOOR_LIST_NAME = {
 }
 INDOOR_LIST_DESCRIPTION = {
     "ja": (
-        "鳴鳳堂の敷地内にある茶室・武道場・大講堂などの屋内施設で行う日本文化体験です。"
+        "鳴鳳堂の敷地内にある茶室・武道場・柔術堂などの屋内施設で行う日本文化体験です。"
         "屋外の観光が難しい雨の日でも、阿蘇での旅の予定を組み立てていただけます。"
     ),
     "en": (
         "Japanese cultural experiences held indoors on the Meihodo estate - in the tea "
-        "house, the martial arts hall and the great hall - so a rainy day in Aso still "
+        "house, the martial arts hall and the jujutsu hall - so a rainy day in Aso still "
         "has a plan."
     ),
     "zh-cn": (
-        "在鸣凤堂园区内的茶室、武道场、大讲堂等室内设施举行的日本文化体验。"
+        "在鸣凤堂园区内的茶室、武道场、柔术堂等室内设施举行的日本文化体验。"
         "即使遇上不适合户外观光的雨天，也能安排阿苏的旅行行程。"
     ),
     "zh-tw": (
-        "在鳴鳳堂園區內的茶室、武道場、大講堂等室內設施舉行的日本文化體驗。"
+        "在鳴鳳堂園區內的茶室、武道場、柔術堂等室內設施舉行的日本文化體驗。"
         "即使遇上不適合戶外觀光的雨天，也能安排阿蘇的旅行行程。"
     ),
 }
@@ -772,26 +772,26 @@ PAGE_DESCRIPTIONS = {
     # chado / kendo / karate / bonseki pages themselves.
     "ja/things-to-do/index.html": (
         "阿蘇で雨の日に楽しめる観光・室内アクティビティをお探しの方へ。熊本県阿蘇市の"
-        "鳴鳳堂では、茶道（茶室 青蓮舎）、盆石（大講堂）、剣道・空手（武道場）など、"
+        "鳴鳳堂では、茶道（茶室 青蓮舎）、盆石（柔術堂）、剣道・空手（武道場）など、"
         "屋内で行う日本文化体験をご用意しています。ご宿泊されない方の体験のみのご予約も"
         "承っております。晴れの日・雨の日それぞれの過ごし方をご紹介します。"
     ),
     "en/things-to-do/index.html": (
         "Looking for things to do in Aso on a rainy day, or for indoor activities in "
         "Kumamoto? Meihodo, a cultural estate in Aso, holds tea ceremony (in the "
-        "Seirensha tea house), bonseki (great hall) and kendo and karate (martial arts "
+        "Seirensha tea house), bonseki (jujutsu hall) and kendo and karate (martial arts "
         "hall) indoors, so the weather need not change your plans. Experience-only "
         "bookings are welcome for visitors who are not staying overnight."
     ),
     "zh-cn/things-to-do/index.html": (
         "在阿苏寻找雨天也能享受的观光与室内活动？位于熊本县阿苏市的鸣凤堂，"
-        "将茶道（茶室 青莲舍）、盆石（大讲堂）、剑道与空手道（武道场）安排在室内举行，"
+        "将茶道（茶室 青莲舍）、盆石（柔术堂）、剑道与空手道（武道场）安排在室内举行，"
         "即使遇上雨天也能照常安排行程。不住宿的旅客亦可仅预订文化体验。"
         "本页介绍晴天与雨天各自的度过方式。"
     ),
     "zh-tw/things-to-do/index.html": (
         "在阿蘇尋找雨天也能享受的觀光與室內活動？位於熊本縣阿蘇市的鳴鳳堂，"
-        "將茶道（茶室 青蓮舍）、盆石（大講堂）、劍道與空手道（武道場）安排在室內舉行，"
+        "將茶道（茶室 青蓮舍）、盆石（柔術堂）、劍道與空手道（武道場）安排在室內舉行，"
         "即使遇上雨天也能照常安排行程。不住宿的旅客亦可僅預約文化體驗。"
         "本頁介紹晴天與雨天各自的度過方式。"
     ),
@@ -1053,10 +1053,10 @@ _KO = {
         "구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 사무라이 체험, 궁도·검도·가라테·이아이도 등 "
         "무도 체험, 다도·가도·본세키·와다이코 등 문화 체험과 폭포 수행을 하고 있으며, 독채 숙소와 요정이 있습니다."
     ),
-    "AMENITIES": ["무도장", "궁도장", "다실(세이렌샤)", "대강당", "다이코당", "폭포 수행장", "요정", "무료 주차장", "Wi-Fi"],
+    "AMENITIES": ["무도장", "궁도장", "다실(세이렌샤)", "주주쓰당", "다이코당", "폭포 수행장", "요정", "무료 주차장", "Wi-Fi"],
     "RESTAURANT_NAME": "요정 메이호도",
     "INDOOR_LIST_NAME": "비 오는 날에도 즐길 수 있는 메이호도의 실내 문화 체험",
-    "INDOOR_LIST_DESCRIPTION": "메이호도 부지 안의 다실·무도장·대강당 등 실내 시설에서 하는 일본 문화 체험입니다.",
+    "INDOOR_LIST_DESCRIPTION": "메이호도 부지 안의 다실·무도장·주주쓰당 등 실내 시설에서 하는 일본 문화 체험입니다.",
     "EXPERIENCE_DESC_PREFIX": "구마모토현 아소시 문화 시설 메이호도의 {name}. ",
     "EXPERIENCE_DESC_FACTS": " 소요 시간 {duration}, 성인 {price}(세금 포함). ",
     "EXPERIENCE_ONLY": "숙박하지 않으셔도 체험만 예약하실 수 있습니다.",
@@ -1066,7 +1066,7 @@ _KO = {
     "ACTIVITY_LABEL": "체험 예약",
     "BUILDING_NAMES": {"geihinkan": "게이힌칸", "korokan": "고로칸", "edokan": "에도칸", "bunshinkan": "분신칸",
                        "seiseisya": "세이세이샤", "hinokinoma": "히노키노마"},
-    "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "대강당"},
+    "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "주주쓰당"},
     "CRUMB": {"home": "홈", "about": "소개", "access": "오시는 길", "accommodations": "숙소", "experiences": "체험",
               "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "contact": "문의", "company": "회사 개요", "around": "주변 정보", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
               "campaign-aso-fukkou": "아소 부흥 할인", "information": "공지사항",
@@ -1120,11 +1120,11 @@ _RESTAURANT_DESC = {
     "ko": "구마모토현 아소시 메이호도의 요정 메이호도. 사계절 식재료를 살린 갓포 요리와 스시 오마카세 코스, 일본식 조식을 준비합니다. 모든 코스는 완전 예약제입니다.",
 }
 _ABOUT_DESC = {
-    "ja": "鳴鳳堂は熊本県阿蘇市にある、敷地面積56,000平米・41棟からなる文化施設です。武道場、弓道場、大太鼓、茶室の青蓮舎、大講堂、お滝場、鼓楼など、敷地内の施設をご紹介します。",
-    "en": "Meihodo is a cultural centre of 41 buildings on 56,000 m² of grounds in Aso City, Kumamoto. This page introduces the martial arts hall, kyudo range, great taiko drum, tea house Seirensha, great hall, waterfall and drum tower.",
-    "zh-cn": "鸣凤堂是位于熊本县阿苏市、占地面积56,000平方米、由41栋建筑组成的文化设施。本页介绍武道场、弓道场、大太鼓、茶室青莲舍、大讲堂、瀑布修行场、鼓楼等园区内的设施。",
-    "zh-tw": "鳴鳳堂是位於熊本縣阿蘇市、佔地面積56,000平方米、由41棟建築組成的文化設施。本頁介紹武道場、弓道場、大太鼓、茶室青蓮舍、大講堂、瀑布修行場、鼓樓等園區內的設施。",
-    "ko": "메이호도는 구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 무도장, 궁도장, 대북, 다실 세이렌샤, 대강당, 폭포 수행장, 고루 등 부지 안의 시설을 소개합니다.",
+    "ja": "鳴鳳堂は熊本県阿蘇市にある、敷地面積56,000平米・41棟からなる文化施設です。武道場、弓道場、大太鼓、茶室の青蓮舎、柔術堂、お滝場、鼓楼など、敷地内の施設をご紹介します。",
+    "en": "Meihodo is a cultural centre of 41 buildings on 56,000 m² of grounds in Aso City, Kumamoto. This page introduces the martial arts hall, kyudo range, great taiko drum, tea house Seirensha, jujutsu hall, waterfall and drum tower.",
+    "zh-cn": "鸣凤堂是位于熊本县阿苏市、占地面积56,000平方米、由41栋建筑组成的文化设施。本页介绍武道场、弓道场、大太鼓、茶室青莲舍、柔术堂、瀑布修行场、鼓楼等园区内的设施。",
+    "zh-tw": "鳴鳳堂是位於熊本縣阿蘇市、佔地面積56,000平方米、由41棟建築組成的文化設施。本頁介紹武道場、弓道場、大太鼓、茶室青蓮舍、柔術堂、瀑布修行場、鼓樓等園區內的設施。",
+    "ko": "메이호도는 구마모토현 아소시에 있는 부지 면적 56,000㎡, 41동의 문화 시설입니다. 무도장, 궁도장, 대북, 다실 세이렌샤, 주주쓰당, 폭포 수행장, 고루 등 부지 안의 시설을 소개합니다.",
 }
 _PRIVACY_DESC = {
     'ja': '株式会社鳴鳳堂（熊本県阿蘇市）のプライバシーポリシーです。ご予約・ご宿泊・体験・お問い合わせの際に取得する個人情報の内容、利用の目的、第三者への提供、開示や訂正のご請求の窓口を記載しています。',

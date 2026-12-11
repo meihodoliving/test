@@ -367,10 +367,7 @@ SIDE_CSS = """<style id="hmcss">
 @media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
 .gn{display:none}
-.tp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);z-index:40;min-width:60px;height:44px;padding:0 10px;border-radius:22px;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .45s;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.tp.on{opacity:1;pointer-events:auto}
 @media (min-width:1025px){
-.tp{min-width:84px;height:48px;border-radius:24px;bottom:max(18px,env(safe-area-inset-bottom));font-size:13.5px}
 .bb{display:none!important}
 .gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
 .gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
@@ -378,11 +375,18 @@ SIDE_CSS = """<style id="hmcss">
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
 .gn.s a{pointer-events:auto}
 .gn a:hover{color:#c2a165}
-.gn a.rsv{color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);text-shadow:none;background:rgba(11,14,23,.35)}
-.gn a.rsv:hover{background:#c2a165;color:#0b0e17}
+.gn .rsvw{position:relative}
+.gn button.rsv{display:block;font:inherit;font-size:15.5px;letter-spacing:.26em;color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.35);cursor:pointer;transition:color .25s,background .25s}
+.gn.s button.rsv{pointer-events:auto}
+.gn button.rsv:hover,.gn .rsvw.open button.rsv{background:#c2a165;color:#0b0e17}
+.gn .rsvm{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;min-width:100%;border:1px solid rgba(194,161,101,.4);background:rgba(11,14,23,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gn.s .rsvw.open .rsvm{display:flex}
+.gn .rsvm a{white-space:nowrap;padding:16px 22px;font-size:14.5px;letter-spacing:.18em;text-shadow:none}
+.gn .rsvm a+a{border-top:1px solid rgba(194,161,101,.2)}
+.gn .rsvm a:hover{background:rgba(194,161,101,.12);color:#ece4d3}
 .mei img{height:68px!important}.top img{height:56px!important}.lang{font-size:18.5px!important}.lang a{padding:12px 10px!important}
 }
-@media (prefers-reduced-motion:reduce){.gn,.tp{transition:none}}
+@media (prefers-reduced-motion:reduce){.gn{transition:none}}
 </style>"""
 SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
 const far=()=>scrollY>innerHeight*(document.querySelector('.film')?0.9:0.35);
@@ -390,14 +394,18 @@ const sync=()=>{h.classList.toggle('on',(bb?bb.classList.contains('on'):far())||
 if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['class']});else addEventListener('scroll',sync,{passive:true});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
-TOP_JS = """<script>{const g=document.getElementById('gn'),t=document.getElementById('tp'),r=document.getElementById('rinen');
+N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
+TOP_JS = """<script>{const g=document.getElementById('gn'),r=document.getElementById('rinen'),w=g.querySelector('.rsvw'),b=w.querySelector('button'),lg=g.querySelector('.lg');
 const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
-const f=()=>{q=false;g.classList.toggle('s',scrollY>=lim());t.classList.toggle('on',scrollY>innerHeight*0.9)};
+const shut=()=>{w.classList.remove('open');b.setAttribute('aria-expanded','false')};
+const f=()=>{q=false;const on=scrollY>=lim();g.classList.toggle('s',on);if(!on)shut()};
 addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
-t.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))}</script>"""
+b.addEventListener('click',e=>{e.stopPropagation();b.setAttribute('aria-expanded',String(w.classList.toggle('open')))});
+document.addEventListener('click',e=>{if(!w.contains(e.target))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+lg.addEventListener('click',e=>{try{if(new URL(lg.href).pathname.replace(/index\\.html$/,'')===location.pathname.replace(/index\\.html$/,'')){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}catch(x){}})}</script>"""
 def side_menu(t, C):
     if 'id="hm"' in t: return t
-    k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]
+    k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]; top = 'id="rinen"' in t
     gm = 'https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI'
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
@@ -408,10 +416,14 @@ def side_menu(t, C):
          + '<div class="gap"></div><b>FOLLOW</b>'
          + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
          + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
-         # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
-         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
-         + f'<a class="rsv" href="plans.html">{E(T["n_book"])}</a></nav>'
-         + f'<button class="tp" id="tp" type="button" aria-label="{E(T["a_up"])}">↑ {E(T["up"])}</button>' + SIDE_JS + TOP_JS)
+         # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す(押すと一番上の動画へ)。「上へ」ボタンはやめた。ご予約は押すと宿泊/体験を選べる。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
+         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
+         + f'<div class="rsvw"><button class="rsv" type="button" aria-expanded="false" aria-controls="gnrm">{E(T["n_book"])}</button><div class="rsvm" id="gnrm">'
+         + a('plans.html', C['S']['bk_stay']) + a(f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}', C['S']['bk_exp'], ext=True) + '</div></div></nav>'
+         + SIDE_JS + TOP_JS)
+    if k in FONTS: h = h.replace('"Noto Serif JP",serif', '"' + FONTS[k] + '","Noto Serif JP",serif')   # 中国語・韓国語は、その言葉の書体を先に(「体验」の片方だけ別の書体になるのを防ぐ)
+    # 2026-12-12 施設長の指示: 各ページ右上の「← 入口へ」は出さない(上のボタンの「トップ」とロゴで戻れる)
+    t = re.sub(r'(<header class="top">(?:(?!</header>).)*?)<a class="back" href="index\.html">[^<]*</a>', r'\1', t, count=1, flags=re.S)
     return t.replace('</body>', h + '</body>', 1)
 
 PC_MIN = 1025  # パソコン表示: 小さい文字・ボタンを大きく（owner, 2026-12-11）

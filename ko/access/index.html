@@ -312,7 +312,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 <!-- /MEIHODO-JSONLD -->
 </head>
 <body>
-<header class="top"><a href="/ko/"><img src="/images/hp/logo-seal.webp" alt="메이호도 MEIHODO" width="499" height="208"></a><a class="back" href="/ko/">← 처음으로</a></header>
+<header class="top"><a href="/ko/"><img src="/images/hp/logo-seal.webp" alt="메이호도 MEIHODO" width="499" height="208"></a></header>
 <section class="hero" style="--p:50% 45%"><img src="/images/hp/shikichi.webp" alt="하늘에서 본 메이호도 부지">
   <div class="ttl"><small>ACCESS</small><h1>오시는 길</h1><p>구마모토현 아소시 나가쿠사</p></div></section>
 <main class="wrap">
@@ -418,43 +418,50 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .hm::before{content:"";position:absolute;inset:-12px}
 .hm.on{opacity:1;pointer-events:auto}.hm i{display:block;width:22px;height:1px;background:#c2a165;transition:transform .3s,opacity .3s}
 .hm.open{background:rgba(11,14,23,.9);border-color:#c2a165}.hm.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}.hm.open i:nth-child(2){opacity:0}.hm.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.hmd{position:fixed;left:0;top:0;bottom:0;z-index:41;width:min(76vw,320px);padding:34px 0 110px;overflow-y:auto;overscroll-behavior:contain;background:rgba(11,14,23,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid rgba(194,161,101,.3);transform:translateX(-102%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;font-family:"Noto Serif JP",serif;text-align:left}
+.hmd{position:fixed;left:0;top:0;bottom:0;z-index:41;width:min(76vw,320px);padding:34px 0 110px;overflow-y:auto;overscroll-behavior:contain;background:rgba(11,14,23,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid rgba(194,161,101,.3);transform:translateX(-102%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;font-family:"Noto Serif KR","Noto Serif JP",serif;text-align:left}
 .hmd.open{transform:none;visibility:visible;transition:transform .35s ease}
 .hmd b{display:block;margin:0 0 6px;padding:0 26px;font:400 11.5px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:#c2a165}
 .hmd b+a{border-top:1px solid rgba(194,161,101,.22)}
 .hmd a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:0 26px;border-bottom:1px solid rgba(194,161,101,.16);font-size:15px;line-height:1.4;letter-spacing:.14em;color:#ece4d3;text-decoration:none;touch-action:manipulation}
-.hmd a small{flex:none;font:400 11px/1 "Cormorant Garamond","Noto Serif JP",serif;letter-spacing:.3em;color:rgba(194,161,101,.85)}
+.hmd a small{flex:none;font:400 11px/1 "Cormorant Garamond","Noto Serif KR","Noto Serif JP",serif;letter-spacing:.3em;color:rgba(194,161,101,.85)}
 .hmd a:hover,.hmd a:active{background:rgba(194,161,101,.1)}
 .hmd .gap{height:26px}
 @media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
 .gn{display:none}
-.tp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);z-index:40;min-width:60px;height:44px;padding:0 10px;border-radius:22px;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .45s;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.tp.on{opacity:1;pointer-events:auto}
 @media (min-width:1025px){
-.tp{min-width:84px;height:48px;border-radius:24px;bottom:max(18px,env(safe-area-inset-bottom));font-size:13.5px}
 .bb{display:none!important}
 .gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
-.gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
+.gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif KR","Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
 .gn.s{opacity:1}
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
 .gn.s a{pointer-events:auto}
 .gn a:hover{color:#c2a165}
-.gn a.rsv{color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);text-shadow:none;background:rgba(11,14,23,.35)}
-.gn a.rsv:hover{background:#c2a165;color:#0b0e17}
+.gn .rsvw{position:relative}
+.gn button.rsv{display:block;font:inherit;font-size:15.5px;letter-spacing:.26em;color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.35);cursor:pointer;transition:color .25s,background .25s}
+.gn.s button.rsv{pointer-events:auto}
+.gn button.rsv:hover,.gn .rsvw.open button.rsv{background:#c2a165;color:#0b0e17}
+.gn .rsvm{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;min-width:100%;border:1px solid rgba(194,161,101,.4);background:rgba(11,14,23,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gn.s .rsvw.open .rsvm{display:flex}
+.gn .rsvm a{white-space:nowrap;padding:16px 22px;font-size:14.5px;letter-spacing:.18em;text-shadow:none}
+.gn .rsvm a+a{border-top:1px solid rgba(194,161,101,.2)}
+.gn .rsvm a:hover{background:rgba(194,161,101,.12);color:#ece4d3}
 .mei img{height:68px!important}.top img{height:56px!important}.lang{font-size:18.5px!important}.lang a{padding:12px 10px!important}
 }
-@media (prefers-reduced-motion:reduce){.gn,.tp{transition:none}}
-</style><button class="hm" id="hm" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button><nav class="hmd" id="hmd" aria-label="메뉴"><b>MEIHODO</b><a href="/ko/">홈으로<small>TOP</small></a><a href="/ko/about/">메이호도 소개<small>ABOUT</small></a><a href="/ko/experiences/">체험<small>道</small></a><a href="/ko/accommodations/">숙박<small>宿</small></a><a href="/ko/restaurant/">요정<small>食</small></a><div class="gap"></div><b>GUIDE</b><a href="/ko/access/">오시는 길</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI" target="_blank" rel="noopener">Google 지도에서 열기</a><a href="/ko/around/">주변 정보</a><a href="/ko/information/">공지사항</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/contact/">문의</a><div class="gap"></div><b>FOLLOW</b><a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@meihodo" target="_blank" rel="noopener">YouTube</a><div class="gap"></div><a href="/ko/company/">회사 개요</a></nav><nav class="gn" id="gn" aria-label="메뉴"><a class="lg" href="/ko/"><img src="/images/hp/logo-seal.webp" alt="메이호도 MEIHODO" width="499" height="208"></a><a href="/ko/experiences/">체험</a><a href="/ko/accommodations/">숙박</a><a href="/ko/restaurant/">요정</a><a class="rsv" href="/ko/plans/">예약</a></nav><button class="tp" id="tp" type="button" aria-label="페이지 맨 위로">↑ 위로</button><script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
+@media (prefers-reduced-motion:reduce){.gn{transition:none}}
+</style><button class="hm" id="hm" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button><nav class="hmd" id="hmd" aria-label="메뉴"><b>MEIHODO</b><a href="/ko/">홈으로<small>TOP</small></a><a href="/ko/about/">메이호도 소개<small>ABOUT</small></a><a href="/ko/experiences/">체험<small>道</small></a><a href="/ko/accommodations/">숙박<small>宿</small></a><a href="/ko/restaurant/">요정<small>食</small></a><div class="gap"></div><b>GUIDE</b><a href="/ko/access/">오시는 길</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI" target="_blank" rel="noopener">Google 지도에서 열기</a><a href="/ko/around/">주변 정보</a><a href="/ko/information/">공지사항</a><a href="/ko/faq/">자주 묻는 질문</a><a href="/ko/contact/">문의</a><div class="gap"></div><b>FOLLOW</b><a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@meihodo" target="_blank" rel="noopener">YouTube</a><div class="gap"></div><a href="/ko/company/">회사 개요</a></nav><nav class="gn" id="gn" aria-label="메뉴"><a class="lg" href="/ko/"><img src="/images/hp/logo-seal.webp" alt="메이호도 MEIHODO" width="499" height="208"></a><a href="/ko/">홈</a><a href="/ko/experiences/">체험</a><a href="/ko/accommodations/">숙박</a><a href="/ko/restaurant/">요정</a><div class="rsvw"><button class="rsv" type="button" aria-expanded="false" aria-controls="gnrm">예약</button><div class="rsvm" id="gnrm"><a href="/ko/plans/">숙박 예약</a><a href="https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=en" target="_blank" rel="noopener">체험 예약</a></div></div></nav><script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
 const far=()=>scrollY>innerHeight*(document.querySelector('.film')?0.9:0.35);
 const sync=()=>{h.classList.toggle('on',(bb?bb.classList.contains('on'):far())||d.classList.contains('open'))};
 if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['class']});else addEventListener('scroll',sync,{passive:true});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script><script>{const g=document.getElementById('gn'),t=document.getElementById('tp'),r=document.getElementById('rinen');
+addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script><script>{const g=document.getElementById('gn'),r=document.getElementById('rinen'),w=g.querySelector('.rsvw'),b=w.querySelector('button'),lg=g.querySelector('.lg');
 const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
-const f=()=>{q=false;g.classList.toggle('s',scrollY>=lim());t.classList.toggle('on',scrollY>innerHeight*0.9)};
+const shut=()=>{w.classList.remove('open');b.setAttribute('aria-expanded','false')};
+const f=()=>{q=false;const on=scrollY>=lim();g.classList.toggle('s',on);if(!on)shut()};
 addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
-t.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))}</script><style>
+b.addEventListener('click',e=>{e.stopPropagation();b.setAttribute('aria-expanded',String(w.classList.toggle('open')))});
+document.addEventListener('click',e=>{if(!w.contains(e.target))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+lg.addEventListener('click',e=>{try{if(new URL(lg.href).pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'')){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}catch(x){}})}</script><style>
 a,button,summary,label,select{-webkit-tap-highlight-color:rgba(194,161,101,.2);touch-action:manipulation}
 a:active,button:active,summary:active{opacity:.55!important;transition:none!important}
 .sf .fl a,.lang a,.sf .nt a,a.tl,a.back{position:relative}

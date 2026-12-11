@@ -40,21 +40,21 @@ a|i|やっと見つけたとっておきのいちご畑|Yatto Mitsuketa Totteoki
 a|f|阿蘇カドリー・ドミニオン|Aso Cuddly Dominion|阿蘇市 黒川|Kurokawa, Aso City|クマや犬・猫、カピバラなどの動物とふれあえる施設です。|Meet bears, dogs, cats, capybaras and more.|9|32.9326|131.0669|www.cuddly.co.jp/
 a|f|ASO MILK FACTORY|ASO MILK FACTORY|阿蘇市 小里|Ozato, Aso City|チーズ工房・いちご狩り・バラ園がある牧場の施設です。|A dairy-farm facility with a cheese workshop, strawberry picking and a rose garden.|16|32.9761|131.0511|asomilkfactory.com/
 e|n|馬方そば屋|Umakata Sobaya|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, very close to Meihodo|石臼挽きの十割そば。山芋とろろそばや高菜を使ったそばのほか、そばとご飯物のセットもあります。|Stone-ground 100% buckwheat soba, including yam and takana soba, and set meals with rice.|4|32.9304|131.0208|
-e|n|文吾うどん|Bungo Udon|阿蘇市 西町|Nishimachi, Aso City|甘めの出汁ともちもちの麺。大きな海老天がのる一杯があります。|Sweet broth and chewy noodles, with a bowl topped by a large shrimp tempura.|15|32.9371|131.0968|www.instagram.com/bungo_udon/
-e|n|しんちゃんうどん|Shinchan Udon|阿蘇市 一の宮町|Ichinomiya, Aso City|古民家の雰囲気が残るうどん店。うどん定食や豆乳キムチうどんがあります。|An udon shop in an old house, with udon set meals and soy-milk kimchi udon.|20|32.9659|131.1148|
+e|u|文吾うどん|Bungo Udon|阿蘇市 西町|Nishimachi, Aso City|甘めの出汁ともちもちの麺。大きな海老天がのる一杯があります。|Sweet broth and chewy noodles, with a bowl topped by a large shrimp tempura.|15|32.9371|131.0968|www.instagram.com/bungo_udon/
+e|u|しんちゃんうどん|Shinchan Udon|阿蘇市 一の宮町|Ichinomiya, Aso City|古民家の雰囲気が残るうどん店。うどん定食や豆乳キムチうどんがあります。|An udon shop in an old house, with udon set meals and soy-milk kimchi udon.|20|32.9659|131.1148|
 e|n|産庵(うぶあん)|Ubuan|阿蘇市 一の宮町坂梨|Sakanashi, Ichinomiya|古民家のそば店。くるみ出汁との食べ比べができ、自家製漬物も味わえます。|Soba in an old farmhouse. Compare regular and walnut dipping broth, with homemade pickles.|22|32.9393|131.1471|
 e|n|久木野庵|Kugino-an|南阿蘇村|Minamiaso Village|地元・久木野の在来種のそば粉で打つ手打ちそばの店です。|Handmade soba from the native buckwheat of Kugino.|25|32.8236|131.0289|www.kuginoan.com/
-e|w|あそ路|Asoji|阿蘇市 的石(JR市ノ川駅前)|By JR Ichinokawa Station|たかなめしで知られる、阿蘇の郷土料理の食堂です。|A diner for Aso local cuisine, known for takana-meshi (rice with pickled mustard greens).|4|32.9281|131.0081|asoji.com/
+e|y|あそ路|Asoji|阿蘇市 的石(JR市ノ川駅前)|By JR Ichinokawa Station|たかなめしで知られる、阿蘇の郷土料理の食堂です。|A diner for Aso local cuisine, known for takana-meshi (rice with pickled mustard greens).|4|32.9281|131.0081|asoji.com/
 e|w|創作料理 いちの川|Ichinokawa|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, next to Meihodo|季節の懐石料理の店です。|A restaurant serving seasonal kaiseki.|5|32.9275|131.0125|www.aso-ichinokawa.com/
 e|w|日本料理 さか本|Japanese Cuisine Sakamoto|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, very close to Meihodo|郷土料理や馬肉料理の膳がある日本料理店です。|A Japanese restaurant with set meals of local dishes and horse-meat cuisine.|5|32.9347|131.0329|nihonryorisakamoto.com/ja/
-e|w|阿蘇料理 ひめ路|Himeji (Aso cuisine)|阿蘇市 乙姫|Otohime, Aso City|高菜飯やだご汁など、阿蘇の郷土料理の店です。|Aso local cuisine such as takana-meshi and dago-jiru soup.|6|32.9345|131.0415|aso-himeji.jimdofree.com/
+e|y|阿蘇料理 ひめ路|Himeji (Aso cuisine)|阿蘇市 乙姫|Otohime, Aso City|高菜飯やだご汁など、阿蘇の郷土料理の店です。|Aso local cuisine such as takana-meshi and dago-jiru soup.|6|32.9345|131.0415|aso-himeji.jimdofree.com/
 e|w|梅くら|Umekura|阿蘇市|Aso City|和食のお店です。|A Japanese restaurant.|14|32.9426|131.0799|
-e|w|めしのやまいち|Meshino Yamaichi|阿蘇市 内牧温泉|Uchinomaki Onsen|漬物店直営の食堂。あか牛ステーキ丼や高菜めし、だご汁などの郷土料理が味わえます。|Run by a pickle shop: aka-ushi steak bowl, takana rice, dago-jiru and other local dishes.|15|32.9751|131.0395|
-e|w|いまきん食堂|Imakin Shokudo|阿蘇市 内牧温泉|Uchinomaki Onsen|「あか牛丼」で知られる食堂です。行列ができることもあります。|A diner known for its aka-ushi beef bowl. There may be a queue.|16|32.9750|131.0393|
+e|y|めしのやまいち|Meshino Yamaichi|阿蘇市 内牧温泉|Uchinomaki Onsen|漬物店直営の食堂。あか牛ステーキ丼や高菜めし、だご汁などの郷土料理が味わえます。|Run by a pickle shop: aka-ushi steak bowl, takana rice, dago-jiru and other local dishes.|15|32.9751|131.0395|
+e|y|いまきん食堂|Imakin Shokudo|阿蘇市 内牧温泉|Uchinomaki Onsen|「あか牛丼」で知られる食堂です。行列ができることもあります。|A diner known for its aka-ushi beef bowl. There may be a queue.|16|32.9750|131.0393|
 e|w|和み食堂|Nagomi Shokudo|阿蘇市 一の宮町宮地|Miyaji, Ichinomiya|定食や熊本の料理を味わえる食堂です。|A diner serving set meals and Kumamoto dishes.|16|32.9381|131.1112|nagomisyokudou.foodre.jp/
 e|w|古民家レストラン 阿蘇はなびし|Aso Hanabishi|阿蘇市 一の宮(阿蘇神社近く)|Ichinomiya, near Aso Shrine|古民家で味わう和食。あか牛を重箱でいただけます。|Japanese cuisine in an old house, including aka-ushi beef served in a lacquered box.|21|32.9493|131.1169|
-e|w|高森田楽の里|Takamori Dengaku-no-Sato|高森町|Takamori Town|囲炉裏で焼く田楽と、地鶏の炭火焼きのお店です。|Dengaku grilled at an irori hearth, and charcoal-grilled local chicken.|35|32.8363|131.1361|www.dengakunosato.com/
-e|w|高森田楽保存会|Takamori Dengaku Hozonkai|高森町|Takamori Town|田楽などの郷土料理の店です。|A restaurant for local cuisine such as dengaku.|39|32.8564|131.1579|dengaku-hozonkai.com/
+e|y|高森田楽の里|Takamori Dengaku-no-Sato|高森町|Takamori Town|囲炉裏で焼く田楽と、地鶏の炭火焼きのお店です。|Dengaku grilled at an irori hearth, and charcoal-grilled local chicken.|35|32.8363|131.1361|www.dengakunosato.com/
+e|y|高森田楽保存会|Takamori Dengaku Hozonkai|高森町|Takamori Town|田楽などの郷土料理の店です。|A restaurant for local cuisine such as dengaku.|39|32.8564|131.1579|dengaku-hozonkai.com/
 e|g|田子山|Tagoyama|阿蘇市 外輪山(内牧から車で約5分)|Outer rim, 5 min from Uchinomaki|外輪山の眺めの良い場所にある焼肉店。あか牛の焼肉ランチがあります。|Yakiniku with a view from the outer rim, with aka-ushi beef lunch sets.|14|32.9669|131.0312|www.instagram.com/tangoyama_restaurant/
 e|g|大衆焼肉 月|Taishu Yakiniku Tsuki|阿蘇市 内牧温泉|Uchinomaki Onsen|内牧温泉街の焼肉店。あか牛の焼肉や馬刺しが味わえます。|A yakiniku restaurant in Uchinomaki Onsen serving aka-ushi beef and horse sashimi.|16|32.9747|131.0395|
 e|g|よかよか亭 あか牛館 宮地店|Yokayokatei Akaushikan Miyaji|阿蘇市 一の宮(JR宮地駅前)|By JR Miyaji Station|肉屋直営。あか牛丼や焼肉、郷土料理があります。|Run by a butcher. Aka-ushi beef bowls, yakiniku and local dishes.|17|32.9379|131.1162|www.yokayoka-miyazi.com/
@@ -85,8 +85,15 @@ f||熊本城|Kumamoto Castle|熊本市|Kumamoto City|熊本市の中心にある
 f||高千穂峡|Takachiho Gorge|宮崎県 高千穂町|Takachiho, Miyazaki|柱のような岩の崖が続く峡谷。貸しボートがあります。|A gorge lined with cliffs of columnar rock. Rowing boats are for hire.|80|32.7013|131.3007|takachiho-kanko.info/
 f||湯布院|Yufuin|大分県 由布市|Yufu, Oita|由布岳のふもとの温泉地です。|A hot spring town at the foot of Mt. Yufu.|100|33.2667|131.3690|yufuin.gr.jp/
 f||別府|Beppu|大分県 別府市|Beppu, Oita|温泉地。「地獄めぐり」で知られます。|A hot spring city, known for the "Hells" tour of hot springs.|120|33.3168|131.4687|www.beppu-jigoku.com/
+e|t|ごはん屋OKAGE|Gohan-ya OKAGE|阿蘇市 永草(鳴鳳堂の近く)|Nagakusa, Aso City (near Meihodo)|チキン南蛮などの定食のお店です。|A set-meal restaurant; chicken nanban is one of the regular dishes.|5|32.9350|131.0320|
+e|t|あおい食堂|Aoi Shokudo|阿蘇市 永草(鳴鳳堂の近く)|Nagakusa, Aso City (near Meihodo)|定食やハンバーガーなどが食べられる食堂です。|A diner serving set meals and burgers.|5|32.9349|131.0314|
+e|t|Shokuzen家(植前家)|Shokuzen-ya|阿蘇市 赤水(鳴鳳堂の近く)|Akamizu, Aso City (near Meihodo)|定食や丼ものが食べられる食堂です。|A small diner serving set meals and rice bowls.|6|32.9154|130.9937|
+e|t|おべんとうのヒライ 阿蘇坊中店|Obento no Hirai (Aso Bochu)|阿蘇市 黒川(JR阿蘇駅の近く)|Kurokawa, Aso City (near JR Aso Station)|お弁当とお惣菜のお店。店内でうどん・ラーメン・丼ものなどの食事もできます。|A bento and deli shop where you can also eat in: udon, ramen and rice bowls.|12|32.9335|131.0706|
 """
 
+# 2026-12-12 施設長の指示: 食事のジャンルはゲストサービスと同じ分け方にし、郷土料理→和食→あか牛・焼肉→ラーメン→定食・食堂→うどん→そば の順に並べる。
+# 定食・食堂の4件(ROWS の末尾)はゲストサービスに載っている店。翻訳の並び(near_tr)がずれないよう、行は末尾に足してある。
+SUBORD = {'e': ['y', 'w', 'g', 'r', 't', 'u', 'n']}
 # 分類の見出しと小分類
 CATS = [('s', 'SIGHTSEEING'), ('a', 'ACTIVITIES'), ('e', 'DINING'), ('o', 'HOT SPRINGS'), ('p', 'SHOPS'), ('f', 'FURTHER AFIELD')]
 T = {
@@ -94,14 +101,14 @@ T = {
             lead='鳴鳳堂の周りの観光、アクティビティ、食事、温泉、お店をご案内します。', asof='2026年12月時点の情報です。', fix='掲載内容の修正や取り下げのご希望は、鳴鳳堂までご連絡ください。', note='「約○km」と「車で約○分」は、鳴鳳堂からの車の道のりの目安です。営業日・営業時間・料金は、お出かけ前に各施設へご確認ください。',
             cat=dict(s='観光', a='アクティビティ', e='食事', o='周辺の日帰り温泉', p='お店', f='少し足をのばして'),
             chip=dict(s='観光', a='アクティビティ', e='食事', o='温泉', p='お店', f='少し遠くへ'),
-            sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り・果物狩り(いちごは冬〜春)', f='牧場・動物', n='そば・うどん', w='和食・郷土料理', g='あか牛・焼肉', r='ラーメン', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
+            sub=dict(h='乗馬', k='空の体験(熱気球・パラグライダー)', c='サイクリング', i='いちご狩り・果物狩り(いちごは冬〜春)', f='牧場・動物', y='郷土料理・田楽', w='和食', g='あか牛・焼肉', r='ラーメン', t='定食・食堂', u='うどん', n='そば', m='スーパー・日用品', v='お土産', d='ドラッグストア'),
             onsen='鳴鳳堂のお風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。温泉は周辺の施設をご利用ください。',
             dist='約{k}km', min='車で約{m}分', map='地図を開く', site='公式サイト', mapbtn='位置を図で見る', mapn='ロゴマークの場所が鳴鳳堂です。番号は下の一覧と同じです。上が北です。', km='km', desc='阿蘇市周辺の観光、アクティビティ、食事、日帰り温泉、お店を、鳴鳳堂からの車の時間とあわせてご案内します。'),
  'en': dict(h='Around Meihodo', small='AROUND MEIHODO', foot='Around Meihodo',
             lead='Sightseeing, activities, places to eat, hot springs and shops around Meihodo.', asof='Information as of December 2026.', fix='To request a correction or removal of a listing, please contact Meihodo.', note='Distances and driving times are approximate, by road from Meihodo. Please check opening days, hours and prices with each place before you go.',
             cat=dict(s='Sightseeing', a='Activities', e='Dining', o='Day-use hot springs nearby', p='Shops', f='Further afield'),
             chip=dict(s='Sightseeing', a='Activities', e='Dining', o='Hot springs', p='Shops', f='Further afield'),
-            sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry & fruit picking (strawberries: winter to spring)', f='Farms & animals', n='Soba & udon', w='Japanese & local cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
+            sub=dict(h='Horse riding', k='In the sky (hot-air balloon, paragliding)', c='Cycling', i='Strawberry & fruit picking (strawberries: winter to spring)', f='Farms & animals', y='Local cuisine & dengaku', w='Japanese cuisine', g='Aka-ushi beef & yakiniku', r='Ramen', t='Set meals & diners', u='Udon', n='Soba', m='Supermarkets & daily goods', v='Souvenirs', d='Drugstores'),
             onsen='The baths at Meihodo use heated Aso water (they are not hot springs). For a hot spring, please visit one of the places nearby.',
             dist='About {k} km', min='About {m} min by car', map='Open map', site='Official website', mapbtn='See positions on a diagram', mapn='The logo marks Meihodo. Numbers match the list below. North is up.', km='km', desc='Sightseeing, activities, dining, day-use hot springs and shops around Aso City, with driving times from Meihodo.'),
 }
@@ -193,6 +200,7 @@ CSS = """<style>
 # Googleマップの車の道順(鳴鳳堂 → 各場所の位置)を 2026-12-12 朝に1件ずつ見て写したもの。(道のりkm, 車の分・5分単位)
 # 米塚・木之内農園・えびすぱーな は図で選ばれた道の札が読めず、ほかの道の札と近くの店から見積もった値。
 ROAD = {
+    'ごはん屋OKAGE': (2.9, 5), 'あおい食堂': (2.8, 5), 'Shokuzen家(植前家)': (2.8, 5), 'おべんとうのヒライ 阿蘇坊中店': (6.5, 10),   # ゲストサービスに載せている道のりと時間
     '阿蘇神社': (12.9, 20),
     '大観峰': (18.4, 30),
     '西湯浦園地展望所': (22.2, 30),
@@ -447,6 +455,8 @@ def render(lang):
         for o in L:
             if o['s'] not in order:
                 order.append(o['s'])
+        if c in SUBORD:
+            order.sort(key=SUBORD[c].index)
         k = 0
         for s in order:
             G = []
