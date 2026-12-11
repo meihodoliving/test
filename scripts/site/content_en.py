@@ -178,7 +178,7 @@ L = dict(
 )
 SHOKU = dict(
  title='Dining | Ryōtei Meihodo', alt_hero='A chef cutting tuna', h1='Ryōtei Meihodo', sub='Kappo cuisine and sushi',
- lead='<p>Kappo cuisine and sushi made with ingredients of the four seasons.</p><p>Our head chef began his training at the age of 20 at Sushi Kappo Wakaba, a restaurant run by his maternal grandparents, and has cooked Japanese cuisine for more than 44 years.</p><p>He later travelled to many countries to study their food cultures, and has also run soba, izakaya and café restaurants.</p><p>Guests who are not staying with us are also welcome to book.</p>',
+ lead='<p>Kappo cuisine and sushi made with ingredients of the four seasons.</p><p>Our head chef has devoted his career to Japanese cuisine. Wishing every guest to enjoy the meal, he prepares each dish with care, for a taste you will remember.</p><p>Guests who are not staying with us are also welcome to book.</p>',
  dinner='Dinner', breakfast='Breakfast', about='Good to know', taxin='tax incl.', taxex='excl. tax',
  c1=('Sushi & Kappo Omakase Course', 'The head chef slicing beef at the counter', 'A sushi chef presses each piece in front of you. A course of seasonal seafood sushi and seasonal kappo dishes.', '2–3 seasonal small dishes / sashimi of seasonal fish / grilled dish / fried dish / steamed dish / sushi / dessert'),
  c2=('Kappo Omakase Course', 'Kappo dishes with tempura and small plates', '', '2–3 seasonal small dishes / seasonal sashimi / grilled dish / fried dish / steamed dish / dessert'),

@@ -281,7 +281,7 @@ L = dict(  # 詳しいページの決まった言葉
 )
 SHOKU = dict(
  title='食 料亭 鳴鳳堂', alt_hero='料理人がまぐろを切り分ける手元', h1='料亭 鳴鳳堂', sub='割烹料理と鮨',
- lead='<p><span class="nw">四季の食材を生かした</span><span class="nw">割烹料理と鮨をご用意しています。</span></p><p><span class="nw">料理長は、20歳のときに</span><span class="nw">母方の祖父母が営んでいた</span><span class="nw">「鮨割烹 若葉」で修業を始め、</span><span class="nw">44年以上、日本料理を</span><span class="nw">つくり続けてきました。</span></p><p><span class="nw">その後、各国を巡って食文化を学び、</span><span class="nw">蕎麦屋・居酒屋・カフェなども</span><span class="nw">手がけています。</span></p><p><span class="nw">ご宿泊でないお客様も、</span><span class="nw">ご予約のうえご利用いただけます。</span></p>',
+ lead='<p><span class="nw">四季の食材を生かした</span><span class="nw">割烹料理と鮨をご用意しています。</span></p><p><span class="nw">日本料理一筋に歩んできた料理長が、</span><span class="nw">「お客様に美味しく食べていただきたい」</span><span class="nw">という想いと愛情を</span><span class="nw">一皿一皿に込め、</span><span class="nw">心に残る味わいをお届けいたします。</span></p><p><span class="nw">ご宿泊でないお客様も、</span><span class="nw">ご予約のうえご利用いただけます。</span></p>',
  dinner='夕食', breakfast='朝食', about='ご利用について', taxin='税込', taxex='税抜',
  c1=('鮨 割烹おまかせコース','料理長が包丁で肉を切る様子','目の前で鮨職人が一貫ずつ握ります。旬の魚介の鮨と、季節の割烹料理のコースです。','季節の小鉢 2〜3品／季節の魚の刺身／焼き物／揚げ物／蒸し物／鮨／デザート'),
  c2=('割烹おまかせコース','揚げ物と小鉢の割烹料理','','季節の小鉢 2〜3品／季節の刺身／焼き物／揚げ物／蒸し物／デザート'),
