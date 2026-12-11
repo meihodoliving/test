@@ -123,7 +123,7 @@ ROOMS_T = {
 }
 ROOM_ALT = {
  'geihinkan': ['Open-air bath', 'Geihinkan exterior', 'Interior', 'Bedroom'],
- 'korokan': ['Semi-open-air hinoki bath', 'Kōrokan gate', 'Japanese-style bedroom', 'Dining'],
+ 'korokan': ['Large hinoki bath', 'Kōrokan gate', 'Japanese-style bedroom', 'Dining'],
  'seiseisya': ['Tatami room with a round window', 'Garden and Seiseisya', 'Hinoki bath', 'Bedroom'],
  'bunshinkan': ['Living room with glass doors', 'Bunshinkan exterior', 'Engawa', 'Living room'],
  'edokan': ['Edo-period kitchen', 'Irori hearth', 'Goemon-buro', 'Bedroom'],
