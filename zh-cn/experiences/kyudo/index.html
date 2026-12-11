@@ -341,7 +341,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <section class="lead f"><p><span class="nw">通过日本传统武道弓道，</span></p><p><span class="nw">培养专注与沉静的心。</span></p></section>
   <i class="sen" aria-hidden="true"></i>
   <section class="body f"><p>在弓道体验中，您将实际学习日本传统的弓术。指导老师会逐一讲解基本姿势和射法，初次参加也没有问题。</p></section>
-  <figure class="f" style="margin:40px 0 0"><img src="/images/experience/kyudo-shido.webp" alt="弓道" loading="lazy" style="display:block;width:100%;height:auto;filter:saturate(.92) brightness(.9)"></figure>
+  <figure class="f" style="margin:40px 0 0"><img src="/images/experience/kyudo-shido.webp" alt="弓道" loading="lazy" style="display:block;width:100%;height:auto;filter:saturate(.92) brightness(.9)"></figure><div class="f" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin:12px 0 0;"><img src="/images/experience/yumi.webp" alt="弓道" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.9)"></div>
   
   <h2 class="h f">学习内容</h2>
   <div class="learn f"><div><b>礼仪</b><span><span class="nw">学习弓道基础的礼仪。</span></span></div><div><b>基本射法</b><span><span class="nw">依次学习持弓、</span><span class="nw">姿势和拉弓的方法。</span></span></div><div><b>专注</b><span><span class="nw">体验拉弓瞬间的专注。</span></span></div></div>
@@ -451,12 +451,31 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .hmd .gap{height:26px}
 @media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
-</style><button class="hm" id="hm" type="button" aria-label="菜单" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button><nav class="hmd" id="hmd" aria-label="菜单"><b>MEIHODO</b><a href="/zh-cn/about/">关于鸣凤堂<small>ABOUT</small></a><a href="/zh-cn/experiences/">体验<small>道</small></a><a href="/zh-cn/accommodations/">住宿<small>宿</small></a><a href="/zh-cn/restaurant/">料亭<small>食</small></a><div class="gap"></div><b>GUIDE</b><a href="/zh-cn/access/">交通指南</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI" target="_blank" rel="noopener">在Google地图中打开</a><a href="/zh-cn/around/">周边信息</a><a href="/zh-cn/information/">公告</a><a href="/zh-cn/faq/">常见问题</a><a href="/zh-cn/contact/">联系我们</a><div class="gap"></div><b>FOLLOW</b><a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@meihodo" target="_blank" rel="noopener">YouTube</a><div class="gap"></div><a href="/zh-cn/company/">公司概要</a></nav><script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
+.gn{display:none}
+.tp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);z-index:40;min-width:60px;height:44px;padding:0 10px;border-radius:22px;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .45s;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tp.on{opacity:1;pointer-events:auto}
+@media (min-width:1025px){
+.tp{min-width:84px;height:48px;border-radius:24px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 98px);font-size:13.5px}
+.gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
+.gn.s{opacity:1}
+.gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
+.gn.s a{pointer-events:auto}
+.gn a:hover{color:#c2a165}
+.gn a.rsv{color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);text-shadow:none;background:rgba(11,14,23,.35)}
+.gn a.rsv:hover{background:#c2a165;color:#0b0e17}
+.mei img{height:68px!important}.top img{height:56px!important}.lang{font-size:18.5px!important}.lang a{padding:12px 10px!important}
+}
+@media (prefers-reduced-motion:reduce){.gn,.tp{transition:none}}
+</style><button class="hm" id="hm" type="button" aria-label="菜单" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button><nav class="hmd" id="hmd" aria-label="菜单"><b>MEIHODO</b><a href="/zh-cn/">返回首页<small>TOP</small></a><a href="/zh-cn/about/">关于鸣凤堂<small>ABOUT</small></a><a href="/zh-cn/experiences/">体验<small>道</small></a><a href="/zh-cn/accommodations/">住宿<small>宿</small></a><a href="/zh-cn/restaurant/">料亭<small>食</small></a><div class="gap"></div><b>GUIDE</b><a href="/zh-cn/access/">交通指南</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI" target="_blank" rel="noopener">在Google地图中打开</a><a href="/zh-cn/around/">周边信息</a><a href="/zh-cn/information/">公告</a><a href="/zh-cn/faq/">常见问题</a><a href="/zh-cn/contact/">联系我们</a><div class="gap"></div><b>FOLLOW</b><a href="https://www.instagram.com/meihodo_manor/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@meihodo" target="_blank" rel="noopener">YouTube</a><div class="gap"></div><a href="/zh-cn/company/">公司概要</a></nav><nav class="gn" id="gn" aria-label="菜单"><a href="/zh-cn/experiences/">体验</a><a href="/zh-cn/accommodations/">住宿</a><a href="/zh-cn/restaurant/">料亭</a><a class="rsv" href="/zh-cn/plans/">预约</a></nav><button class="tp" id="tp" type="button" aria-label="返回页面顶部">↑ 顶部</button><script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
 const far=()=>scrollY>innerHeight*(document.querySelector('.film')?0.9:0.35);
 const sync=()=>{h.classList.toggle('on',(bb?bb.classList.contains('on'):far())||d.classList.contains('open'))};
 if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['class']});else addEventListener('scroll',sync,{passive:true});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script><style>
+addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script><script>{const g=document.getElementById('gn'),t=document.getElementById('tp'),r=document.getElementById('rinen');
+const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
+const f=()=>{q=false;g.classList.toggle('s',scrollY>=lim());t.classList.toggle('on',scrollY>innerHeight*0.9)};
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
+t.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))}</script><style>
 a,button,summary,label,select{-webkit-tap-highlight-color:rgba(194,161,101,.2);touch-action:manipulation}
 a:active,button:active,summary:active{opacity:.55!important;transition:none!important}
 .sf .fl a,.lang a,.sf .nt a,a.tl,a.back{position:relative}

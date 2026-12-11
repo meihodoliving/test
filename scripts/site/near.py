@@ -164,7 +164,100 @@ CSS = """<style>
 .nr-ln a{display:inline-flex;align-items:center;gap:10px;min-height:32px;font-size:12px;letter-spacing:.18em;color:#c2a165;text-decoration:none}
 .nr-ln a i{display:block;width:22px;height:1px;background:#c2a165;transition:width .5s}.nr-ln a:hover i{width:38px}
 @media (min-width:700px){.nr-chips{grid-template-columns:repeat(6,1fr)}}
+.nr-gm{display:none;border:1px solid rgba(194,161,101,.4);pointer-events:none;background:#1a1f2b}
+.nr-l li{display:flex;flex-direction:column}.nr-l li .nr-rt{order:9;margin-top:10px}
+.nr-rt summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(194,161,101,.45);font-size:12.5px;letter-spacing:.18em;color:#c2a165;cursor:pointer;list-style:none}
+.nr-rt summary::-webkit-details-marker{display:none}
+.nr-rt summary::after{content:"";width:7px;height:7px;border-right:1px solid #c2a165;border-bottom:1px solid #c2a165;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+.nr-rt[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.nr-rt iframe{display:block;width:100%;height:320px;margin-top:10px;border:1px solid rgba(194,161,101,.4);pointer-events:none;background:#1a1f2b}
+@media (min-width:1025px){.wrap.nr{max-width:1160px}.nr-l li{display:block;position:relative;padding:26px 452px 26px 4px;min-height:352px;box-sizing:border-box}
+.nr-l li .nr-gm{display:block;position:absolute;right:4px;top:26px;width:420px;height:300px}.nr-l li .nr-rt{display:none}
+.nr-hd b{font-size:22px}.nr-hd b i{font-size:18px}.nr-mn{font-size:14.5px}.nr-l p{font-size:16px;line-height:2}.nr-ar{font-size:14px}.nr-ln a{font-size:14px}.nr-sec h3{font-size:19px}}
 </style>"""
+
+
+# 2026-12-12 施設長の指示: 距離は直線ではなく、実際の道の距離を書く。
+# Googleマップの車の道順(鳴鳳堂 → 各場所の位置)を 2026-12-12 朝に1件ずつ見て写したもの。(道のりkm, 車の分・5分単位)
+# 米塚・木之内農園・えびすぱーな は図で選ばれた道の札が読めず、ほかの道の札と近くの店から見積もった値。
+ROAD = {
+    '阿蘇神社': (12.9, 20),
+    '大観峰': (18.4, 30),
+    '西湯浦園地展望所': (22.2, 30),
+    '草千里ヶ浜': (17.5, 25),
+    '阿蘇山 中岳火口': (21.3, 30),
+    '米塚': (16, 25),
+    '白川水源': (22, 30),
+    '上色見熊野座神社': (29.1, 35),
+    '押戸石の丘': (25.3, 40),
+    '菊池渓谷': (32.1, 40),
+    '鍋ヶ滝公園': (35.1, 45),
+    '阿蘇うま牧場': (1.7, 5),
+    '阿蘇ハイランド乗馬クラブ': (4.3, 10),
+    '夢★大地 グリーンバレー': (18.4, 30),
+    'エル・パティオ牧場': (21.5, 30),
+    '阿蘇ネイチャーランド': (9.9, 15),
+    'あそBe隊 E-MTBツアー': (7.5, 10),
+    '阿蘇健康農園': (8.1, 10),
+    '阿蘇いちご畑 木之内農園': (10, 15),
+    'カップルズフルーツカントリー': (9.8, 15),
+    '高藤農園': (11.4, 15),
+    '心いちご園': (17.9, 20),
+    '南阿蘇ふれあい農園': (19.1, 25),
+    '南阿蘇 岩下さんちのいちご園': (23.3, 30),
+    'やっと見つけたとっておきのいちご畑': (22.1, 30),
+    '阿蘇カドリー・ドミニオン': (6.2, 10),
+    'ASO MILK FACTORY': (10.2, 15),
+    '馬方そば屋': (1.5, 5),
+    '文吾うどん': (8.9, 15),
+    'しんちゃんうどん': (14.3, 20),
+    '産庵(うぶあん)': (13.8, 20),
+    '久木野庵': (17.1, 25),
+    'あそ路': (2.3, 5),
+    '創作料理 いちの川': (1.9, 5),
+    '日本料理 さか本': (2.8, 5),
+    '阿蘇料理 ひめ路': (3.6, 5),
+    '梅くら': (8, 15),
+    'めしのやまいち': (9.2, 15),
+    'いまきん食堂': (9.2, 15),
+    '和み食堂': (10.3, 15),
+    '古民家レストラン 阿蘇はなびし': (12.7, 20),
+    '高森田楽の里': (26, 30),
+    '高森田楽保存会': (29.2, 35),
+    '田子山': (8.6, 15),
+    '大衆焼肉 月': (9.2, 15),
+    'よかよか亭 あか牛館 宮地店': (10.8, 15),
+    'よかよか亭 坂梨本店': (15.2, 20),
+    'あか牛の館': (18.3, 25),
+    '乙姫ラーメン': (3.7, 5),
+    'らーめん ぎゃん。': (7.3, 10),
+    '大阿蘇ラーメン 火の国': (9.1, 15),
+    'チュンチュンラーメン': (9.1, 15),
+    '尺間ラーメン': (9.4, 15),
+    'コスギリゾート 湯ら癒ら': (3.7, 5),
+    '火の山温泉 どんどこ湯': (6, 10),
+    '阿蘇坊中温泉 夢の湯': (7.4, 10),
+    '阿蘇内牧温泉 湯巡追荘': (9, 15),
+    '内牧温泉': (10, 15),
+    'スーパーセンター トライアル 阿蘇店': (8.1, 10),
+    'えびすぱーな 阿蘇店': (8.1, 10),
+    'ホームワイド 阿蘇店': (8, 10),
+    'スーパーマーケット みやはら 内牧店': (8.7, 15),
+    'ダイレックス 阿蘇店': (9.9, 15),
+    '阿蘇ファームランド': (8.4, 15),
+    '道の駅 阿蘇': (7.5, 10),
+    'ドラッグストアコスモス 内牧店': (9.5, 15),
+    'ドラッグストアコスモス 阿蘇一の宮店': (10.1, 15),
+    'ドラッグストアモリ 阿蘇一の宮店': (10.6, 15),
+    '黒川温泉': (37.8, 50),
+    '熊本城': (37.6, 55),
+    '高千穂峡': (59.8, 70),
+    '湯布院': (71.3, 90),
+    '別府': (94.6, 100),
+}
+GM_HL = {'ja': 'ja', 'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'ko': 'ko'}
+ROUTE_T = {'ja': '道順を見る', 'en': 'Show the route', 'zh-cn': '查看路线', 'zh-tw': '查看路線', 'ko': '경로 보기'}
+ROUTE_A = {'ja': '鳴鳳堂からの車の道順(Googleマップ)', 'en': 'Driving route from Meihodo (Google Maps)', 'zh-cn': '从鸣凤堂出发的行车路线(Google地图)', 'zh-tw': '從鳴鳳堂出發的行車路線(Google地圖)', 'ko': '메이호도에서 가는 자동차 경로(Google 지도)'}
 
 
 def items():
@@ -341,14 +434,21 @@ def render(lang):
             sec += '<ul class="nr-l">'
             for n, o, i in G:
                 q = urllib.parse.quote(o['n']['ja'] + ' ' + o['a']['ja'].split('(')[0])
-                dx, dy = km_xy(o['ll']); kd = math.hypot(dx, dy)
+                kd, rm = ROAD[o['n']['ja']]
                 ks = f'{kd:.1f}' if round(kd, 1) < 10 else f'{kd:.0f}'
-                mm = '<span class="nr-mn">' + E(t['dist'].format(k=ks)) + (('<br>' + E(t['min'].format(m=o['m']))) if o['m'] else '') + '</span>'
+                mm = '<span class="nr-mn">' + E(t['dist'].format(k=ks)) + '<br>' + E(t['min'].format(m=rm)) + '</span>'
+                gsrc = f'https://maps.google.com/maps?saddr={MEI[0]},{MEI[1]}&amp;daddr={o["ll"][0]},{o["ll"][1]}&amp;dirflg=d&amp;hl={GM_HL[lang]}&amp;output=embed'
+                gmap = (f'<iframe class="nr-gm" data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+                        f'<details class="nr-rt" data-src="{gsrc}"><summary>{E(ROUTE_T[lang])}</summary></details>')
                 jn = f'<span class="nr-jn" lang="{sk}">{E(o["n"][sk])}</span>' if lang != 'ja' and o['n']['ja'] != o['n']['en'] else ''
                 site = f'<a href="https://{E(o["u"])}" rel="noopener">{E(t["site"])}<i></i></a>' if o['u'] else ''
-                sec += (f'<li id="{i}"><div class="nr-hd"><b><i>{n}</i>{E(o["n"][nk])}</b>{mm}</div>{jn}<span class="nr-ar">{E(o["a"][lang])}</span>'
+                sec += (f'<li id="{i}">{gmap}<div class="nr-hd"><b><i>{n}</i>{E(o["n"][nk])}</b>{mm}</div>{jn}<span class="nr-ar">{E(o["a"][lang])}</span>'
                         f'<p>{E(o["d"][lang])}</p><div class="nr-ln"><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener">{E(t["map"])}<i></i></a>{site}</div></li>')
             sec += '</ul>'
         body += sec + '</section>'
     body += f'<p class="nr-note nr-end">{E(t["asof"])}<br>{E(t["fix"])}</p>'
+    body += '''<script>{const mq=matchMedia('(min-width:1025px)');let io=null;
+const pc=()=>{if(!mq.matches||io)return;io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;io.unobserve(f)}})},{rootMargin:'600px 0px'});document.querySelectorAll('.nr-gm').forEach(f=>io.observe(f))};
+pc();mq.addEventListener('change',pc);
+document.querySelectorAll('.nr-rt').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('iframe')){const f=document.createElement('iframe');f.src=d.dataset.src;f.tabIndex=-1;f.title=d.querySelector('summary').textContent;f.referrerPolicy='no-referrer-when-downgrade';d.appendChild(f)}}));}</script>'''
     return t, body

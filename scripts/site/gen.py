@@ -345,11 +345,11 @@ def post(t, lang, fname):
 
 # ---- 左下の ≡ メニュー（owner, 2026-12-11: 予約ボタンと同じタイミングで出す。開いていてもページはスクロールできる）
 SIDE_T = {
- 'ja':    dict(menu='メニュー', about='鳴鳳堂について', exp='体験について', stay='宿泊について', dine='料亭について', acc='アクセスのご案内', gmap='Googleマップで開く'),
- 'en':    dict(menu='Menu', about='About Meihodo', exp='Experiences', stay='Stay', dine='Dining', acc='Access', gmap='Open in Google Maps'),
- 'zh-cn': dict(menu='菜单', about='关于鸣凤堂', exp='体验', stay='住宿', dine='料亭', acc='交通指南', gmap='在Google地图中打开'),
- 'zh-tw': dict(menu='選單', about='關於鳴鳳堂', exp='體驗', stay='住宿', dine='料亭', acc='交通指南', gmap='在Google地圖中開啟'),
- 'ko':    dict(menu='메뉴', about='메이호도 소개', exp='체험', stay='숙박', dine='요정', acc='오시는 길', gmap='Google 지도에서 열기'),
+ 'ja':    dict(home='トップページへ', n_exp='体験', n_stay='宿泊', n_dine='料亭', n_book='ご予約', up='上へ', a_up='ページの上へ戻る', menu='メニュー', about='鳴鳳堂について', exp='体験について', stay='宿泊について', dine='料亭について', acc='アクセスのご案内', gmap='Googleマップで開く'),
+ 'en':    dict(home='Home', n_exp='Experiences', n_stay='Stay', n_dine='Dining', n_book='Book', up='Top', a_up='Back to top', menu='Menu', about='About Meihodo', exp='Experiences', stay='Stay', dine='Dining', acc='Access', gmap='Open in Google Maps'),
+ 'zh-cn': dict(home='返回首页', n_exp='体验', n_stay='住宿', n_dine='料亭', n_book='预约', up='顶部', a_up='返回页面顶部', menu='菜单', about='关于鸣凤堂', exp='体验', stay='住宿', dine='料亭', acc='交通指南', gmap='在Google地图中打开'),
+ 'zh-tw': dict(home='返回首頁', n_exp='體驗', n_stay='住宿', n_dine='料亭', n_book='預約', up='頂部', a_up='返回頁面頂部', menu='選單', about='關於鳴鳳堂', exp='體驗', stay='住宿', dine='料亭', acc='交通指南', gmap='在Google地圖中開啟'),
+ 'ko':    dict(home='홈으로', n_exp='체험', n_stay='숙박', n_dine='요정', n_book='예약', up='위로', a_up='페이지 맨 위로', menu='메뉴', about='메이호도 소개', exp='체험', stay='숙박', dine='요정', acc='오시는 길', gmap='Google 지도에서 열기'),
 }
 SIDE_CSS = """<style id="hmcss">
 .hm{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:42;width:60px;height:60px;padding:0;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .45s,background .3s,border-color .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -366,6 +366,21 @@ SIDE_CSS = """<style id="hmcss">
 .hmd .gap{height:26px}
 @media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
+.gn{display:none}
+.tp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);z-index:40;min-width:60px;height:44px;padding:0 10px;border-radius:22px;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 12px/1 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .45s;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tp.on{opacity:1;pointer-events:auto}
+@media (min-width:1025px){
+.tp{min-width:84px;height:48px;border-radius:24px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 98px);font-size:13.5px}
+.gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
+.gn.s{opacity:1}
+.gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
+.gn.s a{pointer-events:auto}
+.gn a:hover{color:#c2a165}
+.gn a.rsv{color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);text-shadow:none;background:rgba(11,14,23,.35)}
+.gn a.rsv:hover{background:#c2a165;color:#0b0e17}
+.mei img{height:68px!important}.top img{height:56px!important}.lang{font-size:18.5px!important}.lang a{padding:12px 10px!important}
+}
+@media (prefers-reduced-motion:reduce){.gn,.tp{transition:none}}
 </style>"""
 SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
 const far=()=>scrollY>innerHeight*(document.querySelector('.film')?0.9:0.35);
@@ -373,6 +388,11 @@ const sync=()=>{h.classList.toggle('on',(bb?bb.classList.contains('on'):far())||
 if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['class']});else addEventListener('scroll',sync,{passive:true});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
+TOP_JS = """<script>{const g=document.getElementById('gn'),t=document.getElementById('tp'),r=document.getElementById('rinen');
+const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
+const f=()=>{q=false;g.classList.toggle('s',scrollY>=lim());t.classList.toggle('on',scrollY>innerHeight*0.9)};
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
+t.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))}</script>"""
 def side_menu(t, C):
     if 'id="hm"' in t: return t
     k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]
@@ -380,12 +400,16 @@ def side_menu(t, C):
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
          f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
-         + a('about.html', T['about'], 'ABOUT') + a('michi.html', T['exp'], '道') + a('yado.html', T['stay'], '宿') + a('shoku.html', T['dine'], '食')
+         + a('index.html', T['home'], 'TOP') + a('about.html', T['about'], 'ABOUT') + a('michi.html', T['exp'], '道') + a('yado.html', T['stay'], '宿') + a('shoku.html', T['dine'], '食')
          + '<div class="gap"></div><b>GUIDE</b>'
          + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])
          + '<div class="gap"></div><b>FOLLOW</b>'
          + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
-         + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>' + SIDE_JS)
+         + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
+         # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。上へ戻るボタンは予約ボタンの上。
+         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}">' + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
+         + f'<a class="rsv" href="plans.html">{E(T["n_book"])}</a></nav>'
+         + f'<button class="tp" id="tp" type="button" aria-label="{E(T["a_up"])}">↑ {E(T["up"])}</button>' + SIDE_JS + TOP_JS)
     return t.replace('</body>', h + '</body>', 1)
 
 PC_MIN = 1025  # パソコン表示: 小さい文字・ボタンを大きく（owner, 2026-12-11）
@@ -507,6 +531,9 @@ def build(lang):
         img2 = ''
         if o.get('img2'):
             img2 = f'<figure class="f" style="margin:40px 0 0"><img src="{P}images/experience/{o["img2"]}" alt="{E(L["a_exp_photo"].format(n=o["n"]))}" loading="lazy" style="display:block;width:100%;height:auto;filter:saturate(.92) brightness(.9)"></figure>'
+        if o.get('more'):
+            mw = 'max-width:520px;margin-left:auto;margin-right:auto;' if len(o['more']) == 1 and o.get('more_tall') else ''
+            img2 += f'<div class="f" style="display:grid;grid-template-columns:repeat({len(o["more"])},1fr);gap:12px;margin:12px 0 0;{mw}">' + ''.join(f'<img src="{P}images/experience/{x}" alt="{E(L["a_exp_photo"].format(n=o["n"]))}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.9)">' for x in o['more']) + '</div>'
         flow = ''
         if o.get('flow'):
             flow = f'<h2 class="h f">{L["flow"]}</h2><ol class="flow f">' + ''.join(f'<li><b>{i+1}</b>{E(x)}</li>' for i, x in enumerate(o['flow'])) + '</ol>'
