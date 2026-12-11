@@ -23,7 +23,7 @@ EXP_T = {
    learn=[('Etiquette', 'The etiquette at the core of kyudo.'), ('Basic form', 'How to hold, stand and draw the bow, in order.'), ('Focus', 'The concentration of the moment you draw.')],
    price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
    notes=['Kyudo wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
- 'iaido': dict(n='Iaido', r='THE WAY OF THE SWORD',
+ 'iaido': dict(flow=[('Change into training wear', 'You change into the training wear we provide and move to the dojo.'), ('Greeting', 'A formal greeting in the dojo.'), ('About iaido', 'An explanation of the history of iaido and of the sword.'), ('Demonstration', 'The instructor gives a demonstration.'), ('Handling the sword and sword etiquette', 'You learn how to handle the sword (toho) and the etiquette shown to the sword (torei).'), ('Practising the forms', 'You practise several forms.'), ('Your own demonstration', 'At the end, you perform the forms yourself.')], n='Iaido', r='THE WAY OF THE SWORD',
    lead=['Through iaido,', 'you learn the mindset and etiquette of the samurai.'],
    body=['An experience in iaido etiquette and the basic forms of drawing and sheathing the sword (batto and noto). Under an instructor you learn correct posture and how to handle the sword, one step at a time.'],
    learn=[('Handling the sword', 'How to hold and handle the sword correctly and safely.'), ('Basic forms', 'The basic forms of drawing and sheathing.'), ('Etiquette', 'The etiquette at the core of iaido.')],
