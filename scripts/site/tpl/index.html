@@ -63,7 +63,7 @@ a{color:inherit;text-decoration:none}
 .rinen::before{content:"";position:absolute;inset:6% 0;background:radial-gradient(ellipse at 50% 45%,rgba(40,52,84,.26),rgba(11,14,23,0) 62%);pointer-events:none}
 .maki .l{text-shadow:0 0 18px rgba(11,14,23,.9),0 0 2px rgba(11,14,23,.8)}
 .maki{position:relative;max-width:760px;margin:0 auto}
-.maki .l{display:block;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity 1.1s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.maki .l{display:block;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity 1.3s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .maki.in .l{opacity:1;filter:none;transform:none}
 .maki .ab{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(40px,7vh,64px);padding:8px 26px;color:var(--kami);text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity 1.4s ease 4.2s,transform 1.4s ease 4.2s}
 .maki.in .ab{opacity:1;transform:none}
@@ -284,7 +284,7 @@ a{color:inherit;text-decoration:none}
   const v=document.getElementById('v');
   const go=()=>{try{const p=v.play();if(p)p.catch(()=>{})}catch(e){}};go();
   ['touchstart','click','scroll'].forEach(t=>window.addEventListener(t,go,{once:true,passive:true}));
-  document.querySelectorAll('#maki .l').forEach((c,i)=>c.style.transitionDelay=(i===0?0:i===1?.25:.7+(i-2)*.14).toFixed(2)+'s');
+  document.querySelectorAll('#maki .l').forEach((c,i)=>c.style.transitionDelay=(i===0?0:i===1?.3:.9+(i-2)*.18).toFixed(2)+'s');
   const film=document.querySelector('.film'),cue=document.querySelector('.cue');
   let tk=false;
   const dim=()=>{tk=false;const r=Math.min(1,Math.max(0,scrollY/(film.offsetHeight*.9)));v.style.opacity=(1-r*.75).toFixed(3);cue.style.opacity=r>.05?0:1};
