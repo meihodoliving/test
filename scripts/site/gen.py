@@ -106,7 +106,11 @@ html:not([lang="ja"]) .nw{{white-space:normal;display:inline}}
 .learn b{{display:block;font-weight:500;font-size:16.5px;letter-spacing:.2em;padding-left:.2em;margin-bottom:14px}}
 .learn b::after{{content:"";display:block;width:26px;height:1px;background:var(--kin);margin:14px auto 0;opacity:.7}}
 .learn span{{display:block;font-size:13.5px;line-height:2.05;color:#cfc6b4}}
-@media (max-width:760px){{.learn{{grid-template-columns:1fr;gap:34px 0}}.learn div+div::after{{display:none}}}}
+@media (max-width:760px){{.learn{{grid-template-columns:1fr;gap:0;margin-top:0;border-top:1px solid var(--line)}}.learn div+div::after{{display:none}}
+ .learn div{{display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:start;text-align:left;padding:20px 4px;border-bottom:1px solid var(--line)}}
+ .learn div::before{{grid-row:1/3;margin:3px 0 0;font-size:23px;text-align:center}}
+ .learn b{{margin:0 0 6px;padding-left:0;font-size:16px;letter-spacing:.14em}}.learn b::after{{display:none}}
+ .learn span{{font-size:14px;line-height:1.9}}}}
 .flow{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line)}}
 .flow li{{background:var(--yami);padding:18px 6px;text-align:center;font-size:13.5px;letter-spacing:.04em;white-space:nowrap}}
 .flow2{{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}}
