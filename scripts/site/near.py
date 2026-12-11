@@ -172,11 +172,11 @@ CSS = """<style>
 .nr-ln a i{display:block;width:22px;height:1px;background:#c2a165;transition:width .5s}.nr-ln a:hover i{width:38px}
 @media (min-width:700px){.nr-chips{grid-template-columns:repeat(6,1fr)}}
 .nr-gw{position:relative;overflow:hidden;border:1px solid rgba(194,161,101,.4);background:#1a1f2b}
-.nr-gs{position:absolute;left:0;top:0;width:133.34%;height:133.34%;transform:scale(.75);transform-origin:0 0}
+.nr-gs{position:absolute;left:0;top:0;width:560px;height:400px;transform:scale(.75);transform-origin:0 0}
 .nr-gs iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
 .nr-go{position:absolute;left:5px;top:5px;width:304px;height:94px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 20px;background:#0b0e17;border:1px solid rgba(194,161,101,.6);color:#ece4d3;font:400 21px/1.2 "Noto Serif JP",serif;letter-spacing:.06em;white-space:nowrap}
 .nr-go b{font-weight:400;font-size:15px;letter-spacing:.2em;color:#c2a165}.nr-go i{font-style:normal;margin:0 .5em;color:#8f8672}
-.nr-me{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;border:2px solid #c2a165;box-shadow:0 1px 6px rgba(0,0,0,.45);box-sizing:border-box;object-fit:cover}
+.nr-me{position:absolute;z-index:2;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;border:2px solid #c2a165;box-shadow:0 1px 6px rgba(0,0,0,.45);box-sizing:border-box;object-fit:cover}
 .nr-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 26px}
 .nr-sub button{min-height:42px;padding:0 16px;border:1px solid rgba(194,161,101,.45);background:none;color:#ece4d3;font:400 13px/1.3 "Noto Serif JP",serif;letter-spacing:.1em;cursor:pointer;touch-action:manipulation}
 .nr-sub button.on{background:#c2a165;border-color:#c2a165;color:#0b0e17}
@@ -275,6 +275,90 @@ ROAD = {
     '湯布院': (71.3, 90),
     '別府': (94.6, 100),
 }
+# 2026-12-12 施設長の指示: Googleマップの道順の図で、鳴鳳堂の位置(白い丸)に丸く小さくしたロゴを重ねる。
+# 図は Google の枠(中は触れない・位置も読めない)なので、枠の大きさを 横560×縦400 に固定し、縮尺(z)を決め、
+# 経由地を目的地と同じ場所に1つ入れて「ほかの道」が出ないようにしたうえで、白い丸の位置を1件ずつ目で見て合わせた。(縮尺, 左からpx, 上からpx)
+# Google が選ぶ道が変わると白い丸の位置も少し動く。ずれたら、この表の数字を直す。
+GPOS = {
+    '阿蘇神社': (12, 130, 243),
+    '大観峰': (11, 240, 263),
+    '西湯浦園地展望所': (11, 310, 255),
+    '草千里ヶ浜': (12, 181, 150),
+    '阿蘇山 中岳火口': (12, 175, 141),
+    '米塚': (13, 254, 109),
+    '白川水源': (11, 244, 105),
+    '上色見熊野座神社': (11, 196, 120),
+    '押戸石の丘': (11, 241, 307),
+    '菊池渓谷': (11, 329, 269),
+    '鍋ヶ滝公園': (10, 260, 289),
+    '阿蘇うま牧場': (15, 158, 292),
+    '阿蘇ハイランド乗馬クラブ': (14, 111, 285),
+    '夢★大地 グリーンバレー': (11, 246, 279),
+    'エル・パティオ牧場': (11, 183, 259),
+    '阿蘇ネイチャーランド': (12, 214, 284),
+    'あそBe隊 E-MTBツアー': (12, 181, 223),
+    '阿蘇健康農園': (12, 302, 153),
+    '阿蘇いちご畑 木之内農園': (12, 327, 123),
+    'カップルズフルーツカントリー': (12, 155, 220),
+    '高藤農園': (12, 132, 218),
+    '心いちご園': (11, 268, 121),
+    '南阿蘇ふれあい農園': (11, 259, 120),
+    '南阿蘇 岩下さんちのいちご園': (11, 239, 110),
+    'やっと見つけたとっておきのいちご畑': (11, 248, 110),
+    '阿蘇カドリー・ドミニオン': (13, 131, 237),
+    'ASO MILK FACTORY': (12, 234, 277),
+    '馬方そば屋': (14, 234, 248),
+    '文吾うどん': (12, 158, 224),
+    'しんちゃんうどん': (12, 132, 273),
+    '産庵(うぶあん)': (11, 182, 214),
+    '久木野庵': (11, 288, 111),
+    'あそ路': (15, 254, 291),
+    '創作料理 いちの川': (15, 209, 289),
+    '日本料理 さか本': (14, 164, 277),
+    '阿蘇料理 ひめ路': (14, 114, 276),
+    '梅くら': (12, 182, 233),
+    'めしのやまいち': (12, 241, 289),
+    'いまきん食堂': (12, 242, 289),
+    '和み食堂': (12, 137, 225),
+    '古民家レストラン 阿蘇はなびし': (12, 129, 245),
+    '高森田楽の里': (11, 216, 114),
+    '高森田楽保存会': (11, 194, 120),
+    '田子山': (12, 237, 279),
+    '大衆焼肉 月': (12, 241, 289),
+    'よかよか亭 あか牛館 宮地店': (12, 130, 225),
+    'よかよか亭 坂梨本店': (11, 184, 215),
+    'あか牛の館': (11, 282, 113),
+    '乙姫ラーメン': (14, 110, 277),
+    'らーめん ぎゃん。': (12, 183, 222),
+    '大阿蘇ラーメン 火の国': (12, 184, 218),
+    'チュンチュンラーメン': (12, 232, 279),
+    '尺間ラーメン': (12, 151, 225),
+    'コスギリゾート 湯ら癒ら': (14, 114, 280),
+    '火の山温泉 どんどこ湯': (13, 327, 156),
+    '阿蘇坊中温泉 夢の湯': (12, 184, 222),
+    '阿蘇内牧温泉 湯巡追荘': (12, 245, 287),
+    '内牧温泉': (12, 224, 290),
+    'スーパーセンター トライアル 阿蘇店': (12, 181, 229),
+    'えびすぱーな 阿蘇店': (12, 171, 224),
+    'ホームワイド 阿蘇店': (12, 172, 224),
+    'スーパーマーケット みやはら 内牧店': (12, 238, 279),
+    'ダイレックス 阿蘇店': (12, 226, 280),
+    '阿蘇ファームランド': (13, 326, 118),
+    '道の駅 阿蘇': (12, 181, 223),
+    'ドラッグストアコスモス 内牧店': (12, 229, 283),
+    'ドラッグストアコスモス 阿蘇一の宮店': (12, 140, 226),
+    'ドラッグストアモリ 阿蘇一の宮店': (12, 141, 226),
+    '黒川温泉': (10, 223, 269),
+    '熊本城': (10, 392, 149),
+    '高千穂峡': (9, 228, 152),
+    '湯布院': (9, 215, 275),
+    '別府': (9, 197, 290),
+    'ごはん屋OKAGE': (14, 169, 279),
+    'あおい食堂': (14, 172, 279),
+    'Shokuzen家(植前家)': (14, 354, 188),
+    'おべんとうのヒライ 阿蘇坊中店': (13, 113, 244),
+}
+
 GM_HL = {'ja': 'ja', 'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'ko': 'ko'}
 ROUTE_T = {'ja': '道順を見る', 'en': 'Show the route', 'zh-cn': '查看路线', 'zh-tw': '查看路線', 'ko': '경로 보기'}
 ROUTE_F = {'ja': '鳴鳳堂から', 'en': 'From Meihodo', 'zh-cn': '从鸣凤堂出发', 'zh-tw': '從鳴鳳堂出發', 'ko': '메이호도에서'}
@@ -482,10 +566,11 @@ def render(lang):
                 kd, rm = ROAD[o['n']['ja']]
                 ks = f'{kd:.1f}' if round(kd, 1) < 10 else f'{kd:.0f}'
                 mm = '<span class="nr-mn">' + E(t['dist'].format(k=ks)) + '<br>' + E(t['min'].format(m=rm)) + '</span>'
-                gsrc = f'https://maps.google.com/maps?saddr={MEI[0]},{MEI[1]}&amp;daddr={o["ll"][0]},{o["ll"][1]}&amp;dirflg=d&amp;hl={GM_HL[lang]}&amp;output=embed'
+                gz, gx, gy = GPOS[o['n']['ja']]
+                gsrc = f'https://maps.google.com/maps?saddr={MEI[0]},{MEI[1]}&amp;daddr={o["ll"][0]},{o["ll"][1]}+to:{o["ll"][0]},{o["ll"][1]}&amp;dirflg=d&amp;hl={GM_HL[lang]}&amp;z={gz}&amp;output=embed'
                 # 2026-12-12 施設長の指示: 地図の白い住所の札は見せない。Googleマップの枠の中は消せないので、札の位置に「鳴鳳堂から 約◯km・車で約◯分」を重ねる。地図は少し縮めて(0.75倍)道が広く入るようにする。
                 glab = f'<span class="nr-go"><b>{E(ROUTE_F[lang])}</b><span>{E(t["dist"].format(k=ks))}<i>/</i>{E(t["min"].format(m=rm))}</span></span>'
-                gbox = lambda cls: f'<div class="nr-gw {cls}"><div class="nr-gs"><iframe data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe>{glab}</div></div>'
+                gbox = lambda cls: f'<div class="nr-gw {cls}"><div class="nr-gs"><iframe data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe><img class="nr-me" src="/images/hp/meihodo-logo-mark.webp" alt="" width="46" height="46" loading="lazy" style="left:{gx}px;top:{gy}px">{glab}</div></div>'
                 gmap = gbox('nr-gm') + f'<details class="nr-rt"><summary>{E(ROUTE_T[lang])}</summary>{gbox("nr-gd")}</details>'
                 jn = f'<span class="nr-jn" lang="{sk}">{E(o["n"][sk])}</span>' if lang != 'ja' and o['n']['ja'] != o['n']['en'] else ''
                 site = f'<a href="https://{E(o["u"])}" rel="noopener">{E(t["site"])}<i></i></a>' if o['u'] else ''
@@ -503,5 +588,7 @@ C.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceSt
 document.querySelectorAll('.nr-sub').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;n.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));n.parentNode.querySelectorAll('.nr-g').forEach(g=>{g.hidden=!!b.dataset.s&&g.dataset.s!==b.dataset.s})}));}</script><script>{const mq=matchMedia('(min-width:1025px)');let io=null;
 const pc=()=>{if(!mq.matches||io)return;io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const f=e.target.querySelector('iframe');if(!f.src)f.src=f.dataset.src;io.unobserve(e.target)}})},{rootMargin:'600px 0px'});document.querySelectorAll('.nr-gm').forEach(f=>io.observe(f))};
 pc();mq.addEventListener('change',pc);
-document.querySelectorAll('.nr-rt').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src}));}</script>'''
+const fit=d=>{const w=d.querySelector('.nr-gd'),g=w.querySelector('.nr-gs'),k=w.clientWidth/560;if(k>0){g.style.transform='scale('+k+')';w.style.height=Math.round(400*k)+'px'}};
+document.querySelectorAll('.nr-rt').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe');if(d.open){fit(d);if(!f.src)f.src=f.dataset.src}}));
+addEventListener('resize',()=>document.querySelectorAll('.nr-rt[open]').forEach(fit));}</script>'''
     return t, body
