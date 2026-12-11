@@ -375,6 +375,7 @@ SIDE_CSS = """<style id="hmcss">
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
 .gn.s a{pointer-events:auto}
 .gn a:hover{color:#c2a165}
+.gn .gl{display:flex;align-items:center;margin:0 -10px 0 -6px}.gn .gl a{font-size:13.5px;letter-spacing:.06em;padding:10px 7px;opacity:.82}.gn .gl a[aria-current]{color:#c2a165;opacity:1}
 .gn .rsvw{position:relative}
 .gn button.rsv{display:block;font:inherit;font-size:15.5px;letter-spacing:.26em;color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.35);cursor:pointer;transition:color .25s,background .25s}
 .gn.s button.rsv{pointer-events:auto}
@@ -403,7 +404,7 @@ addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive
 b.addEventListener('click',e=>{e.stopPropagation();b.setAttribute('aria-expanded',String(w.classList.toggle('open')))});
 document.addEventListener('click',e=>{if(!w.contains(e.target))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 lg.addEventListener('click',e=>{try{if(new URL(lg.href).pathname.replace(/index\\.html$/,'')===location.pathname.replace(/index\\.html$/,'')){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}catch(x){}})}</script>"""
-def side_menu(t, C):
+def side_menu(t, C, fname='index.html'):
     if 'id="hm"' in t: return t
     k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]; top = 'id="rinen"' in t
     gm = 'https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI'
@@ -418,6 +419,9 @@ def side_menu(t, C):
          + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
          # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す(押すと一番上の動画へ)。「上へ」ボタンはやめた。ご予約は押すと宿泊/体験を選べる。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
          + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine'])
+         + '<span class="gl" role="group" aria-label="Language">' + ''.join(
+             (f'<a href="#" aria-current="true">{lb}</a>' if lk == k else f'<a href="{("" if k == "ja" else "../") + ("" if lk == "ja" else lk + "/") + fname}" hreflang="{lk}">{lb}</a>')
+             for lk, lb in (('ja', 'JP'), ('en', 'EN'), ('zh-cn', '简'), ('zh-tw', '繁'), ('ko', '한'))) + '</span>'   # 2026-12-12 施設長の指示: 上のボタンに言語の切り替えも置く
          + f'<div class="rsvw"><button class="rsv" type="button" aria-expanded="false" aria-controls="gnrm">{E(T["n_book"])}</button><div class="rsvm" id="gnrm">'
          + a('plans.html', C['S']['bk_stay']) + a(f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}', C['S']['bk_exp'], ext=True) + '</div></div></nav>'
          + SIDE_JS + TOP_JS)
@@ -478,7 +482,7 @@ def build(lang):
         t = post(t, lang, os.path.basename(path))
         t = hover_only(t)
         t = pc_big(t)
-        t = side_menu(t, C)
+        t = side_menu(t, C, os.path.basename(path))
         t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
         t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
