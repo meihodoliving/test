@@ -101,6 +101,21 @@ html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
  .ko .sen{margin:20px auto}
  .ex p{font-size:14px;line-height:2.05;margin-bottom:16px}
 }
+/* 2026-12-12 施設長の指示: パソコンでは、侍体験と各体験の写真を「鳴鳳堂について」の施設紹介と同じく画面いっぱいに出し、端を暗くして説明を重ねる */
+@media (min-width:761px){
+ .list{max-width:none;padding:0}
+ .it,.it:nth-child(even){display:block;position:relative;min-height:clamp(440px,52vw,760px);margin:0 0 clamp(36px,6vh,70px);overflow:hidden}
+ .it .ph{position:absolute;top:0;bottom:0;left:0;width:74%;aspect-ratio:auto}
+ .it:nth-child(even) .ph{left:auto;right:0}
+ .it .ph::after{inset:-1px;box-shadow:none;background:linear-gradient(90deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+ .it:nth-child(even) .ph::after{background:linear-gradient(270deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
+ .it .ko{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(34%,440px);z-index:1}
+ .it:nth-child(even) .ko{right:auto;left:6%}
+ .sam{max-width:none;margin:44px -22px 0;aspect-ratio:auto;min-height:clamp(440px,52vw,760px)}
+ .sam img{width:74%;-webkit-mask-image:none;mask-image:none;filter:saturate(.92) brightness(.92)}
+ .sam::after{box-shadow:none;background:linear-gradient(270deg,rgba(11,14,23,0) 34%,rgba(11,14,23,.78) 62%,var(--yami) 76%)}
+ .sam div{left:6%;max-width:min(34%,440px)}
+}
 </style>
 <p class="bu f" id="budo">{{budo}}</p>
 <div class="list" id="bu"></div>
