@@ -41,7 +41,7 @@ EXP_T = {
    learn=[('Basic movement', 'Correct posture, punches and kicks.'), ('Kata', 'Practising kata and the focus it brings.'), ('Etiquette', 'The etiquette at the core of karate.')],
    price=[('Adult (1 person)', 15000), ('Child (7–12, elementary school)', 7500)],
    notes=['Karate wear is provided.', 'Please book about 3 days ahead (same-day booking is sometimes possible).', 'Please wear clothes that are easy to change out of.']),
- 'bonseki': dict(n='Bonseki', r='TRAY LANDSCAPES',
+ 'bonseki': dict(flow=[('Reception', 'You check in at the front desk.'), ('To the Jujutsu Hall', 'You move to the Jujutsu Hall, where bonseki is held.'), ('About bonseki, and quiet sitting', 'You hear about bonseki and its history, then sit quietly to settle your mind.'), ('Demonstration by the instructor', 'The instructor shows how a piece is made.'), ('Making your piece', 'You decide the form you want to make and create your own piece.'), ('Viewing', 'Everyone views the finished pieces together.')], n='Bonseki', r='TRAY LANDSCAPES',
    lead=['A traditional Japanese art that draws mountains and water', 'with white sand and small stones.'],
    body=['Bonseki is a Japanese miniature-landscape art: natural stones and white sand are laid on a black tray to depict a scene from nature. An instructor teaches the techniques in order, so first-timers can take part.', 'It takes place in the indoor jujutsu hall, so you can join on rainy days too.'],
    learn=[('Sand and stones', 'Using white sand and small stones to show mountains and water.'), ('The tools', 'How to use the feathers, spoons and other bonseki tools.'), ('Quiet work', 'Time spent quietly on fine, careful work.')],
