@@ -412,7 +412,8 @@ def side_menu(t, C, fname='index.html'):
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
          f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
-         + a('index.html', T['home'], 'TOP') + a('about.html', T['about'], 'ABOUT') + a('michi.html', T['exp'], '道') + a('yado.html', T['stay'], '宿') + a('shoku.html', T['dine'], '食')
+         + a('index.html', T['home']) + a('about.html', T['about']) + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine'])   # 2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
+        
          + '<div class="gap"></div><b>GUIDE</b>'
          + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])
          + '<div class="gap"></div><b>FOLLOW</b>'
