@@ -343,6 +343,46 @@ def post(t, lang, fname):
         t = t.replace('</head>', '<style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style></head>', 1)
     return t
 
+PC_MIN = 1025  # パソコン表示: 小さい文字・ボタンを大きく（owner, 2026-12-11）
+def pc_big(t):
+    import re as _re
+    if 'id="pcbig"' in t: return t
+    css = _re.sub(r'/\*.*?\*/', '', '\n'.join(_re.findall(r'<style[^>]*>(.*?)</style>', t, _re.S)), flags=_re.S)
+    out = []; i = 0; n = len(css); stack = []
+    def scan(block, skip):
+        pos = 0
+        while pos < len(block):
+            while pos < len(block) and block[pos] in ' \t\r\n;}': pos += 1
+            if pos >= len(block): break
+            if block.startswith('@', pos):
+                j = block.find('{', pos); k = block.find(';', pos)
+                if j < 0: break
+                if 0 <= k < j: pos = k + 1; continue
+                head = block[pos:j]; d = 1; q = j + 1
+                while q < len(block) and d:
+                    d += {'{': 1, '}': -1}.get(block[q], 0); q += 1
+                inner = block[j+1:q-1]
+                bad = skip or ('@media' in head and 'min-width' not in head) or head.startswith('@keyframes') or head.startswith('@font-face')
+                if head.startswith('@media') or head.startswith('@supports'):
+                    scan(inner, bad)
+                pos = q; continue
+            j = block.find('{', pos)
+            if j < 0: break
+            k = block.find('}', j)
+            sel = block[pos:j].strip(); body = block[j+1:k]
+            if not skip and sel:
+                m = _re.search(r'font-size:\s*([\d.]+)px', body) or _re.search(r'font:[^;}]*?\s([\d.]+)px', body)
+                if m:
+                    fs = float(m.group(1))
+                    if fs <= 16.5:
+                        nv = max(14.0, round(fs * 1.18 * 2) / 2)
+                        out.append(f'{sel}{{font-size:{nv:g}px}}')
+            pos = k + 1
+    scan(css, False)
+    btn = ('.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}'
+           '.bb .menu a{font-size:16px;min-height:56px;padding:0 22px}.bb>button{width:66px;height:66px;font-size:15px}')
+    return t.replace('</body>', f'<style id="pcbig">@media (min-width:{PC_MIN}px){{{"".join(out)}{btn}}}</style></body>', 1)
+
 def build(lang):
     C = load(lang); L = C['L']; P = '' if lang == 'ja' else '../'
     _kq = C['FAQ'][2][1]; _kq[4] = (_kq[4][0], EXTRAM.T[lang]['kids'])  # 子どもの体験: 小学生以上（owner, 2026-12-08）
@@ -353,6 +393,7 @@ def build(lang):
     def WR(path, t):
         t = post(t, lang, os.path.basename(path))
         t = hover_only(t)
+        t = pc_big(t)
         t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
         t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
