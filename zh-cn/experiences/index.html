@@ -511,10 +511,13 @@ html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
  .it:nth-child(even) .ph::after{background:linear-gradient(270deg,rgba(11,14,23,0) 40%,rgba(11,14,23,.78) 76%,var(--yami) 96%)}
  .it .ko{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(34%,440px);z-index:1}
  .it:nth-child(even) .ko{right:auto;left:6%}
- .sam{max-width:none;margin:44px -22px 0;aspect-ratio:auto;min-height:clamp(440px,52vw,760px)}
- .sam img{width:74%;-webkit-mask-image:none;mask-image:none;filter:saturate(.92) brightness(.92)}
- .sam::after{box-shadow:none;background:linear-gradient(270deg,rgba(11,14,23,0) 34%,rgba(11,14,23,.78) 62%,var(--yami) 76%)}
- .sam div{left:6%;max-width:min(34%,440px)}
+ /* 侍体験は真ん中の枠のまま(施設長の指示 2026-12-12)。写真を少し広く、枠を少し大きくして、ほかの体験と大きさをそろえる */
+ .sam{max-width:1120px;margin-top:52px}
+ .sam img{width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);filter:saturate(.92) brightness(.88)}
+ .sam::after{background:linear-gradient(90deg,rgba(11,14,23,.9),rgba(11,14,23,.25) 58%,rgba(11,14,23,0));box-shadow:inset 0 0 0 1px rgba(194,161,101,.32)}
+ .sam div{left:clamp(28px,6%,72px);max-width:40%}
+ .sam small{font-size:11px;margin-bottom:16px}
+ .sam p{font-size:14.5px!important;margin-bottom:20px!important}
 }
 </style>
 <p class="bu f" id="budo">武道体验</p>
@@ -632,7 +635,7 @@ html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
   addEventListener('keydown',e=>{if(e.key==='Escape'){bb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 }
 </script>
-<style id="pcbig">@media (min-width:1025px){.go{font-size:15.5px}.sf .fl{font-size:14px}.back{font-size:15.5px}.head small{font-size:14px}.sam small{font-size:14px}.sam p{font-size:16px}.sam em{font-size:15px}.or{font-size:15.5px}.sw a{font-size:17.5px}.sw a span{font-size:14px}.head p{font-size:17.5px}.bu{font-size:16.5px}.na span{font-size:14px}.ex p{font-size:17.5px}.more{font-size:15.5px}.end p{font-size:16.5px}.foot{font-size:14px}.foot .note{font-size:14px}.sf{font-size:15.5px}.sf .fh{font-size:14px}.sf nav a{font-size:16.5px}.sf .sns a{font-size:15px}.sf .ad{font-size:17.5px}.sf .nt{font-size:15.5px}.bb>button{font-size:16px}.bb .menu a{font-size:17px}.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}.bb .menu a{font-size:18px;min-height:62px;padding:0 26px}.bb>button{width:84px;height:84px;font-size:18px}.ma .txt{font-size:21px;line-height:2.1;max-width:30em}.ma .go{font-size:19px;min-height:66px;padding-left:36px;padding-right:36px}}</style><style id="hmcss">
+<style id="pcbig">@media (min-width:1025px){.go{font-size:15.5px}.sf .fl{font-size:14px}.back{font-size:15.5px}.head small{font-size:14px}.sam small{font-size:14px}.sam p{font-size:16px}.sam em{font-size:15px}.or{font-size:15.5px}.sw a{font-size:17.5px}.sw a span{font-size:14px}.head p{font-size:17.5px}.bu{font-size:16.5px}.na span{font-size:14px}.ex p{font-size:17.5px}.more{font-size:15.5px}.sam small{font-size:14px}.sam p{font-size:17px}.end p{font-size:16.5px}.foot{font-size:14px}.foot .note{font-size:14px}.sf{font-size:15.5px}.sf .fh{font-size:14px}.sf nav a{font-size:16.5px}.sf .sns a{font-size:15px}.sf .ad{font-size:17.5px}.sf .nt{font-size:15.5px}.bb>button{font-size:16px}.bb .menu a{font-size:17px}.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}.bb .menu a{font-size:18px;min-height:62px;padding:0 26px}.bb>button{width:84px;height:84px;font-size:18px}.ma .txt{font-size:21px;line-height:2.1;max-width:30em}.ma .go{font-size:19px;min-height:66px;padding-left:36px;padding-right:36px}}</style><style id="hmcss">
 .hm{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:42;width:60px;height:60px;padding:0;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .45s,background .3s,border-color .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hm::before{content:"";position:absolute;inset:-12px}
 .hm.on{opacity:1;pointer-events:auto}.hm i{display:block;width:22px;height:1px;background:#c2a165;transition:transform .3s,opacity .3s}
