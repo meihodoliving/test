@@ -80,7 +80,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 </style>
 <style>
 .course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:46px}
-.course figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
+.course figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}.course figure.tall{aspect-ratio:4/5}.course figure.tall img{object-position:50% 30%}
 .course img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
 .course h3{margin:0 0 6px;font-weight:300;font-size:22px;letter-spacing:.16em}
 .course .yen{margin:0 0 14px;font-size:22px;letter-spacing:.06em}
@@ -330,15 +330,15 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 <section class="hero" style="--p:50% 50%"><img src="/images/hp/shoku.webp" alt="廚師切分鮪魚的手">
   <div class="ttl"><small>DINING</small><h1>料亭 鳴鳳堂</h1><p>割烹料理與壽司</p></div></section>
 <main class="wrap">
-  <section class="lead f"><p><span class="nw">提供使用四季食材的</span><span class="nw">割烹料理與壽司。</span></p><p><span class="nw">主廚作為和食廚師，</span><span class="nw">擁有四十年以上的經驗。</span></p></section>
+  <section class="lead f"><p><span class="nw">提供使用四季食材的</span><span class="nw">割烹料理與壽司。</span></p><p>主廚20歲時在外祖父母經營的「鮨割烹 若葉」開始學藝，從事日本料理已超過44年。</p><p>此後走訪各國學習飲食文化，還經營過蕎麥麵店、居酒屋和咖啡館。</p><p>非住宿客人也可預約用餐。</p></section>
   <i class="sen" aria-hidden="true"></i>
   <h2 class="h f">晚餐</h2>
-  <article class="course f"><figure><img src="/images/restaurant/sushi.jpg" alt="握好的壽司" loading="lazy"></figure><div><h3>壽司割烹主廚套餐</h3><p class="yen">¥33,000<small>含稅（不含稅 ¥30,000）</small></p><p>壽司師傅在您面前一貫一貫地握制。時令海鮮壽司與季節割烹料理的套餐。</p><p class="cl">時令小缽2〜3道／時令魚刺身／烤物／炸物／蒸物／壽司／甜點</p></div></article>
+  <article class="course f"><figure class="tall"><img src="/images/restaurant/chef.webp" alt="主廚在吧台切肉" loading="lazy"></figure><div><h3>壽司割烹主廚套餐</h3><p class="yen">¥33,000<small>含稅（不含稅 ¥30,000）</small></p><p>壽司師傅在您面前一貫一貫地握制。時令海鮮壽司與季節割烹料理的套餐。</p><p class="cl">時令小缽2〜3道／時令魚刺身／烤物／炸物／蒸物／壽司／甜點</p></div></article>
   <article class="course f"><figure><img src="/images/restaurant/kaiseki.jpg" alt="炸物與小缽的割烹料理" loading="lazy"></figure><div><h3>割烹主廚套餐</h3><p class="yen">¥16,500<small>含稅（不含稅 ¥15,000）</small></p><p class="cl">時令小缽2〜3道／時令刺身／烤物／炸物／蒸物／甜點</p></div></article>
   <h2 class="h f">早餐</h2>
   <article class="course f"><figure><img src="/images/restaurant/breakfast.png" alt="日式早餐膳" loading="lazy"></figure><div><h3>日式早餐</h3><p class="yen">¥2,750<small>含稅（不含稅 ¥2,500）</small></p><p>需提前預約。</p></div></article>
   <h2 class="h f">用餐須知</h2>
-  <ul class="notes f"><li>所有套餐均為完全預約制。視座位情況，可能無法滿足您的要求。</li><li>團體用餐請提前諮詢。</li><li>內容和價格可能因食材到貨情況而變動。</li><li>如有過敏或不吃的食材，請在預約時告知。當天可能無法更改。</li><li>住宿的晚餐也可更換為壽司割烹套餐（每位＋16,500日元，含稅及服務費）。</li></ul>
+  <ul class="notes f"><li>所有套餐均為完全預約制。非住宿客人也可預約。視座位情況，可能無法滿足您的要求。</li><li>團體用餐請提前諮詢。</li><li>內容和價格可能因食材到貨情況而變動。</li><li>如有過敏或不吃的食材，請在預約時告知。當天可能無法更改。</li><li>住宿的晚餐也可更換為壽司割烹套餐（每位＋16,500日元，含稅及服務費）。</li></ul>
   <section class="book f">
     <p><span class="nw">部分住宿方案，</span><span class="nw">含餐食。</span></p>
     <a class="bk" href="/zh-tw/accommodations/">檢視住宿<i></i></a>
@@ -374,13 +374,14 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   <span class="fl"><a href="/ja/restaurant/" hreflang="ja">JP</a><a href="/en/restaurant/" hreflang="en">EN</a><a href="/zh-cn/restaurant/" hreflang="zh-cn">简</a><a aria-current="true">繁</a><a href="/ko/restaurant/" hreflang="ko">한</a></span><span class="nt"><a href="/zh-tw/company/">公司概要</a><a href="/zh-tw/privacy/">隱私權政策</a><i>© 2018–2026 Meihodo Co., Ltd.</i></span>
 </footer>
 <style>
-.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.bb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .bb.on{opacity:1;pointer-events:auto}
-.bb>button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 11px/1.15 "Noto Serif TC","Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button{position:relative;width:60px;height:60px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#c2a165;font:400 13.5px/1.15 "Noto Serif TC","Noto Serif JP",serif;letter-spacing:.08em;cursor:pointer;transition:background .5s,border-color .5s}
+.bb>button::before{content:"";position:absolute;inset:-12px}.bb>button:active{background:rgba(11,14,23,.9);border-color:#c2a165}
 .bb>button:hover,.bb.open>button{background:rgba(11,14,23,.85);border-color:#c2a165}
-.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .5s,transform .5s}
+.bb .menu{display:flex;flex-direction:column;border:1px solid rgba(194,161,101,.35);background:rgba(11,14,23,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s}
 .bb.open .menu{opacity:1;transform:none;pointer-events:auto}
-.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;padding:0 16px;font:400 13px/1 "Noto Serif TC","Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
+.bb .menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:0 18px;touch-action:manipulation;font:400 14.5px/1 "Noto Serif TC","Noto Serif JP",serif;letter-spacing:.18em;color:#ece4d3;white-space:nowrap}
 .bb .menu a i{display:block;width:16px;height:1px;background:#c2a165}
 .bb .menu a+a{border-top:1px solid rgba(194,161,101,.2)}@media (hover:hover){.bb .menu a:hover{background:rgba(194,161,101,.1)}}
 @media (prefers-reduced-motion:reduce){.bb,.bb .menu{transition:none}}
@@ -423,7 +424,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
   }else imgs.forEach(i=>{i.dataset.seen=1;go(i)});
 }
 </script>
-<style id="pcbig">@media (min-width:1025px){.back{font-size:15.5px}.ttl small{font-size:14px}.ttl p{font-size:16.5px}.lead p{font-size:19px}.h{font-size:17.5px}.body p{font-size:17.5px}.learn b{font-size:17.5px}.learn span{font-size:16px}.flow li{font-size:16px}.flow b{font-size:14px}.price dt{font-size:16.5px}.price dd small{font-size:14px}.facts dt{font-size:14px}.facts dd{font-size:19px}.notes li{font-size:16.5px}.book p{font-size:16.5px}.bk{font-size:17.5px}.book small{font-size:14px}.others a{font-size:16.5px}.foot{font-size:14px}.foot .note{font-size:14px}.course .yen small{font-size:14px}.course p{font-size:16.5px}.course .cl{font-size:15.5px}.sf .fl{font-size:14px}.sf{font-size:15.5px}.sf .fh{font-size:14px}.sf nav a{font-size:16.5px}.sf .sns a{font-size:15px}.sf .ad{font-size:17.5px}.sf .nt{font-size:15.5px}.bb>button{font-size:14px}.bb .menu a{font-size:15.5px}.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}.bb .menu a{font-size:16px;min-height:56px;padding:0 22px}.bb>button{width:66px;height:66px;font-size:15px}}</style><style>
+<style id="pcbig">@media (min-width:1025px){.back{font-size:15.5px}.ttl small{font-size:14px}.ttl p{font-size:16.5px}.lead p{font-size:19px}.h{font-size:17.5px}.body p{font-size:17.5px}.learn b{font-size:17.5px}.learn span{font-size:16px}.flow li{font-size:16px}.flow b{font-size:14px}.price dt{font-size:16.5px}.price dd small{font-size:14px}.facts dt{font-size:14px}.facts dd{font-size:19px}.notes li{font-size:16.5px}.book p{font-size:16.5px}.bk{font-size:17.5px}.book small{font-size:14px}.others a{font-size:16.5px}.foot{font-size:14px}.foot .note{font-size:14px}.course .yen small{font-size:14px}.course p{font-size:16.5px}.course .cl{font-size:15.5px}.sf .fl{font-size:14px}.sf{font-size:15.5px}.sf .fh{font-size:14px}.sf nav a{font-size:16.5px}.sf .sns a{font-size:15px}.sf .ad{font-size:17.5px}.sf .nt{font-size:15.5px}.bb>button{font-size:16px}.bb .menu a{font-size:17px}.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}.bb .menu a{font-size:18px;min-height:62px;padding:0 26px}.bb>button{width:84px;height:84px;font-size:18px}.ma .txt{font-size:21px;line-height:2.1;max-width:30em}.ma .go{font-size:19px;min-height:66px;padding-left:36px;padding-right:36px}}</style><style>
 a,button,summary,label,select{-webkit-tap-highlight-color:rgba(194,161,101,.2);touch-action:manipulation}
 a:active,button:active,summary:active{opacity:.55!important;transition:none!important}
 .sf .fl a,.lang a,.sf .nt a,a.tl,a.back{position:relative}

@@ -178,12 +178,12 @@ L = dict(
 )
 SHOKU = dict(
  title='Dining | Ryōtei Meihodo', alt_hero='A chef cutting tuna', h1='Ryōtei Meihodo', sub='Kappo cuisine and sushi',
- lead='<p>Kappo cuisine and sushi made with ingredients of the four seasons.</p><p>Our head chef has more than forty years of experience as a Japanese cook.</p>',
+ lead='<p>Kappo cuisine and sushi made with ingredients of the four seasons.</p><p>Our head chef began his training at the age of 20 at Sushi Kappo Wakaba, a restaurant run by his maternal grandparents, and has cooked Japanese cuisine for more than 44 years.</p><p>He later travelled to many countries to study their food cultures, and has also run soba, izakaya and café restaurants.</p><p>Guests who are not staying with us are also welcome to book.</p>',
  dinner='Dinner', breakfast='Breakfast', about='Good to know', taxin='tax incl.', taxex='excl. tax',
- c1=('Sushi & Kappo Omakase Course', 'Hand-pressed sushi', 'A sushi chef presses each piece in front of you. A course of seasonal seafood sushi and seasonal kappo dishes.', '2–3 seasonal small dishes / sashimi of seasonal fish / grilled dish / fried dish / steamed dish / sushi / dessert'),
+ c1=('Sushi & Kappo Omakase Course', 'The head chef slicing beef at the counter', 'A sushi chef presses each piece in front of you. A course of seasonal seafood sushi and seasonal kappo dishes.', '2–3 seasonal small dishes / sashimi of seasonal fish / grilled dish / fried dish / steamed dish / sushi / dessert'),
  c2=('Kappo Omakase Course', 'Kappo dishes with tempura and small plates', '', '2–3 seasonal small dishes / seasonal sashimi / grilled dish / fried dish / steamed dish / dessert'),
  c3=('Japanese Breakfast', 'A Japanese breakfast tray', 'Advance booking required.', ''),
- notes=['All courses are by reservation only. Depending on availability, we may not be able to accept your preferred time.', 'For groups, please contact us in advance.', 'Contents and prices may change depending on the ingredients available.', 'Please tell us about allergies or foods you cannot eat when you book. Changes on the day may not be possible.', 'Dinner for staying guests can be changed to the sushi and kappo course (+¥16,500 per person, tax and service included).'],
+ notes=['All courses are by reservation only. Guests who are not staying with us can also book. Depending on availability, we may not be able to accept your preferred time.', 'For groups, please contact us in advance.', 'Contents and prices may change depending on the ingredients available.', 'Please tell us about allergies or foods you cannot eat when you book. Changes on the day may not be possible.', 'Dinner for staying guests can be changed to the sushi and kappo course (+¥16,500 per person, tax and service included).'],
  book_p='Meals are included in certain stay plans.', book_btn='See the villas', contact='Contact　TEL +81-967-24-5090',
 )
 

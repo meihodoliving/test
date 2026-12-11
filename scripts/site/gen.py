@@ -380,7 +380,8 @@ def pc_big(t):
             pos = k + 1
     scan(css, False)
     btn = ('.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}'
-           '.bb .menu a{font-size:16px;min-height:56px;padding:0 22px}.bb>button{width:66px;height:66px;font-size:15px}')
+           '.bb .menu a{font-size:18px;min-height:62px;padding:0 26px}.bb>button{width:84px;height:84px;font-size:18px}'
+           '.ma .txt{font-size:21px;line-height:2.1;max-width:30em}.ma .go{font-size:19px;min-height:66px;padding-left:36px;padding-right:36px}')
     return t.replace('</body>', f'<style id="pcbig">@media (min-width:{PC_MIN}px){{{"".join(out)}{btn}}}</style></body>', 1)
 
 def build(lang):
@@ -553,7 +554,7 @@ def build(lang):
     K = C['SHOKU']
     def course(c, img, yen, ex):
         name, alt, desc, cl = c
-        return (f'<article class="course f"><figure><img src="{P}images/restaurant/{img}" alt="{E(alt)}" loading="lazy"></figure>'
+        return (f'<article class="course f"><figure{' class="tall"' if img.startswith('chef') else ''}><img src="{P}images/restaurant/{img}" alt="{E(alt)}" loading="lazy"></figure>'
                 f'<div><h3>{E(name)}</h3><p class="yen">¥{yen:,}<small>{K["taxin"]}（{K["taxex"]} ¥{ex:,}）</small></p>'
                 + (f'<p>{E(desc)}</p>' if desc else '') + (f'<p class="cl">{E(cl)}</p>' if cl else '') + '</div></article>')
     s = H(K['title'], SHOKU_CSS) + top('index.html', L['back_top'])
@@ -563,7 +564,7 @@ def build(lang):
   <section class="lead f">{K['lead']}</section>
   <i class="sen" aria-hidden="true"></i>
   <h2 class="h f">{K['dinner']}</h2>
-  {course(K['c1'], 'sushi.jpg', 33000, 30000)}
+  {course(K['c1'], 'chef.webp', 33000, 30000)}
   {course(K['c2'], 'kaiseki.jpg', 16500, 15000)}
   <h2 class="h f">{K['breakfast']}</h2>
   {course(K['c3'], 'breakfast.png', 2750, 2500)}
@@ -792,7 +793,7 @@ ACCESS_CSS = """<style>
 """
 SHOKU_CSS = """<style>
 .course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:46px}
-.course figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}
+.course figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}.course figure.tall{aspect-ratio:4/5}.course figure.tall img{object-position:50% 30%}
 .course img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
 .course h3{margin:0 0 6px;font-weight:300;font-size:22px;letter-spacing:.16em}
 .course .yen{margin:0 0 14px;font-size:22px;letter-spacing:.06em}
