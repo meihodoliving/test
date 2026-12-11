@@ -164,13 +164,18 @@ CSS = """<style>
 .nr-ln a{display:inline-flex;align-items:center;gap:10px;min-height:32px;font-size:12px;letter-spacing:.18em;color:#c2a165;text-decoration:none}
 .nr-ln a i{display:block;width:22px;height:1px;background:#c2a165;transition:width .5s}.nr-ln a:hover i{width:38px}
 @media (min-width:700px){.nr-chips{grid-template-columns:repeat(6,1fr)}}
-.nr-gm{display:none;border:1px solid rgba(194,161,101,.4);pointer-events:none;background:#1a1f2b}
+.nr-gw{position:relative;overflow:hidden;border:1px solid rgba(194,161,101,.4);background:#1a1f2b}
+.nr-gs{position:absolute;left:0;top:0;width:133.34%;height:133.34%;transform:scale(.75);transform-origin:0 0}
+.nr-gs iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+.nr-go{position:absolute;left:5px;top:5px;width:304px;height:94px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 20px;background:#0b0e17;border:1px solid rgba(194,161,101,.6);color:#ece4d3;font:400 21px/1.2 "Noto Serif JP",serif;letter-spacing:.06em;white-space:nowrap}
+.nr-go b{font-weight:400;font-size:15px;letter-spacing:.2em;color:#c2a165}.nr-go i{font-style:normal;margin:0 .5em;color:#8f8672}
+.nr-gm{display:none}
 .nr-l li{display:flex;flex-direction:column}.nr-l li .nr-rt{order:9;margin-top:10px}
 .nr-rt summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgba(194,161,101,.45);font-size:12.5px;letter-spacing:.18em;color:#c2a165;cursor:pointer;list-style:none}
 .nr-rt summary::-webkit-details-marker{display:none}
 .nr-rt summary::after{content:"";width:7px;height:7px;border-right:1px solid #c2a165;border-bottom:1px solid #c2a165;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
 .nr-rt[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
-.nr-rt iframe{display:block;width:100%;height:320px;margin-top:10px;border:1px solid rgba(194,161,101,.4);pointer-events:none;background:#1a1f2b}
+.nr-gd{height:300px;margin-top:10px}
 @media (min-width:1025px){.wrap.nr{max-width:1160px}.nr-l li{display:block;position:relative;padding:26px 452px 26px 4px;min-height:352px;box-sizing:border-box}
 .nr-l li .nr-gm{display:block;position:absolute;right:4px;top:26px;width:420px;height:300px}.nr-l li .nr-rt{display:none}
 .nr-hd b{font-size:22px}.nr-hd b i{font-size:18px}.nr-mn{font-size:14.5px}.nr-l p{font-size:16px;line-height:2}.nr-ar{font-size:14px}.nr-ln a{font-size:14px}.nr-sec h3{font-size:19px}}
@@ -257,6 +262,7 @@ ROAD = {
 }
 GM_HL = {'ja': 'ja', 'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'ko': 'ko'}
 ROUTE_T = {'ja': '道順を見る', 'en': 'Show the route', 'zh-cn': '查看路线', 'zh-tw': '查看路線', 'ko': '경로 보기'}
+ROUTE_F = {'ja': '鳴鳳堂から', 'en': 'From Meihodo', 'zh-cn': '从鸣凤堂出发', 'zh-tw': '從鳴鳳堂出發', 'ko': '메이호도에서'}
 ROUTE_A = {'ja': '鳴鳳堂からの車の道順(Googleマップ)', 'en': 'Driving route from Meihodo (Google Maps)', 'zh-cn': '从鸣凤堂出发的行车路线(Google地图)', 'zh-tw': '從鳴鳳堂出發的行車路線(Google地圖)', 'ko': '메이호도에서 가는 자동차 경로(Google 지도)'}
 
 
@@ -438,8 +444,10 @@ def render(lang):
                 ks = f'{kd:.1f}' if round(kd, 1) < 10 else f'{kd:.0f}'
                 mm = '<span class="nr-mn">' + E(t['dist'].format(k=ks)) + '<br>' + E(t['min'].format(m=rm)) + '</span>'
                 gsrc = f'https://maps.google.com/maps?saddr={MEI[0]},{MEI[1]}&amp;daddr={o["ll"][0]},{o["ll"][1]}&amp;dirflg=d&amp;hl={GM_HL[lang]}&amp;output=embed'
-                gmap = (f'<iframe class="nr-gm" data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe>'
-                        f'<details class="nr-rt" data-src="{gsrc}"><summary>{E(ROUTE_T[lang])}</summary></details>')
+                # 2026-12-12 施設長の指示: 地図の白い住所の札は見せない。Googleマップの枠の中は消せないので、札の位置に「鳴鳳堂から 約◯km・車で約◯分」を重ねる。地図は少し縮めて(0.75倍)道が広く入るようにする。
+                glab = f'<span class="nr-go"><b>{E(ROUTE_F[lang])}</b>{E(t["dist"].format(k=ks))}<i>/</i>{E(t["min"].format(m=rm))}</span>'
+                gbox = lambda cls: f'<div class="nr-gw {cls}"><div class="nr-gs"><iframe data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe>{glab}</div></div>'
+                gmap = gbox('nr-gm') + f'<details class="nr-rt"><summary>{E(ROUTE_T[lang])}</summary>{gbox("nr-gd")}</details>'
                 jn = f'<span class="nr-jn" lang="{sk}">{E(o["n"][sk])}</span>' if lang != 'ja' and o['n']['ja'] != o['n']['en'] else ''
                 site = f'<a href="https://{E(o["u"])}" rel="noopener">{E(t["site"])}<i></i></a>' if o['u'] else ''
                 sec += (f'<li id="{i}">{gmap}<div class="nr-hd"><b><i>{n}</i>{E(o["n"][nk])}</b>{mm}</div>{jn}<span class="nr-ar">{E(o["a"][lang])}</span>'
@@ -448,7 +456,7 @@ def render(lang):
         body += sec + '</section>'
     body += f'<p class="nr-note nr-end">{E(t["asof"])}<br>{E(t["fix"])}</p>'
     body += '''<script>{const mq=matchMedia('(min-width:1025px)');let io=null;
-const pc=()=>{if(!mq.matches||io)return;io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;io.unobserve(f)}})},{rootMargin:'600px 0px'});document.querySelectorAll('.nr-gm').forEach(f=>io.observe(f))};
+const pc=()=>{if(!mq.matches||io)return;io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const f=e.target.querySelector('iframe');if(!f.src)f.src=f.dataset.src;io.unobserve(e.target)}})},{rootMargin:'600px 0px'});document.querySelectorAll('.nr-gm').forEach(f=>io.observe(f))};
 pc();mq.addEventListener('change',pc);
-document.querySelectorAll('.nr-rt').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('iframe')){const f=document.createElement('iframe');f.src=d.dataset.src;f.tabIndex=-1;f.title=d.querySelector('summary').textContent;f.referrerPolicy='no-referrer-when-downgrade';d.appendChild(f)}}));}</script>'''
+document.querySelectorAll('.nr-rt').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe');if(d.open&&!f.src)f.src=f.dataset.src}));}</script>'''
     return t, body
