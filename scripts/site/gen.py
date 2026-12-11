@@ -396,7 +396,7 @@ if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['c
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
-N_AROUND = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
+N_AROUND = {'ja': '周辺情報', 'en': 'Around', 'zh-cn': '周边信息', 'zh-tw': '周邊資訊', 'ko': '주변 정보'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
 TOP_JS = """<script>{const g=document.getElementById('gn'),r=document.getElementById('rinen'),w=g.querySelector('.rsvw'),b=w.querySelector('button'),lg=g.querySelector('.lg');
 const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
 const shut=()=>{w.classList.remove('open');b.setAttribute('aria-expanded','false')};
