@@ -343,6 +343,51 @@ def post(t, lang, fname):
         t = t.replace('</head>', '<style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style></head>', 1)
     return t
 
+# ---- 左下の ≡ メニュー（owner, 2026-12-11: 予約ボタンと同じタイミングで出す。開いていてもページはスクロールできる）
+SIDE_T = {
+ 'ja':    dict(menu='メニュー', about='鳴鳳堂について', exp='体験について', stay='宿泊について', dine='料亭について', acc='アクセスのご案内', gmap='Googleマップで開く'),
+ 'en':    dict(menu='Menu', about='About Meihodo', exp='Experiences', stay='Stay', dine='Dining', acc='Access', gmap='Open in Google Maps'),
+ 'zh-cn': dict(menu='菜单', about='关于鸣凤堂', exp='体验', stay='住宿', dine='料亭', acc='交通指南', gmap='在Google地图中打开'),
+ 'zh-tw': dict(menu='選單', about='關於鳴鳳堂', exp='體驗', stay='住宿', dine='料亭', acc='交通指南', gmap='在Google地圖中開啟'),
+ 'ko':    dict(menu='메뉴', about='메이호도 소개', exp='체험', stay='숙박', dine='요정', acc='오시는 길', gmap='Google 지도에서 열기'),
+}
+SIDE_CSS = """<style id="hmcss">
+.hm{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:42;width:60px;height:60px;padding:0;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .45s,background .3s,border-color .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hm::before{content:"";position:absolute;inset:-12px}
+.hm.on{opacity:1;pointer-events:auto}.hm i{display:block;width:22px;height:1px;background:#c2a165;transition:transform .3s,opacity .3s}
+.hm.open{background:rgba(11,14,23,.9);border-color:#c2a165}.hm.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}.hm.open i:nth-child(2){opacity:0}.hm.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hmd{position:fixed;left:0;top:0;bottom:0;z-index:41;width:min(76vw,320px);padding:34px 0 110px;overflow-y:auto;overscroll-behavior:contain;background:rgba(11,14,23,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid rgba(194,161,101,.3);transform:translateX(-102%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;font-family:"Noto Serif JP",serif;text-align:left}
+.hmd.open{transform:none;visibility:visible;transition:transform .35s ease}
+.hmd b{display:block;margin:0 0 6px;padding:0 26px;font:400 11.5px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:#c2a165}
+.hmd b+a{border-top:1px solid rgba(194,161,101,.22)}
+.hmd a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:0 26px;border-bottom:1px solid rgba(194,161,101,.16);font-size:15px;line-height:1.4;letter-spacing:.14em;color:#ece4d3;text-decoration:none;touch-action:manipulation}
+.hmd a small{flex:none;font:400 11px/1 "Cormorant Garamond","Noto Serif JP",serif;letter-spacing:.3em;color:rgba(194,161,101,.85)}
+.hmd a:hover,.hmd a:active{background:rgba(194,161,101,.1)}
+.hmd .gap{height:26px}
+@media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
+</style>"""
+SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
+const far=()=>scrollY>innerHeight*(document.querySelector('.film')?0.9:0.35);
+const sync=()=>{h.classList.toggle('on',(bb?bb.classList.contains('on'):far())||d.classList.contains('open'))};
+if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['class']});else addEventListener('scroll',sync,{passive:true});sync();
+h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
+def side_menu(t, C):
+    if 'id="hm"' in t: return t
+    k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]
+    gm = 'https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%B4%E9%B3%B3%E5%A0%82%20Meihodo&amp;query_place_id=ChIJT6rBIanfQDURDlUGnWXQybI'
+    a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
+    h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
+         f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
+         + a('about.html', T['about'], 'ABOUT') + a('michi.html', T['exp'], '道') + a('yado.html', T['stay'], '宿') + a('shoku.html', T['dine'], '食')
+         + '<div class="gap"></div><b>GUIDE</b>'
+         + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])
+         + '<div class="gap"></div><b>FOLLOW</b>'
+         + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
+         + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>' + SIDE_JS)
+    return t.replace('</body>', h + '</body>', 1)
+
 PC_MIN = 1025  # パソコン表示: 小さい文字・ボタンを大きく（owner, 2026-12-11）
 def pc_big(t):
     import re as _re
@@ -395,6 +440,7 @@ def build(lang):
         t = post(t, lang, os.path.basename(path))
         t = hover_only(t)
         t = pc_big(t)
+        t = side_menu(t, C)
         t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
         t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
