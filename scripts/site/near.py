@@ -445,7 +445,7 @@ def render(lang):
                 mm = '<span class="nr-mn">' + E(t['dist'].format(k=ks)) + '<br>' + E(t['min'].format(m=rm)) + '</span>'
                 gsrc = f'https://maps.google.com/maps?saddr={MEI[0]},{MEI[1]}&amp;daddr={o["ll"][0]},{o["ll"][1]}&amp;dirflg=d&amp;hl={GM_HL[lang]}&amp;output=embed'
                 # 2026-12-12 施設長の指示: 地図の白い住所の札は見せない。Googleマップの枠の中は消せないので、札の位置に「鳴鳳堂から 約◯km・車で約◯分」を重ねる。地図は少し縮めて(0.75倍)道が広く入るようにする。
-                glab = f'<span class="nr-go"><b>{E(ROUTE_F[lang])}</b>{E(t["dist"].format(k=ks))}<i>/</i>{E(t["min"].format(m=rm))}</span>'
+                glab = f'<span class="nr-go"><b>{E(ROUTE_F[lang])}</b><span>{E(t["dist"].format(k=ks))}<i>/</i>{E(t["min"].format(m=rm))}</span></span>'
                 gbox = lambda cls: f'<div class="nr-gw {cls}"><div class="nr-gs"><iframe data-src="{gsrc}" tabindex="-1" title="{E(ROUTE_A[lang])}" referrerpolicy="no-referrer-when-downgrade"></iframe>{glab}</div></div>'
                 gmap = gbox('nr-gm') + f'<details class="nr-rt"><summary>{E(ROUTE_T[lang])}</summary>{gbox("nr-gd")}</details>'
                 jn = f'<span class="nr-jn" lang="{sk}">{E(o["n"][sk])}</span>' if lang != 'ja' and o['n']['ja'] != o['n']['en'] else ''
