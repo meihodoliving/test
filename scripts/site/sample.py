@@ -91,8 +91,23 @@ def also_room():
     return ('<h2 class="h f">ご滞在中に</h2><section class="also f" style="margin-top:0"><p><span class="nw">同じ敷地の中で、</span><span class="nw">弓道・茶道・和太鼓などの体験と、</span><span class="nw">料亭のお食事をご利用いただけます。</span><br><span class="nw">体験とお食事は、事前のご予約が必要です。</span></p>'
             '<div class="row"><a href="ichinichi.html">鳴鳳堂での一日</a><a href="michi.html">体験を見る</a><a href="shoku.html">料亭を見る</a></div></section>')
 
-STORY = ('<h2 class="h f">鳴鳳堂の成り立ち</h2><section class="story f todo"><p>ここに、鳴鳳堂の成り立ちを掲載します。</p>'
-         '<p>どなたが、どのような想いで、およそ40年をかけて一棟ずつ築いてこられたのか。大太鼓や弓道場がここにある理由。庭園や建築の見どころ。事実を伺ったうえで、文章にします。</p></section>')
+def _nw(*xs): return '<p>' + ''.join(f'<span class="nw">{E(x)}</span>' for x in xs) + '</p>'
+STORY = ('<h2 class="h f">鳴鳳堂の成り立ち</h2><section class="story f">'
+         # 2026-12-13 施設長から伺った事実をもとに。神秘性を残すため、震災とオーナーの交代は書かず「時を経て」とした
+         + _nw('およそ四十年前。')
+         + _nw('日本の文化を学び、研鑽し、', 'ともに学び合う場所が、', 'この国には少ないのではないか。')
+         + _nw('先代はその想いから、', '阿蘇のこの地に、', '学びの場を築きはじめました。')
+         + '<i class="sg" aria-hidden="true"></i>'
+         + _nw('手本としたのは、', '江戸の世を支えた藩校です。')
+         + _nw('会津の日新館。', '熊本の時習館。')
+         + _nw('人を育てた学び舎の姿を思い描き、', '江戸時代の中級武士の暮らしをもとに、', '一棟、また一棟と建てられました。')
+         + '<i class="sg" aria-hidden="true"></i>'
+         + _nw('はじめは、', '青年たちが学ぶ私塾でした。')
+         + _nw('時を経て、', 'その門は広く開かれます。')
+         + _nw('建物に手を入れ、', '宿として整え、', 'いまは世界の人々をお迎えしています。')
+         + '<i class="sg" aria-hidden="true"></i>'
+         + _nw('学び舎として生まれたこの場所は、', 'いまも、', '学びの場であり続けています。')
+         + '</section><style>.story{text-align:center}.story p{line-height:2.3;letter-spacing:.1em;margin:0 0 6px}.story .nw{display:inline-block}.story .sg{display:block;width:1px;height:34px;margin:22px auto;background:linear-gradient(rgba(194,161,101,0),rgba(194,161,101,.6),rgba(194,161,101,0))}@media (min-width:1025px){.story p{font-size:18px}}</style>')
 
 DAY = [
  ('15:00', 'ご到着', 'フロントで受付をして、一棟貸しの宿泊棟へ。お部屋の鍵は暗証番号式です。', 'images/zz/about.webp', None, None),
@@ -116,7 +131,6 @@ def day_page(P):
             '<div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p><span class="nw">体験の組み合わせや日程のご相談は、</span><span class="nw">どうぞお気軽にお尋ねください。</span></p>QAROW</div></section></main>')
 
 # 2026-12-13 施設長の指示:「鳴鳳堂について」の上の文章は、一か所に滞在しながらさまざまな日本文化を体験できる魅力をもっと伝える
-def _nw(*xs): return '<p>' + ''.join(f'<span class="nw">{E(x)}</span>' for x in xs) + '</p>'
 ABOUT_LINK = (''
               + '<p style="margin-top:26px"><a class="lk3" href="ichinichi.html">鳴鳳堂での一日を見る</a></p>'
               + '<style>.lk3{display:inline-block;padding:6px 2px 10px;font-size:14px;letter-spacing:.22em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}</style>')
