@@ -384,6 +384,16 @@ button{font:inherit;color:inherit}
  .bd{grid-template-columns:minmax(0,1fr);gap:26px}
  .bd p{font-size:14px;margin-bottom:20px}
 }
+/* 2026-12-13 施設長の指示: パソコン版のお宿の写真は四角い枠にはめず、画面いっぱいに広げる(体験一覧と同じく端を徐々に暗く) */
+@media (min-width:1025px){
+ .ch{max-width:none;padding:0}
+ .big{aspect-ratio:auto;width:100%;height:min(90vh,58vw);max-height:none}
+ .big::after{box-shadow:none;background:linear-gradient(var(--sd),rgba(11,14,23,.72),rgba(11,14,23,0) 40%),linear-gradient(180deg,rgba(11,14,23,.55),rgba(11,14,23,0) 18%),linear-gradient(0deg,var(--yami),rgba(11,14,23,0) 26%)}
+ .na{top:max(110px,12%)}
+ .ch:nth-child(odd) .na{left:max(6vw,60px)}.ch:nth-child(even) .na{right:max(6vw,60px)}
+ .th,.bd{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+ .th{margin-top:-6px;position:relative;z-index:2}
+}
 </style>
 <div id="list"></div>
 <style>.cmp{max-width:1100px;margin:0 auto;padding:clamp(40px,7vh,80px) 22px 10px}.cmp h2{font-family:var(--serif,serif);font-weight:400;letter-spacing:.2em;font-size:clamp(18px,2.2vw,24px);text-align:center;margin:0 0 26px;color:var(--kami,#e8e0cf)}.cmp .sc{overflow-x:auto}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7}.cmp th,.cmp td{border-bottom:1px solid var(--line,rgba(255,255,255,.12));padding:12px 10px;text-align:left;vertical-align:top;color:#ddd4c2}.cmp thead th{font-size:12px;letter-spacing:.18em;color:var(--kin,#b89b5e);font-weight:400}.cmp tbody th a{color:var(--kami,#e8e0cf);text-decoration:none;border-bottom:1px solid var(--kin,#b89b5e);white-space:nowrap}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp td:nth-child(6){white-space:nowrap}</style><section class="cmp f" id="compare" aria-label="Compare the six villas"><h2>Compare the six villas</h2><div class="sc"><table><thead><tr><th>Villa</th><th>Up to</th><th>Bedrooms</th><th>Beds</th><th>Baths</th><th>Toilets</th></tr></thead><tbody><tr><th><a href="/en/geihinkan/">Geihinkan</a></th><td>8 guests</td><td>2</td><td>King-size × 3 (plus 2 futon sets)</td><td>(Right) indoor hinoki bath / (Left) unit bath + open-air bath</td><td>2</td></tr><tr><th><a href="/en/korokan/">Kōrokan</a></th><td>8 guests</td><td>3</td><td>King-size × 4</td><td>(Right) large hinoki bath / (Left) unit bath</td><td>2</td></tr><tr><th><a href="/en/seiseisya/">Seiseisya</a></th><td>4 guests</td><td>1</td><td>King-size × 1 (2 futon sets on request)</td><td>Hinoki bath</td><td>1</td></tr><tr><th><a href="/en/bunshinkan/">Bunshinkan</a></th><td>4 guests</td><td>1</td><td>King-size × 1 (2 futon sets in the Japanese-style room on request)</td><td>Unit bath</td><td>1</td></tr><tr><th><a href="/en/edokan/">Edokan</a></th><td>4 guests</td><td>2</td><td>Double × 2 (2 futon sets on request)</td><td>Indoor hinoki bath + goemon-buro</td><td>1</td></tr><tr><th><a href="/en/hinokinoma/">Hinokinoma</a></th><td>2 guests</td><td>1 (Japanese-style room)</td><td>King-size × 1</td><td>Indoor hinoki bath</td><td>1</td></tr></tbody></table></div></section>

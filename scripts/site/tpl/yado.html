@@ -93,6 +93,16 @@ button{font:inherit;color:inherit}
  .bd{grid-template-columns:minmax(0,1fr);gap:26px}
  .bd p{font-size:14px;margin-bottom:20px}
 }
+/* 2026-12-13 施設長の指示: パソコン版のお宿の写真は四角い枠にはめず、画面いっぱいに広げる(体験一覧と同じく端を徐々に暗く) */
+@media (min-width:1025px){
+ .ch{max-width:none;padding:0}
+ .big{aspect-ratio:auto;width:100%;height:min(90vh,58vw);max-height:none}
+ .big::after{box-shadow:none;background:linear-gradient(var(--sd),rgba(11,14,23,.72),rgba(11,14,23,0) 40%),linear-gradient(180deg,rgba(11,14,23,.55),rgba(11,14,23,0) 18%),linear-gradient(0deg,var(--yami),rgba(11,14,23,0) 26%)}
+ .na{top:max(110px,12%)}
+ .ch:nth-child(odd) .na{left:max(6vw,60px)}.ch:nth-child(even) .na{right:max(6vw,60px)}
+ .th,.bd{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+ .th{margin-top:-6px;position:relative;z-index:2}
+}
 </style>
 <div id="list"></div>
 

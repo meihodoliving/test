@@ -384,6 +384,16 @@ button{font:inherit;color:inherit}
  .bd{grid-template-columns:minmax(0,1fr);gap:26px}
  .bd p{font-size:14px;margin-bottom:20px}
 }
+/* 2026-12-13 施設長の指示: パソコン版のお宿の写真は四角い枠にはめず、画面いっぱいに広げる(体験一覧と同じく端を徐々に暗く) */
+@media (min-width:1025px){
+ .ch{max-width:none;padding:0}
+ .big{aspect-ratio:auto;width:100%;height:min(90vh,58vw);max-height:none}
+ .big::after{box-shadow:none;background:linear-gradient(var(--sd),rgba(11,14,23,.72),rgba(11,14,23,0) 40%),linear-gradient(180deg,rgba(11,14,23,.55),rgba(11,14,23,0) 18%),linear-gradient(0deg,var(--yami),rgba(11,14,23,0) 26%)}
+ .na{top:max(110px,12%)}
+ .ch:nth-child(odd) .na{left:max(6vw,60px)}.ch:nth-child(even) .na{right:max(6vw,60px)}
+ .th,.bd{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+ .th{margin-top:-6px;position:relative;z-index:2}
+}
 </style>
 <div id="list"></div>
 <style>.cmp{max-width:1100px;margin:0 auto;padding:clamp(40px,7vh,80px) 22px 10px}.cmp h2{font-family:var(--serif,serif);font-weight:400;letter-spacing:.2em;font-size:clamp(18px,2.2vw,24px);text-align:center;margin:0 0 26px;color:var(--kami,#e8e0cf)}.cmp .sc{overflow-x:auto}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7}.cmp th,.cmp td{border-bottom:1px solid var(--line,rgba(255,255,255,.12));padding:12px 10px;text-align:left;vertical-align:top;color:#ddd4c2}.cmp thead th{font-size:12px;letter-spacing:.18em;color:var(--kin,#b89b5e);font-weight:400}.cmp tbody th a{color:var(--kami,#e8e0cf);text-decoration:none;border-bottom:1px solid var(--kin,#b89b5e);white-space:nowrap}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp td:nth-child(6){white-space:nowrap}</style><section class="cmp f" id="compare" aria-label="6동 비교"><h2>6동 비교</h2><div class="sc"><table><thead><tr><th>숙소</th><th>최대</th><th>침실</th><th>침대</th><th>욕실</th><th>화장실</th></tr></thead><tbody><tr><th><a href="/ko/geihinkan/">게이힌칸</a></th><td>8명</td><td>2개</td><td>킹사이즈×3 (추가 이불 2채)</td><td>(오른쪽) 히노키 실내탕 / (왼쪽) 유닛 배스＋노천탕</td><td>2곳</td></tr><tr><th><a href="/ko/korokan/">고로칸</a></th><td>8명</td><td>3개</td><td>킹사이즈×4</td><td>(오른쪽) 큰 히노키 욕조 / (왼쪽) 유닛 배스</td><td>2곳</td></tr><tr><th><a href="/ko/seiseisya/">세이세이샤</a></th><td>4명</td><td>1개</td><td>킹사이즈×1 (요청 시 이불 2채)</td><td>히노키 욕조</td><td>1곳</td></tr><tr><th><a href="/ko/bunshinkan/">분신칸</a></th><td>4명</td><td>1개</td><td>킹사이즈×1 (요청 시 다다미방에 이불 2채)</td><td>유닛 배스</td><td>1곳</td></tr><tr><th><a href="/ko/edokan/">에도칸</a></th><td>4명</td><td>2개</td><td>더블×2 (요청 시 이불 2채)</td><td>히노키 실내탕＋고에몬부로</td><td>1곳</td></tr><tr><th><a href="/ko/hinokinoma/">히노키노마</a></th><td>2명</td><td>1개 (다다미방)</td><td>킹사이즈×1</td><td>히노키 실내탕</td><td>1곳</td></tr></tbody></table></div></section>

@@ -384,6 +384,16 @@ button{font:inherit;color:inherit}
  .bd{grid-template-columns:minmax(0,1fr);gap:26px}
  .bd p{font-size:14px;margin-bottom:20px}
 }
+/* 2026-12-13 施設長の指示: パソコン版のお宿の写真は四角い枠にはめず、画面いっぱいに広げる(体験一覧と同じく端を徐々に暗く) */
+@media (min-width:1025px){
+ .ch{max-width:none;padding:0}
+ .big{aspect-ratio:auto;width:100%;height:min(90vh,58vw);max-height:none}
+ .big::after{box-shadow:none;background:linear-gradient(var(--sd),rgba(11,14,23,.72),rgba(11,14,23,0) 40%),linear-gradient(180deg,rgba(11,14,23,.55),rgba(11,14,23,0) 18%),linear-gradient(0deg,var(--yami),rgba(11,14,23,0) 26%)}
+ .na{top:max(110px,12%)}
+ .ch:nth-child(odd) .na{left:max(6vw,60px)}.ch:nth-child(even) .na{right:max(6vw,60px)}
+ .th,.bd{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+ .th{margin-top:-6px;position:relative;z-index:2}
+}
 </style>
 <div id="list"></div>
 <style>.cmp{max-width:1100px;margin:0 auto;padding:clamp(40px,7vh,80px) 22px 10px}.cmp h2{font-family:var(--serif,serif);font-weight:400;letter-spacing:.2em;font-size:clamp(18px,2.2vw,24px);text-align:center;margin:0 0 26px;color:var(--kami,#e8e0cf)}.cmp .sc{overflow-x:auto}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7}.cmp th,.cmp td{border-bottom:1px solid var(--line,rgba(255,255,255,.12));padding:12px 10px;text-align:left;vertical-align:top;color:#ddd4c2}.cmp thead th{font-size:12px;letter-spacing:.18em;color:var(--kin,#b89b5e);font-weight:400}.cmp tbody th a{color:var(--kami,#e8e0cf);text-decoration:none;border-bottom:1px solid var(--kin,#b89b5e);white-space:nowrap}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp td:nth-child(6){white-space:nowrap}</style><section class="cmp f" id="compare" aria-label="6栋比较"><h2>6栋比较</h2><div class="sc"><table><thead><tr><th>住宿</th><th>最多</th><th>卧室</th><th>床</th><th>浴室</th><th>厕所</th></tr></thead><tbody><tr><th><a href="/zh-cn/geihinkan/">迎宾馆</a></th><td>8位</td><td>2间</td><td>特大床×3（另加被褥2套）</td><td>（右）桧木室内浴池／（左）整体浴室＋露天浴池</td><td>2间</td></tr><tr><th><a href="/zh-cn/korokan/">鸿胪馆</a></th><td>8位</td><td>3间</td><td>特大床×4</td><td>（右）大型桧木浴池／（左）整体浴室</td><td>2间</td></tr><tr><th><a href="/zh-cn/seiseisya/">清静舍</a></th><td>4位</td><td>1间</td><td>特大床×1（可应要求提供被褥2套）</td><td>桧木浴池</td><td>1间</td></tr><tr><th><a href="/zh-cn/bunshinkan/">文心馆</a></th><td>4位</td><td>1间</td><td>特大床×1（可应要求在和室提供被褥2套）</td><td>整体浴室</td><td>1间</td></tr><tr><th><a href="/zh-cn/edokan/">江户馆</a></th><td>4位</td><td>2间</td><td>双人床×2（可应要求提供被褥2套）</td><td>桧木室内浴池＋五右卫门浴</td><td>1间</td></tr><tr><th><a href="/zh-cn/hinokinoma/">桧木和室</a></th><td>2位</td><td>1间（和室）</td><td>特大床×1</td><td>桧木室内浴池</td><td>1间</td></tr></tbody></table></div></section>
