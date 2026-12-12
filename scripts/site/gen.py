@@ -896,13 +896,16 @@ def build(lang):
     facs = ''.join(f'<article class="fac f"><figure><img class="fi" src="{P}images/top/{NEWIMG.get(k, k)}.webp" alt="{E(n)}" loading="lazy"></figure>'
                    f'<div><small>{r}</small><h3>{E(n)}</h3><i aria-hidden="true"></i><p>{E(d)}</p></div></article>' for k, r, n, d in B['items'])
     nxt = ''.join(f'<a href="{h}">{E(B[k])}</a>' for h, k in [('michi.html', 'n_michi'), ('yado.html', 'n_yado'), ('shoku.html', 'n_shoku'), ('access.html', 'n_access')])
+    _sp = lambda x: '<p>' + (E(x) if isinstance(x, str) else ''.join(f'<span class="nw">{E(y)}</span>' for y in x)) + '</p>'
+    story = (f'<h2 class="h f">{E(B["story_h"])}</h2><section class="story f">' + '<i class="sg" aria-hidden="true"></i>'.join(''.join(_sp(x) for x in grp) for grp in B['story'])
+             + '</section><style>.story{text-align:center}.story p{font-size:14.5px;color:#d6cdbb;line-height:2.3;letter-spacing:.1em;margin:0 0 6px}.story .sg{display:block;width:1px;height:34px;margin:22px auto;background:linear-gradient(rgba(194,161,101,0),rgba(194,161,101,.6),rgba(194,161,101,0))}html:not([lang="ja"]) .story p{letter-spacing:.04em;line-height:2;margin:0 0 10px}@media (min-width:1025px){.story p{font-size:18px}}</style>')
     s = H(B['title'], ABOUT_CSS) + top('index.html', L['back_top'])
     s += f"""<section class="hero wide" style="--p:50% 40%"><img src="{P}images/zz/meiho.webp" alt="{E(B['top_alt'])}">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
 <main class="wrap">
   <section class="lead f">{B['lead'] + (SMP.ABOUT_LINK if SAMPLE else '')}</section>
   <i class="sen" aria-hidden="true"></i>
-  <dl class="nums f">{facts}</dl>{SMP.STORY if SAMPLE else ''}
+  <dl class="nums f">{facts}</dl>{story}
   <h2 class="h f">{B['h_fac']}</h2>
 </main>
 <section class="facs">{facs}</section>
