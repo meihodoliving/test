@@ -858,24 +858,25 @@ a{color:inherit;text-decoration:none}
 @media (min-width:601px){.meiho .box>small{display:none}}@media (max-width:600px){.ma .en2{display:none}}.ma .en{font:500 13px/1 "Cormorant Garamond",serif;letter-spacing:.6em;padding-left:.6em;color:var(--kin);text-shadow:0 1px 12px rgba(0,0,0,.8);margin-bottom:-2px}.meiho h2{font-size:clamp(56px,6.4vw,96px);letter-spacing:.2em;padding-left:.2em;line-height:1.2}
 .ma::before{content:"";position:absolute;inset:0;z-index:-3;background:var(--yami)}
 @media (max-width:600px){
- .ma{height:auto;min-height:0;padding:0 0 120px}
+ .ma{height:auto;min-height:0;padding:0 0 20px}
  .ma .bg{position:relative;inset:auto;margin-top:max(19svh,140px);width:100%;height:max(64svh,440px);background-size:cover;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
  .michi .bg{--p:36% 50%}.yado .bg{--p:42% 50%}.shoku .bg{--p:46% 50%}
  .ma .box{position:absolute;left:0;right:0;top:max(19svh,140px);height:max(64svh,440px);padding:34px 22px;gap:10px}
- .michi .box{justify-content:flex-end;padding-bottom:40px;background:linear-gradient(0deg,rgba(11,14,23,.75),rgba(11,14,23,0) 55%)}
+ .michi .box{justify-content:flex-end;padding-bottom:calc(max(64svh,440px) * .13);background:linear-gradient(0deg,rgba(11,14,23,.75),rgba(11,14,23,0) 55%)}
  .yado .box{background:linear-gradient(180deg,rgba(11,14,23,.6),rgba(11,14,23,0) 50%)}
  .shoku .box{background:linear-gradient(180deg,rgba(11,14,23,.6),rgba(11,14,23,0) 50%)}
  .ma h2{font-size:80px}
  .ma .txt{max-width:19em;font-size:14px;line-height:2}
  .ma .box>small{position:absolute;left:0;right:0;top:-110px;text-align:center;font-size:12px;letter-spacing:.6em;padding-left:.6em}
  .ma .box>small::after{content:"";display:block;width:1px;height:42px;margin:18px auto 0;background:linear-gradient(rgba(194,161,101,.7),transparent)}
- .ma .go{position:absolute;top:calc(100% + 26px);margin:0}
- .michi .go,.shoku .go{left:22px}.yado .go{right:22px}
+ /* 写真の上にボタンを重ねる(施設長の指示 2026-12-12) */
+ .ma .go{position:static;align-self:flex-start;margin:16px 0 0;background:rgba(11,14,23,.5)}
+ .yado .go{align-self:flex-end}
  .meiho{--h:max(78svh,540px)}.meiho .bg{height:var(--h);--p:50% 50%;filter:saturate(.95) brightness(.92)}
  .meiho .box{height:var(--h);align-items:center;text-align:center;justify-content:flex-start;padding-top:calc(var(--h) * .2);padding-bottom:0;background:radial-gradient(ellipse 95% 46% at 50% 36%,rgba(11,14,23,.66),rgba(11,14,23,.3) 62%,rgba(11,14,23,0) 100%)}
  .meiho h2{font-size:64px;letter-spacing:.14em;padding-left:.14em;line-height:1.15}
  .meiho .txt{max-width:none}.meiho .txt p{text-wrap:balance}
- .meiho .go{left:50%;transform:translateX(-50%)}
+ .meiho .go{align-self:center}
 }
 /* PC（901px以上）: 写真を額のように置き、写真の間に余白と小さな見出しを入れる（owner, 2026-12-08） */
 @media (min-width:901px){
