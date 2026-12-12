@@ -599,18 +599,22 @@ def build(lang):
     aso = f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}'
     EXP = C['EXP']; ROOMS = C['ROOMS']; byS = {o['s']: o for o in EXP}
     # ---- 入口・一覧（テンプレート）
+    def lpr(s):
+        o = byS[s]; pr = [v for _, v in o['price']]; a, b = LPR_T[C['LANGKEY']]
+        return (b if s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ','))
     def item(s):
-        o = byS[s]; pr = [v for _, v in o['price']]
-        return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s]] + ([o.get('dur', L['dur_def']) + '　¥' + format(min(pr) if s == 'kado' else pr[0], ',') + ('〜（大人1名あたり・税込）' if s == 'kado' else '（大人1名・税込）')] if SAMPLE else [])
+        o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s], lpr(s)]
     for f in ['index.html', 'michi.html', 'yado.html']:
         t = open(f'{G}/tpl/{f}').read().replace('{{langnav}}', langnav()).replace('{{sitefoot}}', open(f'{G}/tpl/foot.html').read())
         t = t.replace('{{BU}}', json.dumps([item(s) for s in BU], ensure_ascii=False)).replace('{{GEI}}', json.dumps([item(s) for s in GEI], ensure_ascii=False))
         rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k'], **({'pr': f"1名 {o['prices'][0][1]}（素泊まり・税込）"} if SAMPLE else {})) for o in ROOMS]
-        if SAMPLE:
+        if f == 'michi.html':   # 2026-12-13 施設長の指示: 体験の一覧に、所要時間と料金を出す(本番・5言語)
             t = t.replace("const card=([n,r,img,d,slug,p])=>", "const card=([n,r,img,d,slug,p,pr])=>").replace("<a class=\"more\" href=\"taiken-${slug}.html\">", "<span class=\"lpr\">${esc(pr)}</span><a class=\"more\" href=\"taiken-${slug}.html\">")
-            t = t.replace('<div class="btns"><a class="go" href="yado-${o.k}.html">', '<p class="lpr">${esc(o.pr)}</p><div class="btns"><a class="go" href="yado-${o.k}.html">')
-            t = t.replace('<p>{{sam_txt}}</p><em>', '<p>{{sam_txt}}</p><span class="lpr" style="margin:8px 0 12px">約3時間　¥35,000（大人1名・税込）</span><em>')
+            t = t.replace('<p>{{sam_txt}}</p><em>', '<p>{{sam_txt}}</p><span class="lpr" style="margin:8px 0 12px">' + E(lpr('samurai')) + '</span><em>')
             t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165}.ex .lpr{margin:10px 0 14px}</style></head>', 1)
+        if SAMPLE:
+            t = t.replace('<div class="btns"><a class="go" href="yado-${o.k}.html">', '<p class="lpr">${esc(o.pr)}</p><div class="btns"><a class="go" href="yado-${o.k}.html">')
+            if f != 'michi.html': t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165}</style></head>', 1)
             if f == 'index.html':
                 t = t.replace('<section class="access rv" id="access">', '<section class="ma ichi" id="ichinichi"><div class="bg" role="img" aria-label="迎賓館の露天風呂"></div><div class="box"><small class="rv">A DAY</small><span class="en en2 rv" lang="ja-Latn">ICHINICHI</span><h2>一日</h2><div class="txt rv"><p><span class="nw">体験も、宿も、料亭も、</span><span class="nw">ひとつの敷地の中に。</span><span class="nw">一泊二日の過ごし方を</span><span class="nw">ご紹介します。</span></p></div><a class="go rv" href="ichinichi.html">鳴鳳堂での一日<i></i></a></div></section><style>.ichi .bg{background-image:url("' + P + 'images/yado/geihinkan-0.webp");--p:50% 50%}</style><section class="access rv" id="access">', 1)
         t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')
@@ -984,6 +988,8 @@ ACCESS_CSS = """<style>
 """
 # 2026-12-13 施設長の指示: 予約ボタンは四角をやめ、文字の下に金の線(見本A)。下に小さく「空き状況を見る →」
 AV_T = {'ja': '空き状況を見る　→', 'en': 'Check availability  →', 'zh-cn': '查看空位　→', 'zh-tw': '查看空位　→', 'ko': '예약 가능 여부 보기  →'}
+LPR_T = {'ja': ('{dur}　¥{p}（大人1名・税込）', '{dur}　¥{p}〜（大人1名あたり・税込）'), 'en': ('{dur} · ¥{p} per adult, tax incl.', '{dur} · from ¥{p} per adult, tax incl.'),
+         'zh-cn': ('{dur}　¥{p}（成人1位・含税）', '{dur}　¥{p}起（成人每位・含税）'), 'zh-tw': ('{dur}　¥{p}（成人1位・含稅）', '{dur}　¥{p}起（成人每位・含稅）'), 'ko': ('{dur} · ¥{p} (성인 1명・세금 포함)', '{dur} · ¥{p}부터 (성인 1인당・세금 포함)')}
 # 2026-12-13 施設長の指示: 各体験のページにも、質問・問い合わせができるボタンを置く
 # 2026-12-13 施設長の指示:「業務的すぎる」→ 菱の区切りと、電話・手紙の細い線画を左右に並べる形(見本A)。料亭もそろえる
 QR_L = {'ja': ('お電話で', 'フォームで'), 'en': ('Call', 'Enquiry form'), 'zh-cn': ('电话', '表单'), 'zh-tw': ('電話', '表單'), 'ko': ('전화', '문의 양식')}
