@@ -392,7 +392,8 @@ SIDE_CSS = """<style id="hmcss">
 .gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:38px;width:auto}
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:13.5px;letter-spacing:.14em;padding:10px 0;white-space:nowrap}
 .gn.s a{pointer-events:auto}
-.gn>a:not(.lg){display:none}.gn>a[href="michi.html"],.gn>a[href="yado.html"],.gn>a[href="shoku.html"]{display:block}
+.gn>a:not(.lg){display:none}.gn>a[href="michi.html"],.gn>a[href="yado.html"],.gn>a[href="shoku.html"],.gn>a[href="around.html"]{display:block}
+.gn .lf{display:none}
 .gn .gl{display:none}
 .gn .rsvw{position:relative}
 .gn button.rsv{display:block;font:inherit;font-size:13px;letter-spacing:.16em;color:#c2a165;padding:8px 12px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.5);cursor:pointer;white-space:nowrap}
@@ -403,11 +404,13 @@ SIDE_CSS = """<style id="hmcss">
 .gn .rsvm a{padding:15px 20px;font-size:14px;letter-spacing:.14em}
 .gn .rsvm a+a{border-top:1px solid rgba(194,161,101,.2)}
 }
-@media (max-width:374px){.gn{gap:11px}.gn a{font-size:12.5px;letter-spacing:.08em}.gn .lg img{height:32px}}
+@media (max-width:400px){.gn{gap:12px;padding-left:10px;padding-right:10px}.gn a{letter-spacing:.08em}.gn .lg img{height:34px}.gn button.rsv{padding:8px 9px;letter-spacing:.1em}}
+@media (max-width:374px){.gn{gap:9px}.gn a{font-size:12.5px;letter-spacing:.04em}.gn .lg img{height:30px}}
+html[lang="en"] .gn a,html[lang="en"] .gn button.rsv{letter-spacing:.02em}@media (max-width:420px){html[lang="en"] .gn a{font-size:12px}html[lang="en"] .gn{gap:9px}}
 html:not([lang="ja"]) .gn>a[href="michi.html"],html:not([lang="ja"]) .gn>a[href="yado.html"],html:not([lang="ja"]) .gn>a[href="shoku.html"]{letter-spacing:.04em}
 @media (min-width:1025px){
 .bb{display:none!important}
-.gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
+.gn .ls{display:none}.gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
 .gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;height:72px;align-items:center;justify-content:flex-end;gap:38px;padding:0 44px;font-family:"Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s}
 .gn.s{opacity:1}
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:15.5px;letter-spacing:.26em;padding:10px 2px;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:color .25s}
@@ -427,13 +430,14 @@ html:not([lang="ja"]) .gn>a[href="michi.html"],html:not([lang="ja"]) .gn>a[href=
 }
 @media (prefers-reduced-motion:reduce){.gn{transition:none}}
 </style>"""
-SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),bb=document.getElementById('bb');
-const far=()=>scrollY>innerHeight*(document.querySelector('.film')?0.9:0.35);
-const sync=()=>{h.classList.toggle('on',(bb?bb.classList.contains('on'):far())||d.classList.contains('open'))};
-if(bb)new MutationObserver(sync).observe(bb,{attributes:true,attributeFilter:['class']});else addEventListener('scroll',sync,{passive:true});sync();
+SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),g=document.getElementById('gn');
+// 2026-12-12 施設長の指示: 丸い≡ボタンは上の帯と同じタイミングで出す(動画と理念のところでは出さない)
+const sync=()=>{h.classList.toggle('on',g.classList.contains('s')||d.classList.contains('open'))};
+new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['class']});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
+N_AROUND_S = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # スマホの帯では短く
 N_AROUND = {'ja': '周辺情報', 'en': 'Around', 'zh-cn': '周边信息', 'zh-tw': '周邊資訊', 'ko': '주변 정보'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
 TOP_JS = """<script>{const g=document.getElementById('gn'),r=document.getElementById('rinen'),w=g.querySelector('.rsvw'),b=w.querySelector('button'),lg=g.querySelector('.lg');
 const lim=()=>r?r.offsetTop+r.offsetHeight-80:140;let q=false;
@@ -458,7 +462,7 @@ def side_menu(t, C, fname='index.html'):
          + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
          + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
          # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す(押すと一番上の動画へ)。「上へ」ボタンはやめた。ご予約は押すと宿泊/体験を選べる。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
-         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine']) + a('around.html', N_AROUND[k])
+         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine']) + f'<a href="around.html"><span class="lf">{E(N_AROUND[k])}</span><span class="ls">{E(N_AROUND_S[k])}</span></a>'
          + '<span class="gl" role="group" aria-label="Language">' + ''.join(
              (f'<a href="#" aria-current="true">{lb}</a>' if lk == k else f'<a href="{("" if k == "ja" else "../") + ("" if lk == "ja" else lk + "/") + fname}" hreflang="{lk}">{lb}</a>')
              for lk, lb in (('ja', 'JP'), ('en', 'EN'), ('zh-cn', '简'), ('zh-tw', '繁'), ('ko', '한'))) + '</span>'   # 2026-12-12 施設長の指示: 上のボタンに言語の切り替えも置く
