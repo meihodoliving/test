@@ -488,6 +488,7 @@ html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
 .na span{order:-1;font:500 11px/1 "Cormorant Garamond",serif;letter-spacing:.5em;color:var(--kin)}
 .na h2{margin:0;font-weight:300;font-size:clamp(30px,3vw,40px);line-height:1.2;letter-spacing:.24em}
 .ko .sen{display:block;width:34px;height:1px;margin:22px 0 22px;background:var(--kin);opacity:.7}
+.na{margin-bottom:26px}
 .ex p{margin:0 0 24px;font-size:15px;line-height:2.1;letter-spacing:.06em;color:#d9d0be}
 .more{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:13px;letter-spacing:.24em;color:var(--kami);transition:color .5s}
 .more i{display:block;width:30px;height:1px;background:var(--kin);transition:width .6s}@media (hover:hover){.more:hover i{width:48px}}
@@ -581,7 +582,7 @@ html{scroll-behavior:smooth}.bu{scroll-margin-top:30px}
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const card=([n,r,img,d,slug,p])=>`<article class="it f">
     <div class="ph" style="--p:${p}"><img src="/images/experience/${img}" alt="${esc(n)}" loading="lazy"></div>
-    <div class="ko"><div class="na"><h2>${esc(n)}</h2><span>${r}</span></div><i class="sen"></i>
+    <div class="ko"><div class="na"><h2>${esc(n)}</h2><span>${r}</span></div>
       <div class="ex"><p>${d.split(/(?<=[、，,])/).map(x=>`<span class="nw">${esc(x)}</span>`).join('')}</p><a class="more" href="/ko/experiences/${slug}/">자세히 보기<i></i></a></div></div>
   </article>`;
   document.getElementById('bu').innerHTML=bu.map(card).join('');
