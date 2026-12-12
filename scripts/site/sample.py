@@ -106,7 +106,7 @@ STORY = ('<h2 class="h f">鳴鳳堂の成り立ち</h2><section class="story f">
          + '<i class="sg" aria-hidden="true"></i>'
          + _nw('はじめは、', '青年たちが学ぶ私塾でした。')
          + _nw('震災を経て、', '学び舎は、', '鳴鳳堂と名を改めます。')
-         + _nw('建物に手を入れ、', '宿として整え、', 'いまは世界の人々をお迎えしています。')
+         + _nw('宿泊の棟を整え、', 'いまは世界の人々をお迎えしています。')
          + '<i class="sg" aria-hidden="true"></i>'
          + _nw('学び舎として生まれたこの場所は、', 'いまも、', '学びの場であり続けています。')
          + '</section><style>.story{text-align:center}.story p{line-height:2.3;letter-spacing:.1em;margin:0 0 6px}.story .nw{display:inline-block}.story .sg{display:block;width:1px;height:34px;margin:22px auto;background:linear-gradient(rgba(194,161,101,0),rgba(194,161,101,.6),rgba(194,161,101,0))}@media (min-width:1025px){.story p{font-size:18px}}</style>')
