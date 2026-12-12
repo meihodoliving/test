@@ -297,7 +297,7 @@ ACCESS = dict(
 
 ABOUT = dict(
  title='關於鳴鳳堂', h1='關於鳴鳳堂', sub='佔地面積56,000平方米·41棟', alt='木橋與其後方的鳴鳳堂建築', top_alt='從空中俯瞰鳴鳳堂園區',
- lead='<p><span class="nw">被阿蘇山麓自然環繞的鳴鳳堂，</span><span class="nw">是佔地面積56,000平方米、</span><span class="nw">由41棟建築組成的文化設施。</span></p><p><span class="nw">在日本建築的空間裡，</span><span class="nw">可以接觸弓道、居合道、茶道、盆石等</span><span class="nw">日本文化。</span></p><p><span class="nw">希望透過這些體驗，接觸日本文化的精神，</span><span class="nw">讓交流之輪跨越國境與民族</span><span class="nw">不斷擴展。</span></p>',
+ lead='<p><span class="nw">阿蘇群山環抱的</span><span class="nw">靜謐之地。</span></p><p><span class="nw">武道場、弓道場、茶室、瀑布修行場、大太鼓。</span><span class="nw">還有包棟住宿與料亭。</span></p><p><span class="nw">這一切，</span><span class="nw">都在同一片園區之內。</span></p><p><span class="nw">約56,000平方米的園區內，</span><span class="nw">有41棟日本建築。</span></p><p><span class="nw">清晨在茶室品一碗茶，</span><span class="nw">白天在弓道場放箭，</span><span class="nw">夜晚在料亭享用當季料理。</span></p><p><span class="nw">武道、茶道、太鼓、瀑布修行。</span><span class="nw">各式各樣的日本文化，</span><span class="nw">在這一處即可體驗。</span></p><p><span class="nw">可以只參加體驗、只用餐，</span><span class="nw">也可以與住宿相結合，</span><span class="nw">任您選擇。</span></p><p><span class="nw">希望在此接觸日本文化的精神，</span><span class="nw">讓交流之輪跨越國境與民族</span><span class="nw">不斷擴展。</span></p>',
  facts=[('佔地面積', '56,000平方米'), ('建築', '41棟'), ('所在地', '熊本縣阿蘇市')],
  h_fac='園區內的設施',
  items=[
@@ -310,7 +310,7 @@ ABOUT = dict(
   ('koro', 'KORO', '鼓樓', '位於高處、可以眺望園區的樓閣。樓內安放著太鼓。'),
  ],
  h_next='在鳴鳳堂', n_michi='體驗', n_yado='住宿', n_shoku='料亭', n_access='交通',
- top_txt='<p><span class="nw">約56,000㎡的園區內，</span><span class="nw">有41棟日本建築。</span></p>\n      <p><span class="nw">在這裡經營</span><span class="nw">日本文化體驗、</span><span class="nw">住宿與料亭。</span></p>',
+ top_txt='<p><span class="nw">阿蘇群山環抱的</span><span class="nw">靜謐之地。</span></p>\n      <p><span class="nw">武道、茶道、和太鼓、瀑布修行。</span><span class="nw">還有住宿與料亭。</span></p>\n      <p><span class="nw">這一切，</span><span class="nw">都在同一片園區之內。</span></p>\n      <p><span class="nw">各式各樣的日本文化，</span><span class="nw">在一處即可體驗。</span></p>',
  go='關於鳴鳳堂',
 )
 

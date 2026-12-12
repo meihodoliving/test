@@ -307,7 +307,7 @@ ACCESS = dict(
 
 ABOUT = dict(
  title='鳴鳳堂について', h1='鳴鳳堂について', sub='敷地面積56,000平米・41棟', alt='木の橋と、その先に見える鳴鳳堂の建物', top_alt='上空から見た鳴鳳堂の敷地',
- lead='<p><span class="nw">阿蘇山麓の自然に囲まれた鳴鳳堂は、</span><span class="nw">敷地面積56,000平米、</span><span class="nw">41棟からなる文化施設です。</span></p><p><span class="nw">日本建築の空間で、</span><span class="nw">弓道や居合道、茶道や盆石などの</span><span class="nw">日本文化に触れることができます。</span></p><p><span class="nw">この体験を通じて、日本文化の精神に触れ、</span><span class="nw">国境や民族を超えて交流の輪が</span><span class="nw">広がることを願っています。</span></p>',
+ lead='<p><span class="nw">阿蘇の山々に抱かれた、</span><span class="nw">静かな地。</span></p><p><span class="nw">武道場、弓道場、茶室、お滝場、大太鼓。</span><span class="nw">そして、一棟貸しの宿と料亭。</span></p><p><span class="nw">そのすべてが、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">およそ56,000平米の敷地に、</span><span class="nw">41棟の日本建築。</span></p><p><span class="nw">朝は茶室で一服のお茶を。</span><span class="nw">昼は弓道場で矢を放ち、</span><span class="nw">夜は料亭で季節の料理を。</span></p><p><span class="nw">武道も、茶も、太鼓も、滝行も。</span><span class="nw">さまざまな日本文化を、</span><span class="nw">この一か所で体験していただけます。</span></p><p><span class="nw">体験だけ、お食事だけのご利用も、</span><span class="nw">ご宿泊とあわせたご滞在も、</span><span class="nw">お選びいただけます。</span></p><p><span class="nw">日本文化の精神に触れ、</span><span class="nw">国境や民族を超えて</span><span class="nw">交流の輪が広がることを願っています。</span></p>',
  facts=[('敷地面積', '56,000平米'), ('建物', '41棟'), ('所在地', '熊本県阿蘇市')],
  h_fac='敷地内の施設',
  items=[
@@ -320,7 +320,7 @@ ABOUT = dict(
   ('koro', 'KORO', '鼓楼', '敷地を見渡せる高台にある楼です。太鼓を据えています。'),
  ],
  h_next='鳴鳳堂で過ごす', n_michi='体験', n_yado='お宿', n_shoku='料亭', n_access='アクセス',
- top_txt='<p><span class="nw">およそ56,000㎡の敷地に、</span><span class="nw">41棟の日本建築。</span></p>\n      <p><span class="nw">日本文化の体験と、</span><span class="nw">宿と、料亭を</span><span class="nw">営んでいます。</span></p>',
+ top_txt='<p><span class="nw">阿蘇の山々に抱かれた、</span><span class="nw">静かな地。</span></p>\n      <p><span class="nw">武道、茶道、和太鼓、滝行。</span><span class="nw">そして、宿と料亭。</span></p>\n      <p><span class="nw">そのすべてが、</span><span class="nw">ひとつの敷地の中にあります。</span></p>\n      <p><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>',
  go='鳴鳳堂について',
 )
 

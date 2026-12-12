@@ -298,7 +298,7 @@ ACCESS = dict(
 
 ABOUT = dict(
  title='About Meihodo', h1='About Meihodo', sub='56,000 m² of grounds, 41 buildings', alt='A wooden bridge leading up to the Meihodo buildings', top_alt='The Meihodo grounds seen from the air',
- lead='<p>Surrounded by nature at the foot of Mt Aso, Meihodo is a cultural centre of 41 buildings on 56,000 m² of grounds.</p><p>In spaces of Japanese architecture you can meet Japanese culture: kyudo, iaido, the tea ceremony, bonseki and more.</p><p>Through these experiences we hope people meet the spirit of Japanese culture, and that exchange grows across borders and peoples.</p>',
+ lead='<p>A quiet place, held by the mountains of Aso.</p><p>A martial arts hall, a kyudo range, a tea house, a waterfall and a great taiko drum. And villas to stay in, and a restaurant.</p><p>All of it stands within a single estate.</p><p>About 56,000 m² of grounds and 41 Japanese buildings.</p><p>Tea in the tea house in the morning. Arrows at the kyudo range at midday. Seasonal dishes at the restaurant in the evening.</p><p>Martial arts, tea, taiko and takigyo: many forms of Japanese culture, all in this one place.</p><p>You can come for an experience or a meal on its own, or combine them with a stay.</p><p>We hope people meet the spirit of Japanese culture here, and that exchange grows across borders and peoples.</p>',
  facts=[('Grounds', '56,000 m²'), ('Buildings', '41'), ('Location', 'Aso City, Kumamoto')],
  h_fac='On the grounds',
  items=[
@@ -311,7 +311,7 @@ ABOUT = dict(
   ('koro', 'KORO', 'Drum Tower', 'A tower on high ground looking over the grounds. A drum is kept here.'),
  ],
  h_next='At Meihodo', n_michi='Experiences', n_yado='Villas', n_shoku='Restaurant', n_access='Access',
- top_txt='<p>About 56,000 m² of grounds<br>and 41 Japanese buildings.</p>\n      <p>We run cultural experiences,<br>places to stay and a restaurant.</p>',
+ top_txt='<p>A quiet place,<br>held by the mountains of Aso.</p>\n      <p>Martial arts, tea ceremony, taiko, takigyo.<br>And places to stay, and a restaurant.</p>\n      <p>All of it stands within a single estate.</p>\n      <p>Many forms of Japanese culture,<br>in one place.</p>',
  go='About Meihodo',
 )
 

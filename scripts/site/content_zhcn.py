@@ -297,7 +297,7 @@ ACCESS = dict(
 
 ABOUT = dict(
  title='关于鸣凤堂', h1='关于鸣凤堂', sub='占地面积56,000平方米·41栋', alt='木桥与其后方的鸣凤堂建筑', top_alt='从空中俯瞰鸣凤堂园区',
- lead='<p><span class="nw">被阿苏山麓自然环绕的鸣凤堂，</span><span class="nw">是占地面积56,000平方米、</span><span class="nw">由41栋建筑组成的文化设施。</span></p><p><span class="nw">在日本建筑的空间里，</span><span class="nw">可以接触弓道、居合道、茶道、盆石等</span><span class="nw">日本文化。</span></p><p><span class="nw">希望通过这些体验，接触日本文化的精神，</span><span class="nw">让交流之轮跨越国境与民族</span><span class="nw">不断扩展。</span></p>',
+ lead='<p><span class="nw">阿苏群山环抱的</span><span class="nw">静谧之地。</span></p><p><span class="nw">武道场、弓道场、茶室、瀑布修行场、大太鼓。</span><span class="nw">还有包栋住宿与料亭。</span></p><p><span class="nw">这一切，</span><span class="nw">都在同一片园区之内。</span></p><p><span class="nw">约56,000平方米的园区内，</span><span class="nw">有41栋日本建筑。</span></p><p><span class="nw">清晨在茶室品一碗茶，</span><span class="nw">白天在弓道场放箭，</span><span class="nw">夜晚在料亭享用当季料理。</span></p><p><span class="nw">武道、茶道、太鼓、瀑布修行。</span><span class="nw">多种多样的日本文化，</span><span class="nw">在这一处即可体验。</span></p><p><span class="nw">可以只参加体验、只用餐，</span><span class="nw">也可以与住宿相结合，</span><span class="nw">任您选择。</span></p><p><span class="nw">希望在此接触日本文化的精神，</span><span class="nw">让交流之轮跨越国境与民族</span><span class="nw">不断扩展。</span></p>',
  facts=[('占地面积', '56,000平方米'), ('建筑', '41栋'), ('所在地', '熊本县阿苏市')],
  h_fac='园区内的设施',
  items=[
@@ -310,7 +310,7 @@ ABOUT = dict(
   ('koro', 'KORO', '鼓楼', '位于高处、可以眺望园区的楼阁。楼内安放着太鼓。'),
  ],
  h_next='在鸣凤堂', n_michi='体验', n_yado='住宿', n_shoku='料亭', n_access='交通',
- top_txt='<p><span class="nw">约56,000㎡的园区内，</span><span class="nw">有41栋日本建筑。</span></p>\n      <p><span class="nw">在这里经营</span><span class="nw">日本文化体验、</span><span class="nw">住宿与料亭。</span></p>',
+ top_txt='<p><span class="nw">阿苏群山环抱的</span><span class="nw">静谧之地。</span></p>\n      <p><span class="nw">武道、茶道、和太鼓、瀑布修行。</span><span class="nw">还有住宿与料亭。</span></p>\n      <p><span class="nw">这一切，</span><span class="nw">都在同一片园区之内。</span></p>\n      <p><span class="nw">多种多样的日本文化，</span><span class="nw">在一处即可体验。</span></p>',
  go='关于鸣凤堂',
 )
 

@@ -327,7 +327,7 @@ def page_parts(C, P):
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
         s = s.replace('{{privacy_foot}}', LEGAL.PRIVACY[C['LANGKEY']]['foot']).replace('{{cancel_block}}', cancel_block(C))
         s = s.replace('{{contact_foot}}', EXTRAM.T[C['LANGKEY']]['c_foot']).replace('{{company_foot}}', EXTRAM.T[C['LANGKEY']]['co_foot']).replace('{{youtube}}', EXTRAM.YOUTUBE).replace('{{around_foot}}', NEARM.T[C['LANGKEY']]['foot'])
-        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', SMP.TOP_ABOUT if SAMPLE else C['ABOUT']['top_txt'])
+        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
     bb = fill(open(f'{G}/tpl/bookbar.html').read())
@@ -896,7 +896,7 @@ def build(lang):
     s += f"""<section class="hero wide" style="--p:50% 40%"><img src="{P}images/zz/meiho.webp" alt="{E(B['top_alt'])}">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
 <main class="wrap">
-  <section class="lead f">{SMP.ABOUT_LEAD if SAMPLE else B['lead']}</section>
+  <section class="lead f">{B['lead'] + (SMP.ABOUT_LINK if SAMPLE else '')}</section>
   <i class="sen" aria-hidden="true"></i>
   <dl class="nums f">{facts}</dl>{SMP.STORY if SAMPLE else ''}
   <h2 class="h f">{B['h_fac']}</h2>
