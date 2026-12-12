@@ -92,10 +92,6 @@ def also_room():
     return ('<h2 class="h f">ご滞在中に</h2><section class="also f" style="margin-top:0"><p><span class="nw">同じ敷地の中で、</span><span class="nw">弓道・茶道・和太鼓などの体験と、</span><span class="nw">料亭のお食事をご利用いただけます。</span><br><span class="nw">体験とお食事は、事前のご予約が必要です。</span></p>'
             '<div class="row"><a href="ichinichi.html">鳴鳳堂での一日</a><a href="michi.html">体験を見る</a><a href="shoku.html">料亭を見る</a></div></section>')
 
-# 2026-12-13 施設長: 宿泊のお客様は朝の時間の滝行が無料(前日までに知らせてもらう)
-TAKI_LIST = '\nご宿泊の方は朝の回が無料'
-TAKI_NOTE = '<p class="f" style="margin:-6px 0 22px;text-align:center;font-size:14px;letter-spacing:.08em;color:#c2a165">ご宿泊のお客様は、朝7時からの滝行に無料でご参加いただけます（前日までにお知らせください）。<br>ほかの時間をご希望の場合は、ご相談ください。</p>'
-
 DAY = [
  ('15:00', 'ご到着', 'フロントで受付をして、一棟貸しの宿泊棟へ。お部屋の鍵は暗証番号式です。', 'images/zz/about.webp', None, None),
  ('16:00', '弓道', '弓道着に着替え、的まで28メートルの弓道場へ。指導者のもとで、ご自身の手で矢を放ちます（60分）。', 'images/experience/kyudo-shido.webp', 'taiken-kyudo.html', '弓道の体験を見る'),

@@ -320,3 +320,6 @@ ABOUT = dict(
 
 CMP_H = 'Compare the six villas'
 CMP_COLS = ['Villa', 'Up to', 'Bedrooms', 'Beds', 'Baths', 'Toilets']
+
+# 2026-12-13 施設長: 宿泊のお客様は朝7時の滝行が無料(前日までに連絡)、ほかの時間は要相談
+TAKI_FREE = dict(list='Free for staying guests (morning session)', note=['Guests staying at Meihodo can join the 7:00 a.m. takigyo free of charge (please let us know by the day before).', 'If you would like another time, please ask us.'])

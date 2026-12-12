@@ -601,7 +601,7 @@ def build(lang):
     # ---- 入口・一覧（テンプレート）
     def lpr(s):
         o = byS[s]; pr = [v for _, v in o['price']]; a, b = LPR_T[C['LANGKEY']]
-        return (b if s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ',')) + (SMP.TAKI_LIST if SAMPLE and s == 'takigyo' else '')
+        return (b if s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ',')) + ('\n' + C['TAKI_FREE']['list'] if s == 'takigyo' else '')
     def item(s):
         o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s], lpr(s)]
     for f in ['index.html', 'michi.html', 'yado.html']:
@@ -611,7 +611,7 @@ def build(lang):
         if f == 'michi.html':   # 2026-12-13 施設長の指示: 体験の一覧に、所要時間と料金を出す(本番・5言語)
             t = t.replace("const card=([n,r,img,d,slug,p])=>", "const card=([n,r,img,d,slug,p,pr])=>").replace("<a class=\"more\" href=\"taiken-${slug}.html\">", "<span class=\"lpr\">${esc(pr)}</span><a class=\"more\" href=\"taiken-${slug}.html\">")
             t = t.replace('<p>{{sam_txt}}</p><em>', '<p>{{sam_txt}}</p><span class="lpr" style="margin:8px 0 12px">' + E(lpr('samurai')) + '</span><em>')
-            t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165}.ex .lpr{margin:10px 0 14px}</style></head>', 1)
+            t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165;white-space:pre-line}.ex .lpr{margin:10px 0 14px}</style></head>', 1)
         if SAMPLE:
             t = t.replace('<div class="btns"><a class="go" href="yado-${o.k}.html">', '<p class="lpr">${esc(o.pr)}</p><div class="btns"><a class="go" href="yado-${o.k}.html">')
             if f != 'michi.html': t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165}</style></head>', 1)
@@ -662,7 +662,7 @@ def build(lang):
   <h2 class="h f">{L['learn']}</h2>
   <div class="learn f">{learn}</div>
   <h2 class="h f">{L['price']}</h2>
-  <dl class="price f">{price}</dl>{SMP.TAKI_NOTE if SAMPLE and o['s'] == 'takigyo' else ''}
+  <dl class="price f">{price}</dl>{('<p class="f" style="margin:-6px 0 22px;text-align:center;font-size:14px;line-height:2;letter-spacing:.06em;color:#c2a165">' + '<br>'.join(E(x) for x in C['TAKI_FREE']['note']) + '</p>') if o['s'] == 'takigyo' else ''}
   <dl class="facts f"><div><dt>{L['f_dur']}</dt><dd>{E(dur)}</dd></div><div><dt>{L['f_ppl']}</dt><dd>{L['ppl']}</dd></div></dl>
   <ul class="notes f">{notes}</ul>
   <section class="book f">
