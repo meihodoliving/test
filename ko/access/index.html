@@ -443,6 +443,27 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 @media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
 .gn{display:none}
+/* 2026-12-12 施設長の指示: スマホも理念を過ぎたら上に帯(ロゴ・体験・宿泊・料亭・ご予約)を出す。右下の丸い予約ボタンは出さない */
+@media (max-width:1024px){
+.bb{display:none!important}
+.gn{display:flex;position:fixed;left:0;right:0;top:0;z-index:39;align-items:center;justify-content:flex-end;gap:16px;padding:calc(env(safe-area-inset-top) + 8px) 14px 10px 12px;font-family:"Noto Serif KR","Noto Serif JP",serif;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(rgba(11,14,23,.88),rgba(11,14,23,.62) 72%,rgba(11,14,23,0));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.gn.s{opacity:1}
+.gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:38px;width:auto}
+.gn a{display:block;color:#ece4d3;text-decoration:none;font-size:13.5px;letter-spacing:.14em;padding:10px 0;white-space:nowrap}
+.gn.s a{pointer-events:auto}
+.gn>a:not(.lg){display:none}.gn>a[href="/ko/experiences/"],.gn>a[href="/ko/accommodations/"],.gn>a[href="/ko/restaurant/"]{display:block}
+.gn .gl{display:none}
+.gn .rsvw{position:relative}
+.gn button.rsv{display:block;font:inherit;font-size:13px;letter-spacing:.16em;color:#c2a165;padding:8px 12px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.5);cursor:pointer;white-space:nowrap}
+.gn.s button.rsv{pointer-events:auto}
+.gn .rsvw.open button.rsv{background:#c2a165;color:#0b0e17}
+.gn .rsvm{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;border:1px solid rgba(194,161,101,.4);background:rgba(11,14,23,.95)}
+.gn.s .rsvw.open .rsvm{display:flex}
+.gn .rsvm a{padding:15px 20px;font-size:14px;letter-spacing:.14em}
+.gn .rsvm a+a{border-top:1px solid rgba(194,161,101,.2)}
+}
+@media (max-width:374px){.gn{gap:11px}.gn a{font-size:12.5px;letter-spacing:.08em}.gn .lg img{height:32px}}
+html:not([lang="ja"]) .gn>a[href="/ko/experiences/"],html:not([lang="ja"]) .gn>a[href="/ko/accommodations/"],html:not([lang="ja"]) .gn>a[href="/ko/restaurant/"]{letter-spacing:.04em}
 @media (min-width:1025px){
 .bb{display:none!important}
 .gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
