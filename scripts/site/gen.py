@@ -7,7 +7,7 @@
 文章は content_<言語>.py、入口・一覧の形は tpl/ にある。書き出したHTMLを直接直さないこと。
 --repo を付けないと、--out <フォルダ> の試作用（相対パス）に書き出す。
 """
-import json, html, os, sys, re
+import json, html, os, sys, re, urllib.parse
 E = html.escape
 G = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
@@ -132,12 +132,27 @@ html:not([lang="ja"]) .nw{{white-space:normal;display:inline}}
 .notes{{margin:26px 0 0;padding:0;list-style:none}}
 .notes li{{position:relative;padding:8px 0 8px 1.4em;font-size:14px;line-height:1.95;color:#cfc6b4;border-bottom:1px dashed rgba(194,161,101,.12)}}
 .notes li::before{{content:"";position:absolute;left:.2em;top:1.15em;width:6px;height:6px;border:1px solid var(--kin);transform:rotate(45deg)}}
-.book{{text-align:center;margin:clamp(50px,9vh,90px) 0 20px;padding:clamp(34px,6vh,56px) 20px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(194,161,101,.08),rgba(11,14,23,0) 70%)}}
+.book{{text-align:center;margin:clamp(50px,9vh,90px) 0 20px;padding:clamp(20px,4vh,36px) 0}}   /* 2026-12-13 施設長の指示: 予約・お問い合わせの欄は四角で囲わない */
 .book p{{margin:0 0 22px;font-size:14px;line-height:2;letter-spacing:.06em;color:#d6cdbb}}
 .bk{{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;min-width:min(100%,300px);padding:0 30px;border:1px solid var(--kin);background:rgba(194,161,101,.12);font-size:15px;letter-spacing:.3em;color:var(--kami);transition:background .6s}}
 .bk i{{display:block;width:28px;height:1px;background:var(--kin);transition:width .6s}}
 .bk:hover{{background:rgba(194,161,101,.22)}}.bk:hover i{{width:44px}}
 .book small{{display:block;margin-top:14px;font-size:12px;color:var(--kami2);letter-spacing:.06em}}
+.book .bk.bka{{display:inline-flex;flex-direction:column;align-items:center;gap:10px;min-width:0;min-height:0;max-width:100%;padding:14px 8px 16px;border:0;background:none;color:var(--kami);touch-action:manipulation}}
+.book .bka .m{{font-size:18px;line-height:1.6;letter-spacing:.3em;padding:0 0 14px .3em;background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat;transition:color .3s}}
+.book .bka .s{{font-size:11.5px;letter-spacing:.2em;color:#c2a165}}
+.book .bka:hover .m{{color:#c2a165}}
+@media (min-width:1025px){{.book .bk.bka{{border:0;padding:14px 8px 16px;min-height:0}}.book .bka .m{{font-size:21px}}.book .bka .s{{font-size:13px}}}}
+.book .qd{{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto 24px}}
+.book .qd i{{display:block;width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.55))}}.book .qd i:last-child{{transform:scaleX(-1)}}
+.book .qd b{{display:block;width:7px;height:7px;border:1px solid #c2a165;transform:rotate(45deg)}}
+.book .qa p{{margin:0 0 20px;font-size:13.5px;line-height:2.1;letter-spacing:.12em;color:#cfc6b4}}
+.book .qr{{display:flex;justify-content:center;align-items:center}}
+.book .qr a{{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:118px;padding:8px 22px;color:var(--kami);font-size:13.5px;letter-spacing:.22em;transition:color .3s;touch-action:manipulation}}
+.book .qr a:hover{{color:#c2a165}}
+.book .qr svg{{width:26px;height:26px;fill:none;stroke:#c2a165;stroke-width:1;stroke-linejoin:round}}
+.book .qr .sep{{width:1px;height:46px;background:rgba(194,161,101,.35)}}
+.book .qa small{{margin-top:14px;letter-spacing:.14em}}
 .others{{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:40px auto 0}}
 .others a{{padding:10px 14px;font-size:14px;letter-spacing:.2em;color:var(--kami2)}}
 .others a:hover{{color:var(--kami)}}
@@ -637,8 +652,9 @@ def build(lang):
   <ul class="notes f">{notes}</ul>
   <section class="book f">
     <p>{L['book_p']}</p>
-    <a class="bk" href="{aso}">{E(L['book_btn'].format(n=o['n']))}<i></i></a>
+    <a class="bk bka" href="{aso}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
     <small>{L['book_aso']}</small>
+    <div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p>{QA_T[C['LANGKEY']]['p']}</p>{qa_row(C['LANGKEY'], 'contact.html#exp=' + urllib.parse.quote(o['n']), QA_T)}</div>
   </section>
   <h2 class="h f">{L['others_exp']}</h2>
   <nav class="others f" aria-label="{L['others_exp']}">{others}</nav>
@@ -685,8 +701,9 @@ def build(lang):
   <ul class="notes f"><li>{E(L['basis'].format(basis=o['basis']))}</li><li>{L['taxsvc']}</li><li>{L['season']}</li>{('<li>' + E(L['child_note']) + '</li>') if L.get('child_note') else ''}</ul>
   <section class="book f">
     <p>{L['book_room_p']}</p>
-    <a class="bk" href="{HDURL.format(o['rt'])}">{E(L['book_btn'].format(n=o['n']))}<i></i></a>
+    <a class="bk bka" href="{HDURL.format(o['rt'])}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
     <small>{L['book_hd']}</small>
+    <div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p>{QA_T[C['LANGKEY']]['p']}</p>{qa_row(C['LANGKEY'], 'contact.html#stay=' + urllib.parse.quote(o['n']), QA_T)}</div>
   </section>
   <h2 class="h f">{L['others_room']}</h2>
   <nav class="others f" aria-label="{L['others_room']}">{others}</nav>
@@ -729,9 +746,8 @@ def build(lang):
   <section class="book f" id="meal">
     <b class="mh">{E(MT['h'])}</b>
     <p>{MT['p']}</p>
-    <div class="bks"><a class="bk" href="tel:+81967245090">{E(MT['tel'])}<i></i></a><a class="bk bk2" href="contact.html#meal">{E(MT['form'])}<i></i></a></div>
-    <small>TEL {'0967-24-5090' if lang == 'ja' else '+81-967-24-5090'}</small>
-    <div class="st2"><p>{K['book_p']}</p><a class="lk" href="yado.html">{E(K['book_btn'])}</a></div>
+    <div class="qa">{qa_row(C['LANGKEY'], 'contact.html#meal', MEAL_T)}</div>
+    <div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><div class="st2"><p>{K['book_p']}</p><a class="lk" href="yado.html">{E(K['book_btn'])}</a></div>
   </section>
 </main>
 """
@@ -778,7 +794,9 @@ def build(lang):
             f'<h2>{E(X["direct"])}</h2><p>TEL 0967-24-5090<br>meihodoliving@gmail.com</p>')
     s = H(X['h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>CONTACT</small><h1>{E(X["h"])}</h1></section><main class="wrap ct">{body}</main>'
-    meal_js = ("<script>{if(location.hash==='#meal'){const k=document.getElementById('c-kind'),m=document.getElementById('c-msg');if(k)k.selectedIndex=2;if(m)m.placeholder=" + json.dumps(MEAL_T[C['LANGKEY']]['hint'], ensure_ascii=False) + "}}</script>")   # 2026-12-13 料亭の「フォームで問い合わせる」から来たら、ご用件を「お食事について」にする
+    meal_js = ("<script>{const h=location.hash,k=document.getElementById('c-kind'),m=document.getElementById('c-msg');if(h==='#meal'){if(k)k.selectedIndex=2;if(m)m.placeholder=" + json.dumps(MEAL_T[C['LANGKEY']]['hint'], ensure_ascii=False) + "}"
+               "else if(h.indexOf('#stay=')===0){if(k)k.selectedIndex=0;if(m){m.placeholder=" + json.dumps(QA_T[C['LANGKEY']]['hint'], ensure_ascii=False) + ";let n='';try{n=decodeURIComponent(h.slice(6))}catch(e){}if(n&&!m.value)m.value='【'+n.slice(0,40)+'】\\n'}}"
+               "else if(h.indexOf('#exp=')===0){if(k)k.selectedIndex=1;if(m){m.placeholder=" + json.dumps(QA_T[C['LANGKEY']]['hint'], ensure_ascii=False) + ";let n='';try{n=decodeURIComponent(h.slice(5))}catch(e){}if(n&&!m.value)m.value='【'+n.slice(0,40)+'】\\n'}}}</script>")   # 2026-12-13 体験のページから来たら、ご用件を「体験について」にし、体験名を書き込んでおく   # 2026-12-13 料亭の「フォームで問い合わせる」から来たら、ご用件を「お食事について」にする
     WR(f'{out}/contact.html', s + EXTRAM.JS + meal_js + FOOT.replace('EXTRA', ''))
     rows = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in X['co_rows'])
     s = H(X['co_h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
@@ -846,7 +864,7 @@ def build(lang):
   {kv(A['air'])}{nt(A['air_n'])}
   <section class="book f">
     <p>{A['book_p']}</p>
-    <small>TEL 0967-24-5090　meihodoliving@gmail.com</small>
+    <div class="qa">{qa_row(C['LANGKEY'], 'contact.html', QA_T)}</div>
   </section>
 </main>
 """
@@ -950,6 +968,25 @@ ACCESS_CSS = """<style>
 @media (min-width:700px){.mapw{aspect-ratio:16/9}}
 </style>
 """
+# 2026-12-13 施設長の指示: 予約ボタンは四角をやめ、文字の下に金の線(見本A)。下に小さく「空き状況を見る →」
+AV_T = {'ja': '空き状況を見る　→', 'en': 'Check availability  →', 'zh-cn': '查看空位　→', 'zh-tw': '查看空位　→', 'ko': '예약 가능 여부 보기  →'}
+# 2026-12-13 施設長の指示: 各体験のページにも、質問・問い合わせができるボタンを置く
+# 2026-12-13 施設長の指示:「業務的すぎる」→ 菱の区切りと、電話・手紙の細い線画を左右に並べる形(見本A)。料亭もそろえる
+QR_L = {'ja': ('お電話で', 'フォームで'), 'en': ('Call', 'Enquiry form'), 'zh-cn': ('电话', '表单'), 'zh-tw': ('電話', '表單'), 'ko': ('전화', '문의 양식')}
+QR_PH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>'
+QR_ML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="0.5"/><path d="M4 6.5l8 6 8-6"/></svg>'
+def qa_row(k, form_href, T):
+    a, b = QR_L[k]
+    tel = '0967-24-5090' if k == 'ja' else '+81-967-24-5090'
+    return (f'<div class="qr"><a href="tel:+81967245090" aria-label="{E(T[k]["tel"])}">{QR_PH}<span>{E(a)}</span></a><span class="sep" aria-hidden="true"></span>'
+            f'<a href="{form_href}" aria-label="{E(T[k]["form"])}">{QR_ML}<span>{E(b)}</span></a></div><small>TEL {tel}</small>')
+QA_T = {
+ 'ja':    dict(h='ご質問・お問い合わせ', p='<span class="nw">ご不明な点やご相談は、</span><span class="nw">どうぞお気軽にお尋ねください。</span>', tel='お電話で問い合わせる', form='フォームで問い合わせる', hint='ご希望の日にち・人数・ご質問をお書きください。'),
+ 'en':    dict(h='Questions', p='If you have any questions, please feel free to ask us.', tel='Call us', form='Send an enquiry', hint='Please tell us your preferred date, the number of people and any questions.'),
+ 'zh-cn': dict(h='咨询', p='<span class="nw">如有疑问或需要咨询，</span><span class="nw">欢迎随时联系我们。</span>', tel='电话咨询', form='通过表单咨询', hint='请填写希望的日期、人数及您的问题。'),
+ 'zh-tw': dict(h='洽詢', p='<span class="nw">如有疑問或需要洽詢，</span><span class="nw">歡迎隨時與我們聯繫。</span>', tel='電話洽詢', form='透過表單洽詢', hint='請填寫希望的日期、人數及您的問題。'),
+ 'ko':    dict(h='문의', p='궁금하신 점이나 상담하실 내용이 있으시면 편하게 문의해 주세요.', tel='전화로 문의하기', form='문의 양식으로 문의하기', hint='희망하시는 날짜, 인원, 궁금하신 점을 적어 주세요.'),
+}
 # 2026-12-13 施設長の指示: お食事だけ食べたい方が、料亭のページからすぐに問い合わせ・予約できるようにする
 MEAL_T = {
  'ja':    dict(h='お食事のみのご予約', p='<span class="nw">ご宿泊でないお客様も、</span><span class="nw">お食事だけご予約いただけます。</span><br><span class="nw">ご希望の日にち・人数・コースを</span><span class="nw">お知らせください。</span>', tel='お電話で予約する', form='フォームで問い合わせる', hint='ご希望の日にち・時間（夕食／朝食）・人数・コースをお書きください。'),
@@ -960,11 +997,7 @@ MEAL_T = {
 }
 SHOKU_CSS = """<style>
 .book .mh{display:block;margin:0 0 16px;font-weight:400;font-size:16px;letter-spacing:.3em;color:var(--kin)}
-.bks{display:grid;grid-template-columns:min(100%,330px);justify-content:center;gap:14px}
-.bks .bk{min-width:0;width:100%;box-sizing:border-box;padding:0 14px;letter-spacing:.16em;white-space:nowrap}
-@media (min-width:1025px){.bks{grid-template-columns:420px}}
-.bks .bk2{background:transparent;border-color:rgba(194,161,101,.55)}
-.book .st2{margin:34px auto 0;padding-top:28px;max-width:420px;border-top:1px solid var(--line)}
+.book .st2{margin:0 auto;max-width:420px}
 .book .st2 p{margin:0 0 12px;font-size:13.5px}
 .book .lk{display:inline-block;padding:8px 2px 10px;font-size:14px;letter-spacing:.24em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}
 .course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:46px}
