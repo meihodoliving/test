@@ -896,7 +896,7 @@ def build(lang):
     s += f"""<section class="hero wide" style="--p:50% 40%"><img src="{P}images/zz/meiho.webp" alt="{E(B['top_alt'])}">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
 <main class="wrap">
-  <section class="lead f">{B['lead']}</section>
+  <section class="lead f">{SMP.ABOUT_LEAD if SAMPLE else B['lead']}</section>
   <i class="sen" aria-hidden="true"></i>
   <dl class="nums f">{facts}</dl>{SMP.STORY if SAMPLE else ''}
   <h2 class="h f">{B['h_fac']}</h2>

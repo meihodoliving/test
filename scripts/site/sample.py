@@ -114,3 +114,14 @@ def day_page(P):
             '<section class="book f"><p><span class="nw">お泊まりの棟とお食事を選んで、</span><span class="nw">ご予約いただけます。</span></p>'
             '<a class="bk bka" href="plans.html"><span class="m">宿泊プランを見る</span><span class="s">空き状況を見る　→</span></a>'
             '<div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p><span class="nw">体験の組み合わせや日程のご相談は、</span><span class="nw">どうぞお気軽にお尋ねください。</span></p>QAROW</div></section></main>')
+
+# 2026-12-13 施設長の指示:「鳴鳳堂について」の上の文章は、一か所に滞在しながらさまざまな日本文化を体験できる魅力をもっと伝える
+def _nw(*xs): return '<p>' + ''.join(f'<span class="nw">{E(x)}</span>' for x in xs) + '</p>'
+ABOUT_LEAD = (_nw('武道場、弓道場、茶室、お滝場、大太鼓。', 'そして、一棟貸しの宿と料亭。')
+              + _nw('そのすべてが、', '阿蘇に抱かれた', 'ひとつの敷地の中にあります。')
+              + _nw('およそ56,000平米の敷地に、', '41棟の日本建築。')
+              + _nw('朝は茶室で一服のお茶を。', '昼は弓道場で矢を放ち、', '夜は料亭で季節の料理を。')
+              + _nw('ここに泊まりながら、', '武道も、茶も、太鼓も、', 'いくつもの日本文化を', '体験していただけます。')
+              + _nw('日本文化の精神に触れ、', '国境や民族を超えて', '交流の輪が広がることを願っています。')
+              + '<p style="margin-top:26px"><a class="lk3" href="ichinichi.html">鳴鳳堂での一日を見る</a></p>'
+              + '<style>.lk3{display:inline-block;padding:6px 2px 10px;font-size:14px;letter-spacing:.22em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}</style>')
