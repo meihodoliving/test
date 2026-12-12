@@ -275,7 +275,7 @@ if(bf||want){var y=+S.getItem(K)||0;if(y>0){if(want&&'scrollRestoration' in hist
 var n=0,go=function(){scrollTo({top:y,left:0,behavior:'instant'});if(++n<15&&Math.abs(scrollY-y)>2)setTimeout(go,70)};go();addEventListener('load',go)}}
 addEventListener('pagehide',sv);
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;sv();
-if(a.classList.contains('back')||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
+if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
 """
@@ -383,6 +383,17 @@ SIDE_CSS = """<style id="hmcss">
 .hmd .gap{height:26px}
 @media (min-width:1025px){.hm{width:84px;height:84px;gap:8px}.hm i{width:30px}.hm.open i:nth-child(1){transform:translateY(9px) rotate(45deg)}.hm.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}.hmd{width:360px;padding-top:44px}.hmd a{min-height:62px;font-size:18px;padding:0 34px}.hmd b{padding:0 34px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.hm,.hmd,.hm i{transition:none}}
+/* 2026-12-13 施設長の指示: トップ以外のページは、スマホで右下(≡の反対側)に丸い「トップ」ボタンを出す */
+.hb{display:none}
+@media (max-width:1024px){
+.hb{display:flex;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:42;width:60px;height:60px;border-radius:50%;border:1px solid rgba(236,228,211,.6);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#ece4d3;text-decoration:none;font-family:"Noto Serif JP",serif;opacity:0;pointer-events:none;transition:opacity .45s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hb::before{content:"";position:absolute;inset:-12px}
+.hb.on{opacity:1;pointer-events:auto}
+.hb svg{display:block;width:22px;height:16px;fill:none;stroke:#ece4d3;stroke-width:1.1}
+.hb span{font-size:10px;line-height:1;letter-spacing:.12em;white-space:nowrap}
+.hb:active{background:rgba(11,14,23,.9)}
+}
+@media (prefers-reduced-motion:reduce){.hb{transition:none}}
 .gn{display:none}
 /* 2026-12-12 施設長の指示: スマホも理念を過ぎたら上に帯(ロゴ・体験・宿泊・料亭・ご予約)を出す。右下の丸い予約ボタンは出さない */
 @media (max-width:1024px){
@@ -432,7 +443,7 @@ html[lang="en"] .gn a,html[lang="en"] .gn button.rsv{letter-spacing:.02em}@media
 </style>"""
 SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElementById('hmd'),g=document.getElementById('gn');
 // 2026-12-12 施設長の指示: 丸い≡ボタンは上の帯と同じタイミングで出す(動画と理念のところでは出さない)
-const sync=()=>{h.classList.toggle('on',g.classList.contains('s')||d.classList.contains('open'))};
+const hb=document.getElementById('hb');const sync=()=>{h.classList.toggle('on',g.classList.contains('s')||d.classList.contains('open'));if(hb)hb.classList.toggle('on',g.classList.contains('s')&&!d.classList.contains('open'))};
 new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['class']});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});
@@ -470,6 +481,7 @@ def side_menu(t, C, fname='index.html'):
              for lk, lb in (('ja', 'JP'), ('en', 'EN'), ('zh-cn', '简'), ('zh-tw', '繁'), ('ko', '한'))) + '</span>'   # 2026-12-12 施設長の指示: 上のボタンに言語の切り替えも置く
          + f'<div class="rsvw"><button class="rsv" type="button" aria-expanded="false" aria-controls="gnrm">{E(T["n_book"])}</button><div class="rsvm" id="gnrm">'
          + a('plans.html', C['S']['bk_stay']) + a(f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}', C['S']['bk_exp'], ext=True) + '</div></div></nav>'
+         + ('' if top else f'<a class="hb" id="hb" href="index.html" aria-label="{E(T["home"])}"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 7.5 11 1.5l10 6M3.5 6.2V15h15V6.2M9 15v-4.5h4V15"/></svg><span>{E(N_TOP[k])}</span></a>')
          + SIDE_JS + TOP_JS)
     if k in FONTS: h = h.replace('"Noto Serif JP",serif', '"' + FONTS[k] + '","Noto Serif JP",serif')   # 中国語・韓国語は、その言葉の書体を先に(「体验」の片方だけ別の書体になるのを防ぐ)
     # 2026-12-12 施設長の指示: 各ページ右上の「← 入口へ」は出さない(上のボタンの「トップ」とロゴで戻れる)
