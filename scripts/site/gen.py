@@ -369,10 +369,10 @@ SIDE_T = {
  'ko':    dict(home='홈으로', n_exp='체험', n_stay='숙박', n_dine='요정', n_book='예약', up='위로', a_up='페이지 맨 위로', menu='메뉴', about='메이호도 소개', exp='체험', stay='숙박', dine='요정', acc='오시는 길', gmap='Google 지도에서 열기'),
 }
 SIDE_CSS = """<style id="hmcss">
-.hm{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:42;width:60px;height:60px;padding:0;border-radius:50%;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .45s,background .3s,border-color .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hm{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:42;width:60px;height:60px;padding:0;border-radius:50%;border:1px solid rgba(236,228,211,.6);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .45s,background .3s,border-color .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hm::before{content:"";position:absolute;inset:-12px}
-.hm.on{opacity:1;pointer-events:auto}.hm i{display:block;width:22px;height:1px;background:#c2a165;transition:transform .3s,opacity .3s}
-.hm.open{background:rgba(11,14,23,.9);border-color:#c2a165}.hm.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}.hm.open i:nth-child(2){opacity:0}.hm.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hm.on{opacity:1;pointer-events:auto}.hm i{display:block;width:22px;height:1px;background:#ece4d3;transition:transform .3s,opacity .3s}
+.hm.open{background:rgba(11,14,23,.9);border-color:#ece4d3}.hm.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}.hm.open i:nth-child(2){opacity:0}.hm.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .hmd{position:fixed;left:0;top:0;bottom:0;z-index:41;width:min(76vw,320px);padding:34px 0 110px;overflow-y:auto;overscroll-behavior:contain;background:rgba(11,14,23,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-right:1px solid rgba(194,161,101,.3);transform:translateX(-102%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;font-family:"Noto Serif JP",serif;text-align:left}
 .hmd.open{transform:none;visibility:visible;transition:transform .35s ease}
 .hmd b{display:block;margin:0 0 6px;padding:0 26px;font:400 11.5px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:#c2a165}
@@ -435,7 +435,8 @@ SIDE_JS = """<script>{const h=document.getElementById('hm'),d=document.getElemen
 const sync=()=>{h.classList.toggle('on',g.classList.contains('s')||d.classList.contains('open'))};
 new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['class']});sync();
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});}</script>"""
+addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});
+d.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&d.classList.contains('open'))h.click()});}</script>"""
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
 N_AROUND_S = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # スマホの帯では短く
 N_AROUND = {'ja': '周辺情報', 'en': 'Around', 'zh-cn': '周边信息', 'zh-tw': '周邊資訊', 'ko': '주변 정보'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
@@ -447,6 +448,7 @@ addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(f)}},{passive
 b.addEventListener('click',e=>{e.stopPropagation();b.setAttribute('aria-expanded',String(w.classList.toggle('open')))});
 document.addEventListener('click',e=>{if(!w.contains(e.target))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 lg.addEventListener('click',e=>{try{if(new URL(lg.href).pathname.replace(/index\\.html$/,'')===location.pathname.replace(/index\\.html$/,'')){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}catch(x){}})}</script>"""
+N_GAL = {'ja': 'ギャラリー', 'en': 'Gallery', 'zh-cn': '图集', 'zh-tw': '圖集', 'ko': '갤러리'}
 def side_menu(t, C, fname='index.html'):
     if 'id="hm"' in t: return t
     k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]; top = 'id="rinen"' in t
@@ -454,7 +456,7 @@ def side_menu(t, C, fname='index.html'):
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
          f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
-         + a('index.html', T['home']) + a('about.html', T['about']) + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine'])   # 2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
+         + a('index.html', T['home']) + a('about.html', T['about']) + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('index.html#gallery', N_GAL[k])   # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
         
          + '<div class="gap"></div><b>GUIDE</b>'
          + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])

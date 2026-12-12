@@ -278,7 +278,7 @@ a{color:inherit;text-decoration:none}
 .gal .gct button{background:none;border:0;color:var(--kin);font-size:24px;padding:10px 14px;cursor:pointer;line-height:1}
 @media (max-width:600px){.gal .gst{width:100%;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}}
 </style>
-<section class="gal" aria-label="Gallery"><small>GALLERY</small><div class="gst"></div><div class="gct"><button class="gpv" type="button" aria-label="&lt;">‹</button><span class="gnum">01 / 41</span><button class="gnx" type="button" aria-label="&gt;">›</button></div></section>
+<section class="gal" id="gallery" aria-label="Gallery"><small>GALLERY</small><div class="gst"></div><div class="gct"><button class="gpv" type="button" aria-label="&lt;">‹</button><span class="gnum">01 / 41</span><button class="gnx" type="button" aria-label="&gt;">›</button></div></section>
 <script>{const B="{{P}}images/zz/gal/",N=41,P=Array.from({length:N},(_,i)=>B+String(i+1).padStart(2,'0')+'.webp'),g=document.querySelector('.gal'),st=g.querySelector('.gst'),num=g.querySelector('.gnum');let k=0,t=null,run=false;const imgs=[];
 const mk=i=>{if(imgs[i])return imgs[i];const m=new Image();m.alt='';m.decoding='async';m.src=P[i];st.appendChild(m);return imgs[i]=m};
 const show=i=>{k=(i+N)%N;const m=mk(k);mk((k+1)%N);const go=()=>{imgs.forEach(x=>x&&x.classList.toggle('on',x===m));num.textContent=String(k+1).padStart(2,'0')+' / '+N};m.complete?go():m.onload=go;clearTimeout(t);t=setTimeout(()=>show(k+1),6000)};
