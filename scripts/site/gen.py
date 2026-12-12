@@ -12,6 +12,8 @@ E = html.escape
 G = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
 REPO = '--repo' in sys.argv
+SAMPLE = '--sample' in sys.argv   # 2026-12-13 改善のサンプル(確認用)。付けたときだけ sample.py の内容を足す
+import sample as SMP
 REPO_ROOT = os.path.dirname(os.path.dirname(G))
 import posixpath, re
 TITLES = {}
@@ -482,7 +484,7 @@ def side_menu(t, C, fname='index.html'):
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
          f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
-         + a('index.html', T['home']) + a('about.html', T['about']) + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('index.html#gallery', N_GAL[k])   # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
+         + a('index.html', T['home']) + a('about.html', T['about']) + (a('ichinichi.html', '鳴鳳堂での一日') if SAMPLE else '') + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('index.html#gallery', N_GAL[k])   # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
         
          + '<div class="gap"></div><b>GUIDE</b>'
          + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])
@@ -559,7 +561,8 @@ def build(lang):
         t = pc_big(t)
         t = side_menu(t, C, os.path.basename(path))
         t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
-        t = t.replace('</head>', GA_TAG + '</head>', 1)
+        if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + '</body>', 1)
+        else: t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
             path = f'{REPO_ROOT}/{dest}'
@@ -597,11 +600,19 @@ def build(lang):
     EXP = C['EXP']; ROOMS = C['ROOMS']; byS = {o['s']: o for o in EXP}
     # ---- 入口・一覧（テンプレート）
     def item(s):
-        o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s]]
+        o = byS[s]; pr = [v for _, v in o['price']]
+        return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s]] + ([o.get('dur', L['dur_def']) + '　¥' + format(min(pr) if s == 'kado' else pr[0], ',') + ('〜（大人1名あたり・税込）' if s == 'kado' else '（大人1名・税込）')] if SAMPLE else [])
     for f in ['index.html', 'michi.html', 'yado.html']:
         t = open(f'{G}/tpl/{f}').read().replace('{{langnav}}', langnav()).replace('{{sitefoot}}', open(f'{G}/tpl/foot.html').read())
         t = t.replace('{{BU}}', json.dumps([item(s) for s in BU], ensure_ascii=False)).replace('{{GEI}}', json.dumps([item(s) for s in GEI], ensure_ascii=False))
-        rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k']) for o in ROOMS]
+        rooms = [dict(k=o['k'], n=o['n'], r=o['r'], max=o['max'], d=o['lead'], info=o['info'], alt=C['ROOM_ALT'][o['k']], slug=o['k'], **({'pr': f"1名 {o['prices'][0][1]}（素泊まり・税込）"} if SAMPLE else {})) for o in ROOMS]
+        if SAMPLE:
+            t = t.replace("const card=([n,r,img,d,slug,p])=>", "const card=([n,r,img,d,slug,p,pr])=>").replace("<a class=\"more\" href=\"taiken-${slug}.html\">", "<span class=\"lpr\">${esc(pr)}</span><a class=\"more\" href=\"taiken-${slug}.html\">")
+            t = t.replace('<div class="btns"><a class="go" href="yado-${o.k}.html">', '<p class="lpr">${esc(o.pr)}</p><div class="btns"><a class="go" href="yado-${o.k}.html">')
+            t = t.replace('<p>{{sam_txt}}</p><em>', '<p>{{sam_txt}}</p><span class="lpr" style="margin:8px 0 12px">約3時間　¥35,000（大人1名・税込）</span><em>')
+            t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165}.ex .lpr{margin:10px 0 14px}</style></head>', 1)
+            if f == 'index.html':
+                t = t.replace('<section class="access rv" id="access">', '<section class="ma ichi" id="ichinichi"><div class="bg" role="img" aria-label="迎賓館の露天風呂"></div><div class="box"><small class="rv">A DAY</small><span class="en en2 rv" lang="ja-Latn">ICHINICHI</span><h2>一日</h2><div class="txt rv"><p><span class="nw">体験も、宿も、料亭も、</span><span class="nw">ひとつの敷地の中に。</span><span class="nw">一泊二日の過ごし方を</span><span class="nw">ご紹介します。</span></p></div><a class="go rv" href="ichinichi.html">鳴鳳堂での一日<i></i></a></div></section><style>.ichi .bg{background-image:url("' + P + 'images/yado/geihinkan-0.webp");--p:50% 50%}</style><section class="access rv" id="access">', 1)
         t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')
         if f == 'yado.html' and C.get('CMP_H') and all(len(o['info']) >= 6 for o in ROOMS):
             rows = ''.join(f'<tr><th><a href="yado-{o["k"]}.html">{E(o["n"])}</a></th><td>{E(o["max"])}</td>' + ''.join(f'<td>{E(o["info"][i][1])}</td>' for i in (2, 3, 4, 5)) + '</tr>' for o in ROOMS)
@@ -619,7 +630,7 @@ def build(lang):
         others = ''.join(f'<a href="taiken-{x["s"]}.html">{E(x["n"])}</a>' for x in EXP if x['s'] != o['s'])
         learn = ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in o['learn'])
         price = ''.join(f'<div><dt>{E(a)}</dt><dd>¥{v:,}<small>{L["tax"]}</small></dd></div>' for a, v in o['price'])
-        notes = ''.join(f'<li>{E(x)}</li>' for x in o['notes'] + C['COMMON_NOTES'])
+        notes = ''.join(f'<li>{E(x)}</li>' for x in ([SMP.LANG_NOTE] if SAMPLE and SMP.LANG_NOTE not in o['notes'] else []) + o['notes'] + C['COMMON_NOTES'])
         dur = o.get('dur', L['dur_def'])
         img2 = ''
         if o.get('img2'):
@@ -641,9 +652,9 @@ def build(lang):
 <main class="wrap">
   <section class="lead f">{''.join(f'<p>{ph(x, cjk)}</p>' for x in o['lead'])}</section>
   <i class="sen" aria-hidden="true"></i>
-  <section class="body f">{''.join(f'<p>{E(x)}</p>' for x in o['body'])}</section>
-  {img2}
-  {flow}
+  {SMP.scene(o['s']) if SAMPLE else ''}<section class="body f">{''.join(f'<p>{E(x)}</p>' for x in o['body'])}</section>
+  {img2}{SMP.more(o['s'], P, o['n']) if SAMPLE else ''}
+  {flow}{(SMP.place(o['s'], P, C['ABOUT']['items'], {'budojo': 'budojo2', 'kyudojo': 'kyudojo2', 'odaiko': 'odaiko2', 'daikodo': 'jujutsudo'}) + SMP.sensei()) if SAMPLE else ''}
   <h2 class="h f">{L['learn']}</h2>
   <div class="learn f">{learn}</div>
   <h2 class="h f">{L['price']}</h2>
@@ -655,7 +666,7 @@ def build(lang):
     <a class="bk bka" href="{aso}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
     <small>{L['book_aso']}</small>
     <div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p>{QA_T[C['LANGKEY']]['p']}</p>{qa_row(C['LANGKEY'], 'contact.html#exp=' + urllib.parse.quote(o['n']), QA_T)}</div>
-  </section>
+  </section>{SMP.also_exp() if SAMPLE else ''}
   <h2 class="h f">{L['others_exp']}</h2>
   <nav class="others f" aria-label="{L['others_exp']}">{others}</nav>
 </main>
@@ -704,7 +715,7 @@ def build(lang):
     <a class="bk bka" href="{HDURL.format(o['rt'])}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
     <small>{L['book_hd']}</small>
     <div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p>{QA_T[C['LANGKEY']]['p']}</p>{qa_row(C['LANGKEY'], 'contact.html#stay=' + urllib.parse.quote(o['n']), QA_T)}</div>
-  </section>
+  </section>{SMP.also_room() if SAMPLE else ''}
   <h2 class="h f">{L['others_room']}</h2>
   <nav class="others f" aria-label="{L['others_room']}">{others}</nav>
 </main>
@@ -870,6 +881,9 @@ def build(lang):
 """
     WR(f'{out}/access.html', s + FOOT.replace('EXTRA', ''))
 
+    if SAMPLE:
+        s = H('鳴鳳堂での一日', PAGE_CSS) + top('index.html', L['back_top']) + SMP.day_page(P).replace('QAROW', qa_row(C['LANGKEY'], 'contact.html', QA_T))
+        WR(f'{out}/ichinichi.html', s + FOOT.replace('EXTRA', ''))
     # ---- 鳴鳳堂について（施設紹介）
     B = C['ABOUT']
     facts = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in B['facts'])
@@ -884,7 +898,7 @@ def build(lang):
 <main class="wrap">
   <section class="lead f">{B['lead']}</section>
   <i class="sen" aria-hidden="true"></i>
-  <dl class="nums f">{facts}</dl>
+  <dl class="nums f">{facts}</dl>{SMP.STORY if SAMPLE else ''}
   <h2 class="h f">{B['h_fac']}</h2>
 </main>
 <section class="facs">{facs}</section>
