@@ -755,7 +755,13 @@ a{color:inherit;text-decoration:none}
 .film video{transition:opacity .2s linear}
 .lang{display:flex;font:500 12px/1 "Cormorant Garamond",serif;letter-spacing:.2em}
 .lang a{padding:10px 7px;color:rgba(236,228,211,.7)}
-.lang a:first-child{color:var(--kami)}
+.lang a[aria-current]{color:var(--kami)}
+/* 2026-12-12 施設長の指示: スマホは言語の切り替えを動画の下のほう(SCROLLの上)に置く */
+@media (max-width:600px){
+ .top{bottom:0;pointer-events:none}.top a{pointer-events:auto}
+ .lang{position:absolute;left:0;right:0;bottom:calc(max(4vh,22px) + 100px);justify-content:center;gap:6px;font-size:13px;letter-spacing:.22em;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+ .lang a{padding:10px 9px}
+}
 </style>
 <section class="film" aria-label="Footage of Meihodo and Aso">
   <video id="v" muted playsinline autoplay loop preload="auto" poster="/images/video/hero-poster.webp?v=2">
