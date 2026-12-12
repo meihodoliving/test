@@ -125,3 +125,6 @@ ABOUT_LEAD = (_nw('武道場、弓道場、茶室、お滝場、大太鼓。', '
               + _nw('日本文化の精神に触れ、', '国境や民族を超えて', '交流の輪が広がることを願っています。')
               + '<p style="margin-top:26px"><a class="lk3" href="ichinichi.html">鳴鳳堂での一日を見る</a></p>'
               + '<style>.lk3{display:inline-block;padding:6px 2px 10px;font-size:14px;letter-spacing:.22em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}</style>')
+
+# 2026-12-13 施設長の指示: トップの「鳴鳳堂」の欄(見出しは「鳴鳳堂」のまま)の文章も、滞在しながら体験できる魅力を伝える
+TOP_ABOUT = (_nw('武道場、弓道場、茶室、大太鼓。', 'そして、宿と料亭。') + _nw('泊まりながら、', 'いくつもの日本文化を', '体験していただけます。'))
