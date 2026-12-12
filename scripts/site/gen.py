@@ -392,7 +392,7 @@ SIDE_CSS = """<style id="hmcss">
 .gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:38px;width:auto}
 .gn a{display:block;color:#ece4d3;text-decoration:none;font-size:13.5px;letter-spacing:.14em;padding:10px 0;white-space:nowrap}
 .gn.s a{pointer-events:auto}
-.gn>a:not(.lg){display:none}.gn>a[href="michi.html"],.gn>a[href="yado.html"],.gn>a[href="shoku.html"],.gn>a[href="around.html"]{display:block}
+.gn>a.tp2{display:none}
 .gn .lf{display:none}
 .gn .gl{display:none}
 .gn .rsvw{position:relative}
@@ -407,7 +407,7 @@ SIDE_CSS = """<style id="hmcss">
 @media (max-width:400px){.gn{gap:12px;padding-left:10px;padding-right:10px}.gn a{letter-spacing:.08em}.gn .lg img{height:34px}.gn button.rsv{padding:8px 9px;letter-spacing:.1em}}
 @media (max-width:374px){.gn{gap:9px}.gn a{font-size:12.5px;letter-spacing:.04em}.gn .lg img{height:30px}}
 html[lang="en"] .gn a,html[lang="en"] .gn button.rsv{letter-spacing:.02em}@media (max-width:420px){html[lang="en"] .gn a{font-size:12px}html[lang="en"] .gn{gap:9px}}
-html:not([lang="ja"]) .gn>a[href="michi.html"],html:not([lang="ja"]) .gn>a[href="yado.html"],html:not([lang="ja"]) .gn>a[href="shoku.html"]{letter-spacing:.04em}
+
 @media (min-width:1025px){
 .bb{display:none!important}
 .gn .ls{display:none}.gn .lg{margin-right:auto;padding:0}.gn .lg img{display:block;height:54px;width:auto;filter:drop-shadow(0 0 6px rgba(5,7,12,.9))}
@@ -462,7 +462,7 @@ def side_menu(t, C, fname='index.html'):
          + a('https://www.instagram.com/meihodo_manor/', 'Instagram', ext=True) + a(EXTRAM.YOUTUBE, 'YouTube', ext=True)
          + '<div class="gap"></div>' + a('company.html', X['co_foot']) + '</nav>'
          # 2026-12-12 施設長の指示: パソコンは右上に透明のボタン(動画と理念の部分では出さない)。ボタンが出るときに左上にロゴも出す(押すと一番上の動画へ)。「上へ」ボタンはやめた。ご予約は押すと宿泊/体験を選べる。パソコンは上に「ご予約」があるので右下の丸い予約ボタンは出さない(スマホは今まで通り)。
-         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else a('index.html', N_TOP[k])) + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine']) + f'<a href="around.html"><span class="lf">{E(N_AROUND[k])}</span><span class="ls">{E(N_AROUND_S[k])}</span></a>'
+         + f'<nav class="gn" id="gn" aria-label="{E(T["menu"])}"><a class="lg" href="index.html"><img src="{"" if k == "ja" else "../"}images/zz/logo-seal.webp" alt="{E(C["S"]["a_logo"])}" width="499" height="208"></a>' + ('' if top else f'<a class="tp2" href="index.html">{E(N_TOP[k])}</a>') + a('michi.html', T['n_exp']) + a('yado.html', T['n_stay']) + a('shoku.html', T['n_dine']) + f'<a href="around.html"><span class="lf">{E(N_AROUND[k])}</span><span class="ls">{E(N_AROUND_S[k])}</span></a>'
          + '<span class="gl" role="group" aria-label="Language">' + ''.join(
              (f'<a href="#" aria-current="true">{lb}</a>' if lk == k else f'<a href="{("" if k == "ja" else "../") + ("" if lk == "ja" else lk + "/") + fname}" hreflang="{lk}">{lb}</a>')
              for lk, lb in (('ja', 'JP'), ('en', 'EN'), ('zh-cn', '简'), ('zh-tw', '繁'), ('ko', '한'))) + '</span>'   # 2026-12-12 施設長の指示: 上のボタンに言語の切り替えも置く
