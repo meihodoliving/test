@@ -515,6 +515,7 @@ def pc_big(t):
     btn = ('.go,.more,.back,.bk{font-size:17px;min-height:60px;padding-left:32px;padding-right:32px;letter-spacing:.18em;border:1.5px solid rgba(214,182,120,.9);display:inline-flex;align-items:center;gap:14px;line-height:1.4}'
            '.bb .menu a{font-size:18px;min-height:62px;padding:0 26px}.bb>button{width:84px;height:84px;font-size:18px}'
            '.ma .txt{font-size:21px;line-height:2.1;max-width:30em}.ma .go{font-size:19px;min-height:66px;padding-left:36px;padding-right:36px}'
+           '.back{border:0;min-height:0;padding:10px 0 12px;font-weight:200;font-size:17px;letter-spacing:.3em;background:linear-gradient(#c2a165,#c2a165) 50% 100%/0 1px no-repeat;transition:background-size .5s}.back:hover{background-size:100% 1px}'   # 2026-12-12 施設長の指示: 各ページ右上の「一覧へ戻る」も四角い枠をやめる
            '.ex .more{border:0;padding-left:0;padding-right:0;min-height:44px;font-size:16px;letter-spacing:.24em}')   # 2026-12-12 施設長の指示: 体験の一覧の「詳しく見る」は四角い枠をやめ、侍体験と同じ(文字+伸びる金色の線)にする
     return t.replace('</body>', f'<style id="pcbig">@media (min-width:{PC_MIN}px){{{"".join(out)}{btn}}}</style></body>', 1)
 
