@@ -484,7 +484,7 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .gn .rsvw{position:relative}
 .gn button.rsv{display:block;font:inherit;font-weight:200;font-size:13px;letter-spacing:.16em;color:#c2a165;padding:8px 12px;border:1px solid rgba(194,161,101,.5);background:rgba(11,14,23,.5);cursor:pointer;white-space:nowrap}
 .gn.s button.rsv{pointer-events:auto}
-.gn .rsvw.open button.rsv{background:#c2a165;color:#0b0e17}
+.gn button.rsv{border:0;padding:8px 2px 9px;background:linear-gradient(#c2a165,#c2a165) 50% 100%/0 1px no-repeat;transition:background-size .4s}.gn .rsvw.open button.rsv{background-size:100% 1px}
 .gn .rsvm{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;border:1px solid rgba(194,161,101,.4);background:rgba(11,14,23,.95)}
 .gn.s .rsvw.open .rsvm{display:flex}
 .gn .rsvm a{padding:15px 20px;font-size:14px;letter-spacing:.14em}
@@ -506,7 +506,7 @@ html[lang="en"] .gn a,html[lang="en"] .gn button.rsv{letter-spacing:.02em}@media
 .gn .rsvw{position:relative}
 .gn button.rsv{display:block;font:inherit;font-weight:200;font-size:14.5px;letter-spacing:.36em;color:#c2a165;padding:9px 20px;border:1px solid rgba(194,161,101,.45);background:transparent;cursor:pointer;transition:color .25s,background .25s}
 .gn.s button.rsv{pointer-events:auto}
-.gn button.rsv:hover,.gn .rsvw.open button.rsv{background:#c2a165;color:#0b0e17}
+.gn button.rsv{border:0;padding:9px 0 11px .36em;background:linear-gradient(#c2a165,#c2a165) 50% 100%/0 1px no-repeat;text-shadow:0 0 8px rgba(5,7,12,.95),0 1px 14px rgba(5,7,12,.9);transition:background-size .5s}.gn button.rsv:hover,.gn .rsvw.open button.rsv{background-size:100% 1px}
 .gn .rsvm{display:none;position:absolute;right:0;top:calc(100% + 8px);flex-direction:column;min-width:100%;border:1px solid rgba(194,161,101,.4);background:rgba(11,14,23,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .gn.s .rsvw.open .rsvm{display:flex}
 .gn .rsvm a{white-space:nowrap;padding:16px 22px;font-size:14.5px;letter-spacing:.18em;text-shadow:none}

@@ -187,6 +187,13 @@ a{color:inherit;text-decoration:none}
  .kin-line{display:none}
  .access{padding-top:clamp(140px,22vh,240px)}
 }
+/* 2026-12-12 施設長の指示: 「鳴鳳堂について」「体験はこちら」などは四角い枠をやめ、ご案内(見本E)と同じ細い文字+金色の下線にする */
+.ma .go,.ma .go:hover{border:0;background:linear-gradient(var(--kin),var(--kin)) 50% 100%/0 1px no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ma .go{min-height:0;padding:0 0 12px .4em;font-weight:200;font-size:22px;letter-spacing:.4em;text-shadow:0 1px 16px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6)}
+.ma .go.rv{transition:opacity 1.8s ease 1.3s,background-size .5s}
+.ma .go:hover{background-size:100% 1px}.ma .go i{display:none}
+html[lang="en"] .ma .go{font-size:19px;letter-spacing:.2em}
+@media (max-width:600px){.ma .go,.ma .go:hover{background-size:100% 1px;background-image:linear-gradient(rgba(194,161,101,.75),rgba(194,161,101,.75))}.ma .go{font-size:16px;letter-spacing:.3em;padding:0 0 9px .3em}html[lang="en"] .ma .go{font-size:15px;letter-spacing:.14em}}
 </style>
 <section class="ma michi" id="michi">
   <div class="bg" role="img" aria-label="{{a_michi}}"></div>
