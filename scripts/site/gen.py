@@ -601,7 +601,7 @@ def build(lang):
     # ---- 入口・一覧（テンプレート）
     def lpr(s):
         o = byS[s]; pr = [v for _, v in o['price']]; a, b = LPR_T[C['LANGKEY']]
-        return (b if s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ','))
+        return (b if s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ',')) + (SMP.TAKI_LIST if SAMPLE and s == 'takigyo' else '')
     def item(s):
         o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s], lpr(s)]
     for f in ['index.html', 'michi.html', 'yado.html']:
@@ -662,7 +662,7 @@ def build(lang):
   <h2 class="h f">{L['learn']}</h2>
   <div class="learn f">{learn}</div>
   <h2 class="h f">{L['price']}</h2>
-  <dl class="price f">{price}</dl>
+  <dl class="price f">{price}</dl>{SMP.TAKI_NOTE if SAMPLE and o['s'] == 'takigyo' else ''}
   <dl class="facts f"><div><dt>{L['f_dur']}</dt><dd>{E(dur)}</dd></div><div><dt>{L['f_ppl']}</dt><dd>{L['ppl']}</dd></div></dl>
   <ul class="notes f">{notes}</ul>
   <section class="book f">

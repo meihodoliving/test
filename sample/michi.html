@@ -186,7 +186,7 @@ html[lang="en"] .sf nav a{font-size:18px;letter-spacing:.18em}
 {
   const B='https://www.meihodo.com/ja/experiences/';
   const bu=[["弓道", "KYUDO", "kyudo.webp", "日本の伝統武道である弓道を通じて、精神統一と集中力を養います。", "kyudo", "50% 40%", "60分　¥15,000（大人1名・税込）"], ["居合道", "IAIDO", "iaido-kamae.webp", "居合道を通じて、武士の心構えと礼儀作法を学びます。", "iaido", "50% 50%", "60分　¥15,000（大人1名・税込）"], ["剣道", "KENDO", "kendo.webp", "竹刀を用いた剣道で、礼儀作法と精神力を鍛えます。", "kendo", "50% 45%", "60分　¥15,000（大人1名・税込）"], ["空手", "KARATE", "karate.webp", "沖縄発祥の空手で、基本動作と型を学び、心身を鍛えます。", "karate", "50% 35%", "60分　¥15,000（大人1名・税込）"]];
-  const gei=[["盆石", "BONSEKI", "bonseki.webp", "白砂と小石で山水の景を表す、日本の伝統芸術を体験します。", "bonseki", "50% 50%", "60分　¥12,000（大人1名・税込）"], ["茶道", "CHADO", "sadou.webp", "伝統的な茶道を通じて、日本の美意識と精神文化を学びます。", "chado", "50% 50%", "60分　¥10,000（大人1名・税込）"], ["華道", "KADO", "kadou.webp", "生け花を通じて、自然の美しさと日本の美意識を表現します。", "kado", "50% 50%", "60分　¥12,500〜（大人1名あたり・税込）"], ["和太鼓", "TAIKO", "taiko.webp", "和太鼓を実際に叩き、音の響きとリズムを体験します。", "taiko", "50% 50%", "60分　¥12,000（大人1名・税込）"], ["滝行", "TAKIGYO", "takigyo.webp", "滝の水に身を置き、呼吸と集中を整える修行体験です。", "takigyo", "50% 60%", "60分　¥5,000（大人1名・税込）"]];
+  const gei=[["盆石", "BONSEKI", "bonseki.webp", "白砂と小石で山水の景を表す、日本の伝統芸術を体験します。", "bonseki", "50% 50%", "60分　¥12,000（大人1名・税込）"], ["茶道", "CHADO", "sadou.webp", "伝統的な茶道を通じて、日本の美意識と精神文化を学びます。", "chado", "50% 50%", "60分　¥10,000（大人1名・税込）"], ["華道", "KADO", "kadou.webp", "生け花を通じて、自然の美しさと日本の美意識を表現します。", "kado", "50% 50%", "60分　¥12,500〜（大人1名あたり・税込）"], ["和太鼓", "TAIKO", "taiko.webp", "和太鼓を実際に叩き、音の響きとリズムを体験します。", "taiko", "50% 50%", "60分　¥12,000（大人1名・税込）"], ["滝行", "TAKIGYO", "takigyo.webp", "滝の水に身を置き、呼吸と集中を整える修行体験です。", "takigyo", "50% 60%", "60分　¥5,000（大人1名・税込）\nご宿泊の方は朝の回が無料"]];
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const card=([n,r,img,d,slug,p,pr])=>`<article class="it f">
     <div class="ph" style="--p:${p}"><img src="/images/experience/${img}" alt="${esc(n)}" loading="lazy"></div>
@@ -381,6 +381,7 @@ if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.close
 .day img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.9)}
 .day a.lk2{display:inline-block;padding:4px 2px 8px;font-size:13px;letter-spacing:.2em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}
 .dayh{margin:clamp(40px,7vh,64px) 0 26px;text-align:center;font-weight:300;font-size:14px;letter-spacing:.4em;color:var(--kin)}
+.lpr{white-space:pre-line}
 .story p{font-size:14.5px;line-height:2.2;letter-spacing:.06em;color:#d6cdbb;margin:0 0 14px}
 @media (min-width:1025px){.scene{font-size:19px}.day li{grid-template-columns:110px minmax(0,1fr);gap:0 30px}.day li::before{left:54px}.day time{font-size:22px}.day h3{font-size:24px}.day p{font-size:17px}.day figure{max-width:640px}.place.multi{grid-template-columns:repeat(4,1fr)}.place:not(.multi){max-width:760px;margin:0 auto}.sensei{max-width:760px;margin:0 auto}}
 </style><div class="smp-tag" aria-hidden="true">サンプル（確認用）</div><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',t='';
