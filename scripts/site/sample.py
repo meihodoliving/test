@@ -94,14 +94,14 @@ def also_room():
 
 # 2026-12-13 施設長: 宿泊のお客様は朝の時間の滝行が無料(前日までに知らせてもらう)
 TAKI_LIST = '\nご宿泊の方は朝の回が無料'
-TAKI_NOTE = '<p class="f" style="margin:-6px 0 22px;text-align:center;font-size:14px;letter-spacing:.08em;color:#c2a165">ご宿泊のお客様は、朝7時からの滝行に無料でご参加いただけます（前日までにお知らせください）。</p>'
+TAKI_NOTE = '<p class="f" style="margin:-6px 0 22px;text-align:center;font-size:14px;letter-spacing:.08em;color:#c2a165">ご宿泊のお客様は、朝7時からの滝行に無料でご参加いただけます（前日までにお知らせください）。<br>ほかの時間をご希望の場合は、ご相談ください。</p>'
 
 DAY = [
  ('15:00', 'ご到着', 'フロントで受付をして、一棟貸しの宿泊棟へ。お部屋の鍵は暗証番号式です。', 'images/zz/about.webp', None, None),
  ('16:00', '弓道', '弓道着に着替え、的まで28メートルの弓道場へ。指導者のもとで、ご自身の手で矢を放ちます（60分）。', 'images/experience/kyudo-shido.webp', 'taiken-kyudo.html', '弓道の体験を見る'),
  ('17:30', 'お風呂', 'お泊まりの棟の檜風呂へ。阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
  ('18:30', '夕食', '料亭 鳴鳳堂で、四季の食材を生かした割烹料理を。目の前で職人が握る鮨のコースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る'),
- ('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
+ ('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
  ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.png', None, None),
  ('9:30', '茶道', '茶室「青蓮舎」で一服のお茶をいただき、お茶の点て方と礼法を学びます（60分）。', 'images/experience/sadou.webp', 'taiken-chado.html', '茶道の体験を見る'),
  ('11:00', 'ご出発', '事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る'),
