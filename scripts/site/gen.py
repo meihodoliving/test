@@ -7,7 +7,7 @@
 文章は content_<言語>.py、入口・一覧の形は tpl/ にある。書き出したHTMLを直接直さないこと。
 --repo を付けないと、--out <フォルダ> の試作用（相対パス）に書き出す。
 """
-import html, os, sys, json, re
+import json, html, os, sys, re
 E = html.escape
 G = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
@@ -707,7 +707,7 @@ def build(lang):
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});""")
         WR(f'{out}/yado-{o["k"]}.html', s + FOOT.replace('EXTRA', extra))
     # ---- 食
-    K = C['SHOKU']
+    K = C['SHOKU']; MT = MEAL_T[C['LANGKEY']]
     def course(c, img, yen, ex):
         name, alt, desc, cl = c
         return (f'<article class="course f"><figure{' class="tall"' if img.startswith('chef') else ''}><img src="{P}images/restaurant/{img}" alt="{E(alt)}" loading="lazy"></figure>'
@@ -726,10 +726,12 @@ def build(lang):
   {course(K['c3'], 'breakfast.png', 2750, 2500)}
   <h2 class="h f">{K['about']}</h2>
   <ul class="notes f">{''.join(f'<li>{E(x)}</li>' for x in K['notes'])}</ul>
-  <section class="book f">
-    <p>{K['book_p']}</p>
-    <a class="bk" href="yado.html">{E(K['book_btn'])}<i></i></a>
-    <small>{E(K['contact'])}</small>
+  <section class="book f" id="meal">
+    <b class="mh">{E(MT['h'])}</b>
+    <p>{MT['p']}</p>
+    <div class="bks"><a class="bk" href="tel:+81967245090">{E(MT['tel'])}<i></i></a><a class="bk bk2" href="contact.html#meal">{E(MT['form'])}<i></i></a></div>
+    <small>TEL {'0967-24-5090' if lang == 'ja' else '+81-967-24-5090'}</small>
+    <div class="st2"><p>{K['book_p']}</p><a class="lk" href="yado.html">{E(K['book_btn'])}</a></div>
   </section>
 </main>
 """
@@ -776,7 +778,8 @@ def build(lang):
             f'<h2>{E(X["direct"])}</h2><p>TEL 0967-24-5090<br>meihodoliving@gmail.com</p>')
     s = H(X['h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>CONTACT</small><h1>{E(X["h"])}</h1></section><main class="wrap ct">{body}</main>'
-    WR(f'{out}/contact.html', s + EXTRAM.JS + FOOT.replace('EXTRA', ''))
+    meal_js = ("<script>{if(location.hash==='#meal'){const k=document.getElementById('c-kind'),m=document.getElementById('c-msg');if(k)k.selectedIndex=2;if(m)m.placeholder=" + json.dumps(MEAL_T[C['LANGKEY']]['hint'], ensure_ascii=False) + "}}</script>")   # 2026-12-13 料亭の「フォームで問い合わせる」から来たら、ご用件を「お食事について」にする
+    WR(f'{out}/contact.html', s + EXTRAM.JS + meal_js + FOOT.replace('EXTRA', ''))
     rows = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in X['co_rows'])
     s = H(X['co_h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>COMPANY</small><h1>{E(X["co_h"])}</h1></section><main class="wrap co"><dl>{rows}</dl></main>'
@@ -947,7 +950,23 @@ ACCESS_CSS = """<style>
 @media (min-width:700px){.mapw{aspect-ratio:16/9}}
 </style>
 """
+# 2026-12-13 施設長の指示: お食事だけ食べたい方が、料亭のページからすぐに問い合わせ・予約できるようにする
+MEAL_T = {
+ 'ja':    dict(h='お食事のみのご予約', p='<span class="nw">ご宿泊でないお客様も、</span><span class="nw">お食事だけご予約いただけます。</span><br><span class="nw">ご希望の日にち・人数・コースを</span><span class="nw">お知らせください。</span>', tel='お電話で予約する', form='フォームで問い合わせる', hint='ご希望の日にち・時間（夕食／朝食）・人数・コースをお書きください。'),
+ 'en':    dict(h='Dining without staying', p='You are welcome to book a meal without staying with us.<br>Please tell us the date, the number of guests and the course you would like.', tel='Call to book', form='Send an enquiry', hint='Please tell us the date, dinner or breakfast, the number of guests and the course you would like.'),
+ 'zh-cn': dict(h='仅用餐预约', p='<span class="nw">非住宿客人，</span><span class="nw">也可以只预约用餐。</span><br><span class="nw">请告知希望的日期、</span><span class="nw">人数和套餐。</span>', tel='电话预约', form='通过表单咨询', hint='请填写希望的日期、时间（晚餐／早餐）、人数和套餐。'),
+ 'zh-tw': dict(h='僅用餐預約', p='<span class="nw">非住宿客人，</span><span class="nw">也可以只預約用餐。</span><br><span class="nw">請告知希望的日期、</span><span class="nw">人數和套餐。</span>', tel='電話預約', form='透過表單洽詢', hint='請填寫希望的日期、時間（晚餐／早餐）、人數和套餐。'),
+ 'ko':    dict(h='식사만 예약', p='숙박하지 않으시는 분도 식사만 예약하실 수 있습니다.<br>희망하시는 날짜, 인원, 코스를 알려 주세요.', tel='전화로 예약하기', form='문의 양식으로 문의하기', hint='희망하시는 날짜, 시간(저녁／아침), 인원, 코스를 적어 주세요.'),
+}
 SHOKU_CSS = """<style>
+.book .mh{display:block;margin:0 0 16px;font-weight:400;font-size:16px;letter-spacing:.3em;color:var(--kin)}
+.bks{display:grid;grid-template-columns:min(100%,330px);justify-content:center;gap:14px}
+.bks .bk{min-width:0;width:100%;box-sizing:border-box;padding:0 14px;letter-spacing:.16em;white-space:nowrap}
+@media (min-width:1025px){.bks{grid-template-columns:420px}}
+.bks .bk2{background:transparent;border-color:rgba(194,161,101,.55)}
+.book .st2{margin:34px auto 0;padding-top:28px;max-width:420px;border-top:1px solid var(--line)}
+.book .st2 p{margin:0 0 12px;font-size:13.5px}
+.book .lk{display:inline-block;padding:8px 2px 10px;font-size:14px;letter-spacing:.24em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}
 .course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:46px}
 .course figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#05070c}.course figure.tall{aspect-ratio:4/5}.course figure.tall img{object-position:50% 30%}
 .course img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) brightness(.92)}
