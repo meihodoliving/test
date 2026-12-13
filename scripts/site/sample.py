@@ -179,7 +179,7 @@ def sim_html(exps, P=''):
         mins = r[1] if r else o['m']
         if not mins: continue
         sp.append({'c': o['c'], 'n': o['n']['ja'], 'm': mins, 'd': o['d']['ja']})
-    rooms = [{'k': r['k'], 'n': r['n'], 'r': r['r'], 'max': int(_re.search(r'\d+', r['max']).group()), 'rt': r['rt'], 'i': P + f"images/yado/{r['k']}-0s.webp"} for r in _c.ROOMS]
+    rooms = [{'k': r['k'], 'n': r['n'], 'r': r['r'], 'max': int(_re.search(r'\d+', r['max']).group()), 'pp': [int(_re.sub(r'[^0-9]', '', v)) for _, v in r['prices']], 'rt': r['rt'], 'i': P + f"images/yado/{r['k']}-0s.webp"} for r in _c.ROOMS]
     data = _j.dumps({'ex': ex, 'sp': sp, 'cat': cat, 'rooms': rooms, 'aso': 'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=ja', 'post': 'https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec'}, ensure_ascii=False)
     css = r'''<style>
 .sim{--g:#c2a165;--g2:rgba(194,161,101,.35);--g3:rgba(194,161,101,.12);max-width:880px;margin:0 auto;position:relative}
@@ -378,6 +378,12 @@ def sim_html(exps, P=''):
 .sim .cart .cg{flex:0 0 auto;display:flex;align-items:center;min-height:42px;padding:0 10px;font-size:12px;letter-spacing:.14em;background:var(--g);color:#14120d}.sim .cart .cg::after{content:"›";margin-left:6px;font-size:15px}
 .sim .cart.bump .cp{animation:simB .6s}@keyframes simB{30%{transform:scale(1.12);color:#f0d9a6}}
 @media (max-width:420px){.sim .cart{width:calc(100% - 150px);gap:8px;padding-left:10px}.sim .cart .cg{padding:0 7px;font-size:11px}.sim .cart .cp{font-size:18px}.sim .cart .cn{font-size:11px}}
+.sim .stayy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:22px 0 0;border-top:1px solid var(--g3);padding-top:18px;text-align:center}
+.sim .stayy>div{padding:0 8px}.sim .stayy>div+div{border-left:1px solid var(--g3)}
+.sim .stayy span{display:block;font-size:12px;letter-spacing:.18em;color:var(--kami2)}.sim .stayy em{font-style:normal;margin-left:6px;font-size:10.5px;padding:1px 6px;border:1px solid #ef8f5f;color:#ef8f5f;letter-spacing:.1em}
+.sim .stayy b{display:block;margin:6px 0 4px;font:300 clamp(26px,5vw,36px)/1.1 "Cormorant Garamond",serif;color:var(--kami)}.sim .stayy .tot b{color:var(--g);font-size:clamp(30px,6vw,44px)}
+.sim .stayy small{display:block;font-size:11.5px;line-height:1.7;color:var(--kami2)}
+.sim .kari{margin:14px 0 0;font-size:11.5px;line-height:1.8;color:#ef8f5f;text-align:center;letter-spacing:.03em}
 @media (prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>'''
     js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),
@@ -486,14 +492,15 @@ function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h=
    :D.sp.map((s,i)=>[s,i]).filter(([s])=>s.c===S.cat).map(([s,i])=>'<button type="button" class="pk" data-add="s'+i+'">'+(cnt["s"+i]?'<span class="cnt">'+cnt["s"+i]+'</span>':'')+'<i class="mk">'+MK[s.c]+'</i><b>'+E(s.n)+'</b><small>車で片道約'+s.m+'分</small><em>'+E(s.d)+'</em></button>').join(""))+'</div></div>'}
  h+='</section>';
  let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.rest[d]?[]:S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))price+=exCost(e)}else drive+=D.sp[+it.k.slice(1)].m*2});
- const rm=S.room?D.rooms.find(r=>r.k===S.room):null,worst=Math.max(...Ls.map(x=>x.lv));
+ const rm=S.room?D.rooms.find(r=>r.k===S.room):null,worst=Math.max(...Ls.map(x=>x.lv)),stayY=S.days&&rm?rm.pp[[0,1,3,2][S.plan]]*S.ppl*S.days:0,totY=price+stayY;
  h+='<div class="sum"><h3>旅のしおり</h3><p class="who">'+(S.date?dlabel(0)+"から・":"")+(S.days?S.days+"泊"+(S.days+1)+"日":"日帰り")+"・大人"+S.ppl+"名"+(S.kid?"・子ども"+S.kid+"名":"")+(S.inf?"・7歳未満"+S.inf+"名":"")+(S.days?'<br>'+(rm?E(rm.n):"お泊まりの棟は未選択")+"・"+PL[S.plan]+(DN()?"（"+(S.dc==="sushi"?"鮨割烹":"割烹")+"）":""):"")+'</p>'+
   '<div class="nums"><div><b>'+nx+'<small>つ</small></b><span>体験</span></div><div>'+(S.days===0?(()=>{const m=(S.items[0]||[]).reduce((a,it)=>a+info(it.k,0).dur,0);return'<b>'+(m>=60?Math.floor(m/60)+'<small>時間</small>'+(m%60?m%60+'<small>分</small>':''):m+'<small>分</small>')+'</b><span>体験の時間</span></div>'})():'<b>'+(drive>=60?Math.floor(drive/60)+'<small>時間</small>'+(drive%60?drive%60+'<small>分</small>':''):drive+'<small>分</small>')+'</b><span>車での移動</span></div>')+'<div><b>'+(price?"¥"+price.toLocaleString():"—")+'</b><span>体験の料金</span></div></div>'+
+  (S.days?'<div class="stayy"><div><span>宿泊の目安<em>仮</em></span><b>'+(stayY?"¥"+stayY.toLocaleString():"—")+'</b><small>'+(rm?E(rm.n)+"・"+PL[S.plan]+"・大人"+S.ppl+"名×"+S.days+"泊"+(S.kid?"（子どもの料金は別）":""):"お泊まりの棟を選ぶと表示します")+'</small></div><div class="tot"><span>合計の目安</span><b>'+(totY?"¥"+totY.toLocaleString():"—")+'</b><small>宿泊＋体験</small></div></div><p class="kari">※ 宿泊の金額は、サンプル用の仮の計算です（ホームページに載せている1名あたりの最低料金×人数×泊数）。実際の料金は、日にち・人数で変わります。</p>':'')+
   (worst===2?'<p class="tight l2">かなりタイトな日程になります。予定の間にゆとりをもたせると、落ち着いて過ごせます。</p>':worst===1?'<p class="tight l1">少しタイトな日があります。移動や着替えの時間にご注意ください。</p>':'')+
-  '<p class="det">体験の料金は税込の目安です。宿泊・お食事の料金は含みません。<br>時刻は目安です。体験の時間は、ご予約の状況により変わることがあります。</p>'+
+  '<p class="det">体験の料金は税込の目安です。'+(stayY?'':'宿泊・お食事の料金は含みません。')+'<br>時刻は目安です。体験の時間は、ご予約の状況により変わることがあります。</p>'+
   '<button type="button" class="pdf" data-print>しおりを保存する（PDF）</button></div>'+book(nx);
- const ni=Array.from({length:n},(_,d)=>S.rest[d]?0:(S.items[d]||[]).length).reduce((a,b)=>a+b,0),bump=price!==S.lastP;S.lastP=price;
- h+='<button type="button" class="cart'+(bump&&ni?' bump':'')+'" data-tosum aria-label="旅のしおりを見る"><span class="cn">予定 <b>'+ni+'</b></span><span class="cp"><small>体験の料金</small>'+(price?"¥"+price.toLocaleString():"¥0")+'</span><span class="cg">しおり</span></button>';
+ const ni=Array.from({length:n},(_,d)=>S.rest[d]?0:(S.items[d]||[]).length).reduce((a,b)=>a+b,0)+(stayY?1:0),bump=totY!==S.lastP;S.lastP=totY;
+ h+='<button type="button" class="cart'+(bump&&ni?' bump':'')+'" data-tosum aria-label="旅のしおりを見る"><span class="cn">'+(stayY?"宿＋":"")+'予定 <b>'+(ni-(stayY?1:0))+'</b></span><span class="cp"><small>'+(stayY?"合計（仮）":"体験の料金")+'</small>'+"¥"+(stayY?totY:price).toLocaleString()+'</span><span class="cg">しおり</span></button>';
  h+='<div class="toast" role="status" aria-live="polite"></div>'+(S.sheet?sheet():'');
  box.innerHTML=h;S.fresh=null;S.ni=ni;cartVis();document.documentElement.style.overflow=S.sheet?"hidden":""}
 function cartVis(){const c=box.querySelector(".cart");if(!c)return;const sec=document.getElementById("sim")||box,r=sec.getBoundingClientRect(),sm=box.querySelector(".sum"),sr=sm?sm.getBoundingClientRect():{top:1e9},vh=innerHeight;c.classList.toggle("on",!!S.ni&&!S.sheet&&r.top<vh*.6&&r.bottom>vh*.5&&sr.top>vh-40)}
