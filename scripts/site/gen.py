@@ -573,7 +573,7 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
-        if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + '</body>', 1)
+        if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.BACK + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))

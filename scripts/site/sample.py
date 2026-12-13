@@ -62,6 +62,9 @@ CSS = """<style id="smp">
 </style><div class="smp-tag" aria-hidden="true">サンプル（確認用）</div>"""
 
 # 予約・電話・フォームのタップを記録する(見た目は変わらない)
+# 2026-12-13 施設長: 予定の組み立てから棟の詳細を見たら、元の予定に戻れる動線(サンプル)
+BACK = ("""<script>try{if(sessionStorage.getItem('mh-sim-back')==='1'&&!/ichinichi\\.html/.test(location.pathname)){var b=document.createElement('a');b.href='ichinichi.html#sim';b.className='simback';b.innerHTML='<span>‹</span>予定の組み立てに戻る';document.body.appendChild(b)}}catch(e){}</script>"""
+        """<style>.simback{position:fixed;z-index:45;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;white-space:nowrap;font-size:13px;letter-spacing:.16em;color:#ece4d3;background:rgba(11,14,23,.92);border:1px solid rgba(194,161,101,.55);box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.simback span{color:#c2a165;font-size:18px}.simback:hover{border-color:#c2a165}</style>""")
 TRACK = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',t='';
 if(/asoview\\.com/.test(h))t='book_experience';else if(/hpdsp\\.net/.test(h))t='book_stay';else if(/^tel:/.test(h))t='tap_tel';else if(/^mailto:/.test(h))t='tap_mail';else if(/contact/.test(h))t='open_contact';else if(/plans/.test(h))t='open_plans';
 if(t&&typeof gtag==='function')gtag('event',t,{page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,40)})},true);</script>"""
@@ -393,10 +396,14 @@ def sim_html(exps, P=''):
 .sim .cart .cp{font-size:17px;color:var(--kami)}.sim .cart .cp small{font-size:9.5px;color:#8c8473}
 .sim .cart .cg{min-height:0;padding:0;background:none;color:var(--g);font-size:11px;letter-spacing:.12em}.sim .cart .cg::after{font-size:18px;margin-left:0}
 .sim .cart.bump .cp{animation:none}
+.sim .rmw{display:flex;flex-direction:column}
+.sim .rmd{align-self:flex-start;margin-top:6px;padding:6px 0;font-size:12px;letter-spacing:.16em;color:var(--g);background:linear-gradient(var(--g),var(--g)) 0 100%/100% 1px no-repeat}
+.sim .rmd::after{content:" ›"}
 @media (prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>'''
     js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),
 S={date:"",days:1,ppl:2,kid:0,inf:0,plan:2,dc:"kappo",room:"",f:{},cons:false,fst:"",rest:{},arr:13,day:0,items:{},open:false,cat:"x",fresh:null,sheet:null};
+const SV=()=>{try{const o=Object.assign({},S,{sheet:null,cal:false,fst:"",cons:false,fresh:null});sessionStorage.setItem("mh-sim",JSON.stringify(o))}catch(e){}};
 const hm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0"),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),Y=n=>"¥"+n.toLocaleString();
 const WK="日月火水木金土",N=()=>S.days===0?1:S.days+1,KJ=["一","二","三","四","五"],B=15,r15=m=>Math.ceil(m/15)*15;
 const dlabel=d=>{if(!S.date)return"";const t=new Date(S.date+"T00:00:00");t.setDate(t.getDate()+d);return(t.getMonth()+1)+"/"+t.getDate()+"（"+WK[t.getDay()]+"）"};
@@ -476,7 +483,7 @@ function cal(){const t=new Date();t.setHours(0,0,0,0);if(!S.cm){const b=S.date?n
  for(let i=0;i<pad;i++)h+='<span></span>';
  for(let d=1;d<=nd;d++){const dt=new Date(y,m,d),iso=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),past=dt<t;h+='<button type="button" class="w'+dt.getDay()+(iso===S.date?' sel':'')+(+dt===+t?' td':'')+'" data-day-pick="'+iso+'"'+(past?' disabled':'')+'>'+d+'</button>'}
  return h+'</div><p class="caln">空き状況は、準備ができしだいこのカレンダーに表示します。</p></div>'}
-function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h="";
+function render(){SV();const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h="";
  h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>あなたの予定</h2><p><span class="nw">日にちと人数、お泊まりの棟を選んで、</span><span class="nw">体験や行きたい場所を、時刻を決めて足していきます。</span></p></div>';
  h+='<section class="step"><div class="sh"><i>01</i><b>いつ・どなたと</b></div><div class="grid">'+
   '<div class="fld fcal"><span class="lb">ご到着の日</span><button type="button" class="dbtn'+(S.date?' on':'')+'" data-cal aria-expanded="'+!!S.cal+'">'+(S.date?S.date.replace(/-/g,"/").replace(/\/0/g,"/")+"（"+WK[new Date(S.date+"T00:00:00").getDay()]+"）":"日にちを選ぶ")+'</button>'+(S.cal?cal():'')+'</div>'+
@@ -486,7 +493,7 @@ function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h=
   (S.days===0?'':'<div class="fld"><label for="sim-arr">ご到着の時刻</label><select id="sim-arr" class="arrs">'+[9,10,11,12,13,14,15,16,17].map(x=>'<option value="'+x+'"'+(x===S.arr?" selected":"")+'>'+x+':00</option>').join("")+'</select></div>')+
   '</div></section>';
  if(S.days){h+='<section class="step"><div class="sh"><i>02</i><b>お泊まりの棟</b><span>'+(S.room?E(D.rooms.find(r=>r.k===S.room).n)+"を選択中":"一棟貸しの6棟")+'</span></div><div class="rooms">'+
-  D.rooms.map(r=>{const over=tot>r.max;return'<button type="button" class="rm" data-room="'+r.k+'" aria-pressed="'+(S.room===r.k)+'"'+(over?" disabled":"")+'><i style="background-image:url('+r.i+')"></i>'+(over?'<span class="tag">'+r.max+'名様まで</span>':'')+'<b>'+E(r.n)+'</b><small>'+r.r+'・最大'+r.max+'名様</small></button>'}).join("")+
+  D.rooms.map(r=>{const over=tot>r.max;return'<div class="rmw"><button type="button" class="rm" data-room="'+r.k+'" aria-pressed="'+(S.room===r.k)+'"'+(over?" disabled":"")+'><i style="background-image:url('+r.i+')"></i>'+(over?'<span class="tag">'+r.max+'名様まで</span>':'')+'<b>'+E(r.n)+'</b><small>'+r.r+'・最大'+r.max+'名様</small></button><a class="rmd" href="yado-'+r.k+'.html" data-leave>詳細を見る</a></div>'}).join("")+
   '</div><p class="soon">空き状況は、準備ができしだいここに表示します。満室の棟は選べなくなります。</p></section>'}
  const Ls=Array.from({length:n},(_,d)=>lay(d));
  h+='<section class="step"><div class="sh"><i>'+(S.days?"03":"02")+'</i><b>'+(S.days?"予定":"体験を選ぶ")+'</b><span>'+(S.days?"体験や行き先を選び、時刻を決めます":"体験を押して、時刻を決めます")+'</span></div>';
@@ -552,5 +559,7 @@ box.addEventListener("input",ev=>{const t=ev.target;if(t.closest(".scf")&&t.name
 box.addEventListener("focusout",ev=>{const t=ev.target;if(t.id==="sim-date"&&t.dataset.dirty)setTimeout(()=>keep(()=>{}),0)});
 box.addEventListener("change",ev=>{const t=ev.target;if(t.id==="sim-date"){S.date=t.value;if(document.activeElement===t)t.dataset.dirty=1;else keep(()=>{})}else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)keep(()=>{S.sheet=null})});
+try{const sv=JSON.parse(sessionStorage.getItem("mh-sim")||"null");if(sv)Object.assign(S,sv,{sheet:null,cal:false,fst:"",cons:false,fresh:null});const back=sessionStorage.getItem("mh-sim-back")==="1",y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
+box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-leave]");if(!a)return;SV();try{sessionStorage.setItem("mh-sim-back","1");sessionStorage.setItem("mh-sim-y",String(scrollY))}catch(e){}},true);
 render()}</script>'''.replace('__DATA__', data)
     return css + '<div class="sim" id="simbox"></div>' + js
