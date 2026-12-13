@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ryōtei Meihodo — Authentic kaiseki in the spirit of Aso</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -362,7 +362,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/en/"><img src="/images/hp/logo-seal.webp" alt="Meihodo" width="499" height="208"></a></header>
-<section class="hero" style="--p:50% 50%"><img src="/images/hp/shoku.webp" alt="A chef cutting tuna">
+<section class="hero" style="--p:50% 50%"><img fetchpriority="high" src="/images/hp/shoku.webp" alt="A chef cutting tuna">
   <div class="ttl"><small>DINING</small><h1>Ryōtei Meihodo</h1><p>Kappo cuisine and sushi</p></div></section>
 <main class="wrap">
   <section class="lead f"><p>Kappo cuisine and sushi made with ingredients of the four seasons.</p><p>Our head chef has devoted his career to Japanese cuisine. Wishing every guest to enjoy the meal, he prepares each dish with care, for a taste you will remember.</p><p>Guests who are not staying with us are also welcome to book.</p></section>
@@ -371,7 +371,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
   <article class="course f"><figure class="tall"><img src="/images/restaurant/chef.webp" alt="The head chef slicing beef at the counter" loading="lazy"></figure><div><h3>Sushi &amp; Kappo Omakase Course</h3><p class="yen">¥33,000<small>tax incl.（excl. tax ¥30,000）</small></p><p>A sushi chef presses each piece in front of you. A course of seasonal seafood sushi and seasonal kappo dishes.</p><p class="cl">2–3 seasonal small dishes / sashimi of seasonal fish / grilled dish / fried dish / steamed dish / sushi / dessert</p></div></article>
   <article class="course f"><figure><img src="/images/restaurant/kaiseki.jpg" alt="Kappo dishes with tempura and small plates" loading="lazy"></figure><div><h3>Kappo Omakase Course</h3><p class="yen">¥16,500<small>tax incl.（excl. tax ¥15,000）</small></p><p class="cl">2–3 seasonal small dishes / seasonal sashimi / grilled dish / fried dish / steamed dish / dessert</p></div></article>
   <h2 class="h f">Breakfast</h2>
-  <article class="course f"><figure><img src="/images/restaurant/breakfast.png" alt="A Japanese breakfast tray" loading="lazy"></figure><div><h3>Japanese Breakfast</h3><p class="yen">¥2,750<small>tax incl.（excl. tax ¥2,500）</small></p><p>Advance booking required.</p></div></article>
+  <article class="course f"><figure><img src="/images/restaurant/breakfast.webp" alt="A Japanese breakfast tray" loading="lazy"></figure><div><h3>Japanese Breakfast</h3><p class="yen">¥2,750<small>tax incl.（excl. tax ¥2,500）</small></p><p>Advance booking required.</p></div></article>
   <h2 class="h f">Good to know</h2>
   <ul class="notes f"><li>All courses are by reservation only. Guests who are not staying with us can also book. Depending on availability, we may not be able to accept your preferred time.</li><li>For groups, please contact us in advance.</li><li>Contents and prices may change depending on the ingredients available.</li><li>Please tell us about allergies or foods you cannot eat when you book. Changes on the day may not be possible.</li><li>Dinner for staying guests can be changed to the sushi and kappo course (+¥16,500 per person, tax and service included).</li></ul>
   <section class="book f" id="meal">
@@ -576,5 +576,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>

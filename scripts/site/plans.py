@@ -6,7 +6,7 @@ goes stale when rates change in Neppan."""
 BOOK = ('https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear=&amp;stayMonth=&amp;stayDay=&amp;roomCount=1'
         '&amp;dateUndecided=1&amp;adultNum=2&amp;roomCrack=200000&amp;yadNo=309467&amp;screenId=HWW3101&amp;planCd={plan}&amp;roomTypeCd={room}')
 PLANS = [('sushi', 'L3186367', 'images/restaurant/sushi.jpg'), ('kappo', 'L2979886', 'images/restaurant/kaiseki.jpg'),
-         ('yu', 'L2979885', 'images/zz/shoku.webp'), ('asa', 'L2978694', 'images/restaurant/breakfast.png'), ('su', 'L2979881', 'images/zz/yado.webp')]
+         ('yu', 'L2979885', 'images/zz/shoku.webp'), ('asa', 'L2978694', 'images/restaurant/breakfast.webp'), ('su', 'L2979881', 'images/zz/yado.webp')]
 T = {
 'ja': dict(h='ご宿泊プラン', foot='ご宿泊プラン', lead='お食事の内容でプランを選び、お泊まりの棟を選ぶと、日にちの選択とお支払いの画面に進みます。',
   nav='プランの一覧', pick='お泊まりの棟を選ぶ', upto='{}まで', see='空室と料金を見る',

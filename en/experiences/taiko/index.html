@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taiko Experience – Japanese Drumming in Aso, Kumamoto | Meihodo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -366,7 +366,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/en/"><img src="/images/hp/logo-seal.webp" alt="Meihodo" width="499" height="208"></a><a class="back" href="/en/experiences/">← All experiences</a></header>
-<section class="hero" style="--p:50% 50%"><img src="/images/experience/taiko.webp" alt="Taiko">
+<section class="hero" style="--p:50% 50%"><img fetchpriority="high" src="/images/experience/taiko.webp" alt="Taiko">
   <div class="ttl"><small>JAPANESE DRUMS</small><h1>Taiko</h1><p>60 min　1–8 people</p></div></section>
 <main class="wrap">
   <section class="lead f"><p>Play Japanese drums yourself</p><p>and feel their sound and rhythm.</p></section>
@@ -584,5 +584,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>

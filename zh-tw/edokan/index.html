@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>江戶館｜阿蘇的獨棟包租住宿 - 鳴鳳堂</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -361,7 +361,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/zh-tw/"><img src="/images/hp/logo-seal.webp" alt="鳴鳳堂 MEIHODO" width="499" height="208"></a><a class="back" href="/zh-tw/accommodations/">← 住宿一覽</a></header>
-<section class="hero"><img src="/images/edokan/DSC01275.webp" alt="江戶館">
+<section class="hero"><img fetchpriority="high" src="/images/edokan/DSC01275.webp" alt="江戶館">
   <div class="ttl"><small>EDOKAN</small><h1>江戶館</h1><p>獨棟包租　最多4位</p></div></section>
 <main class="wrap">
   <section class="lead f"><p><span class="nw">再現江戶時代廚房的灶房、</span><span class="nw">地爐，</span></p><p><span class="nw">以及可實際使用的五右衛門浴。</span></p></section>
@@ -602,5 +602,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>

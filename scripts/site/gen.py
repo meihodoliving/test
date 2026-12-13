@@ -569,6 +569,10 @@ def build(lang):
         t = pc_big(t)
         t = side_menu(t, C, os.path.basename(path))
         t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
+        # 2026-12-13 施設長の指示: デザインは変えずに軽く。フォントの接続を先に張る・最初の大きな写真を優先して読む・次に開きそうなページを先読み(対応ブラウザのみ)
+        t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
+        t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
+        t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
         if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
@@ -763,7 +767,7 @@ def build(lang):
   {course(K['c1'], 'chef.webp', 33000, 30000)}
   {course(K['c2'], 'kaiseki.jpg', 16500, 15000)}
   <h2 class="h f">{K['breakfast']}</h2>
-  {course(K['c3'], 'breakfast.png', 2750, 2500)}
+  {course(K['c3'], 'breakfast.webp', 2750, 2500)}
   <h2 class="h f">{K['about']}</h2>
   <ul class="notes f">{''.join(f'<li>{E(x)}</li>' for x in K['notes'])}</ul>
   <section class="book f" id="meal">

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>文心館｜鳴鳳堂</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -142,7 +142,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 <style>a.tl{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(194,161,101,.5)}</style><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/images/hp/favicon-192.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><style>.sf .fl{display:flex;justify-content:center;gap:18px;margin:0 0 14px;font-size:12px;letter-spacing:.12em}.sf .fl a{color:inherit;text-decoration:none;opacity:.7}.sf .fl a[aria-current]{opacity:1;border-bottom:1px solid currentColor}</style><meta name="robots" content="noindex,nofollow"></head>
 <body>
 <header class="top"><a href="/sample/"><img src="/images/hp/logo-seal.webp" alt="鳴鳳堂 MEIHODO" width="499" height="208"></a><a class="back" href="/sample/yado.html">← お宿の一覧へ</a></header>
-<section class="hero"><img src="/images/bunsinkan/DSC04923-HDR.webp" alt="文心館">
+<section class="hero"><img fetchpriority="high" src="/images/bunsinkan/DSC04923-HDR.webp" alt="文心館">
   <div class="ttl"><small>BUNSHINKAN</small><h1>文心館</h1><p>一棟貸し　最大4名様</p></div></section>
 <main class="wrap">
   <section class="lead f"><p><span class="nw">和室とリビングを備えた、</span></p><p><span class="nw">読書や瞑想に向く静かな一棟です。</span></p></section>
@@ -383,7 +383,7 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-<style id="smp">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script><style id="smp">
 .smp-tag{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;padding:5px 12px;font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.2em;color:#0b0e17;background:rgba(194,161,101,.92);pointer-events:none;white-space:nowrap}
 .scene{margin:34px auto 34px;max-width:30em;text-align:center;font-size:16px;line-height:2.3;letter-spacing:.1em;color:var(--kami)}
 .scene .nw{display:inline-block}

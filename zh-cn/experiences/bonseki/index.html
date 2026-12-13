@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>盆石体验 - 熊本・阿苏的日本文化体验｜鸣凤堂</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -365,7 +365,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/zh-cn/"><img src="/images/hp/logo-seal.webp" alt="鸣凤堂 MEIHODO" width="499" height="208"></a><a class="back" href="/zh-cn/experiences/">← 体验一览</a></header>
-<section class="hero" style="--p:50% 50%"><img src="/images/experience/bonseki.webp" alt="盆石">
+<section class="hero" style="--p:50% 50%"><img fetchpriority="high" src="/images/experience/bonseki.webp" alt="盆石">
   <div class="ttl"><small>BONSEKI</small><h1>盆石</h1><p>所需时间 60分钟　1〜8位</p></div></section>
 <main class="wrap">
   <section class="lead f"><p><span class="nw">用白砂和小石表现山水之景，</span></p><p><span class="nw">体验日本的传统艺术。</span></p></section>
@@ -583,5 +583,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>

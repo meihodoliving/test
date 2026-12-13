@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>关于鸣凤堂｜鸣凤堂</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -316,7 +316,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/zh-cn/"><img src="/images/hp/logo-seal.webp" alt="鸣凤堂 MEIHODO" width="499" height="208"></a></header>
-<section class="hero wide" style="--p:50% 40%"><img src="/images/hp/meiho.webp" alt="从空中俯瞰鸣凤堂园区">
+<section class="hero wide" style="--p:50% 40%"><img fetchpriority="high" src="/images/hp/meiho.webp" alt="从空中俯瞰鸣凤堂园区">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>关于鸣凤堂</h1><p>占地面积56,000平方米·41栋</p></div></section>
 <main class="wrap">
   <section class="lead f"><p><span class="nw">阿苏群山环抱的</span><span class="nw">静谧之地。</span></p><p><span class="nw">武道场、弓道场、茶室、瀑布修行场、大太鼓。</span><span class="nw">还有包栋住宿与料亭。</span></p><p><span class="nw">这一切，</span><span class="nw">都在同一片园区之内。</span></p><p><span class="nw">约56,000平方米的园区内，</span><span class="nw">有41栋日本建筑。</span></p><p><span class="nw">清晨在茶室品一碗茶，</span><span class="nw">白天在弓道场放箭，</span><span class="nw">夜晚在料亭享用当季料理。</span></p><p><span class="nw">武道、茶道、太鼓、瀑布修行。</span><span class="nw">多种多样的日本文化，</span><span class="nw">在这一处即可体验。</span></p><p><span class="nw">可以只参加体验、只用餐，</span><span class="nw">也可以与住宿相结合，</span><span class="nw">任您选择。</span></p><p><span class="nw">希望在此接触日本文化的精神，</span><span class="nw">让交流之轮跨越国境与民族</span><span class="nw">不断扩展。</span></p></section>
@@ -524,5 +524,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>

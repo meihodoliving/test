@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>궁도｜메이호도</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;500&family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -366,7 +366,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/ko/"><img src="/images/hp/logo-seal.webp" alt="메이호도 MEIHODO" width="499" height="208"></a><a class="back" href="/ko/experiences/">← 체험 목록</a></header>
-<section class="hero" style="--p:50% 40%"><img src="/images/experience/kyudo.webp" alt="궁도">
+<section class="hero" style="--p:50% 40%"><img fetchpriority="high" src="/images/experience/kyudo.webp" alt="궁도">
   <div class="ttl"><small>KYUDO</small><h1>궁도</h1><p>소요 시간 60분　1〜8명</p></div></section>
 <main class="wrap">
   <section class="lead f"><p>일본 전통 무도인 궁도를 통해</p><p>집중력과 차분한 마음을 기릅니다.</p></section>
@@ -584,5 +584,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>交通アクセス - 阿蘇くまもと空港・熊本市・阿蘇駅から｜鳴鳳堂</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  静か。事実を一つずつ
@@ -344,7 +344,7 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 </head>
 <body>
 <header class="top"><a href="/"><img src="/images/hp/logo-seal.webp" alt="鳴鳳堂 MEIHODO" width="499" height="208"></a></header>
-<section class="hero" style="--p:50% 45%"><img src="/images/hp/shikichi.webp" alt="上空から見た鳴鳳堂の敷地">
+<section class="hero" style="--p:50% 45%"><img fetchpriority="high" src="/images/hp/shikichi.webp" alt="上空から見た鳴鳳堂の敷地">
   <div class="ttl"><small>ACCESS</small><h1>アクセス</h1><p>熊本県阿蘇市永草</p></div></section>
 <main class="wrap">
   <section class="lead f"><p><span class="nw">熊本県阿蘇市永草、</span><span class="nw">市ノ川のあたりにあります。</span></p><p><span class="nw">お車のほか、電車・飛行機でも</span><span class="nw">お越しいただけます。</span></p></section>
@@ -560,5 +560,5 @@ document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.targe
 if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.closest('.lang'))){try{var T=N(new URL(a.href).pathname);if(T!==K)S.setItem('mh-back',T)}catch(x){}}},true);
 }catch(x){}})();
 </script>
-</body>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>
 </html>
