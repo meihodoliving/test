@@ -355,6 +355,22 @@ def sim_html(exps, P=''):
 .sim .it.rs .cd{background:linear-gradient(120deg,rgba(194,161,101,.1),rgba(194,161,101,.02));border:1px solid var(--g2);min-height:96px}
 .sim .it.rs .dt{background:none;box-shadow:none}
 @media (max-width:700px){.sim .restb{width:calc(100% - 75px);margin-left:75px}}
+.sim .fcal{grid-column:1/-1}
+.sim .dbtn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:16px;letter-spacing:.08em;color:var(--kami2);background:none;border:1px solid var(--g2);cursor:pointer;touch-action:manipulation}
+.sim .dbtn.on{color:var(--kami)}.sim .dbtn::after{content:"";width:16px;height:14px;border:1px solid var(--g);border-top-width:3px}
+.sim .cal{margin:8px 0 0;padding:14px 12px 10px;border:1px solid var(--g2);background:#10131b;animation:simF .2s}
+.sim .calh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.sim .calh b{font-weight:400;font-size:16px;letter-spacing:.16em;color:var(--kami)}
+.sim .calh button{width:48px;height:44px;font-size:24px;line-height:1;color:var(--g);background:none;border:0;cursor:pointer;touch-action:manipulation}.sim .calh button:disabled{opacity:.2}
+.sim .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.sim .calg i{font-style:normal;font-size:11.5px;color:var(--kami2);padding:4px 0}.sim .calg .w0{color:#d98a7a}.sim .calg .w6{color:#8fa8c9}
+.sim .calg button{height:44px;font:400 17px/1 "Cormorant Garamond",serif;color:var(--kami);background:none;border:1px solid transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sim .calg button.w0{color:#e6a596}.sim .calg button.w6{color:#a9c0de}
+.sim .calg button:hover:not(:disabled){border-color:var(--g2)}
+.sim .calg button.td{border-color:var(--g3)}
+.sim .calg button.sel{background:var(--g);color:#14120d;border-color:var(--g)}
+.sim .calg button:disabled{color:#3d3a35;cursor:default}
+.sim .caln{margin:8px 2px 0;font-size:11.5px;color:var(--kami2);letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>'''
     js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),
@@ -427,10 +443,16 @@ function printIt(){const n=N();let h='<div class="pp"><p class="pl">鳴鳳堂　
  h+='<p class="pn">時刻・料金は目安です。体験の料金は税込で、宿泊・お食事の料金は含みません。ご予約の状況により、ご希望に添えない場合があります。</p><p class="pc">鳴鳳堂　熊本県阿蘇市永草1943-28　TEL 0967-24-5090　meihodoliving@gmail.com　https://www.meihodo.com/</p></div>';
  let el=document.getElementById("simprint");if(!el){el=document.createElement("div");el.id="simprint";document.body.appendChild(el)}el.innerHTML=h;document.documentElement.classList.add("simp");
  const off=()=>{document.documentElement.classList.remove("simp");removeEventListener("afterprint",off)};addEventListener("afterprint",off);setTimeout(()=>print(),60)}
+function cal(){const t=new Date();t.setHours(0,0,0,0);if(!S.cm){const b=S.date?new Date(S.date+"T00:00:00"):t;S.cm=[b.getFullYear(),b.getMonth()]}
+ const [y,m]=S.cm,f=new Date(y,m,1),nd=new Date(y,m+1,0).getDate(),pad=f.getDay(),canPrev=new Date(y,m,1)>new Date(t.getFullYear(),t.getMonth(),1);
+ let h='<div class="cal" role="dialog" aria-label="ご到着の日を選ぶ"><div class="calh"><button type="button" data-cm="-1" aria-label="前の月"'+(canPrev?'':' disabled')+'>‹</button><b>'+y+'年'+(m+1)+'月</b><button type="button" data-cm="1" aria-label="次の月">›</button></div><div class="calg">'+[..."日月火水木金土"].map((w,i)=>'<i class="w'+i+'">'+w+'</i>').join("");
+ for(let i=0;i<pad;i++)h+='<span></span>';
+ for(let d=1;d<=nd;d++){const dt=new Date(y,m,d),iso=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),past=dt<t;h+='<button type="button" class="w'+dt.getDay()+(iso===S.date?' sel':'')+(+dt===+t?' td':'')+'" data-day-pick="'+iso+'"'+(past?' disabled':'')+'>'+d+'</button>'}
+ return h+'</div><p class="caln">空き状況は、準備ができしだいこのカレンダーに表示します。</p></div>'}
 function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h="";
  h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>あなたの予定</h2><p><span class="nw">日にちと人数、お泊まりの棟を選んで、</span><span class="nw">体験や行きたい場所を、時刻を決めて足していきます。</span></p></div>';
  h+='<section class="step"><div class="sh"><i>01</i><b>いつ・どなたと</b></div><div class="grid">'+
-  '<div class="fld"><label for="sim-date">ご到着の日</label><input type="date" id="sim-date" value="'+S.date+'"></div>'+
+  '<div class="fld fcal"><span class="lb">ご到着の日</span><button type="button" class="dbtn'+(S.date?' on':'')+'" data-cal aria-expanded="'+!!S.cal+'">'+(S.date?S.date.replace(/-/g,"/").replace(/\/0/g,"/")+"（"+WK[new Date(S.date+"T00:00:00").getDay()]+"）":"日にちを選ぶ")+'</button>'+(S.cal?cal():'')+'</div>'+
   '<div class="fld"><span class="lb">ご滞在</span>'+seg("days",S.days,[[0,"日帰り"],[1,"1泊"],[2,"2泊"],[3,"3泊"]])+'</div>'+
   '<div class="fld"><span class="lb">人数</span><div class="ppl">'+stp("ppl","大人","",1,12)+stp("kid","子ども","小学生",0,8)+stp("inf","7歳未満","体験は無料",0,8)+'</div></div>'+
   (S.days?'<div class="fld"><span class="lb">お食事</span>'+seg("plan",S.plan,[[0,"素泊まり"],[1,"朝食付き"],[3,"夕食付き"],[2,"2食付き"]])+(DN()?'<div class="seg dcs" role="group">'+[["kappo","割烹コース"],["sushi","鮨割烹コース（1日1組）"]].map(([x,l])=>'<button type="button" data-dc="'+x+'" aria-pressed="'+(S.dc===x)+'">'+l+'</button>').join("")+'</div>':'')+'</div>':'<div class="fld"><span class="lb">お食事</span><p class="soon" style="margin:0">日帰りの方は、体験を選んで時刻を決めます。料亭でのお食事もご予約いただけます（3日前まで）。</p></div>')+
@@ -475,6 +497,9 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
   S.fresh=d+":"+ix;S.sheet=null;keep(()=>{});const o=lay(d).out.find(o=>o.ix===ix);toast((dname(d)?dname(d)+" ":"")+(o?hm(o.s)+"から":"")+"「"+info(S.items[d][ix].k,d).n+"」"+(sh.edit!=null?"に変えました":"を加えました"))}
  else if(ds.seg)keep(()=>{S[ds.seg]=+ds.v});
  else if(ds.dc)keep(()=>{S.dc=ds.dc});
+ else if(ds.cal!=null)keep(()=>{S.cal=!S.cal});
+ else if(ds.cm)keep(()=>{let[y,m]=S.cm;m+=+ds.cm;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cm=[y,m]});
+ else if(ds.dayPick)keep(()=>{S.date=ds.dayPick;S.cal=false});
  else if(ds.rest!=null)keep(()=>{S.rest[S.day]=!S.rest[S.day];S.open=false});
  else if(ds.print!=null)printIt();
  else if(ds.cons!=null)keep(()=>{S.cons=!S.cons});
