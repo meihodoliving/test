@@ -164,7 +164,9 @@ def sim_html(exps):
     for o in exps:
         d = o.get('dur') or '60分'
         m = _re.search(r'(\d+)\s*時間', d); mins = int(m.group(1)) * 60 if m else int(_re.search(r'(\d+)', d).group(1))
-        ex.append({'k': o['s'], 'n': o['n'], 'm': mins, 'p': o['price'][0][1]})
+        kid = [v for l, v in o['price'] if l.startswith('子ども')]
+        grp = [v for l, v in o['price'] if '4名' in l]
+        ex.append({'k': o['s'], 'n': o['n'], 'm': mins, 'p': o['price'][0][1], 'c': kid[0] if kid else None, 'g4': grp[0] if grp else None})
     cat = {'s': '観光', 'o': '温泉', 'a': 'アクティビティ', 'e': '昼食（周辺のお店）', 'f': '少し足をのばして'}
     sp = []
     for o in _n.items():
@@ -184,11 +186,11 @@ def sim_html(exps):
            '.sim .warn{color:#e3a26b}.sim .add{display:flex;justify-content:center;margin:16px 0 6px}.sim .add select{margin:0;max-width:100%}'
            '.sim .sum{margin:30px 0 0;padding:22px 0;border-top:1px solid rgba(194,161,101,.35);text-align:center;font-size:14.5px;line-height:2.1;letter-spacing:.06em;color:#ddd4c2}.sim .sum b{color:var(--kin);font-weight:400}'
            '@media (max-width:600px){.sim li{grid-template-columns:78px minmax(0,1fr) auto}.sim select{margin:6px 0 0;width:100%}.sim .row label{width:100%;text-align:center}}</style>')
-    js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),S={days:2,ppl:2,arr:13,dinner:true,bf:true,plan:{}};
+    js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),S={days:2,ppl:2,kid:0,inf:0,arr:13,dinner:true,bf:true,plan:{}};
 const hm=m=>{const h=Math.floor(m/60),mm=m%60;return h+":"+String(mm).padStart(2,"0")},E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const opt=()=>{let o='<option value="">＋ 予定を足す</option><optgroup label="体験">'+D.ex.map((e,i)=>'<option value="x'+i+'">'+E(e.n)+'（'+(e.m>=60&&e.m%60==0&&e.m>60?'約'+e.m/60+'時間':e.m+'分')+'）</option>').join("")+'</optgroup>';
  for(const c of ["s","o","a","e","f"]){const l=D.sp.map((s,i)=>[s,i]).filter(([s])=>s.c===c);if(l.length)o+='<optgroup label="'+E(D.cat[c])+'">'+l.map(([s,i])=>'<option value="s'+i+'">'+E(s.n)+'（車で片道約'+s.m+'分）</option>').join("")+'</optgroup>'}return o};
-const N=()=>S.days===0?1:S.days+1;
+const exAd=e=>(e.g4&&S.ppl>=4?e.g4:e.p),exCost=e=>exAd(e)*S.ppl+(S.kid&&e.c?e.c*S.kid:0),exNote=e=>"大人"+S.ppl+"名 ¥"+(exAd(e)*S.ppl).toLocaleString()+(S.kid?(e.c?"・子ども"+S.kid+"名 ¥"+(e.c*S.kid).toLocaleString():"・子どもの料金はお問い合わせください"):"")+(S.inf?"・7歳未満"+S.inf+"名 無料":"");const N=()=>S.days===0?1:S.days+1;
 function lay(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[],items=(S.plan[d]||[]),out=[],w=[];
  if(stay&&first)fx.push({s:15*60,e:15*60,n:"チェックイン",note:"一棟貸しの宿泊棟へ"});
  if(stay&&!first&&S.bf)fx.push({s:8*60,e:9*60,n:"朝食",note:"料亭で和朝食（7:30〜9:00）"});
@@ -197,7 +199,7 @@ function lay(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[],items=(
  let cur=first?S.arr*60:(S.bf?9*60:8*60);const start=cur;
  const place=(dur,fixedAt)=>{if(fixedAt!=null)return fixedAt;let t=cur;for(let g=0;g<20;g++){const hit=fx.find(f=>f.e>f.s&&t<f.e&&t+dur>f.s);if(!hit)break;t=hit.e}return t};
  items.forEach((it,ix)=>{let dur,lab,note,at=null;
-  if(it[0]==="x"){const e=D.ex[+it.slice(1)];dur=e.m;lab=e.n;note=(e.k==="takigyo"&&stay&&!first?"ご宿泊のお客様は朝7時の回が無料（前日までにお知らせください）":"体験 大人1名 ¥"+e.p.toLocaleString());if(e.k==="takigyo"&&stay&&!first)at=7*60}
+  if(it[0]==="x"){const e=D.ex[+it.slice(1)];dur=e.m;lab=e.n;note=(e.k==="takigyo"&&stay&&!first?"ご宿泊のお客様は朝7時の回が無料（前日までにお知らせください）":"体験 "+exNote(e));if(e.k==="takigyo"&&stay&&!first)at=7*60}
   else{const s=D.sp[+it.slice(1)];const st=s.c==="e"?60:(s.c==="f"?120:60);dur=s.m*2+st;lab=s.n;note="車で片道約"+s.m+"分・現地で約"+st+"分（鳴鳳堂からの往復）"}
   const t=place(dur,at);out.push({s:t,e:t+dur,n:lab,note:note,ix:ix,x:it[0]==="x"});if(at==null)cur=t+dur;
   if(at!=null&&fx.concat(out.slice(0,-1)).some(f=>f.e>f.s&&t<f.e&&t+dur>f.s))w.push(lab+"が、ほかの予定と重なっています。")});
@@ -207,16 +209,18 @@ function lay(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[],items=(
  if(stay&&first&&out.some(o=>o.s>=15*60&&o.s<15*60+1))0;
  return {all,w,start}}
 function render(){const n=N();let h="";let price=0,drive=0;
- for(let d=0;d<n;d++){const L=lay(d);(S.plan[d]||[]).forEach(it=>{if(it[0]==="x"){const e=D.ex[+it.slice(1)];if(!(e.k==="takigyo"&&S.days>0&&d>0))price+=e.p}else drive+=D.sp[+it.slice(1)].m*2});
+ for(let d=0;d<n;d++){const L=lay(d);(S.plan[d]||[]).forEach(it=>{if(it[0]==="x"){const e=D.ex[+it.slice(1)];if(!(e.k==="takigyo"&&S.days>0&&d>0))price+=exCost(e)}else drive+=D.sp[+it.slice(1)].m*2});
   h+='<div class="dcard"><h3>'+(S.days===0?"日帰り":(d+1)+"日目")+'</h3>'+(d===0?'<div class="row"><label>到着の時刻<select data-a="arr">'+[9,10,11,12,13,14,15].map(x=>'<option value="'+x+'"'+(x===S.arr?" selected":"")+'>'+x+':00</option>').join("")+'</select></label></div>':'')+'<ul>'+
   L.all.map(a=>'<li class="'+(a.fx?"fx":"")+'"><time>'+hm(a.s)+(a.e>a.s?"〜"+hm(a.e):"")+'</time><div><b>'+E(a.n)+'</b><small>'+E(a.note)+'</small></div><div class="ops">'+(a.fx?"":'<button type="button" data-u="'+d+','+a.ix+'" aria-label="前へ">↑</button><button type="button" data-r="'+d+','+a.ix+'" aria-label="外す">×</button>')+'</div></li>').join("")+
   (L.all.length?"":'<li><span></span><small>下から予定を足してください。</small><span></span></li>')+'</ul>'+(L.w.length?'<p class="warn">'+L.w.map(E).join("<br>")+'</p>':'')+'<div class="add"><select data-add="'+d+'">'+opt()+'</select></div></div>'}
- h+='<div class="sum">体験の料金の目安：大人1名 <b>¥'+price.toLocaleString()+'</b>（大人'+S.ppl+'名で <b>¥'+(price*S.ppl).toLocaleString()+'</b>・税込）<br>観光の車の時間：合計 約'+Math.floor(drive/60)+'時間'+drive%60+'分<br><small style="color:var(--kami2)">時刻は目安です。体験の時間は予約の状況により変わります。宿泊・お食事の料金は含みません。</small></div>';
+ h+='<div class="sum">体験の料金の目安（大人'+S.ppl+'名'+(S.kid?'・子ども'+S.kid+'名':'')+(S.inf?'・7歳未満'+S.inf+'名':'')+'）：<b>¥'+price.toLocaleString()+'</b>（税込）<br>観光の車の時間：合計 約'+Math.floor(drive/60)+'時間'+drive%60+'分<br><small style="color:var(--kami2)">時刻は目安です。体験の時間は予約の状況により変わります。宿泊・お食事の料金は含みません。</small></div>';
  document.getElementById("simdays").innerHTML=h}
-box.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.add!=null&&t.value){const d=+t.dataset.add;(S.plan[d]=S.plan[d]||[]).push(t.value);render()}else if(t.dataset.a==="arr"){S.arr=+t.value;render()}else if(t.id==="sim-days"){S.days=+t.value;render()}else if(t.id==="sim-ppl"){S.ppl=+t.value;render()}else if(t.id==="sim-din"){S.dinner=t.checked;render()}});
+box.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.add!=null&&t.value){const d=+t.dataset.add;(S.plan[d]=S.plan[d]||[]).push(t.value);render()}else if(t.dataset.a==="arr"){S.arr=+t.value;render()}else if(t.id==="sim-days"){S.days=+t.value;render()}else if(t.id==="sim-ppl"){S.ppl=+t.value;render()}else if(t.id==="sim-kid"){S.kid=+t.value;render()}else if(t.id==="sim-inf"){S.inf=+t.value;render()}else if(t.id==="sim-din"){S.dinner=t.checked;render()}});
 box.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.r){const[d,i]=b.dataset.r.split(",").map(Number);S.plan[d].splice(i,1);render()}else if(b.dataset.u){const[d,i]=b.dataset.u.split(",").map(Number);if(i>0){const p=S.plan[d];[p[i-1],p[i]]=[p[i],p[i-1]];render()}}});
 render()}</script>'''.replace('__DATA__', data)
     head = ('<div class="row"><label>滞在<select id="sim-days"><option value="0">日帰り</option><option value="1">1泊2日</option><option value="2" selected>2泊3日</option></select></label>'
-            '<label>大人の人数<select id="sim-ppl">' + ''.join(f'<option value="{i}"' + (' selected' if i == 2 else '') + f'>{i}名</option>' for i in range(1, 9)) + '</select></label>'
+            '<label>大人<select id="sim-ppl">' + ''.join(f'<option value="{i}"' + (' selected' if i == 2 else '') + f'>{i}名</option>' for i in range(1, 9)) + '</select></label>'
+            '<label>子ども（小学生）<select id="sim-kid">' + ''.join(f'<option value="{i}">{i}名</option>' for i in range(0, 7)) + '</select></label>'
+            '<label>7歳未満<select id="sim-inf">' + ''.join(f'<option value="{i}">{i}名</option>' for i in range(0, 7)) + '</select></label>'
             '<label><input type="checkbox" id="sim-din" checked style="accent-color:#c2a165;width:18px;height:18px;vertical-align:-3px;margin-right:6px">料亭で夕食</label></div>')
     return css + f'<div class="sim" id="simbox"><p class="dlead"><span class="nw">日数と、行きたい場所・受けたい体験を選ぶと、</span><span class="nw">時刻と車の時間を計算します。</span></p>{head}<div id="simdays"></div></div>' + js
