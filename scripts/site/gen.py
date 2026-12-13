@@ -624,13 +624,15 @@ def build(lang):
             t = t.replace("const card=([n,r,img,d,slug,p])=>", "const card=([n,r,img,d,slug,p,pr])=>").replace("<a class=\"more\" href=\"taiken-${slug}.html\">", "<span class=\"lpr\">${esc(pr)}</span><a class=\"more\" href=\"taiken-${slug}.html\">")
             t = t.replace('<p>{{sam_txt}}</p><em>', '<p>{{sam_txt}}</p><span class="lpr" style="margin:8px 0 12px">' + E(lpr('samurai')) + '</span><em>')
             t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165;white-space:pre-line}.ex .lpr{margin:10px 0 14px}</style></head>', 1)
+        if SAMPLE and f == 'yado.html':
+            # 2026-12-13 施設長: お宿の一覧からも「鳴鳳堂での一日」へ(案C)
+            t = t.replace('<a class="go main" href="plans.html">', '<a class="go" href="ichinichi.html">鳴鳳堂での一日<i></i></a><a class="go main" href="plans.html">', 1)
         if SAMPLE:
             t = t.replace('<div class="btns"><a class="go" href="yado-${o.k}.html">', '<p class="lpr">${esc(o.pr)}</p><div class="btns"><a class="go" href="yado-${o.k}.html">')
             if f != 'michi.html': t = t.replace('</head>', '<style>.lpr{display:block;margin:2px 0 16px;font-size:13px;letter-spacing:.12em;color:#c2a165}</style></head>', 1)
             if f == 'index.html':
-                # 2026-12-13 施設長: トップの「鳴鳳堂について」の下に「鳴鳳堂での一日」の入口も置く(まずサンプル)
-                t = t.replace('<a class="go rv" href="about.html">', '<span class="gos"><a class="go rv" href="about.html">', 1).replace('{{about_go}}<i></i></a>\n  </div>', '{{about_go}}<i></i></a><a class="go rv" href="ichinichi.html">鳴鳳堂での一日<i></i></a></span>\n  </div>', 1).replace('</head>', '<style>.meiho .gos{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6vh,26px)}.meiho .gos .go{margin-top:0}.meiho .gos{margin-top:14px}</style></head>', 1)
-                t = t.replace('<section class="access rv" id="access">', '<section class="ma ichi" id="ichinichi"><div class="bg" role="img" aria-label="迎賓館の露天風呂"></div><div class="box"><small class="rv">A DAY</small><span class="en en2 rv" lang="ja-Latn">ICHINICHI</span><h2>一日</h2><div class="txt rv"><p><span class="nw">体験も、宿も、料亭も、</span><span class="nw">ひとつの敷地の中に。</span><span class="nw">一泊二日の過ごし方を</span><span class="nw">ご紹介します。</span></p></div><a class="go rv" href="ichinichi.html">鳴鳳堂での一日<i></i></a></div></section><style>.ichi .bg{background-image:url("' + P + 'images/yado/geihinkan-0.webp");--p:50% 50%}</style><section class="access rv" id="access">', 1)
+                # 2026-12-13 施設長: 「一日」の欄は「鳴鳳堂」の欄のすぐ下に置く(案A。まずサンプル)
+                t = t.replace('{{about_go}}<i></i></a>\n  </div>\n</section>', '{{about_go}}<i></i></a>\n  </div>\n</section>\n<i class="kin-line" aria-hidden="true"></i>\n<section class="ma ichi" id="ichinichi"><div class="bg" role="img" aria-label="迎賓館の露天風呂"></div><div class="box"><small class="rv">A DAY</small><span class="en en2 rv" lang="ja-Latn">ICHINICHI</span><h2>一日</h2><div class="txt rv"><p><span class="nw">体験も、宿も、料亭も、</span><span class="nw">ひとつの敷地の中に。</span><span class="nw">一泊二日の過ごし方を</span><span class="nw">ご紹介します。</span></p></div><a class="go rv" href="ichinichi.html">鳴鳳堂での一日<i></i></a></div></section><style>.ichi .go{align-self:flex-start}.ichi .bg{background-image:url("' + P + 'images/yado/geihinkan-0.webp");--p:50% 50%}</style>', 1)
         t = t.replace('{{ROOMS}}', json.dumps(rooms, ensure_ascii=False)).replace('{{J}}', '' if cjk else ' ')
         if f == 'yado.html' and C.get('CMP_H') and all(len(o['info']) >= 6 for o in ROOMS):
             rows = ''.join(f'<tr><th><a href="yado-{o["k"]}.html">{E(o["n"])}</a></th><td>{E(o["max"])}</td>' + ''.join(f'<td>{E(o["info"][i][1])}</td>' for i in (2, 3, 4, 5)) + '</tr>' for o in ROOMS)
