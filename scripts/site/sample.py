@@ -112,7 +112,7 @@ DAYS = [
    ('11:00', 'ご出発', '事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
  ('jikkuri', 'じっくり体験', ['到着した日から体験を重ねて。', '武道も、茶も、太鼓も、滝行も。'], [
   [('12:30', 'ご到着', 'フロントで体験の受付をします。', 'images/zz/shikichi2.webp', None, None),
-   ('13:00', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai.webp', 'taiken-samurai.html', '侍体験を見る'),
+   ('13:00', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai2.webp', 'taiken-samurai.html', '侍体験を見る'),
    ('16:00', 'チェックイン', '一棟貸しの宿泊棟へ。檜風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
    ('18:30', '夕食', '料亭 鳴鳳堂で、目の前で職人が握る鮨割烹コースを。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
   [('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
@@ -170,7 +170,7 @@ def sim_html(exps, P=''):
         kid = [v for l, v in o['price'] if l.startswith('子ども')]
         grp = [v for l, v in o['price'] if '4名' in l]
         ex.append({'k': o['s'], 'n': o['n'], 'r': o.get('r', ''), 'm': mins, 'p': o['price'][0][1], 'c': kid[0] if kid else None, 'g4': grp[0] if grp else None,
-                   'i': P + 'images/experience/' + o['img']})
+                   'i': P + 'images/experience/' + o['img'], 'bp': o.get('p') or '50% 50%'})
     cat = {'s': '観光', 'o': '温泉', 'a': 'アクティビティ', 'e': '昼食', 'f': '少し遠くへ'}
     sp = []
     for o in _n.items():
@@ -453,7 +453,7 @@ function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h=
  else h+='<button type="button" class="addb" aria-expanded="'+S.open+'">'+(n>1?KJ[S.day]+"日目に":"")+'予定を足す</button><button type="button" class="restb" data-rest>'+(n>1?"この日は":"")+'予定を決めずに、のんびり過ごす</button>';
  if(S.open&&!S.rest[S.day]){const cnt={};(S.items[S.day]||[]).forEach(it=>cnt[it.k]=(cnt[it.k]||0)+1);
   h+='<div class="pick"><p class="ph">選ぶと、何時から始めるかを決められます。</p>'+(S.days===0?'':'<div class="chips">'+[["x","体験"]].concat(Object.keys(D.cat).map(c=>[c,D.cat[c]])).map(([c,l])=>'<button type="button" data-cat="'+c+'" aria-pressed="'+(S.cat===c)+'">'+E(l)+'</button>').join("")+'</div>')+'<div class="pks">'+
-  (S.cat==="x"?D.ex.map((e,i)=>'<button type="button" class="pk" data-add="x'+i+'">'+(cnt["x"+i]?'<span class="cnt">'+cnt["x"+i]+'</span>':'')+'<i class="th" style="background-image:url('+e.i+')"></i><b>'+E(e.n)+'</b><small>'+dur(e.m)+'・'+(tfree(e,S.day)?"朝7時は無料":"大人"+Y(e.p))+'</small></button>').join("")
+  (S.cat==="x"?D.ex.map((e,i)=>'<button type="button" class="pk" data-add="x'+i+'">'+(cnt["x"+i]?'<span class="cnt">'+cnt["x"+i]+'</span>':'')+'<i class="th" style="background-image:url('+e.i+');background-position:'+e.bp+'"></i><b>'+E(e.n)+'</b><small>'+dur(e.m)+'・'+(tfree(e,S.day)?"朝7時は無料":"大人"+Y(e.p))+'</small></button>').join("")
    :D.sp.map((s,i)=>[s,i]).filter(([s])=>s.c===S.cat).map(([s,i])=>'<button type="button" class="pk" data-add="s'+i+'">'+(cnt["s"+i]?'<span class="cnt">'+cnt["s"+i]+'</span>':'')+'<i class="mk">'+MK[s.c]+'</i><b>'+E(s.n)+'</b><small>車で片道約'+s.m+'分</small><em>'+E(s.d)+'</em></button>').join(""))+'</div></div>'}
  h+='</section>';
  let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.rest[d]?[]:S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))price+=exCost(e)}else drive+=D.sp[+it.k.slice(1)].m*2});
