@@ -128,23 +128,34 @@ DAY = [x for _, _, _, ds in DAYS[1:2] for d in ds for x in d]
 def day_page(P, exps=None):
     def ol(items):
         return '<ol class="day">' + ''.join(f'<li class="f"><time>{t}</time><div><h3>{E(h)}</h3>' + (f'<figure><img src="{P}{img}" alt="{E(h)}" loading="lazy"></figure>' if img else '') + f'<p>{E(p)}</p>' + (f'<a class="lk2" href="{href}">{E(lb)}</a>' if href else '') + '</div></li>' for t, h, p, img, href, lb in items) + '</ol>'
-    tabs = ''.join(f'<button type="button" role="tab" id="dt-{k}" aria-controls="dp-{k}" aria-selected="false">{E(n)}</button>' for i, (k, n, _, _) in enumerate(DAYS))
-    panes = ''.join(f'<section class="dpane" id="dp-{k}" role="tabpanel" aria-labelledby="dt-{k}"' + ' hidden>'
-                    + f'<p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
-                    + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section>' for i, (k, n, lead, (d1, d2)) in enumerate(DAYS)) + '<section class="simsec" id="sim" aria-label="あなたの予定">' + (sim_html(exps, P) if exps else '') + '</section>'
-    css = ('<style>.dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:6px auto clamp(30px,5vh,46px)}'
-           '.dtabs button{font:inherit;font-weight:300;font-size:15px;letter-spacing:.14em;color:var(--kami);background:rgba(255,255,255,.025);border:1px solid rgba(194,161,101,.35);min-height:58px;padding:8px 4px;cursor:pointer;transition:color .3s,background .3s,border-color .3s;touch-action:manipulation}.dtabs button:hover{border-color:#c2a165}'
-           '.dtabs button[aria-selected=true]{color:#14120d;background:#c2a165;border-color:#c2a165}.dtabs button:focus-visible{outline:1px solid var(--kin);outline-offset:4px}'
-           '.dlead{text-align:center;margin:0 0 6px;font-size:15px;line-height:2.1;letter-spacing:.08em;color:#ddd4c2}.dpane .dayh{margin-top:clamp(30px,5vh,48px)}.dpane .day li{opacity:1;transform:none}'
-           '.dhint{text-align:center;margin:0 0 12px;font-size:12.5px;letter-spacing:.2em;color:var(--kami2)}.simsec{margin-top:clamp(50px,9vh,90px);scroll-margin-top:20px}@media (max-width:600px){.dtabs{gap:6px}.dtabs button{font-size:13px;letter-spacing:.06em;min-height:54px}}@media (min-width:1025px){.dtabs button{font-size:18px}.dlead{font-size:18px}}</style>')
-    js = ('<script>{const b=[...document.querySelectorAll(".dtabs button")],go=(k,sc)=>{const cur=b.find(x=>x.getAttribute("aria-selected")==="true");if(cur&&cur.id==="dt-"+k)k="";b.forEach(x=>{const on=x.id==="dt-"+k;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});'
-          'if(sc)document.querySelector(".dtabs").scrollIntoView({behavior:"smooth",block:"start"})};'
-          'b.forEach(x=>x.addEventListener("click",()=>{const k=x.id.slice(3);go(k,false);const c=b.find(y=>y.getAttribute("aria-selected")==="true");history.replaceState(null,"",c?"#"+c.id.slice(3):location.pathname)}));'
+    BAND = {'yukkuri': ('ASO', 'images/guest/btn-aso.webp', '50% 50%'), 'sukoshi': ('CHADO', 'images/experience/sadou.webp', '50% 45%'), 'jikkuri': ('SAMURAI', 'images/experience/samurai2.webp', '50% 14%')}
+    bands = ''.join(f'<div class="dbw"><button type="button" class="dband" id="dt-{k}" aria-controls="dp-{k}" aria-expanded="false" style="--bg:url({P}{BAND[k][1]});--bp:{BAND[k][2]}"><span class="den">{BAND[k][0]}</span><b>{E(n)}</b><span class="dsub">{E(lead[0])}</span><i class="dar" aria-hidden="true"></i></button>'
+                    + f'<section class="dpane" id="dp-{k}" aria-labelledby="dt-{k}" hidden><p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
+                    + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section></div>' for k, n, lead, (d1, d2) in DAYS)
+    panes = '<section class="simsec" id="sim" aria-label="あなたの予定">' + (sim_html(exps, P) if exps else '') + '</section>'
+    tabs = bands
+    css = ('<style>.dtabs{display:flex;flex-direction:column;gap:12px;max-width:880px;margin:6px auto clamp(30px,5vh,46px)}'
+           '.dband{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%;min-height:clamp(124px,22vw,176px);padding:18px 70px 18px clamp(22px,4vw,44px);text-align:left;font:inherit;color:#ece4d3;border:1px solid rgba(194,161,101,.28);background:#0b0e17;overflow:hidden;cursor:pointer;touch-action:manipulation;transition:border-color .4s}'
+           '.dband::before{content:"";position:absolute;inset:0;background:var(--bg) var(--bp)/cover no-repeat;filter:brightness(.78) saturate(.92);transition:transform 1.4s cubic-bezier(.2,.6,.2,1),filter .6s}'
+           '.dband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,23,.86),rgba(11,14,23,.42) 55%,rgba(11,14,23,.08))}'
+           '.dband>*{position:relative;z-index:1}.dband:hover::before{transform:scale(1.04);filter:brightness(.9) saturate(1)}.dband[aria-expanded=true]{border-color:#c2a165}'
+           '.den{font:500 10.5px/1 "Cormorant Garamond",serif;letter-spacing:.55em;color:#c2a165;margin-bottom:12px}'
+           '.dband b{font-weight:300;font-size:clamp(20px,4.2vw,28px);letter-spacing:.3em;text-shadow:0 1px 12px rgba(0,0,0,.6)}'
+           '.dsub{margin-top:9px;font-size:12.5px;line-height:1.7;letter-spacing:.08em;color:#d9cfbd;text-shadow:0 1px 8px rgba(0,0,0,.7)}'
+           '.dar{position:absolute;right:clamp(18px,3vw,34px);top:50%;width:36px;height:36px;margin-top:-18px;border:1px solid rgba(194,161,101,.65);border-radius:50%;transition:transform .4s,background .4s}'
+           '.dar::before,.dar::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;margin:0 0 0 -6px;background:#c2a165}.dar::after{transform:rotate(90deg);transition:transform .4s}'
+           '.dband[aria-expanded=true] .dar{background:rgba(194,161,101,.15)}.dband[aria-expanded=true] .dar::after{transform:rotate(0)}'
+           '.dband:focus-visible{outline:1px solid var(--kin);outline-offset:4px}.dpane{padding:6px 0 10px}'
+           '.dlead{text-align:center;margin:26px 0 6px;font-size:15px;line-height:2.1;letter-spacing:.08em;color:#ddd4c2}.dpane .dayh{margin-top:clamp(30px,5vh,48px)}.dpane .day li{opacity:1;transform:none}'
+           '.dhint{text-align:center;margin:0 0 14px;font-size:12.5px;letter-spacing:.2em;color:var(--kami2)}.simsec{margin-top:clamp(50px,9vh,90px);scroll-margin-top:20px}@media (min-width:1025px){.dlead{font-size:18px}.dsub{font-size:14px}}@media (prefers-reduced-motion:reduce){.dband::before{transition:none}}</style>')
+    js = ('<script>{const b=[...document.querySelectorAll(".dband")],go=(k,sc)=>{const cur=b.find(x=>x.getAttribute("aria-expanded")==="true");if(cur&&cur.id==="dt-"+k)k="";b.forEach(x=>{const on=x.id==="dt-"+k;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});'
+          'const o=k&&document.getElementById("dt-"+k);if(o&&sc!==false)setTimeout(()=>o.scrollIntoView({behavior:"smooth",block:"start"}),30)};'
+          'b.forEach(x=>x.addEventListener("click",()=>{const k=x.id.slice(3);go(k);const c=b.find(y=>y.getAttribute("aria-expanded")==="true");history.replaceState(null,"",c?"#"+c.id.slice(3):location.pathname)}));'
           'const h=location.hash.slice(1);if(h&&document.getElementById("dt-"+h))go(h,false);else if(h==="sim")setTimeout(()=>document.getElementById("sim").scrollIntoView(),60)}</script>')
     return (f'<section class="ph2"><small>A DAY AT MEIHODO</small><h1>鳴鳳堂での一日</h1></section><main class="wrap">'
             '<section class="lead f"><p><span class="nw">武道場も、茶室も、大太鼓も、</span><span class="nw">宿も、料亭も、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">過ごし方に合わせた一泊二日を、</span><span class="nw">三つの例でご紹介します。</span></p><p><span class="nw">ご自分で予定を組み立てることもできます。</span></p></section>'
             '<i class="sen" aria-hidden="true"></i>'
-            f'{css}<p class="dhint f">過ごし方の例（押すと開きます）</p><div class="dtabs f" role="tablist" aria-label="過ごし方">{tabs}</div>{panes}{js}'
+            f'{css}<p class="dhint f">過ごし方の例（押すと開きます）</p><div class="dtabs f" aria-label="過ごし方の例">{tabs}</div>{panes}{js}'
             + '<ul class="notes f"><li>上の過ごし方は一例です。体験は10種類からお選びいただけます。</li><li>体験は、チェックインの前やチェックアウトの後にもご参加いただけます。チェックアウトの日の体験は、次のご予約の状況により、レイトチェックアウトでご参加いただける場合と、チェックアウトを済ませてからご参加いただく場合があります。</li><li>体験とお食事は、事前のご予約が必要です。お食事は、ご宿泊の3日前までにお知らせください。</li><li>ご予約の状況により、ご希望に添えない場合があります。</li><li>ご宿泊されない方も、体験のみ・お食事のみでご利用いただけます。居合道・茶の湯・弓道・大太鼓を通して体験する「侍体験」（約3時間）もあります。</li></ul>'
             '<section class="book f"><p><span class="nw">お泊まりの棟とお食事を選んで、</span><span class="nw">ご予約いただけます。</span></p>'
             '<a class="bk bka" href="plans.html"><span class="m">宿泊プランを見る</span><span class="s">空き状況を見る　→</span></a>'
