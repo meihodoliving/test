@@ -1013,9 +1013,9 @@ html[lang="en"] .access .acc6 a{font-size:20px;letter-spacing:.2em}}
 @media (max-width:600px){.gal .gst{width:100%;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}}
 </style>
 <section class="gal" id="gallery" aria-label="Gallery"><small>GALLERY</small><div class="gst"></div></section>
-<script>{const B="/images/hp/gal/",N=41,P=Array.from({length:N},(_,i)=>B+String(i+1).padStart(2,'0')+'.webp'),g=document.querySelector('.gal'),st=g.querySelector('.gst');/* 2026-12-13 施設長の指示: 開くたびにランダムな順番・4.5秒ごと */for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}let k=0,t=null,run=false;const imgs=[];
+<script>{const B="/images/hp/gal/",N=41,P=Array.from({length:N},(_,i)=>B+String(i+1).padStart(2,'0')+'.webp'),g=document.querySelector('.gal'),st=g.querySelector('.gst');/* 2026-12-13 施設長の指示: 春→夏→秋→冬の順は守り、各季節の中で写真をランダムに選ぶ・5.5秒ごと(写真は番号順に春夏秋冬の繰り返しで並んでいる) */{const S=[[],[],[],[]];P.forEach((p,i)=>S[i%4].push(p));S.forEach(a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}});P.length=0;for(let i=0;i<S[0].length;i++)S.forEach(a=>{if(a[i])P.push(a[i])})}let k=0,t=null,run=false;const imgs=[];
 const mk=i=>{if(imgs[i])return imgs[i];const m=new Image();m.alt='';m.decoding='async';m.src=P[i];st.appendChild(m);return imgs[i]=m};
-const show=i=>{k=(i+N)%N;const m=mk(k);mk((k+1)%N);const go=()=>{imgs.forEach(x=>x&&x.classList.toggle('on',x===m))};m.complete?go():m.onload=go;clearTimeout(t);t=setTimeout(()=>show(k+1),4500)};
+const show=i=>{k=(i+N)%N;const m=mk(k);mk((k+1)%N);const go=()=>{imgs.forEach(x=>x&&x.classList.toggle('on',x===m))};m.complete?go():m.onload=go;clearTimeout(t);t=setTimeout(()=>show(k+1),5500)};
 let sx=0;st.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(k+(d<0?1:-1))});
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!run){run=true;show(0);io.disconnect()}},{rootMargin:'400px'});io.observe(g)}</script>
 
