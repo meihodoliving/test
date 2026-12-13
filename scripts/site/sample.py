@@ -210,7 +210,9 @@ def sim_html(exps, P=''):
         kid = [v for l, v in o['price'] if l.startswith('子ども')]
         grp = [v for l, v in o['price'] if '4名' in l]
         ex.append({'k': o['s'], 'n': o['n'], 'r': o.get('r', ''), 'm': mins, 'p': o['price'][0][1], 'c': kid[0] if kid else None, 'g4': grp[0] if grp else None,
-                   'i': P + 'images/experience/' + o['img'], 'bp': o.get('p') or '50% 50%'})
+                   'i': P + 'images/experience/' + o['img'], 'bp': o.get('p') or '50% 50%',
+                   # ウラカタ（アソビュー）の予約枠の開始時刻（2026-12-13 時点）
+                   'ts': {'samurai': [570, 810], 'takigyo': [690]}.get(o['s'], [570, 690, 810, 930])})
     cat = {'s': '観光', 'o': '温泉', 'a': 'アクティビティ', 'e': '昼食', 'f': '少し遠くへ'}
     sp = []
     for o in _n.items():
@@ -573,7 +575,8 @@ function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[
   if(pm){const st=I.dur-2*I.sp.m,pst=pv.e-pv.s-2*pv.sp.m;pv.e-=pv.sp.m;pv._b.e=pv.e;pv.pair=1;pv.note="行き約"+pv.sp.m+"分・現地で約"+pst+"分・そのまま"+I.sp.n+"へ（車で約"+pm+"分）";
    I=Object.assign({},I,{dur:pm+st+I.sp.m,note:x=>pv.n+"から車で約"+pm+"分・現地で約"+st+"分・帰り約"+I.sp.m+"分（鳴鳳堂に戻るのは"+hm(x+pm+st+I.sp.m)+"ごろ）"});t=pv.e}
   for(let g=0;g<60;g++){const h=bl.find(b=>b!==(pm?pv._b:null)&&t<b.e+B&&t+I.dur>b.s-B);if(!h)break;t=r15(h.e+B)}
-  if(I.ex&&expBusy(d,t,t+I.dur)){let u=t;for(let g=0;g<40;g++){u+=30;if(u+I.dur>1260)break;if(bl.some(b=>u<b.e+B&&u+I.dur>b.s-B))continue;if(!expBusy(d,u,u+I.dur)){t=u;break}}}
+  if(I.ex&&I.ex.ts&&!pm){const ok=u=>u>=r15(cur)&&u+I.dur<=1260&&!bl.some(b=>u<b.e+B&&u+I.dur>b.s-B);const c1=I.ex.ts.filter(ok);const c2=c1.filter(u=>!expBusy(d,u,u+I.dur));if(c1.length)t=(c2[0]??c1[0]);else{t=r15(cur);add(I,it,ix,t).nofit=1;pv=null;return}}
+  else if(I.ex&&expBusy(d,t,t+I.dur)){let u=t;for(let g=0;g<40;g++){u+=30;if(u+I.dur>1260)break;if(bl.some(b=>u<b.e+B&&u+I.dur>b.s-B))continue;if(!expBusy(d,u,u+I.dur)){t=u;break}}}
   if(t+I.dur>1260){t=r15(cur);add(I,it,ix,t).nofit=1;pv=null;return}
   pv=add(I,it,ix,t);cur=t+I.dur+B});
  if(S.rest[d]){const stay=S.days>0,ci=fx.find(f=>f.n==="チェックイン"),st=d===0?(ci?ci.s:A()*60):(stay&&BF()?540:480),en=stay&&d<n-1?(DN()?1110:1200):(stay?660:1020);
@@ -592,7 +595,7 @@ function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[
  if(d===n-1&&out.length&&Math.max(...out.map(o=>o.e))>1020)tig.push("お帰りの日です。予定が夕方まで続くので、帰りの移動時間もお考えください。");
  return{all,out,sev,tig,lv:sev.length?2:tig.length?1:(out.length||S.rest[d]?0:-1)}}
 function slots(k,d){const sh=S.sheet||{},I=info(k,d,{k:k,a:sh.a,c:sh.c}),pn=I.ex?I.a+I.c:PT(),P=PT(),L=lay(d),bl=L.all.filter(a=>a.e>a.s&&!a.rest&&!(sh.edit!=null&&d===S.day&&!a.fx&&a.ix===sh.edit)),r=[];
- for(let t=S.days===0?540:420;t<=(S.days===0?1020:1200);t+=30){let st="";if(S.days>0&&d===0&&S.arr!=null&&t<S.arr*60)continue;
+ const TS=I.ex?(I.tf?[420]:[]).concat(I.ex.ts):null;for(let t=S.days===0?540:420;t<=(S.days===0?1020:1200);t+=30){if(TS&&!TS.includes(t))continue;let st="";if(S.days>0&&d===0&&S.arr!=null&&t<S.arr*60)continue;
   for(const b of bl){const ok=I.ex&&b.ex&&!b.fx&&(b.pn||P)+pn<=P;if(t<b.e&&t+I.dur>b.s){if(ok){st=st||"par";continue}st="ng";break}if(!ok&&t<b.e+B&&t+I.dur>b.s-B&&st!=="par")st="tg"}if(!st&&I.ex&&expBusy(d,t,t+I.dur))st="ys";r.push([t,st])}return r}
 const LV=["ゆとりのある日程です","ややタイトな日程です","かなりタイトな日程です"];
 const seg=(id,v,list)=>'<div class="seg" role="group">'+list.map(([x,l])=>'<button type="button" data-seg="'+id+'" data-v="'+x+'" aria-pressed="'+(x===v)+'">'+l+'</button>').join("")+'</div>';
