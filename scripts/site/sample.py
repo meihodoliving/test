@@ -229,7 +229,7 @@ def sim_html(exps, P=''):
         l = sorted([(_n.ROAD.get(o['n']['ja'], (0, o['m']))[1] or o['m'], o['n']['ja'], o['d']['ja']) for o in _n.items() if o['c'] == 'e' and o['s'] == g and o['n']['ja'] not in _n.CLOSED])
         eat += [{'n': n, 'm': m, 'g': lab, 'k': g, 'd': dd, 'rv': g in ('w', 'g')} for m, n, dd in l]
     rooms = [{'k': r['k'], 'n': r['n'], 'r': r['r'], 'max': int(_re.search(r'\d+', r['max']).group()), 'pp': [int(_re.sub(r'[^0-9]', '', v)) for _, v in r['prices']], 'rt': r['rt'], 'i': P + f"images/yado/{r['k']}-0s.webp"} for r in _c.ROOMS]
-    data = _j.dumps({'ex': ex, 'sp': sp, 'cat': cat, 'rooms': rooms, 'eat': eat, 'aso': 'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=ja', 'post': 'https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec', 'pay': ''}, ensure_ascii=False)  # pay: 支払いリンクのプログラム（公開後にURLを入れる。空のあいだは送らない）
+    data = _j.dumps({'ex': ex, 'sp': sp, 'cat': cat, 'rooms': rooms, 'eat': eat, 'aso': 'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=ja', 'post': 'https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec', 'pay': 'https://script.google.com/macros/s/AKfycbyxdq8LHSIlIIjOaEuyz1PcyxMgclESlQBYyNoSH-CnGlfqaZzy0tV5--4KV_dcEcVS/exec'}, ensure_ascii=False)  # pay: 支払いリンクのプログラム（公開後にURLを入れる。空のあいだは送らない）
     css = r'''<style>
 .sim{--g:#c2a165;--g2:rgba(194,161,101,.35);--g3:rgba(194,161,101,.12);max-width:880px;margin:0 auto;position:relative}
 .sim *{box-sizing:border-box}
