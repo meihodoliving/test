@@ -41,6 +41,10 @@ html:not([lang="ja"]) .nw{white-space:normal;display:inline}
 .h{display:flex;align-items:center;justify-content:center;gap:16px;margin:clamp(50px,9vh,90px) 0 30px;font-size:15px;letter-spacing:.5em;padding-left:.5em;color:var(--kin)}
 .h::before,.h::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.6))}
 .h::after{transform:scaleX(-1)}
+/* 2026-12-13 施設長の指示: 英語の見出し(How Meihodo began など)がスマホで2行に折れて左寄りに見える → 字間を詰めて中央にそろえる */
+html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;line-height:1.7}
+.h::before,.h::after{flex:0 0 auto}
+@media (max-width:600px){html[lang="en"] .h{font-size:14.5px;letter-spacing:.14em;padding-left:.14em;gap:12px}html[lang="en"] .h::before,html[lang="en"] .h::after{width:34px}}
 .body p{margin:0 0 1.1em;font-size:15px;line-height:2.15;letter-spacing:.05em;color:#d9d0be}
 .learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;counter-reset:mn;margin-top:8px}
 .learn div{position:relative;padding:0 6px;text-align:center;counter-increment:mn}
