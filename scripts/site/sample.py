@@ -117,25 +117,44 @@ DAYS = [
   [('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
    ('9:30', '弓道', '弓道着に着替え、的まで28メートルの弓道場へ。指導者のもとで、ご自身の手で矢を放ちます（60分）。茶道など、ほかの体験に替えることもできます。', 'images/experience/kyudo-shido.webp', 'taiken-kyudo.html', '弓道の体験を見る'),
    ('11:00', 'チェックアウト', 'フロントで鍵をお返しします。事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
- ('jikkuri', '道に浸る', ['到着した日から体験を重ねて。', '武道も、茶も、太鼓も、滝行も。'], [
+ # 2026-12-13 施設長の指示: 道に浸るは2パターン。(1)13時から侍体験→チェックイン→夕食、翌朝7時滝行→朝食→盆石→チェックアウト (2)チェックイン→大太鼓の紹介→盆石→夕食、翌朝7時滝行→朝食→侍体験→チェックアウト
+ ('jikkuri', '道に浸る', ['到着した日から体験を重ねて。', '武道も、茶も、太鼓も、滝行も。'], {'patterns': [
+  ('侍体験から始める', [
   [('12:30', 'ご到着', 'フロントで体験の受付をします。', 'images/zz/shikichi2.webp', None, None),
    ('13:00', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai2.webp', 'taiken-samurai.html', '侍体験を見る'),
-   ('16:00', 'チェックイン', '一棟貸しの宿泊棟へ。檜風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
-   ('18:30', '夕食', '料亭 鳴鳳堂で、目の前で職人が握る鮨割烹コースを。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
+   ('16:00', 'チェックイン', '一棟貸しの宿泊棟へ。お風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
+   ('18:30', '夕食', '料亭 鳴鳳堂で、阿蘇と熊本の食材を使った夕食を。目の前で職人が握る鮨割烹コースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
   [('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
    ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
    ('9:30', '盆石', '黒い盆の上に、白い砂と石で景色を描きます。講師の手本を見てから、ご自身で形を決めて作ります（60分）。', 'images/experience/bonseki.webp', 'taiken-bonseki.html', '盆石の体験を見る'),
-   ('11:00', 'ご出発', '事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
+   ('11:00', 'チェックアウト', 'フロントで鍵をお返しします。事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
+  ('大太鼓と盆石から始める', [
+  [('15:00', 'チェックイン', 'フロントで受付をして、一棟貸しの宿泊棟へ。', 'images/zz/shikichi2.webp', None, None),
+   ('15:30', '大太鼓の紹介', 'スタッフの案内で、世界最大級の大太鼓をご紹介します。', 'images/experience/odaiko.webp', 'about.html', '鳴鳳堂について'),
+   ('16:30', '盆石', '黒い盆の上に、白い砂と石で景色を描きます。講師の手本を見てから、ご自身で形を決めて作ります（60分）。', 'images/experience/bonseki.webp', 'taiken-bonseki.html', '盆石の体験を見る'),
+   ('18:30', '夕食', '料亭 鳴鳳堂で、阿蘇と熊本の食材を使った夕食を。目の前で職人が握る鮨割烹コースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
+  [('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
+   ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
+   ('9:30', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai2.webp', 'taiken-samurai.html', '侍体験を見る'),
+   ('12:30', 'ご出発', 'チェックアウトは、侍体験の前に済ませていただくか、次のご予約の状況によりレイトチェックアウトでご案内します。', None, 'access.html', 'アクセスを見る')]])]}),
 ]
-DAY = [x for _, _, _, ds in DAYS[1:2] for d in ds for x in d]
+DAY = [x for _, _, _, ds in DAYS[1:2] for d in (ds if isinstance(ds, list) else ds['patterns'][0][1]) for x in d]
 
 def day_page(P, exps=None):
     def ol(items):
         return '<ol class="day">' + ''.join(f'<li class="f"><time>{t}</time><div><h3>{E(h)}</h3>' + (f'<figure><img src="{P}{img}" alt="{E(h)}" loading="lazy"></figure>' if img else '') + f'<p>{E(p)}</p>' + (f'<a class="lk2" href="{href}">{E(lb)}</a>' if href else '') + '</div></li>' for t, h, p, img, href, lb in items) + '</ol>'
+    def two(d1, d2):
+        return f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}'
+    def body(k, ds):
+        if isinstance(ds, list):
+            return two(*ds)
+        ps = ds['patterns']
+        sw = ''.join(f'<button type="button" class="ptb" data-pt="{k}-{i}" aria-pressed="{str(i == 0).lower()}">{E(l)}</button>' for i, (l, _) in enumerate(ps))
+        return f'<div class="pts" role="group" aria-label="パターン">{sw}</div>' + ''.join(f'<div class="ptp" id="pt-{k}-{i}"' + ('' if i == 0 else ' hidden') + f'>{two(*d)}</div>' for i, (_, d) in enumerate(ps))
     BAND = {'yukkuri': ('ASO', 'images/guest/btn-aso.webp', '50% 50%'), 'sukoshi': ('KYUDO', 'images/experience/kyudo.webp', '50% 40%'), 'jikkuri': ('TAKIGYO', 'images/experience/takigyo.webp', '62% 55%')}
     bands = ''.join(f'<div class="dbw"><button type="button" class="dband" id="dt-{k}" aria-controls="dp-{k}" aria-expanded="false" style="--bg:url({P}{BAND[k][1]});--bp:{BAND[k][2]}"><span class="den">{BAND[k][0]}</span><b>{E(n)}</b><span class="dsub">{E(lead[0])}</span><i class="dar" aria-hidden="true"></i></button>'
                     + f'<section class="dpane" id="dp-{k}" aria-labelledby="dt-{k}" hidden><p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
-                    + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section></div>' for k, n, lead, (d1, d2) in DAYS)
+                    + body(k, ds) + '</section></div>' for k, n, lead, ds in DAYS)
     panes = '<section class="simsec" id="sim" aria-label="あなたの予定">' + (sim_html(exps, P) if exps else '') + '</section>'
     tabs = bands
     css = ('<style>.dtabs{display:flex;flex-direction:column;gap:12px;max-width:880px;margin:6px auto clamp(30px,5vh,46px)}'
@@ -151,10 +170,12 @@ def day_page(P, exps=None):
            '.dband[aria-expanded=true] .dar{background:rgba(194,161,101,.15)}.dband[aria-expanded=true] .dar::after{transform:rotate(0)}'
            '.dband:focus-visible{outline:1px solid var(--kin);outline-offset:4px}.dpane{padding:6px 0 10px}'
            '.dlead{text-align:center;margin:26px 0 6px;font-size:15px;line-height:2.1;letter-spacing:.08em;color:#ddd4c2}.dpane .dayh{margin-top:clamp(30px,5vh,48px)}.dpane .day li{opacity:1;transform:none}'
+           '.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px;margin:24px auto 0}.ptb{font:inherit;font-size:13.5px;letter-spacing:.1em;color:var(--kami2);background:none;border:1px solid rgba(194,161,101,.3);min-height:48px;padding:6px 8px;cursor:pointer;touch-action:manipulation}.ptb[aria-pressed=true]{color:#14120d;background:#c2a165;border-color:#c2a165}'
            '.dhint{text-align:center;margin:0 0 14px;font-size:12.5px;letter-spacing:.2em;color:var(--kami2)}.simsec{margin-top:clamp(50px,9vh,90px);scroll-margin-top:20px}@media (min-width:1025px){.dlead{font-size:18px}.dsub{font-size:14px}}@media (prefers-reduced-motion:reduce){.dband::before{transition:none}}</style>')
     js = ('<script>{const b=[...document.querySelectorAll(".dband")],go=(k,sc)=>{const cur=b.find(x=>x.getAttribute("aria-expanded")==="true");if(cur&&cur.id==="dt-"+k)k="";b.forEach(x=>{const on=x.id==="dt-"+k;x.setAttribute("aria-expanded",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});'
           'const o=k&&document.getElementById("dt-"+k);if(o&&sc!==false)setTimeout(()=>o.scrollIntoView({behavior:"smooth",block:"start"}),30)};'
           'b.forEach(x=>x.addEventListener("click",()=>{const k=x.id.slice(3);go(k);const c=b.find(y=>y.getAttribute("aria-expanded")==="true");history.replaceState(null,"",c?"#"+c.id.slice(3):location.pathname)}));'
+          'document.querySelectorAll(".ptb").forEach(x=>x.addEventListener("click",()=>{const [k,i]=x.dataset.pt.split("-");document.querySelectorAll(\'[data-pt^="\'+k+\'-"]\').forEach(y=>{const on=y===x;y.setAttribute("aria-pressed",on);document.getElementById("pt-"+y.dataset.pt).hidden=!on})}));'
           'const h=location.hash.slice(1);if(h&&document.getElementById("dt-"+h))go(h,false);else if(h==="sim")setTimeout(()=>document.getElementById("sim").scrollIntoView(),60)}</script>')
     return (f'<section class="ph2"><small>A DAY AT MEIHODO</small><h1>鳴鳳堂での一日</h1></section><main class="wrap">'
             '<section class="lead f"><p><span class="nw">武道場も、茶室も、大太鼓も、</span><span class="nw">宿も、料亭も、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">過ごし方に合わせた一泊二日を、</span><span class="nw">三つの例でご紹介します。</span></p><p><span class="nw">ご自分で予定を組み立てることもできます。</span></p></section>'
