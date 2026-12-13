@@ -270,7 +270,7 @@ def sim_html(exps, P=''):
 .sim .pk small{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--g);padding:4px 12px 0}
 .sim .pk em{display:block;font-style:normal;font-size:11.5px;line-height:1.75;color:var(--kami2);padding:6px 12px 0}
 .sim .pk .cnt{position:absolute;right:8px;top:8px;min-width:24px;height:24px;border-radius:12px;background:var(--g);color:#14120d;font-size:12px;display:grid;place-items:center;padding:0 6px}
-.sim .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:50;background:rgba(20,18,13,.94);border:1px solid var(--g2);color:var(--kami);font-size:13px;letter-spacing:.1em;padding:12px 20px;transition:opacity .35s,transform .35s;pointer-events:none;white-space:nowrap}
+.sim .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;background:rgba(20,18,13,.94);border:1px solid var(--g2);color:var(--kami);font-size:13px;letter-spacing:.1em;padding:12px 20px;transition:opacity .35s,transform .35s;pointer-events:none;white-space:nowrap}
 .sim .toast.on{opacity:1;transform:translate(-50%,0)}
 .sim .sum{position:relative;margin:clamp(40px,7vh,60px) 0 0;padding:clamp(28px,5vw,44px) clamp(20px,4vw,40px);border:1px solid var(--g2);background:linear-gradient(160deg,rgba(194,161,101,.08),rgba(194,161,101,0) 55%)}
 .sim .sum::before,.sim .sum::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--g)}
@@ -371,6 +371,13 @@ def sim_html(exps, P=''):
 .sim .calg button.sel{background:var(--g);color:#14120d;border-color:var(--g)}
 .sim .calg button:disabled{color:#3d3a35;cursor:default}
 .sim .caln{margin:8px 2px 0;font-size:11.5px;color:var(--kami2);letter-spacing:.04em}
+.sim .cart{position:fixed;z-index:40;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);display:flex;align-items:center;gap:14px;width:min(440px,calc(100% - 170px));min-height:56px;padding:6px 8px 6px 16px;font:inherit;color:var(--kami);background:rgba(16,19,27,.96);border:1px solid var(--g);box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;touch-action:manipulation;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sim .cart.on{transform:translate(-50%,0);opacity:1}
+.sim .cart .cn{font-size:12px;letter-spacing:.12em;color:var(--kami2);white-space:nowrap}.sim .cart .cn b{font:400 20px/1 "Cormorant Garamond",serif;color:var(--kami);margin-left:2px}
+.sim .cart .cp{flex:1;text-align:right;font:400 21px/1.1 "Cormorant Garamond",serif;color:var(--g);white-space:nowrap}.sim .cart .cp small{display:block;font:400 10px/1.4 "Noto Serif JP",serif;letter-spacing:.14em;color:var(--kami2)}
+.sim .cart .cg{flex:0 0 auto;display:flex;align-items:center;min-height:42px;padding:0 10px;font-size:12px;letter-spacing:.14em;background:var(--g);color:#14120d}.sim .cart .cg::after{content:"›";margin-left:6px;font-size:15px}
+.sim .cart.bump .cp{animation:simB .6s}@keyframes simB{30%{transform:scale(1.12);color:#f0d9a6}}
+@media (max-width:420px){.sim .cart{width:calc(100% - 150px);gap:8px;padding-left:10px}.sim .cart .cg{padding:0 7px;font-size:11px}.sim .cart .cp{font-size:18px}.sim .cart .cn{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>'''
     js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),
@@ -485,8 +492,12 @@ function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h=
   (worst===2?'<p class="tight l2">かなりタイトな日程になります。予定の間にゆとりをもたせると、落ち着いて過ごせます。</p>':worst===1?'<p class="tight l1">少しタイトな日があります。移動や着替えの時間にご注意ください。</p>':'')+
   '<p class="det">体験の料金は税込の目安です。宿泊・お食事の料金は含みません。<br>時刻は目安です。体験の時間は、ご予約の状況により変わることがあります。</p>'+
   '<button type="button" class="pdf" data-print>しおりを保存する（PDF）</button></div>'+book(nx);
+ const ni=Array.from({length:n},(_,d)=>S.rest[d]?0:(S.items[d]||[]).length).reduce((a,b)=>a+b,0),bump=price!==S.lastP;S.lastP=price;
+ h+='<button type="button" class="cart'+(bump&&ni?' bump':'')+'" data-tosum aria-label="旅のしおりを見る"><span class="cn">予定 <b>'+ni+'</b></span><span class="cp"><small>体験の料金</small>'+(price?"¥"+price.toLocaleString():"¥0")+'</span><span class="cg">しおり</span></button>';
  h+='<div class="toast" role="status" aria-live="polite"></div>'+(S.sheet?sheet():'');
- box.innerHTML=h;S.fresh=null;document.documentElement.style.overflow=S.sheet?"hidden":""}
+ box.innerHTML=h;S.fresh=null;S.ni=ni;cartVis();document.documentElement.style.overflow=S.sheet?"hidden":""}
+function cartVis(){const c=box.querySelector(".cart");if(!c)return;const sec=document.getElementById("sim")||box,r=sec.getBoundingClientRect(),sm=box.querySelector(".sum"),sr=sm?sm.getBoundingClientRect():{top:1e9},vh=innerHeight;c.classList.toggle("on",!!S.ni&&!S.sheet&&r.top<vh*.6&&r.bottom>vh*.5&&sr.top>vh-40)}
+let cq=0;addEventListener("scroll",()=>{if(!cq){cq=1;requestAnimationFrame(()=>{cq=0;cartVis()})}},{passive:true});addEventListener("resize",cartVis);
 let tt;const toast=m=>{const t=box.querySelector(".toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2000)};
 const keep=f=>{const y=scrollY,sc=box.querySelector(".sheet")?box.querySelector(".sheet").scrollTop:0;f();render();scrollTo(0,y);const s2=box.querySelector(".sheet");if(s2)s2.scrollTop=sc};
 box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]");if(!b||b.disabled)return;const ds=b.dataset;
@@ -497,6 +508,7 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
   S.fresh=d+":"+ix;S.sheet=null;keep(()=>{});const o=lay(d).out.find(o=>o.ix===ix);toast((dname(d)?dname(d)+" ":"")+(o?hm(o.s)+"から":"")+"「"+info(S.items[d][ix].k,d).n+"」"+(sh.edit!=null?"に変えました":"を加えました"))}
  else if(ds.seg)keep(()=>{S[ds.seg]=+ds.v});
  else if(ds.dc)keep(()=>{S.dc=ds.dc});
+ else if(ds.tosum!=null){const sm=box.querySelector(".sum");if(sm)sm.scrollIntoView({behavior:"smooth",block:"start"})}
  else if(ds.cal!=null)keep(()=>{S.cal=!S.cal});
  else if(ds.cm)keep(()=>{let[y,m]=S.cm;m+=+ds.cm;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cm=[y,m]});
  else if(ds.dayPick)keep(()=>{S.date=ds.dayPick;S.cal=false});
