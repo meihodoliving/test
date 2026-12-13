@@ -212,7 +212,10 @@ def sim_html(exps, P=''):
         ex.append({'k': o['s'], 'n': o['n'], 'r': o.get('r', ''), 'm': mins, 'p': o['price'][0][1], 'c': kid[0] if kid else None, 'g4': grp[0] if grp else None,
                    'i': P + 'images/experience/' + o['img'], 'bp': o.get('p') or '50% 50%',
                    # ウラカタ（アソビュー）の予約枠の開始時刻（2026-12-13 時点）
-                   'ts': {'samurai': [570, 810], 'takigyo': [690]}.get(o['s'], [570, 690, 810, 930])})
+                   'ts': {'samurai': [570, 810], 'takigyo': [690]}.get(o['s'], [570, 690, 810, 930]),
+                   # アソビュー（ウラカタ）の各体験の予約ページの番号（2026-12-13 時点）
+                   'av': {'samurai': 24260, 'kyudo': 24261, 'iaido': 24304, 'karate': 24303, 'kendo': 24305, 'taiko': 24330,
+                          'bonseki': 24328, 'chado': 24329, 'kado': 24378, 'takigyo': 24272}.get(o['s'])})
     cat = {'s': '観光', 'o': '温泉', 'a': 'アクティビティ', 'e': '昼食', 'f': '少し遠くへ'}
     sp = []
     for o in _n.items():
@@ -383,6 +386,8 @@ def sim_html(exps, P=''):
 .sim .sbkc b{display:block;font-weight:400;font-size:15.5px;letter-spacing:.16em;color:var(--kami)}.sim .sbkc b::after{content:" →";color:var(--g)}
 .sim .sbkc small{display:block;margin-top:8px;font-size:12px;line-height:1.85;letter-spacing:.03em;color:var(--kami2)}
 .sim .sbkc.off{cursor:default;opacity:.5}.sim .sbkc.off b::after{content:""}
+.sim .sbkc.sbkx{cursor:default}.sim .sbkc.sbkx b::after{content:""}
+.sim .sbxl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sim .sbxl a{display:inline-block;padding:9px 14px;border:1px solid var(--g);color:var(--kami);font-size:13px;letter-spacing:.12em;text-decoration:none;touch-action:manipulation}.sim .sbxl a::after{content:" →";color:var(--g)}.sim .sbxl a:hover{background:rgba(194,161,101,.12)}
 .sim .scf{margin:16px 0 0;padding:22px 20px;border:1px solid var(--g2);display:grid;gap:14px}
 .sim .scf label{display:block;font-size:12.5px;letter-spacing:.16em;color:var(--kami2)}.sim .scf label span{margin-left:8px;font-size:11px;color:var(--g)}
 .sim .scf input,.sim .scf textarea{display:block;width:100%;margin-top:7px;font:inherit;font-size:16px;color:var(--kami);background:rgba(255,255,255,.03);border:1px solid var(--g2);border-radius:0;padding:12px}
@@ -623,9 +628,11 @@ function planText(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null;let
  for(let d=0;d<n;d++){const L=lay(d);t+="\n■ "+(n>1?KJ[d]+"日目":"当日")+(dlabel(d)?" "+dlabel(d):"")+(L.lv>0?"（"+LV[L.lv]+"）":"")+"\n";L.all.forEach(a=>{const it=a.fx||a.rest?null:(S.items[d]||[])[a.ix];t+="　"+hm(a.s)+(a.e>a.s?"〜"+hm(a.e):"")+"　"+a.n+(it&&it.k[0]==="x"&&a.part?"（"+who(PA(it),PC(it))+"）":"")+(a.auto?"（時刻おまかせ）":"")+(a.ys?"（要相談）":"")+"\n"})}
  if(S.days&&S.sel.s.length)t+="\n■ 気になる場所（予定表には入れていません）\n"+S.sel.s.map(k=>{const p=D.sp[+k.slice(1)];return"　"+p.n+"（鳴鳳堂から車で片道約"+p.m+"分）"}).join("\n")+"\n";
  return t}
-function book(nx){const rm=S.room?D.rooms.find(r=>r.k===S.room):null,exs=[...new Set(Object.keys(S.items).filter(d=>!S.rest[d]).map(d=>S.items[d]).flat().filter(it=>it.k[0]==="x").map(it=>D.ex[+it.k.slice(1)].n))];let h='<div class="sbk"><h3>このしおりで予約する</h3><p class="sbkl"><span class="nw">ご自分で予約を進めることも、</span><span class="nw">鳴鳳堂にまとめて相談することもできます。</span></p><div class="sbks">';
- if(S.days)h+=rm?'<a class="sbkc" href="'+bookUrl()+'" target="_blank" rel="noopener"><i>1</i><b>宿泊を予約する</b><small>予約画面へ進みます。'+E(rm.n)+'・'+PL[S.plan]+'のプランが開き、空室と料金を確かめてそのまま予約できます。</small></a>':'<div class="sbkc off"><i>1</i><b>宿泊を予約する</b><small>上の「お泊まりの棟」を選ぶと進めます。</small></div>';
- h+='<a class="sbkc" href="'+D.aso+'" target="_blank" rel="noopener"><i>'+(S.days?2:1)+'</i><b>体験を予約する</b><small>体験の予約画面（アソビュー）へ進みます。'+(exs.length?'選んだ体験：'+exs.map(E).join("・"):'体験と日時を選んで予約できます。')+'</small></a>';
+function late(){if(!S.date)return 0;const[y,m,d]=S.date.split("-").map(Number),lim=new Date(y,m-1,d-3,9,0);return new Date()>=lim}
+function asoUrl(i,d){const x=D.ex[i];if(!x.av)return D.aso;let q="";if(S.date){const t=new Date(dAdd(S.date,d||0)+"T00:00");q="?year="+t.getFullYear()+"&month="+(t.getMonth()+1)}return"https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses/"+x.av+"/calendars"+q}
+function book(nx){const rm=S.room?D.rooms.find(r=>r.k===S.room):null,xm={};Object.keys(S.items).filter(d=>!S.rest[d]).sort((a,b)=>a-b).forEach(d=>(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){const i=+it.k.slice(1);if(!(i in xm))xm[i]=+d}}));const exs=Object.keys(xm).map(i=>D.ex[+i].n);let h='<div class="sbk"><h3>このしおりで予約する</h3><p class="sbkl"><span class="nw">ご自分で予約を進めることも、</span><span class="nw">鳴鳳堂にまとめて相談することもできます。</span></p><div class="sbks">';
+ if(S.days&&rm&&late())h+='<div class="sbkc off"><i>1</i><b>宿泊を予約する</b><small>予約画面での受付は、ご到着の3日前の9時までです。この日程は、下の「この予定で相談する」かお電話（0967-24-5090）でお申し込みください。</small></div>';else if(S.days)h+=rm?'<a class="sbkc" href="'+bookUrl()+'" target="_blank" rel="noopener"><i>1</i><b>宿泊を予約する</b><small>予約画面へ進みます。'+E(rm.n)+'・'+PL[S.plan]+'のプランが開き、空室と料金を確かめてそのまま予約できます。</small></a>':'<div class="sbkc off"><i>1</i><b>宿泊を予約する</b><small>上の「お泊まりの棟」を選ぶと進めます。</small></div>';
+ const xk=Object.keys(xm);h+=xk.length?'<div class="sbkc sbkx"><i>'+(S.days?2:1)+'</i><b>体験を予約する</b><small>体験ごとの予約画面（アソビュー）へ進みます。日にちと時間を選んで予約できます。</small><span class="sbxl">'+xk.map(i=>'<a href="'+asoUrl(+i,xm[i])+'" target="_blank" rel="noopener">'+E(D.ex[+i].n)+'</a>').join("")+'</span></div>':'<a class="sbkc" href="'+D.aso+'" target="_blank" rel="noopener"><i>'+(S.days?2:1)+'</i><b>体験を予約する</b><small>体験の予約画面（アソビュー）へ進みます。体験と日時を選んで予約できます。</small></a>';
  h+='<button type="button" class="sbkc" data-cons aria-expanded="'+S.cons+'"><i>'+(S.days?3:2)+'</i><b>この予定で相談する</b><small>しおりの内容がそのまま鳴鳳堂に届きます。空き状況を確かめて、ご予約とお支払いのご案内をメールでお送りします。</small></button></div>';
  if(S.cons){const f=S.f;h+='<div class="scf"><label>お名前<input name="name" autocomplete="name" value="'+E(f.name||"")+'"></label><label>メールアドレス<span>必須</span><input name="email" type="email" autocomplete="email" inputmode="email" value="'+E(f.email||"")+'"></label><label>お電話（任意）<input name="tel" type="tel" autocomplete="tel" value="'+E(f.tel||"")+'"></label><label>ご質問・ご希望（任意）<textarea name="message" rows="4">'+E(f.message||"")+'</textarea></label><p class="scfn">しおりの内容（日程・人数・棟・予定）は自動で添えて送ります。</p><button type="button" class="sok" data-send'+(S.fst==="sending"?" disabled":"")+'>'+(S.fst==="sending"?"送信しています…":"この内容で相談する")+'</button>'+(S.fst==="ok"?'<p class="scfs ok">送信しました。担当者より、メールでお返事いたします。</p>':S.fst==="ng"?'<p class="scfs ng">送信できませんでした。お手数ですが、お電話（0967-24-5090）またはメールでご連絡ください。</p>':S.fst==="bad"?'<p class="scfs ng">メールアドレスをご確認ください。</p>':'')+'</div>'}
  return h+'</div>'}
