@@ -229,7 +229,7 @@ def sim_html(exps, P=''):
         l = sorted([(_n.ROAD.get(o['n']['ja'], (0, o['m']))[1] or o['m'], o['n']['ja'], o['d']['ja']) for o in _n.items() if o['c'] == 'e' and o['s'] == g and o['n']['ja'] not in _n.CLOSED])
         eat += [{'n': n, 'm': m, 'g': lab, 'k': g, 'd': dd, 'rv': g in ('w', 'g')} for m, n, dd in l]
     rooms = [{'k': r['k'], 'n': r['n'], 'r': r['r'], 'max': int(_re.search(r'\d+', r['max']).group()), 'pp': [int(_re.sub(r'[^0-9]', '', v)) for _, v in r['prices']], 'rt': r['rt'], 'i': P + f"images/yado/{r['k']}-0s.webp"} for r in _c.ROOMS]
-    data = _j.dumps({'ex': ex, 'sp': sp, 'cat': cat, 'rooms': rooms, 'eat': eat, 'aso': 'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=ja', 'post': 'https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec'}, ensure_ascii=False)
+    data = _j.dumps({'ex': ex, 'sp': sp, 'cat': cat, 'rooms': rooms, 'eat': eat, 'aso': 'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type=ja', 'post': 'https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec', 'pay': ''}, ensure_ascii=False)  # pay: 支払いリンクのプログラム（公開後にURLを入れる。空のあいだは送らない）
     css = r'''<style>
 .sim{--g:#c2a165;--g2:rgba(194,161,101,.35);--g3:rgba(194,161,101,.12);max-width:880px;margin:0 auto;position:relative}
 .sim *{box-sizing:border-box}
@@ -797,7 +797,7 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  else if(ds.cons!=null)keep(()=>{S.cons=!S.cons});
  else if(ds.send!=null){const f=S.f;if(!(f.name||"").trim()){keep(()=>{S.fst="noname"});return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((f.email||"").trim())){keep(()=>{S.fst="bad"});return}
   keep(()=>{S.fst="sending"});const body=new URLSearchParams({form:"hp-contact",lang:"ja",website:"",kind:S.days?"ご宿泊について":"体験について",name:f.name||"",email:f.email,tel:f.tel||"",shiori:"1",resNo:(S.rno=S.rno||resNo()),plan:JSON.stringify({resNo:S.rno,date:S.date||"",nights:S.days||0,adults:S.ppl,kids:S.kid||0,infants:S.inf||0,room:S.room||"",meal:S.days?PLN():"",items:payItems()}),message:"【この予定でまとめて申し込み】予約番号 "+S.rno+"\n"+priceLines()+(f.message?"【ご質問・ご希望】\n"+f.message+"\n\n":"")+planText()});
-  fetch(D.post,{method:"POST",body:body}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;S.f={};keep(()=>{S.fst="ok";S.rnoDone=S.rno;S.rno=""})}).catch(()=>keep(()=>{S.fst="ng"}))}
+  (D.pay&&body.get("shiori")?fetch(D.pay,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"request",resNo:body.get("resNo"),name:body.get("name"),email:body.get("email"),tel:body.get("tel"),lang:"ja",plan:body.get("plan"),message:body.get("message")})}).catch(()=>{}):0),fetch(D.post,{method:"POST",body:body}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;S.f={};keep(()=>{S.fst="ok";S.rnoDone=S.rno;S.rno=""})}).catch(()=>keep(()=>{S.fst="ng"}))}
  else if(ds.st)keep(()=>{S[ds.st]+=+ds.v;if(S.room){const r=D.rooms.find(r=>r.k===S.room);if(S.ppl+S.kid>r.max)S.room=""}});
  else if(ds.room)keep(()=>{S.room=S.room===ds.room?"":ds.room});
  else if(ds.day)keep(()=>{S.day=+ds.day});
