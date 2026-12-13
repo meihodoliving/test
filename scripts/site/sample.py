@@ -128,7 +128,7 @@ DAY = [x for _, _, _, ds in DAYS[1:2] for d in ds for x in d]
 def day_page(P, exps=None):
     def ol(items):
         return '<ol class="day">' + ''.join(f'<li class="f"><time>{t}</time><div><h3>{E(h)}</h3>' + (f'<figure><img src="{P}{img}" alt="{E(h)}" loading="lazy"></figure>' if img else '') + f'<p>{E(p)}</p>' + (f'<a class="lk2" href="{href}">{E(lb)}</a>' if href else '') + '</div></li>' for t, h, p, img, href, lb in items) + '</ol>'
-    BAND = {'yukkuri': ('ASO', 'images/guest/btn-aso.webp', '50% 50%'), 'sukoshi': ('CHADO', 'images/experience/sadou.webp', '50% 45%'), 'jikkuri': ('SAMURAI', 'images/experience/samurai2.webp', '50% 14%')}
+    BAND = {'yukkuri': ('ASO', 'images/guest/btn-aso.webp', '50% 50%'), 'sukoshi': ('CHADO', 'images/experience/sadou.webp', '50% 45%'), 'jikkuri': ('TAKIGYO', 'images/experience/takigyo.webp', '62% 55%')}
     bands = ''.join(f'<div class="dbw"><button type="button" class="dband" id="dt-{k}" aria-controls="dp-{k}" aria-expanded="false" style="--bg:url({P}{BAND[k][1]});--bp:{BAND[k][2]}"><span class="den">{BAND[k][0]}</span><b>{E(n)}</b><span class="dsub">{E(lead[0])}</span><i class="dar" aria-hidden="true"></i></button>'
                     + f'<section class="dpane" id="dp-{k}" aria-labelledby="dt-{k}" hidden><p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
                     + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section></div>' for k, n, lead, (d1, d2) in DAYS)
