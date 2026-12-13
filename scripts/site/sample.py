@@ -199,7 +199,7 @@ def sim_html(exps, P=''):
 .sim .seg button{flex:1;font:inherit;font-size:14px;letter-spacing:.08em;color:var(--kami2);background:none;border:0;border-left:1px solid var(--g3);min-height:46px;padding:0 6px;cursor:pointer;transition:background .3s,color .3s;touch-action:manipulation}
 .sim .seg button:first-child{border-left:0}
 .sim .seg button[aria-pressed=true]{background:var(--g);color:#14120d}
-.sim input[type=date]{width:100%;font:inherit;font-size:15px;letter-spacing:.06em;color:var(--kami);background:transparent;border:1px solid var(--g2);border-radius:0;min-height:46px;padding:0 12px;color-scheme:dark}
+.sim input[type=date]{width:100%;font:inherit;font-size:16px;touch-action:manipulation;-webkit-appearance:none;appearance:none;display:block;text-align:left;letter-spacing:.06em;color:var(--kami);background:transparent;border:1px solid var(--g2);border-radius:0;min-height:46px;padding:0 12px;color-scheme:dark}
 .sim .ppl{display:flex;flex-direction:column;gap:8px}
 .sim .stp{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--g3);padding:2px 0 6px}
 .sim .stp span{font-size:14px;letter-spacing:.08em;color:var(--kami)}
@@ -292,7 +292,7 @@ def sim_html(exps, P=''):
  .sim .it{grid-template-columns:50px 25px minmax(0,1fr)}.sim .tl::before{left:62px}.sim .it time b{font-size:18px}.sim .cd .th{width:56px;height:46px}.sim .cd{gap:10px}
  .sim .warn{margin-left:75px}.sim .cd{align-items:flex-start;padding:10px 4px 10px 10px}.sim .cd .th{width:48px;height:48px}.sim .cd .mk{width:36px;height:36px;margin:4px 6px 0 6px}.sim .cd .op{flex-direction:column}.sim .cd .op button{width:34px;height:34px}.sim .cd .tx b{font-size:14.5px}.sim .addb{width:calc(100% - 75px);margin-left:75px}.sim .pk em{display:none}.sim .nums b{font-size:30px}.sim .nums span{font-size:11px;letter-spacing:.1em}}
 @media (min-width:1025px){.sim .shero h2{font-size:34px}.sim .shero p{font-size:16px}.sim .sh b{font-size:19px}.sim .cd .tx b{font-size:16px}}
-.sim select.arrs{width:100%;font:inherit;font-size:15px;color:var(--kami);background:transparent;border:1px solid var(--g2);border-radius:0;min-height:46px;padding:0 12px}
+.sim select.arrs{width:100%;font:inherit;font-size:16px;touch-action:manipulation;color:var(--kami);background:transparent;border:1px solid var(--g2);border-radius:0;min-height:46px;padding:0 12px}
 .sim .lv{margin:16px 0 0 95px;padding:14px 16px;border:1px solid var(--g3);font-size:13px;line-height:1.9;letter-spacing:.04em}
 .sim .lv b{display:flex;align-items:center;gap:10px;font-weight:400;font-size:14px;letter-spacing:.16em}
 .sim .lv b::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
@@ -490,7 +490,8 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  else if(ds.rm)keep(()=>{S.items[S.day].splice(+ds.rm,1)});
  else if(b.classList.contains("addb"))keep(()=>{S.open=!S.open})});
 box.addEventListener("input",ev=>{const t=ev.target;if(t.closest(".scf")&&t.name){S.f[t.name]=t.value;if(S.fst&&S.fst!=="sending")S.fst=""}});
-box.addEventListener("change",ev=>{const t=ev.target;if(t.id==="sim-date")keep(()=>{S.date=t.value});else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
+box.addEventListener("focusout",ev=>{const t=ev.target;if(t.id==="sim-date"&&t.dataset.dirty)setTimeout(()=>keep(()=>{}),0)});
+box.addEventListener("change",ev=>{const t=ev.target;if(t.id==="sim-date"){S.date=t.value;if(document.activeElement===t)t.dataset.dirty=1;else keep(()=>{})}else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)keep(()=>{S.sheet=null})});
 render()}</script>'''.replace('__DATA__', data)
     return css + '<div class="sim" id="simbox"></div>' + js
