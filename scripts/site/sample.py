@@ -155,7 +155,7 @@ def day_page(P, exps=None):
     bands = ''.join(f'<div class="dbw"><button type="button" class="dband" id="dt-{k}" aria-controls="dp-{k}" aria-expanded="false" style="--bg:url({P}{BAND[k][1]});--bp:{BAND[k][2]}"><span class="den">{BAND[k][0]}</span><b>{E(n)}</b><span class="dsub">{E(lead[0])}</span><i class="dar" aria-hidden="true"></i></button>'
                     + f'<section class="dpane" id="dp-{k}" aria-labelledby="dt-{k}" hidden><p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
                     + body(k, ds) + '</section></div>' for k, n, lead, ds in DAYS)
-    panes = '<section class="simsec" id="sim" aria-label="あなたの予定">' + (sim_html(exps, P) if exps else '') + '</section>'
+    panes = '<section class="simsec" id="sim" aria-label="旅の予定を組む">' + (sim_html(exps, P) if exps else '') + '</section>'
     tabs = bands
     css = ('<style>.dtabs{display:flex;flex-direction:column;gap:12px;max-width:880px;margin:6px auto clamp(30px,5vh,46px)}'
            '.dband{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%;min-height:clamp(124px,22vw,176px);padding:18px 70px 18px clamp(22px,4vw,44px);text-align:left;font:inherit;color:#ece4d3;border:1px solid rgba(194,161,101,.28);background:#0b0e17;overflow:hidden;cursor:pointer;touch-action:manipulation;transition:border-color .4s}'
@@ -531,8 +531,8 @@ function cal(){const t=new Date();t.setHours(0,0,0,0);if(!S.cm){const b=S.date?n
 function arrCard(a){const un=S.arr==null,open=un||S.arrO;return'<li class="it fx arv'+(un?" un":"")+'"><time><b>'+(un?"—":hm(a.s))+'</b></time><i class="dt"></i><div class="cd"><i class="mk">着</i><div class="tx"><b>ご到着</b><small>'+(un?"まず、ご到着の時刻を選んでください。ここから予定を組み立てます。":"フロントで受付をします")+'</small>'+(open?'<div class="arrs2">'+HS(9,18).map(x=>'<button type="button" data-arr="'+x+'" aria-pressed="'+(S.arr===x)+'">'+hm(x*60)+'</button>').join("")+'</div>':'')+'</div>'+(un?'':'<div class="op"><button type="button" data-arrpick aria-label="ご到着の時刻を変える">時刻</button></div>')+'</div></li>'}
 function ciCard(a){const open=S.ciO;return'<li class="it fx arv"><time><b>'+hm(a.s)+'</b></time><i class="dt"></i><div class="cd"><i class="mk">宿</i><div class="tx"><b>チェックイン</b><small>フロントで受付をして、一棟貸しの宿泊棟へ（15:00〜20:00）</small>'+(open?'<div class="arrs2">'+HS(15,20).map(x=>'<button type="button" data-ci="'+x+'" aria-pressed="'+(CI()===x)+'"'+(S.arr!=null&&x<S.arr?" disabled":"")+'>'+hm(x*60)+'</button>').join("")+'</div>':'')+'</div><div class="op"><button type="button" data-cipick aria-label="チェックインの時刻を変える">時刻</button></div></div></li>'}
 function render(){SV();const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h="";
- h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>あなたの予定</h2><p><span class="nw">日にちと人数、お泊まりの棟を選んで、</span><span class="nw">体験や行きたい場所を、時刻を決めて足していきます。</span></p></div>';
- h+='<section class="step"><div class="sh"><i>01</i><b>いつ・どなたと</b></div><div class="grid">'+
+ h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>旅の予定を組む</h2><p><span class="nw">日にちと人数、お泊まりの棟を選んで、</span><span class="nw">体験や行きたい場所を、時刻を決めて足していきます。</span></p></div>';
+ h+='<section class="step"><div class="sh"><i>01</i><b>日にちと人数</b></div><div class="grid">'+
   '<div class="fld fcal"><span class="lb">ご到着の日</span><button type="button" class="dbtn'+(S.date?' on':'')+'" data-cal aria-expanded="'+!!S.cal+'">'+(S.date?S.date.replace(/-/g,"/").replace(/\/0/g,"/")+"（"+WK[new Date(S.date+"T00:00:00").getDay()]+"）":"日にちを選ぶ")+'</button>'+(S.cal?cal():'')+'</div>'+
   '<div class="fld"><span class="lb">ご滞在</span>'+seg("days",S.days,[[0,"日帰り"],[1,"1泊"],[2,"2泊"],[3,"3泊"]])+'</div>'+
   '<div class="fld"><span class="lb">人数</span><div class="ppl">'+stp("ppl","大人","",1,12)+stp("kid","子ども","小学生",0,8)+stp("inf","7歳未満","体験は無料",0,8)+'</div></div>'+
