@@ -125,23 +125,23 @@ DAY = [x for _, _, _, ds in DAYS[1:2] for d in ds for x in d]
 def day_page(P, exps=None):
     def ol(items):
         return '<ol class="day">' + ''.join(f'<li class="f"><time>{t}</time><div><h3>{E(h)}</h3>' + (f'<figure><img src="{P}{img}" alt="{E(h)}" loading="lazy"></figure>' if img else '') + f'<p>{E(p)}</p>' + (f'<a class="lk2" href="{href}">{E(lb)}</a>' if href else '') + '</div></li>' for t, h, p, img, href, lb in items) + '</ol>'
-    tabs = ''.join(f'<button type="button" role="tab" id="dt-{k}" aria-controls="dp-{k}" aria-selected="{str(i == 1).lower()}">{E(n)}</button>' for i, (k, n, _, _) in enumerate(DAYS)) + '<button type="button" role="tab" id="dt-sim" aria-controls="dp-sim" aria-selected="false">予定を組み立てる</button>'
-    panes = ''.join(f'<section class="dpane" id="dp-{k}" role="tabpanel" aria-labelledby="dt-{k}"' + ('' if i == 1 else ' hidden') + '>'
+    tabs = ''.join(f'<button type="button" role="tab" id="dt-{k}" aria-controls="dp-{k}" aria-selected="false">{E(n)}</button>' for i, (k, n, _, _) in enumerate(DAYS))
+    panes = ''.join(f'<section class="dpane" id="dp-{k}" role="tabpanel" aria-labelledby="dt-{k}"' + ' hidden>'
                     + f'<p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
-                    + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section>' for i, (k, n, lead, (d1, d2)) in enumerate(DAYS)) + '<section class="dpane" id="dp-sim" role="tabpanel" aria-labelledby="dt-sim" hidden>' + (sim_html(exps, P) if exps else '') + '</section>'
-    css = ('<style>.dtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin:6px 0 clamp(30px,5vh,46px)}'
-           '.dtabs button{font:inherit;font-weight:300;font-size:15px;letter-spacing:.16em;color:var(--kami2);background:linear-gradient(#c2a165,#c2a165) 50% 100%/0 1px no-repeat;border:0;padding:10px 2px 12px;cursor:pointer;transition:color .3s,background-size .4s;touch-action:manipulation}'
-           '.dtabs button[aria-selected=true]{color:var(--kami);background-size:100% 1px}.dtabs button:focus-visible{outline:1px solid var(--kin);outline-offset:4px}'
+                    + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section>' for i, (k, n, lead, (d1, d2)) in enumerate(DAYS)) + '<section class="simsec" id="sim" aria-label="あなたの予定">' + (sim_html(exps, P) if exps else '') + '</section>'
+    css = ('<style>.dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:6px auto clamp(30px,5vh,46px)}'
+           '.dtabs button{font:inherit;font-weight:300;font-size:15px;letter-spacing:.14em;color:var(--kami);background:rgba(255,255,255,.025);border:1px solid rgba(194,161,101,.35);min-height:58px;padding:8px 4px;cursor:pointer;transition:color .3s,background .3s,border-color .3s;touch-action:manipulation}.dtabs button:hover{border-color:#c2a165}'
+           '.dtabs button[aria-selected=true]{color:#14120d;background:#c2a165;border-color:#c2a165}.dtabs button:focus-visible{outline:1px solid var(--kin);outline-offset:4px}'
            '.dlead{text-align:center;margin:0 0 6px;font-size:15px;line-height:2.1;letter-spacing:.08em;color:#ddd4c2}.dpane .dayh{margin-top:clamp(30px,5vh,48px)}.dpane .day li{opacity:1;transform:none}'
-           '@media (max-width:600px){.dtabs{flex-direction:column;align-items:center;gap:2px}}@media (min-width:1025px){.dtabs button{font-size:18px}.dlead{font-size:18px}}</style>')
-    js = ('<script>{const b=[...document.querySelectorAll(".dtabs button")],go=(k,sc)=>{b.forEach(x=>{const on=x.id==="dt-"+k;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});'
+           '.dhint{text-align:center;margin:0 0 12px;font-size:12.5px;letter-spacing:.2em;color:var(--kami2)}.simsec{margin-top:clamp(50px,9vh,90px);scroll-margin-top:20px}@media (max-width:600px){.dtabs{gap:6px}.dtabs button{font-size:13px;letter-spacing:.06em;min-height:54px}}@media (min-width:1025px){.dtabs button{font-size:18px}.dlead{font-size:18px}}</style>')
+    js = ('<script>{const b=[...document.querySelectorAll(".dtabs button")],go=(k,sc)=>{const cur=b.find(x=>x.getAttribute("aria-selected")==="true");if(cur&&cur.id==="dt-"+k)k="";b.forEach(x=>{const on=x.id==="dt-"+k;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});'
           'if(sc)document.querySelector(".dtabs").scrollIntoView({behavior:"smooth",block:"start"})};'
-          'b.forEach(x=>x.addEventListener("click",()=>{const k=x.id.slice(3);go(k,false);history.replaceState(null,"","#"+k)}));'
-          'const h=location.hash.slice(1);if(h&&document.getElementById("dt-"+h))go(h,false)}</script>')
+          'b.forEach(x=>x.addEventListener("click",()=>{const k=x.id.slice(3);go(k,false);const c=b.find(y=>y.getAttribute("aria-selected")==="true");history.replaceState(null,"",c?"#"+c.id.slice(3):location.pathname)}));'
+          'const h=location.hash.slice(1);if(h&&document.getElementById("dt-"+h))go(h,false);else if(h==="sim")setTimeout(()=>document.getElementById("sim").scrollIntoView(),60)}</script>')
     return (f'<section class="ph2"><small>A DAY AT MEIHODO</small><h1>鳴鳳堂での一日</h1></section><main class="wrap">'
             '<section class="lead f"><p><span class="nw">武道場も、茶室も、大太鼓も、</span><span class="nw">宿も、料亭も、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">過ごし方に合わせた一泊二日を、</span><span class="nw">三つの例でご紹介します。</span></p><p><span class="nw">ご自分で予定を組み立てることもできます。</span></p></section>'
             '<i class="sen" aria-hidden="true"></i>'
-            f'{css}<div class="dtabs f" role="tablist" aria-label="過ごし方">{tabs}</div>{panes}{js}'
+            f'{css}<p class="dhint f">過ごし方の例（押すと開きます）</p><div class="dtabs f" role="tablist" aria-label="過ごし方">{tabs}</div>{panes}{js}'
             + '<ul class="notes f"><li>上の過ごし方は一例です。体験は10種類からお選びいただけます。</li><li>体験は、チェックインの前やチェックアウトの後にもご参加いただけます。チェックアウトの日の体験は、次のご予約の状況により、レイトチェックアウトでご参加いただける場合と、チェックアウトを済ませてからご参加いただく場合があります。</li><li>体験とお食事は、事前のご予約が必要です。お食事は、ご宿泊の3日前までにお知らせください。</li><li>ご予約の状況により、ご希望に添えない場合があります。</li><li>ご宿泊されない方も、体験のみ・お食事のみでご利用いただけます。居合道・茶の湯・弓道・大太鼓を通して体験する「侍体験」（約3時間）もあります。</li></ul>'
             '<section class="book f"><p><span class="nw">お泊まりの棟とお食事を選んで、</span><span class="nw">ご予約いただけます。</span></p>'
             '<a class="bk bka" href="plans.html"><span class="m">宿泊プランを見る</span><span class="s">空き状況を見る　→</span></a>'
@@ -427,7 +427,7 @@ function printIt(){const n=N();let h='<div class="pp"><p class="pl">鳴鳳堂　
  let el=document.getElementById("simprint");if(!el){el=document.createElement("div");el.id="simprint";document.body.appendChild(el)}el.innerHTML=h;document.documentElement.classList.add("simp");
  const off=()=>{document.documentElement.classList.remove("simp");removeEventListener("afterprint",off)};addEventListener("afterprint",off);setTimeout(()=>print(),60)}
 function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h="";
- h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>あなたの鳴鳳堂</h2><p><span class="nw">日にちと人数、お泊まりの棟を選んで、</span><span class="nw">体験や行きたい場所を、時刻を決めて足していきます。</span></p></div>';
+ h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>あなたの予定</h2><p><span class="nw">日にちと人数、お泊まりの棟を選んで、</span><span class="nw">体験や行きたい場所を、時刻を決めて足していきます。</span></p></div>';
  h+='<section class="step"><div class="sh"><i>01</i><b>いつ・どなたと</b></div><div class="grid">'+
   '<div class="fld"><label for="sim-date">ご到着の日</label><input type="date" id="sim-date" value="'+S.date+'"></div>'+
   '<div class="fld"><span class="lb">ご滞在</span>'+seg("days",S.days,[[0,"日帰り"],[1,"1泊"],[2,"2泊"],[3,"3泊"]])+'</div>'+
