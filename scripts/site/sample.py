@@ -92,24 +92,57 @@ def also_room():
     return ('<h2 class="h f">ご滞在中に</h2><section class="also f" style="margin-top:0"><p><span class="nw">同じ敷地の中で、</span><span class="nw">弓道・茶道・和太鼓などの体験と、</span><span class="nw">料亭のお食事をご利用いただけます。</span><br><span class="nw">体験とお食事は、事前のご予約が必要です。</span></p>'
             '<div class="row"><a href="ichinichi.html">鳴鳳堂での一日</a><a href="michi.html">体験を見る</a><a href="shoku.html">料亭を見る</a></div></section>')
 
-DAY = [
- ('15:00', 'ご到着', 'フロントで受付をして、一棟貸しの宿泊棟へ。お部屋の鍵は暗証番号式です。', 'images/zz/about.webp', None, None),
- ('16:00', '弓道', '弓道着に着替え、的まで28メートルの弓道場へ。指導者のもとで、ご自身の手で矢を放ちます（60分）。', 'images/experience/kyudo-shido.webp', 'taiken-kyudo.html', '弓道の体験を見る'),
- ('17:30', 'お風呂', 'お泊まりの棟の檜風呂へ。阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
- ('18:30', '夕食', '料亭 鳴鳳堂で、四季の食材を生かした割烹料理を。目の前で職人が握る鮨のコースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る'),
- ('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
- ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
- ('9:30', '茶道', '茶室「青蓮舎」で一服のお茶をいただき、お茶の点て方と礼法を学びます（60分）。', 'images/experience/sadou.webp', 'taiken-chado.html', '茶道の体験を見る'),
- ('11:00', 'ご出発', '事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る'),
+# 2026-12-13 施設長の指示: 鳴鳳堂での一日を「ゆっくり阿蘇を満喫」「少し体験」「じっくり体験」のパターンに分ける
+DAYS = [
+ ('yukkuri', 'ゆっくり阿蘇を楽しむ', ['阿蘇の景色と、宿で過ごす時間を中心に。', '体験はひとつだけ選んで。'], [
+  [('13:30', '大観峰', '外輪山の展望所から、阿蘇五岳とカルデラを望みます。鳴鳳堂まで車で約30分です。', None, 'around.html', '周辺情報を見る'),
+   ('15:00', 'ご到着', 'フロントで受付をして、一棟貸しの宿泊棟へ。お部屋の鍵は暗証番号式です。', 'images/zz/about.webp', None, None),
+   ('16:00', 'お部屋で過ごす', '一棟貸しの宿泊棟で、夕食までの時間をゆっくりと。檜風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/seiseisya-0.webp', 'yado.html', 'お宿を見る'),
+   ('18:30', '夕食', '料亭 鳴鳳堂で、四季の食材を生かした割烹料理を。目の前で職人が握る鮨のコースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
+  [('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
+   ('9:30', '茶道', '茶室「青蓮舎」で一服のお茶をいただき、お茶の点て方と礼法を学びます（60分）。', 'images/experience/sadou.webp', 'taiken-chado.html', '茶道の体験を見る'),
+   ('11:00', 'ご出発', '帰り道に、阿蘇神社（車で約20分）へ立ち寄ることもできます。事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'around.html', '周辺情報を見る')]]),
+ ('sukoshi', '少し体験する', ['宿とお食事に、体験をふたつ。', '初めての方にも参加しやすい組み合わせです。'], [
+  [('15:00', 'ご到着', 'フロントで受付をして、一棟貸しの宿泊棟へ。お部屋の鍵は暗証番号式です。', 'images/zz/about.webp', None, None),
+   ('16:00', '弓道', '弓道着に着替え、的まで28メートルの弓道場へ。指導者のもとで、ご自身の手で矢を放ちます（60分）。', 'images/experience/kyudo-shido.webp', 'taiken-kyudo.html', '弓道の体験を見る'),
+   ('17:30', 'お風呂', 'お泊まりの棟の檜風呂へ。阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
+   ('18:30', '夕食', '料亭 鳴鳳堂で、四季の食材を生かした割烹料理を。目の前で職人が握る鮨のコースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
+  [('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
+   ('9:30', '茶道', '茶室「青蓮舎」で一服のお茶をいただき、お茶の点て方と礼法を学びます（60分）。', 'images/experience/sadou.webp', 'taiken-chado.html', '茶道の体験を見る'),
+   ('11:00', 'ご出発', '事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
+ ('jikkuri', 'じっくり体験する', ['到着した日から体験を重ねて。', '武道も、茶も、太鼓も、滝行も。'], [
+  [('12:30', 'ご到着', 'フロントで体験の受付をします。', 'images/zz/about.webp', None, None),
+   ('13:00', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai.webp', 'taiken-samurai.html', '侍体験を見る'),
+   ('16:00', 'チェックイン', '一棟貸しの宿泊棟へ。檜風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
+   ('18:30', '夕食', '料亭 鳴鳳堂で、目の前で職人が握る鮨割烹コースを。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
+  [('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
+   ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
+   ('9:30', '盆石', '黒い盆の上に、白い砂と石で景色を描きます。講師の手本を見てから、ご自身で形を決めて作ります（60分）。', 'images/experience/bonseki.webp', 'taiken-bonseki.html', '盆石の体験を見る'),
+   ('11:00', 'ご出発', '事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
 ]
+DAY = [x for _, _, _, ds in DAYS[1:2] for d in ds for x in d]
+
 def day_page(P):
-    li = ''.join(f'<li class="f"><time>{t}</time><div><h3>{E(h)}</h3>' + (f'<figure><img src="{P}{img}" alt="{E(h)}" loading="lazy"></figure>' if img else '') + f'<p>{E(p)}</p>' + (f'<a class="lk2" href="{href}">{E(lb)}</a>' if href else '') + '</div></li>' for t, h, p, img, href, lb in DAY)
+    def ol(items):
+        return '<ol class="day">' + ''.join(f'<li class="f"><time>{t}</time><div><h3>{E(h)}</h3>' + (f'<figure><img src="{P}{img}" alt="{E(h)}" loading="lazy"></figure>' if img else '') + f'<p>{E(p)}</p>' + (f'<a class="lk2" href="{href}">{E(lb)}</a>' if href else '') + '</div></li>' for t, h, p, img, href, lb in items) + '</ol>'
+    tabs = ''.join(f'<button type="button" role="tab" id="dt-{k}" aria-controls="dp-{k}" aria-selected="{str(i == 1).lower()}">{E(n)}</button>' for i, (k, n, _, _) in enumerate(DAYS))
+    panes = ''.join(f'<section class="dpane" id="dp-{k}" role="tabpanel" aria-labelledby="dt-{k}"' + ('' if i == 1 else ' hidden') + '>'
+                    + f'<p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
+                    + f'<h2 class="dayh">一日目</h2>{ol(d1)}<h2 class="dayh">二日目</h2>{ol(d2)}</section>' for i, (k, n, lead, (d1, d2)) in enumerate(DAYS))
+    css = ('<style>.dtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin:6px 0 clamp(30px,5vh,46px)}'
+           '.dtabs button{font:inherit;font-weight:300;font-size:15px;letter-spacing:.16em;color:var(--kami2);background:linear-gradient(#c2a165,#c2a165) 50% 100%/0 1px no-repeat;border:0;padding:10px 2px 12px;cursor:pointer;transition:color .3s,background-size .4s;touch-action:manipulation}'
+           '.dtabs button[aria-selected=true]{color:var(--kami);background-size:100% 1px}.dtabs button:focus-visible{outline:1px solid var(--kin);outline-offset:4px}'
+           '.dlead{text-align:center;margin:0 0 6px;font-size:15px;line-height:2.1;letter-spacing:.08em;color:#ddd4c2}.dpane .dayh{margin-top:clamp(30px,5vh,48px)}.dpane .day li{opacity:1;transform:none}'
+           '@media (max-width:600px){.dtabs{flex-direction:column;align-items:center;gap:2px}}@media (min-width:1025px){.dtabs button{font-size:18px}.dlead{font-size:18px}}</style>')
+    js = ('<script>{const b=[...document.querySelectorAll(".dtabs button")],go=(k,sc)=>{b.forEach(x=>{const on=x.id==="dt-"+k;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});'
+          'if(sc)document.querySelector(".dtabs").scrollIntoView({behavior:"smooth",block:"start"})};'
+          'b.forEach(x=>x.addEventListener("click",()=>{const k=x.id.slice(3);go(k,false);history.replaceState(null,"","#"+k)}));'
+          'const h=location.hash.slice(1);if(h&&document.getElementById("dt-"+h))go(h,false)}</script>')
     return (f'<section class="ph2"><small>A DAY AT MEIHODO</small><h1>鳴鳳堂での一日</h1></section><main class="wrap">'
-            '<section class="lead f"><p><span class="nw">武道場も、茶室も、大太鼓も、</span><span class="nw">宿も、料亭も、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">一泊二日の過ごし方を、</span><span class="nw">一例としてご紹介します。</span></p></section>'
+            '<section class="lead f"><p><span class="nw">武道場も、茶室も、大太鼓も、</span><span class="nw">宿も、料亭も、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">過ごし方に合わせた一泊二日を、</span><span class="nw">三つの例でご紹介します。</span></p></section>'
             '<i class="sen" aria-hidden="true"></i>'
-            f'<h2 class="dayh f">一日目</h2><ol class="day">{li.split("<li", 5)[0]}' + ''.join('<li' + x for x in li.split('<li')[1:5]) + '</ol>'
-            f'<h2 class="dayh f">二日目</h2><ol class="day">' + ''.join('<li' + x for x in li.split('<li')[5:]) + '</ol>'
-            '<ul class="notes f"><li>上の過ごし方は一例です。体験は10種類からお選びいただけます。</li><li>体験とお食事は、事前のご予約が必要です。お食事は、ご宿泊の3日前までにお知らせください。</li><li>ご予約の状況により、ご希望に添えない場合があります。</li><li>ご宿泊されない方も、体験のみ・お食事のみでご利用いただけます。居合道・茶の湯・弓道・大太鼓を通して体験する「侍体験」（約3時間）もあります。</li></ul>'
+            f'{css}<div class="dtabs f" role="tablist" aria-label="過ごし方">{tabs}</div>{panes}{js}'
+            + '<ul class="notes f"><li>上の過ごし方は一例です。体験は10種類からお選びいただけます。</li><li>体験とお食事は、事前のご予約が必要です。お食事は、ご宿泊の3日前までにお知らせください。</li><li>ご予約の状況により、ご希望に添えない場合があります。</li><li>ご宿泊されない方も、体験のみ・お食事のみでご利用いただけます。居合道・茶の湯・弓道・大太鼓を通して体験する「侍体験」（約3時間）もあります。</li></ul>'
             '<section class="book f"><p><span class="nw">お泊まりの棟とお食事を選んで、</span><span class="nw">ご予約いただけます。</span></p>'
             '<a class="bk bka" href="plans.html"><span class="m">宿泊プランを見る</span><span class="s">空き状況を見る　→</span></a>'
             '<div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p><span class="nw">体験の組み合わせや日程のご相談は、</span><span class="nw">どうぞお気軽にお尋ねください。</span></p>QAROW</div></section></main>')
