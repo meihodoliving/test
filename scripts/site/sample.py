@@ -477,6 +477,10 @@ def sim_html(exps, P=''):
 .sim .cd{flex-wrap:wrap}.sim .cd>.tx{flex:1 1 0;min-width:0}.sim .cd>.whw{flex:0 0 100%;margin:4px 0 2px}
 .sim .wzml{text-align:left}.sim .wzml .mlh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sim .wzml .mlh em{font-style:normal;font-size:11px;letter-spacing:.15em;padding:3px 8px;border:1px solid var(--g3);color:var(--kami2)}.sim .wzml .mlh em.y{border-color:var(--g);color:var(--g)}
 .sim .wzml .mlc{display:block;margin:10px 0 0;font-size:15px;color:var(--g);letter-spacing:.08em}.sim .wzml .mld{display:block;margin:4px 0 0;line-height:1.7}.sim .wzml .mlb{display:block;margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--g3)}
+.sim li[data-di]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sim .dgh{font-size:11.5px;opacity:.75;margin-top:-4px}
+.sim ol.dgw{position:fixed;z-index:9999;margin:0;pointer-events:none;transform:scale(1.03);filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}.sim ol.dgw::before{display:none}.sim ol.dgw .it{margin:0}.sim ol.dgw .cd{border-color:var(--g)!important;background:#1b1a17!important}.sim li.dgsrc{display:none}
+.sim li.dgph{list-style:none;border:1px dashed var(--g);margin:0 0 12px 64px;background:rgba(190,160,100,.06)}
+html.dging,html.dging body{overscroll-behavior:none}
 .sim .wzun{display:block;width:100%;margin:6px 0 14px;padding:14px 10px;font-size:14px;letter-spacing:.12em;color:var(--kami);background:none;border:1px solid var(--g3);cursor:pointer;touch-action:manipulation}.sim .wzun:hover{border-color:var(--g2)}
 .sim .whok{display:block;margin:12px auto 0;padding:10px 22px;font-size:13px;letter-spacing:.15em;color:#14120d;background:var(--g);border:0;cursor:pointer}.sim .whv small{font-size:11px;opacity:.8}
 .sim .whv{text-align:center;font-size:13px;margin:10px 0 0;opacity:.85}.sim .whv b{font:500 20px "Cormorant Garamond",serif;color:var(--g);margin-right:4px}
@@ -534,14 +538,19 @@ function base(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[];
  if(stay&&!last&&DN())fx.push({s:1110,e:1200,n:"夕食",note:"料亭 鳴鳳堂・"+(S.dc==="sushi"?"鮨割烹コース":"割烹コース"),mk:"食"});
  if(stay&&last)fx.push({s:660,e:660,n:"チェックアウト",note:"体験はチェックアウトの後にもご参加いただけます",mk:"発"});
  return fx.map(f=>Object.assign({fx:1},f))}
-function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[],bl=fx.filter(f=>f.e>f.s||f.civ).map(f=>({s:f.s,e:f.civ?f.s+15:f.e}));
- const add=(I,it,ix,t)=>{const o={s:t,e:t+I.dur,n:I.n,th:I.th,mk:I.mk,note:I.note(t),ix:ix,free:I.tf&&t===420,auto:it.at==null&&!I.tf,yen:I.yen?I.yen(t):0,ex:!!I.ex,pn:I.ex?I.a+I.c:PT(),part:I.ex&&I.a+I.c<PT()};out.push(o);bl.push({s:t,e:t+I.dur,it:1})};
+const PAIRS=[["阿蘇山 中岳火口","草千里ヶ浜",10],["大観峰","押戸石の丘",25]],PAIRM=(a,b)=>{const p=PAIRS.find(p=>(p[0]===a&&p[1]===b)||(p[1]===a&&p[0]===b));return p?p[2]:0},PAIRK=k=>{if(k[0]!=="s")return null;const n=D.sp[+k.slice(1)].n,p=PAIRS.find(p=>p[0]===n||p[1]===n);if(!p)return null;const o=p[0]===n?p[1]:p[0],i=D.sp.findIndex(x=>x.n===o);return i<0?null:"s"+i};
+function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[],bl=fx.filter(f=>f.e>f.s||f.civ||f.n==="チェックアウト").map(f=>({s:f.s,e:f.civ?f.s+15:f.e}));
+ const add=(I,it,ix,t)=>{const o={s:t,e:t+I.dur,n:I.n,th:I.th,mk:I.mk,note:I.note(t),ix:ix,free:I.tf&&t===420,auto:it.at==null&&!I.tf,yen:I.yen?I.yen(t):0,ex:!!I.ex,pn:I.ex?I.a+I.c:PT(),part:I.ex&&I.a+I.c<PT()};o.sp=I.sp;o.k=it.k;const b={s:t,e:t+I.dur,it:1};o._b=b;out.push(o);bl.push(b);return o};
  items.forEach((it,ix)=>{const I=info(it.k,d,it),at=it.at!=null?it.at:(I.tf?420:null);if(at!=null)add(I,it,ix,at)});
  let cur=S.days===0?600:d===0?A()*60+B:(BF()?540:480);
- items.forEach((it,ix)=>{const I=info(it.k,d,it);if(it.at!=null||I.tf)return;let t=r15(cur);
-  for(let g=0;g<60;g++){const h=bl.find(b=>t<b.e+B&&t+I.dur>b.s-B);if(!h)break;t=r15(h.e+B)}
-  if(t+I.dur>1260){t=r15(cur);add(I,it,ix,t);out[out.length-1].nofit=1;return}
-  add(I,it,ix,t);cur=t+I.dur+B});
+ let ord=items.map((it,ix)=>({it,ix}));if(S.days>0&&d===n-1&&!(S.mo&&S.mo[d]))ord=ord.filter(o=>o.it.k[0]==="x").concat(ord.filter(o=>o.it.k[0]!=="x"));
+ let pv=null;
+ ord.forEach(({it,ix})=>{let I=info(it.k,d,it);if(it.at!=null||I.tf){pv=null;return}let t=r15(cur),pm=pv&&I.sp&&pv.sp?PAIRM(pv.sp.n,I.sp.n):0;
+  if(pm){const st=I.dur-2*I.sp.m,pst=pv.e-pv.s-2*pv.sp.m;pv.e-=pv.sp.m;pv._b.e=pv.e;pv.pair=1;pv.note="行き約"+pv.sp.m+"分・現地で約"+pst+"分・そのまま"+I.sp.n+"へ（車で約"+pm+"分）";
+   I=Object.assign({},I,{dur:pm+st+I.sp.m,note:x=>pv.n+"から車で約"+pm+"分・現地で約"+st+"分・帰り約"+I.sp.m+"分（鳴鳳堂に戻るのは"+hm(x+pm+st+I.sp.m)+"ごろ）"});t=pv.e}
+  for(let g=0;g<60;g++){const h=bl.find(b=>b!==(pm?pv._b:null)&&t<b.e+B&&t+I.dur>b.s-B);if(!h)break;t=r15(h.e+B)}
+  if(t+I.dur>1260){t=r15(cur);add(I,it,ix,t).nofit=1;pv=null;return}
+  pv=add(I,it,ix,t);cur=t+I.dur+B});
  if(S.rest[d]){const stay=S.days>0,ci=fx.find(f=>f.n==="チェックイン"),st=d===0?(ci?ci.s:A()*60):(stay&&BF()?540:480),en=stay&&d<n-1?(DN()?1110:1200):(stay?660:1020);
   if(en>st)out.push({s:st,e:en,n:"のんびり過ごす",note:"予定は決めずに。お部屋でくつろいだり、敷地を散歩したり、気の向くままにお過ごしください。",mk:"憩",rest:1,ix:-1})}
  if(S.days===0&&out.length){const f0=Math.min(...out.map(o=>o.s))-B;fx.push({fx:1,s:f0,e:f0,n:"ご到着・受付",note:"体験の15分前までにフロントへお越しください",mk:"着"})}
@@ -608,9 +617,11 @@ function autoAssign(){const n=N(),old={};Object.keys(S.items).forEach(d=>(S.item
  S.items={};S.rest={};const keys=S.sel.x.concat(S.days?S.sel.s:[]);
  keys.forEach(k=>{const prev=(old[k]||[]).shift(),it=Object.assign({k:k},prev?{at:prev.at,a:prev.a,c:prev.c,fd:prev.fd}:{});
   if(prev&&prev.fd&&prev.dd<n){(S.items[prev.dd]=S.items[prev.dd]||[]).push(it);return}
+  const pk=PAIRK(k);if(pk&&!(prev&&prev.fd)){const pd=Object.keys(S.items).find(d=>(S.items[d]||[]).some(x=>x.k===pk));if(pd!=null){const L=S.items[pd],i=L.findIndex(x=>x.k===pk);L.splice(i+1,0,it);return}}
   const load=d=>(S.items[d]||[]).reduce((a,x)=>a+info(x.k,d,x).dur,0);let ds=Array.from({length:n},(_,d)=>d).sort((a,b)=>load(a)-load(b)||a-b);
   if(k[0]==="x"&&D.ex[+k.slice(1)].k==="takigyo"&&S.days)ds=ds.filter(d=>d>0).concat(ds.filter(d=>d===0));
-  let ok=false;for(const d of ds){const before=lay(d).sev.length;(S.items[d]=S.items[d]||[]).push(it);const L=lay(d);if(!L.out.some(o=>o.nofit)&&L.sev.length<=before){ok=true;break}S.items[d].pop()}
+  const mate=pk&&keys.includes(pk)?{k:pk}:null;
+  let ok=false;for(const d of ds){const before=lay(d).sev.length;(S.items[d]=S.items[d]||[]).push(it);if(mate)S.items[d].push(mate);const L=lay(d);if(mate)S.items[d].pop();if(!L.out.some(o=>o.nofit)&&L.sev.length<=before){ok=true;break}S.items[d].pop()}
   if(!ok)(S.items[ds[0]]=S.items[ds[0]]||[]).push(it)})}
 function wzHead(st,i,tot,q,sub){return'<div class="wz"><div class="wzt">'+(i>0?'<button type="button" class="wzb" data-back>‹ 戻る</button>':'<span></span>')+'<span class="wzn">'+(i+1)+' / '+tot+'</span></div><div class="wzp" aria-hidden="true"><span style="width:'+Math.round((i+1)/tot*100)+'%"></span></div><h3 class="wzq">'+q+'</h3>'+(sub?'<p class="wzs">'+sub+'</p>':'')}
 const nextB=(l,dis)=>'<button type="button" class="wznx" data-next'+(dis?' disabled':'')+'>'+l+'</button>';
@@ -638,12 +649,12 @@ function render(){SV();const n=N(),st=STEPS();if(S.step>=st.length)S.step=st.len
   h+=wzHead(cur,S.step,st.length,S.quick?"興味のある体験はございますか？":"受けてみたい体験は？",S.quick?"いくつでも選べます。なければ、そのまま次へ。":"いくつでも選べます。時刻と日は、自動で組みます。")+'<div class="pks">'+D.ex.map((e,i)=>{const on=S.sel.x.includes("x"+i);return'<button type="button" class="pk'+(on?" on":"")+'" data-wsel="x'+i+'" aria-pressed="'+on+'"><i class="th" style="background-image:url('+e.i+');background-position:'+e.bp+'"></i><b>'+E(e.n)+'</b><small>'+dur(e.m)+'・大人'+Y(e.p)+'</small></button>'}).join("")+'</div>'+nextB(cn?cn+"つ選んで次へ（体験の目安 "+Y(pr)+"）":(S.quick?"特にない（料金の目安を見る）":S.days?"体験なしで次へ":"体験を選んでください"),!cn&&!S.days&&!S.quick)+'</div>'}
  else if(cur==="spot"){h+=wzHead(cur,S.step,st.length,"行ってみたい場所は？","いくつでも選べます。鳴鳳堂からの車の時間も入れて組みます。")+'<div class="chips">'+Object.keys(D.cat).map(c=>'<button type="button" data-cat="'+c+'" aria-pressed="'+(S.cat===c||S.cat==="x"&&c==="s")+'">'+E(D.cat[c])+'</button>').join("")+'</div><div class="pks">'+D.sp.map((s,i)=>[s,i]).filter(([s])=>s.c===(S.cat==="x"?"s":S.cat)).map(([s,i])=>{const on=S.sel.s.includes("s"+i);return'<button type="button" class="pk'+(on?" on":"")+'" data-wsel="s'+i+'" aria-pressed="'+on+'"><i class="mk">'+MK[s.c]+'</i><b>'+E(s.n)+'</b><small>車で片道約'+s.m+'分</small><em>'+E(s.d)+'</em></button>'}).join("")+'</div>'+nextB(S.sel.s.length?S.sel.s.length+"か所を選んで、予定表をつくる":"予定表をつくる")+'</div>'}
  else{const Ls=Array.from({length:n},(_,d)=>lay(d)),rm0=S.room?D.rooms.find(r=>r.k===S.room):null,ix=k=>st.indexOf(k);
-  h+='<div class="wz res"><div class="wzt"><button type="button" class="wzb" data-back>‹ 戻る</button><span class="wzn">'+(S.quick?"料金の目安":S.days?"予定表":"体験の時間")+'</span></div><h3 class="wzq">旅の予定表</h3><p class="wzs">時刻は自動で組んでいます。「時刻」で変えたり、「×」で外したりできます。</p>'+
+  h+='<div class="wz res"><div class="wzt"><button type="button" class="wzb" data-back>‹ 戻る</button><span class="wzn">'+(S.quick?"料金の目安":S.days?"予定表":"体験の時間")+'</span></div><h3 class="wzq">旅の予定表</h3><p class="wzs">時刻は自動で組んでいます。「時刻」で変えたり、「×」で外したりできます。</p><p class="wzs dgh">予定を長押しすると、指で動かして順番や日を入れ替えられます。</p>'+
   '<div class="rsum">'+[["日数",S.days?S.days+"泊"+(S.days+1)+"日":"日帰り","days"],["人数","大人"+S.ppl+"名"+(S.kid?"・子ども"+S.kid+"名":"")+(S.inf?"・7歳未満"+S.inf+"名":""),"ppl"],["日にち",S.date?dlabel(0)+(S.days&&S.arr!=null?"　"+hm(S.arr*60)+"着":""):"未定","date"]].concat(S.days?[["お泊まり",rm0?rm0.n:"未定","room"],["お食事",PLN(1),"meal"]].concat(DN()||S.quick?[]:[["夕食",S.din>=0?D.eat[S.din].n:"あとで決める","dinner"]]):[]).map(([a,b,k])=>'<button type="button" data-goto="'+ix(k)+'"><span>'+a+'</span><b>'+E(b)+'</b><em>変える</em></button>').join("")+'</div>';
   if(!S.days)h=h.replace('<h3 class="wzq">旅の予定表</h3><p class="wzs">時刻は自動で組んでいます。「時刻」で変えたり、「×」で外したりできます。</p>','<h3 class="wzq">体験の時間</h3><p class="wzs">時刻は目安です。「時刻」で変えたり、「×」で外したりできます。</p>');
   if(S.quick)h=h.replace('<h3 class="wzq">旅の予定表</h3><p class="wzs">時刻は自動で組んでいます。「時刻」で変えたり、「×」で外したりできます。</p>','<h3 class="wzq">料金の目安</h3><p class="wzs">細かい予定は、あとから決められます。</p>');
-  if(!S.quick)Ls.forEach((L,d)=>{h+='<div class="rday"><h4>'+(n>1?KJ[d]+"日目":"当日")+(dlabel(d)?'<small>'+dlabel(d)+'</small>':'')+'</h4>'+(L.lv>0?'<div class="lv lv'+L.lv+'"><b>'+LV[L.lv]+'</b><ul>'+L.sev.concat(L.tig).map(x=>'<li>'+E(x)+'</li>').join("")+'</ul></div>':'')+
-   '<ol class="tl">'+L.all.map(a=>a.arrv?arrCard(a):a.civ?ciCard(a):'<li class="it'+(a.fx?" fx":"")+(a.nofit?" nf":"")+'"><time><b>'+hm(a.s)+'</b>'+(a.e>a.s?'<span>〜'+hm(a.e)+'</span>':'')+'</time><i class="dt"></i><div class="cd">'+(a.th?'<i class="th" style="background-image:url('+a.th+')"></i>':'<i class="mk">'+(a.mk||"・")+'</i>')+'<div class="tx"><b>'+E(a.n)+(a.par?'<span class="au pr">同時刻・別の方</span>':'')+'</b><small'+(a.free?' class="free"':'')+'>'+E(a.note)+'</small>'+(a.yen?'<span class="yen">¥'+a.yen.toLocaleString()+'</span>':'')+'</div>'+(a.fx?'':'<div class="op"><button type="button" data-ed="'+a.ix+'" data-dd="'+d+'" aria-label="'+E(a.n)+'の時刻を変える">時刻</button><button type="button" data-rm="'+a.ix+'" data-dd="'+d+'" aria-label="'+E(a.n)+'を外す">×</button></div>')+'</div></li>').join("")+'</ol>'+(S.days&&d<n-1&&!DN()&&!(S.din>=0)?eatBox():'')+(S.days?'<button type="button" class="addb rad" data-addday="'+d+'" aria-expanded="'+(S.open===d)+'">'+(n>1?KJ[d]+"日目に":"")+'予定を足す</button>'+(S.open===d?picker(d):''):'')+'</div>'});
+  if(!S.quick)Ls.forEach((L,d)=>{h+='<div class="rday" data-day="'+d+'"><h4>'+(n>1?KJ[d]+"日目":"当日")+(dlabel(d)?'<small>'+dlabel(d)+'</small>':'')+'</h4>'+(L.lv>0?'<div class="lv lv'+L.lv+'"><b>'+LV[L.lv]+'</b><ul>'+L.sev.concat(L.tig).map(x=>'<li>'+E(x)+'</li>').join("")+'</ul></div>':'')+
+   '<ol class="tl">'+L.all.map(a=>a.arrv?arrCard(a):a.civ?ciCard(a):'<li class="it'+(a.fx?" fx":"")+(a.nofit?" nf":"")+'"'+(!a.fx&&a.ix>=0&&!a.rest?' data-di="'+a.ix+'" data-dd="'+d+'"':'')+'><time><b>'+hm(a.s)+'</b>'+(a.e>a.s?'<span>〜'+hm(a.e)+'</span>':'')+'</time><i class="dt"></i><div class="cd">'+(a.th?'<i class="th" style="background-image:url('+a.th+')"></i>':'<i class="mk">'+(a.mk||"・")+'</i>')+'<div class="tx"><b>'+E(a.n)+(a.par?'<span class="au pr">同時刻・別の方</span>':'')+'</b><small'+(a.free?' class="free"':'')+'>'+E(a.note)+'</small>'+(a.yen?'<span class="yen">¥'+a.yen.toLocaleString()+'</span>':'')+'</div>'+(a.fx?'':'<div class="op"><button type="button" data-ed="'+a.ix+'" data-dd="'+d+'" aria-label="'+E(a.n)+'の時刻を変える">時刻</button><button type="button" data-rm="'+a.ix+'" data-dd="'+d+'" aria-label="'+E(a.n)+'を外す">×</button></div>')+'</div></li>').join("")+'</ol>'+(S.days&&d<n-1&&!DN()&&!(S.din>=0)?eatBox():'')+(S.days?'<button type="button" class="addb rad" data-addday="'+d+'" aria-expanded="'+(S.open===d)+'">'+(n>1?KJ[d]+"日目に":"")+'予定を足す</button>'+(S.open===d?picker(d):''):'')+'</div>'});
   h+=(S.quick?'<button type="button" class="wznx" data-toplan>細かい予定も組んでみる</button>':'')+'<button type="button" class="wzsk" data-goto="'+ix("exp")+'">体験'+(S.days&&!S.quick?'や行き先':'')+'を選び直す</button></div>';
   let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))price+=exCost(e,PA(it),PC(it))}else drive+=D.sp[+it.k.slice(1)].m*2});
   const rm=rm0,worst=Math.max(...Ls.map(x=>x.lv)),stayY=S.days&&rm?rm.pp[[0,1,3,2][S.plan]]*S.ppl*S.days:0,totY=price+stayY;
@@ -712,6 +723,28 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  else if(b.classList.contains("addb"))keep(()=>{S.open=!S.open})});
 box.addEventListener("input",ev=>{const t=ev.target;if(t.closest(".scf")&&t.name){S.f[t.name]=t.value;if(S.fst&&S.fst!=="sending")S.fst=""}});
 box.addEventListener("focusout",ev=>{const t=ev.target;if(t.id==="sim-date"&&t.dataset.dirty)setTimeout(()=>keep(()=>{}),0)});
+/* long-press drag to rearrange */
+let dg=null;const DGT=420;
+function dgStart(li,x,y){const r=li.getBoundingClientRect(),ph=document.createElement("li");ph.className="dgph";ph.style.height=r.height+"px";li.parentNode.insertBefore(ph,li);
+ const w=document.createElement("ol");w.className="tl dgw";w.style.width=r.width+"px";w.style.left=r.left+"px";w.style.top=r.top+"px";w.appendChild(li.cloneNode(true));box.appendChild(w);li.classList.add("dgsrc");
+ dg={li,w,ph,oy:y-r.top,from:+li.dataset.dd,ix:+li.dataset.di,y};if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}document.documentElement.classList.add("dging")}
+function dgMove(x,y){if(!dg)return;dg.y=y;dg.w.style.top=(y-dg.oy)+"px";dg.w.style.visibility="hidden";const el=document.elementFromPoint(x,y);dg.w.style.visibility="";
+ const ol=el&&el.closest?el.closest(".rday ol.tl"):null;if(ol){const cs=[...ol.children].filter(c=>c!==dg.ph&&c!==dg.li);let ref=null;for(const c of cs){const r=c.getBoundingClientRect();if(y<r.top+r.height/2){ref=c;break}}ol.insertBefore(dg.ph,ref)}
+ if(y<70)scrollBy(0,-12);else if(y>innerHeight-70)scrollBy(0,12)}
+function dgEnd(){if(!dg)return;const{li,w,ph,from,ix}=dg;w.remove();dg=null;document.documentElement.classList.remove("dging");const ol=ph.parentNode,day=+(ol.closest(".rday").dataset.day);
+ const order=[...ol.children].filter(c=>c!==li).map(c=>c===ph?"P":(c.dataset&&c.dataset.di!=null&&+c.dataset.dd===day?+c.dataset.di:null)).filter(v=>v!==null);li.remove();ph.remove();
+ keep(()=>{const src=S.items[from]||[],it=src[ix];if(!it)return;const L=S.items[day]=S.items[day]||[],keepL=order.map(v=>v==="P"?it:L[v]).filter(Boolean);
+  if(from!==day){src.splice(ix,1);if(!keepL.includes(it))keepL.push(it)}const rest=L.filter(x=>!keepL.includes(x)&&x!==it);S.items[day]=keepL.concat(rest);
+  it.at=null;it.fd=1;S.mo=S.mo||{};S.mo[day]=1})}
+box.addEventListener("touchstart",ev=>{const li=ev.target.closest&&ev.target.closest("li[data-di]");if(!li||ev.target.closest("button")||ev.touches.length>1)return;const t=ev.touches[0],sx=t.clientX,sy=t.clientY;
+ const tm=setTimeout(()=>{dgStart(li,sx,sy)},DGT),cancel=e=>{const u=e.touches&&e.touches[0];if(!dg&&u&&Math.hypot(u.clientX-sx,u.clientY-sy)>8){clearTimeout(tm);cl()}},
+ cl=()=>{li.removeEventListener("touchmove",cancel);removeEventListener("touchend",fin);removeEventListener("touchcancel",fin)},fin=()=>{clearTimeout(tm);cl();dgEnd()};
+ li.addEventListener("touchmove",cancel,{passive:true});addEventListener("touchend",fin);addEventListener("touchcancel",fin)},{passive:true});
+addEventListener("touchmove",ev=>{if(!dg)return;ev.preventDefault();const t=ev.touches[0];dgMove(t.clientX,t.clientY)},{passive:false});
+box.addEventListener("mousedown",ev=>{const li=ev.target.closest&&ev.target.closest("li[data-di]");if(!li||ev.target.closest("button")||ev.button)return;ev.preventDefault();const sx=ev.clientX,sy=ev.clientY,tm=setTimeout(()=>dgStart(li,sx,sy),DGT);
+ const mv=e=>{if(dg)dgMove(e.clientX,e.clientY);else if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)clearTimeout(tm)},up=()=>{clearTimeout(tm);removeEventListener("mousemove",mv);removeEventListener("mouseup",up);dgEnd()};
+ addEventListener("mousemove",mv);addEventListener("mouseup",up)});
+box.addEventListener("contextmenu",ev=>{if(ev.target.closest&&ev.target.closest("li[data-di]"))ev.preventDefault()});
 box.addEventListener("change",ev=>{const t=ev.target;if(t.id==="sim-nights"){keep(()=>{S.lg=Math.max(4,Math.min(14,Math.round(+t.value)||4));S.days=S.lg});return}if(t.id==="sim-date"){S.date=t.value;if(document.activeElement===t)t.dataset.dirty=1;else keep(()=>{})}else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)keep(()=>{S.sheet=null})});
 try{const sv=JSON.parse(localStorage.getItem("mh-sim")||"null");if(sv&&sv.s&&Date.now()-sv.t<7*864e5)Object.assign(S,sv.s,{sheet:null,cal:false,fst:"",cons:false,fresh:null,f:{},rz:0});const back=sessionStorage.getItem("mh-sim-back")==="1",y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
