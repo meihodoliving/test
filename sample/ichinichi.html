@@ -492,7 +492,7 @@ function cal(){const t=new Date();t.setHours(0,0,0,0);if(!S.cm){const b=S.date?n
  return h+'</div><p class="caln">空き状況は、準備ができしだいこのカレンダーに表示します。</p></div>'}
 function arrCard(a){const un=S.arr==null,open=S.arrO;return'<li class="it fx arv'+(un?" un":"")+'"><time><b>'+(un?"—":hm(a.s))+'</b></time><i class="dt"></i><div class="cd"><i class="mk">着</i><div class="tx"><b>ご到着</b><small>'+(un?"到着の時刻は未定です。「時刻」で選べます。":"フロントで受付をします")+'</small>'+(open?'<div class="arrs2">'+HS(9,18).map(x=>'<button type="button" data-arr="'+x+'" aria-pressed="'+(S.arr===x)+'">'+hm(x*60)+'</button>').join("")+'</div>':'')+'</div>'+('<div class="op"><button type="button" data-arrpick aria-label="ご到着の時刻を変える">時刻</button></div>')+'</div></li>'}
 function ciCard(a){const open=S.ciO;return'<li class="it fx arv"><time><b>'+hm(a.s)+'</b></time><i class="dt"></i><div class="cd"><i class="mk">宿</i><div class="tx"><b>チェックイン</b><small>フロントで受付をして、一棟貸しの宿泊棟へ（15:00〜20:00）</small>'+(open?'<div class="arrs2">'+HS(15,20).map(x=>'<button type="button" data-ci="'+x+'" aria-pressed="'+(CI()===x)+'"'+(S.arr!=null&&x<S.arr?" disabled":"")+'>'+hm(x*60)+'</button>').join("")+'</div>':'')+'</div><div class="op"><button type="button" data-cipick aria-label="チェックインの時刻を変える">時刻</button></div></div></li>'}
-const STEPS=()=>S.quick?(S.days?["days","ppl","mode","date","room","meal","exp","res"]:["days","ppl","mode","date","exp","res"]):(S.days?["days","ppl","mode","date","room","meal"].concat(DN()?[]:["dinner"],["exp","spot","res"]):["days","ppl","mode","date","exp","res"]);
+const STEPS=()=>S.quick?(S.days?["days","ppl","mode","date","room","meal","exp","res"]:["days","ppl","date","exp","res"]):(S.days?["days","ppl","mode","date","room","meal"].concat(DN()?[]:["dinner"],["exp","spot","res"]):["days","ppl","date","exp","res"]);
 const MEALS=[[2,"sushi","朝夕2食付き","夕食は鮨割烹コース（1日1組）、朝は和朝食"],[2,"kappo","朝夕2食付き","夕食は割烹コース、朝は和朝食"],[3,"kappo","夕食付き","夕食は割烹コース（朝食なし）"],[1,"kappo","朝食付き","朝に和朝食。夕食は、周辺のお店を次の画面でお選びいただけます"],[0,"kappo","素泊まり","夕食は、周辺のお店を次の画面でお選びいただけます"]];
 function autoAssign(){const n=N(),old={};Object.keys(S.items).forEach(d=>(S.items[d]||[]).forEach(it=>{(old[it.k]=old[it.k]||[]).push(Object.assign({dd:+d},it))}));
  S.items={};S.rest={};const keys=S.sel.x.concat(S.days?S.sel.s:[]);
@@ -556,7 +556,7 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  else if(ds.toplan!=null){S.quick=0;const st=STEPS();goStep(st.indexOf(S.days?"spot":"res"))}
  else if(ds.wdin!=null){S.din=+ds.wdin;goStep(S.step+1)}
  else if(ds.dg)keep(()=>{S.dg=ds.dg});
- else if(ds.wdays!=null){S.days=+ds.wdays;S.dv=1;S.dlong=0;goStep(S.step+1)}
+ else if(ds.wdays!=null){S.days=+ds.wdays;S.dv=1;S.dlong=0;if(!S.days)S.quick=0;goStep(S.step+1)}
  else if(ds.dlong!=null)keep(()=>{S.dlong=1;S.dv=1;S.days=S.lg});
  else if(ds.nt)keep(()=>{S.lg=Math.max(4,Math.min(14,S.lg+ +ds.nt));S.days=S.lg});
  else if(ds.next!=null)goStep(S.step+1);
