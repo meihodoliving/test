@@ -909,7 +909,7 @@ def build(lang):
 <main class="wrap">
   <section class="lead f">{B['lead'] + (SMP.ABOUT_LINK if SAMPLE else '')}</section>
   <i class="sen" aria-hidden="true"></i>
-  <dl class="nums f">{facts}</dl>{story}
+  {story}
   <h2 class="h f">{B['h_fac']}</h2>
 </main>
 <section class="facs">{facs}</section>
