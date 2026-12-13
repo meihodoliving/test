@@ -384,6 +384,8 @@ def sim_html(exps, P=''):
 .sim .stayy b{display:block;margin:6px 0 4px;font:300 clamp(26px,5vw,36px)/1.1 "Cormorant Garamond",serif;color:var(--kami)}.sim .stayy .tot b{color:var(--g);font-size:clamp(30px,6vw,44px)}
 .sim .stayy small{display:block;font-size:11.5px;line-height:1.7;color:var(--kami2)}
 .sim .kari{margin:14px 0 0;font-size:11.5px;line-height:1.8;color:#ef8f5f;text-align:center;letter-spacing:.03em}
+.sim .sppl{margin:0 0 4px}.sim .sppn{margin:6px 0 0;font-size:12.5px;color:var(--g);letter-spacing:.06em;text-align:right}
+.sim .slots button.par small{color:#9fc3a8}.sim .cd .tx .au.pr{color:#9fc3a8;border-color:rgba(159,195,168,.4)}
 @media (prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>'''
     js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),
@@ -392,12 +394,14 @@ const hm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0"),E=s=>String(s).rep
 const WK="日月火水木金土",N=()=>S.days===0?1:S.days+1,KJ=["一","二","三","四","五"],B=15,r15=m=>Math.ceil(m/15)*15;
 const dlabel=d=>{if(!S.date)return"";const t=new Date(S.date+"T00:00:00");t.setDate(t.getDate()+d);return(t.getMonth()+1)+"/"+t.getDate()+"（"+WK[t.getDay()]+"）"};
 const MK={s:"観",o:"湯",a:"遊",e:"食",f:"遠"},dur=m=>m>60&&m%60==0?"約"+m/60+"時間":m+"分",dname=d=>N()>1?KJ[d]+"日目":"";
-const exAd=e=>(e.g4&&S.ppl>=4?e.g4:e.p),exCost=e=>exAd(e)*S.ppl+(S.kid&&e.c?e.c*S.kid:0);
-const exNote=e=>"大人"+S.ppl+"名 "+Y(exAd(e)*S.ppl)+(S.kid?(e.c?"・子ども"+S.kid+"名 "+Y(e.c*S.kid):"・子どもの料金はお問い合わせください"):"")+(S.inf?"・7歳未満は無料":"");
+const PA=it=>it&&it.k[0]==="x"&&it.a!=null?Math.min(it.a,S.ppl):S.ppl,PC=it=>it&&it.k[0]==="x"&&it.c!=null?Math.min(it.c,S.kid):S.kid,PT=()=>S.ppl+S.kid;
+const exAd=(e,a)=>(e.g4&&a>=4?e.g4:e.p),exCost=(e,a,c)=>exAd(e,a)*a+(c&&e.c?e.c*c:0);
+const who=(a,c)=>[a?"大人"+a+"名":"",c?"子ども"+c+"名":""].filter(Boolean).join("・");
+const exNote=(e,a,c)=>[a?"大人"+a+"名 "+Y(exAd(e,a)*a):"",c?(e.c?"子ども"+c+"名 "+Y(e.c*c):"子どもの料金はお問い合わせください"):""].filter(Boolean).join("・");
 const BF=()=>S.plan===1||S.plan===2,DN=()=>S.plan===2||S.plan===3,PL=["素泊まり","朝食付き","朝夕2食付き","夕食付き"];
 const tfree=(e,d)=>e.k==="takigyo"&&S.days>0&&d>0;
-function info(k,d){if(k[0]==="x"){const e=D.ex[+k.slice(1)],f=tfree(e,d);return{n:e.n,th:e.i,dur:e.m,ex:e,tf:f,
-  note:t=>f&&t===420?"ご宿泊の方は朝7時の回が無料（前日までにお知らせください）":(f?"朝7時以外の時間はご相談ください・":"")+dur(e.m)+"・"+exNote(e)}}
+function info(k,d,it){if(k[0]==="x"){const e=D.ex[+k.slice(1)],f=tfree(e,d),a=it?PA(it):S.ppl,c=it?PC(it):S.kid;return{n:e.n,th:e.i,dur:e.m,ex:e,tf:f,a:a,c:c,
+  note:t=>f&&t===420?who(a,c)+"・ご宿泊の方は朝7時の回が無料（前日までにお知らせください）":(f?"朝7時以外の時間はご相談ください・":"")+dur(e.m)+"・"+exNote(e,a,c)}}
  const s=D.sp[+k.slice(1)],st=s.c==="f"?120:60;return{n:s.n,mk:MK[s.c],dur:s.m*2+st,sp:s,note:t=>"行き約"+s.m+"分・現地で約"+st+"分・帰り約"+s.m+"分（鳴鳳堂に戻るのは"+hm(t+s.m*2+st)+"ごろ）"}}
 function base(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[];
  if(first&&stay&&S.arr<15)fx.push({s:S.arr*60,e:S.arr*60,n:"ご到着",note:stay?"フロントで受付をします":"フロントで体験の受付をします",mk:"着"});
@@ -407,10 +411,10 @@ function base(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[];
  if(stay&&last)fx.push({s:660,e:660,n:"チェックアウト",note:"体験はチェックアウトの後にもご参加いただけます",mk:"発"});
  return fx.map(f=>Object.assign({fx:1},f))}
 function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[],bl=fx.filter(f=>f.e>f.s).map(f=>({s:f.s,e:f.e}));
- const add=(I,it,ix,t)=>{const o={s:t,e:t+I.dur,n:I.n,th:I.th,mk:I.mk,note:I.note(t),ix:ix,free:I.tf&&t===420,auto:it.at==null&&!I.tf};out.push(o);bl.push({s:t,e:t+I.dur,it:1})};
- items.forEach((it,ix)=>{const I=info(it.k,d),at=it.at!=null?it.at:(I.tf?420:null);if(at!=null)add(I,it,ix,at)});
+ const add=(I,it,ix,t)=>{const o={s:t,e:t+I.dur,n:I.n,th:I.th,mk:I.mk,note:I.note(t),ix:ix,free:I.tf&&t===420,auto:it.at==null&&!I.tf,ex:!!I.ex,pn:I.ex?I.a+I.c:PT(),part:I.ex&&I.a+I.c<PT()};out.push(o);bl.push({s:t,e:t+I.dur,it:1})};
+ items.forEach((it,ix)=>{const I=info(it.k,d,it),at=it.at!=null?it.at:(I.tf?420:null);if(at!=null)add(I,it,ix,at)});
  let cur=S.days===0?600:d===0?S.arr*60+B:(BF()?540:480);
- items.forEach((it,ix)=>{const I=info(it.k,d);if(it.at!=null||I.tf)return;let t=r15(cur);
+ items.forEach((it,ix)=>{const I=info(it.k,d,it);if(it.at!=null||I.tf)return;let t=r15(cur);
   for(let g=0;g<60;g++){const h=bl.find(b=>t<b.e+(b.it?B:0)&&t+I.dur>b.s-(b.it?B:0));if(!h)break;t=r15(h.e+(h.it?B:0))}
   if(t+I.dur>1260){t=r15(cur);add(I,it,ix,t);out[out.length-1].nofit=1;return}
   add(I,it,ix,t);cur=t+I.dur+B});
@@ -419,23 +423,26 @@ function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[
  if(S.days===0&&out.length){const f0=Math.min(...out.map(o=>o.s))-B;fx.push({fx:1,s:f0,e:f0,n:"ご到着・受付",note:"体験の15分前までにフロントへお越しください",mk:"着"})}
  const all=out.concat(fx).sort((a,b)=>a.s-b.s||(a.fx?-1:1)),sev=[],tig=[],seq=all.filter(a=>a.e>a.s&&!a.nofit&&!a.rest);
  out.filter(o=>o.nofit).forEach(o=>sev.push("「"+o.n+"」（"+dur(o.e-o.s)+"）を入れる時間が足りません。ほかの日にするか、予定を減らしてください。"));
- for(let i=1;i<seq.length;i++){const a=seq[i-1],b=seq[i];if(a.fx&&b.fx||a.free&&b.n==="朝食")continue;
-  if(b.s<a.e)sev.push("「"+a.n+"」と「"+b.n+"」の時間が重なっています。");else if(b.s-a.e<B)tig.push("「"+a.n+"」のあと「"+b.n+"」まで、移動や着替えの時間がほとんどありません。")}
+ const P=PT(),sep=(a,b)=>a.ex&&b.ex&&a.pn+b.pn<=P;seq.forEach(a=>{if(a.fx)a.pn=P});
+ for(let i=0;i<seq.length;i++)for(let j=i+1;j<seq.length;j++){const a=seq[i],b=seq[j];if(a.fx&&b.fx)continue;
+  if(b.s<a.e&&a.s<b.e){if(sep(a,b)){a.par=b.par=1}else sev.push("「"+a.n+"」と「"+b.n+"」の時間が重なっています。")}
+  else{const [x,y]=a.e<=b.s?[a,b]:[b,a];if(y.s-x.e<B&&!(x.free&&y.n==="朝食")&&!sep(x,y))tig.push("「"+x.n+"」のあと「"+y.n+"」まで、移動や着替えの時間がほとんどありません。")}}
  if(S.days>0&&d===0&&out.some(o=>o.s<S.arr*60))sev.push("ご到着（"+S.arr+":00）より前の予定があります。");
  if(seq.length&&Math.max(...seq.map(a=>a.e))>1260)sev.push("21時を過ぎる予定があります。");
  if(d===n-1&&out.length&&Math.max(...out.map(o=>o.e))>1020)tig.push("お帰りの日です。予定が夕方まで続くので、帰りの移動時間もお考えください。");
  return{all,out,sev,tig,lv:sev.length?2:tig.length?1:(out.length||S.rest[d]?0:-1)}}
-function slots(k,d){const I=info(k,d),L=lay(d),bl=L.all.filter(a=>a.e>a.s&&!(S.sheet&&S.sheet.edit!=null&&!a.fx&&a.ix===S.sheet.edit)),r=[];
- for(let t=S.days===0?540:420;t<=(S.days===0?1020:1200);t+=30){let st="";if(S.days>0&&d===0&&t<S.arr*60)continue;else{for(const b of bl){if(t<b.e&&t+I.dur>b.s){st="ng";break}if(t<b.e+B&&t+I.dur>b.s-B)st="tg"}}r.push([t,st])}return r}
+function slots(k,d){const sh=S.sheet||{},I=info(k,d,{k:k,a:sh.a,c:sh.c}),pn=I.ex?I.a+I.c:PT(),P=PT(),L=lay(d),bl=L.all.filter(a=>a.e>a.s&&!a.rest&&!(sh.edit!=null&&!a.fx&&a.ix===sh.edit)),r=[];
+ for(let t=S.days===0?540:420;t<=(S.days===0?1020:1200);t+=30){let st="";if(S.days>0&&d===0&&t<S.arr*60)continue;
+  for(const b of bl){const ok=I.ex&&b.ex&&!b.fx&&(b.pn||P)+pn<=P;if(t<b.e&&t+I.dur>b.s){if(ok){st=st||"par";continue}st="ng";break}if(!ok&&t<b.e+B&&t+I.dur>b.s-B&&st!=="par")st="tg"}r.push([t,st])}return r}
 const LV=["ゆとりのある日程です","ややタイトな日程です","かなりタイトな日程です"];
 const seg=(id,v,list)=>'<div class="seg" role="group">'+list.map(([x,l])=>'<button type="button" data-seg="'+id+'" data-v="'+x+'" aria-pressed="'+(x===v)+'">'+l+'</button>').join("")+'</div>';
 const stp=(id,l,sub,min,max)=>'<div class="stp"><span>'+l+(sub?'<small>'+sub+'</small>':'')+'</span><div><button type="button" data-st="'+id+'" data-v="-1" aria-label="'+l+'を減らす"'+(S[id]<=min?" disabled":"")+'>−</button><output>'+S[id]+'</output><button type="button" data-st="'+id+'" data-v="1" aria-label="'+l+'を増やす"'+(S[id]>=max?" disabled":"")+'>＋</button></div></div>';
-function sheet(){const sh=S.sheet,d=S.day,I=info(sh.k,d),at=sh.at,sl=slots(sh.k,d);
+function sheet(){const sh=S.sheet,d=S.day,I=info(sh.k,d,{k:sh.k,a:sh.a,c:sh.c}),at=sh.at,sl=slots(sh.k,d);
  const pv=at==="auto"?"空いている時間に自動で入れます":hm(at)+"〜"+hm(at+I.dur)+(I.sp?"（鳴鳳堂に戻るのは"+hm(at+I.dur)+"ごろ）":"");
- const cur=sl.find(x=>x[0]===at),wn=cur&&cur[1]==="ng"?"この時刻は、ほかの予定と重なります。":cur&&cur[1]==="tg"?"前後の予定との間がほとんどなく、タイトになります。":cur&&cur[1]==="pre"?"ご到着より前の時刻です。":"";
+ const cur=sl.find(x=>x[0]===at),wn=cur&&cur[1]==="par"?"同じ時間に、別の方がほかの体験をする形になります。":cur&&cur[1]==="ng"?"この時刻は、ほかの予定と重なります。":cur&&cur[1]==="tg"?"前後の予定との間がほとんどなく、タイトになります。":cur&&cur[1]==="pre"?"ご到着より前の時刻です。":"";
  return'<div class="sbg" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+E(I.n)+'の時刻を選ぶ"><div class="shd">'+(I.th?'<i class="th" style="background-image:url('+I.th+')"></i>':'<i class="mk">'+I.mk+'</i>')+'<div><b>'+E(I.n)+'</b><small>'+(I.sp?"往復と現地で約"+dur(I.dur).replace("約",""):dur(I.dur))+'</small></div><button type="button" class="x" data-close aria-label="閉じる">×</button></div>'+
-  '<p class="sq">'+(dname(d)?dname(d)+"の、":"")+'何時から？</p><div class="slots"><button type="button" class="auto" data-slot="auto" aria-pressed="'+(at==="auto")+'">おまかせ<small>空いている時間に入れます</small></button>'+
-  sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="ng"?"重なる":st==="tg"?"タイト":st==="pre"?"到着前":(I.tf&&t===420?"無料":"&nbsp;"))+'</small></button>').join("")+'</div>'+
+  (I.ex?'<p class="sq">どなたが参加しますか？</p><div class="ppl sppl">'+[["a","大人",S.ppl],["c","子ども（小学生）",S.kid]].filter(x=>x[2]>0).map(([id,l,mx])=>{const v=id==="a"?I.a:I.c,tot=I.a+I.c;return'<div class="stp"><span>'+l+'</span><div><button type="button" data-sp="'+id+'" data-v="-1" aria-label="'+l+'を減らす"'+(v<=0||tot<=1?" disabled":"")+'>−</button><output>'+v+'</output><button type="button" data-sp="'+id+'" data-v="1" aria-label="'+l+'を増やす"'+(v>=mx?" disabled":"")+'>＋</button></div></div>'}).join("")+'<p class="sppn">'+(I.tf&&at===420?"朝7時の滝行は無料です":"料金の目安："+(Y(exCost(I.ex,I.a,I.c))))+'</p></div>':'')+'<p class="sq">'+(dname(d)?dname(d)+"の、":"")+'何時から？</p><div class="slots"><button type="button" class="auto" data-slot="auto" aria-pressed="'+(at==="auto")+'">おまかせ<small>空いている時間に入れます</small></button>'+
+  sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="par"?"別の方と同時":st==="ng"?"重なる":st==="tg"?"タイト":st==="pre"?"到着前":(I.tf&&t===420?"無料":"&nbsp;"))+'</small></button>').join("")+'</div>'+
   '<p class="spv">'+pv+'</p>'+(wn?'<p class="swn">'+wn+'</p>':'')+'<button type="button" class="sok" data-ok>'+(sh.edit!=null?"この時刻に変える":(dname(d)?dname(d)+"に":"")+"加える")+'</button></div>'}
 function bookUrl(){const rm=D.rooms.find(r=>r.k===S.room),cd=S.plan===0?"L2979881":S.plan===1?"L2978694":S.plan===3?"L2979885":(S.dc==="sushi"?"L3186367":"L2979886");let y="",m="",dd="";if(S.date){[y,m,dd]=S.date.split("-");m=+m;dd=+dd}
  return"https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
@@ -443,7 +450,7 @@ function planText(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null;let
  t+="ご到着の日："+(S.date?S.date+"（"+dlabel(0)+"）":"未定")+"　"+S.arr+":00ごろ\n";
  t+="ご滞在："+(S.days?S.days+"泊"+(S.days+1)+"日":"日帰り")+"\n人数：大人"+S.ppl+"名"+(S.kid?"・子ども（小学生）"+S.kid+"名":"")+(S.inf?"・7歳未満"+S.inf+"名":"")+"\n";
  if(S.days)t+="お泊まりの棟："+(rm?rm.n:"未定")+"\nお食事："+PL[S.plan]+(DN()?"（"+(S.dc==="sushi"?"鮨割烹コース":"割烹コース")+"）":"")+"\n";
- for(let d=0;d<n;d++){const L=lay(d);t+="\n■ "+(n>1?KJ[d]+"日目":"当日")+(dlabel(d)?" "+dlabel(d):"")+(L.lv>0?"（"+LV[L.lv]+"）":"")+"\n";L.all.forEach(a=>{t+="　"+hm(a.s)+(a.e>a.s?"〜"+hm(a.e):"")+"　"+a.n+(a.auto?"（時刻おまかせ）":"")+"\n"})}
+ for(let d=0;d<n;d++){const L=lay(d);t+="\n■ "+(n>1?KJ[d]+"日目":"当日")+(dlabel(d)?" "+dlabel(d):"")+(L.lv>0?"（"+LV[L.lv]+"）":"")+"\n";L.all.forEach(a=>{const it=a.fx||a.rest?null:(S.items[d]||[])[a.ix];t+="　"+hm(a.s)+(a.e>a.s?"〜"+hm(a.e):"")+"　"+a.n+(it&&it.k[0]==="x"&&a.part?"（"+who(PA(it),PC(it))+"）":"")+(a.auto?"（時刻おまかせ）":"")+"\n"})}
  return t}
 function book(nx){const rm=S.room?D.rooms.find(r=>r.k===S.room):null,exs=[...new Set(Object.keys(S.items).filter(d=>!S.rest[d]).map(d=>S.items[d]).flat().filter(it=>it.k[0]==="x").map(it=>D.ex[+it.k.slice(1)].n))];let h='<div class="sbk"><h3>このしおりで予約する</h3><p class="sbkl"><span class="nw">ご自分で予約を進めることも、</span><span class="nw">鳴鳳堂にまとめて相談することもできます。</span></p><div class="sbks">';
  if(S.days)h+=rm?'<a class="sbkc" href="'+bookUrl()+'" target="_blank" rel="noopener"><i>1</i><b>宿泊を予約する</b><small>予約画面へ進みます。'+E(rm.n)+'・'+PL[S.plan]+'のプランが開き、空室と料金を確かめてそのまま予約できます。</small></a>':'<div class="sbkc off"><i>1</i><b>宿泊を予約する</b><small>上の「お泊まりの棟」を選ぶと進めます。</small></div>';
@@ -481,7 +488,7 @@ function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h=
  const L=Ls[S.day];
  if(L.lv>=0)h+='<div class="lv lv'+L.lv+'"><b>'+LV[L.lv]+'</b>'+(L.lv?'<ul>'+L.sev.concat(L.tig).map(x=>'<li>'+E(x)+'</li>').join("")+'</ul>':'')+'</div>';
  h+='<ol class="tl">'+L.all.map(a=>'<li class="it'+(a.fx?" fx":"")+(a.nofit?" nf":"")+(a.rest?" rs":"")+(!a.fx&&S.fresh===S.day+":"+a.ix?" new":"")+'"><time><b>'+hm(a.s)+'</b>'+(a.e>a.s?'<span>〜'+hm(a.e)+'</span>':'')+'</time><i class="dt"></i><div class="cd">'+
-   (a.th?'<i class="th" style="background-image:url('+a.th+')"></i>':'<i class="mk">'+(a.mk||"・")+'</i>')+'<div class="tx"><b>'+E(a.n)+(a.auto?'<span class="au">おまかせ</span>':'')+'</b><small'+(a.free?' class="free"':'')+'>'+E(a.note)+'</small></div>'+
+   (a.th?'<i class="th" style="background-image:url('+a.th+')"></i>':'<i class="mk">'+(a.mk||"・")+'</i>')+'<div class="tx"><b>'+E(a.n)+(a.auto?'<span class="au">おまかせ</span>':'')+(a.par?'<span class="au pr">同時刻・別の方</span>':'')+'</b><small'+(a.free?' class="free"':'')+'>'+E(a.note)+'</small></div>'+
    (a.fx||a.rest?'':'<div class="op"><button type="button" data-ed="'+a.ix+'" aria-label="'+E(a.n)+'の時刻を変える">時刻</button><button type="button" data-rm="'+a.ix+'" aria-label="'+E(a.n)+'を外す">×</button></div>')+'</div></li>').join("")+'</ol>';
  if(S.days===0){S.open=true;S.cat="x"}
  else if(S.rest[S.day])h+='<button type="button" class="restb on" data-rest>'+(n>1?KJ[S.day]+"日目も":"")+'予定を立てる</button>';
@@ -491,10 +498,10 @@ function render(){const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;let h=
   (S.cat==="x"?D.ex.map((e,i)=>'<button type="button" class="pk" data-add="x'+i+'">'+(cnt["x"+i]?'<span class="cnt">'+cnt["x"+i]+'</span>':'')+'<i class="th" style="background-image:url('+e.i+');background-position:'+e.bp+'"></i><b>'+E(e.n)+'</b><small>'+dur(e.m)+'・'+(tfree(e,S.day)?"朝7時は無料":"大人"+Y(e.p))+'</small></button>').join("")
    :D.sp.map((s,i)=>[s,i]).filter(([s])=>s.c===S.cat).map(([s,i])=>'<button type="button" class="pk" data-add="s'+i+'">'+(cnt["s"+i]?'<span class="cnt">'+cnt["s"+i]+'</span>':'')+'<i class="mk">'+MK[s.c]+'</i><b>'+E(s.n)+'</b><small>車で片道約'+s.m+'分</small><em>'+E(s.d)+'</em></button>').join(""))+'</div></div>'}
  h+='</section>';
- let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.rest[d]?[]:S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))price+=exCost(e)}else drive+=D.sp[+it.k.slice(1)].m*2});
+ let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.rest[d]?[]:S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))price+=exCost(e,PA(it),PC(it))}else drive+=D.sp[+it.k.slice(1)].m*2});
  const rm=S.room?D.rooms.find(r=>r.k===S.room):null,worst=Math.max(...Ls.map(x=>x.lv)),stayY=S.days&&rm?rm.pp[[0,1,3,2][S.plan]]*S.ppl*S.days:0,totY=price+stayY;
  h+='<div class="sum"><h3>旅のしおり</h3><p class="who">'+(S.date?dlabel(0)+"から・":"")+(S.days?S.days+"泊"+(S.days+1)+"日":"日帰り")+"・大人"+S.ppl+"名"+(S.kid?"・子ども"+S.kid+"名":"")+(S.inf?"・7歳未満"+S.inf+"名":"")+(S.days?'<br>'+(rm?E(rm.n):"お泊まりの棟は未選択")+"・"+PL[S.plan]+(DN()?"（"+(S.dc==="sushi"?"鮨割烹":"割烹")+"）":""):"")+'</p>'+
-  '<div class="nums"><div><b>'+nx+'<small>つ</small></b><span>体験</span></div><div>'+(S.days===0?(()=>{const m=(S.items[0]||[]).reduce((a,it)=>a+info(it.k,0).dur,0);return'<b>'+(m>=60?Math.floor(m/60)+'<small>時間</small>'+(m%60?m%60+'<small>分</small>':''):m+'<small>分</small>')+'</b><span>体験の時間</span></div>'})():'<b>'+(drive>=60?Math.floor(drive/60)+'<small>時間</small>'+(drive%60?drive%60+'<small>分</small>':''):drive+'<small>分</small>')+'</b><span>車での移動</span></div>')+'<div><b>'+(price?"¥"+price.toLocaleString():"—")+'</b><span>体験の料金</span></div></div>'+
+  '<div class="nums"><div><b>'+nx+'<small>つ</small></b><span>体験</span></div><div>'+(S.days===0?(()=>{const iv=lay(0).out.filter(o=>o.ex).map(o=>[o.s,o.e]).sort((x,y)=>x[0]-y[0]);let m=0,ce=-1;iv.forEach(([a,b])=>{if(a>=ce){m+=b-a;ce=b}else if(b>ce){m+=b-ce;ce=b}});return'<b>'+(m>=60?Math.floor(m/60)+'<small>時間</small>'+(m%60?m%60+'<small>分</small>':''):m+'<small>分</small>')+'</b><span>体験の時間</span></div>'})():'<b>'+(drive>=60?Math.floor(drive/60)+'<small>時間</small>'+(drive%60?drive%60+'<small>分</small>':''):drive+'<small>分</small>')+'</b><span>車での移動</span></div>')+'<div><b>'+(price?"¥"+price.toLocaleString():"—")+'</b><span>体験の料金</span></div></div>'+
   (S.days?'<div class="stayy"><div><span>宿泊の目安<em>仮</em></span><b>'+(stayY?"¥"+stayY.toLocaleString():"—")+'</b><small>'+(rm?E(rm.n)+"・"+PL[S.plan]+"・大人"+S.ppl+"名×"+S.days+"泊"+(S.kid?"（子どもの料金は別）":""):"お泊まりの棟を選ぶと表示します")+'</small></div><div class="tot"><span>合計の目安</span><b>'+(totY?"¥"+totY.toLocaleString():"—")+'</b><small>宿泊＋体験</small></div></div><p class="kari">※ 宿泊の金額は、サンプル用の仮の計算です（ホームページに載せている1名あたりの最低料金×人数×泊数）。実際の料金は、日にち・人数で変わります。</p>':'')+
   (worst===2?'<p class="tight l2">かなりタイトな日程になります。予定の間にゆとりをもたせると、落ち着いて過ごせます。</p>':worst===1?'<p class="tight l1">少しタイトな日があります。移動や着替えの時間にご注意ください。</p>':'')+
   '<p class="det">体験の料金は税込の目安です。'+(stayY?'':'宿泊・お食事の料金は含みません。')+'<br>時刻は目安です。体験の時間は、ご予約の状況により変わることがあります。</p>'+
@@ -511,7 +518,7 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  if(ds.close!=null)keep(()=>{S.sheet=null});
  else if(ds.slot)keep(()=>{S.sheet.at=ds.slot==="auto"?"auto":+ds.slot});
  else if(ds.ok!=null){const sh=S.sheet,d=S.day,at=sh.at==="auto"?null:sh.at;let ix;
-  if(sh.edit!=null){ix=sh.edit;S.items[d][ix].at=at}else{(S.items[d]=S.items[d]||[]).push({k:sh.k,at:at});ix=S.items[d].length-1}
+  const pa=sh.k[0]==="x"?{a:sh.a,c:sh.c}:{};if(sh.edit!=null){ix=sh.edit;Object.assign(S.items[d][ix],{at:at},pa)}else{(S.items[d]=S.items[d]||[]).push(Object.assign({k:sh.k,at:at},pa));ix=S.items[d].length-1}
   S.fresh=d+":"+ix;S.sheet=null;keep(()=>{});const o=lay(d).out.find(o=>o.ix===ix);toast((dname(d)?dname(d)+" ":"")+(o?hm(o.s)+"から":"")+"「"+info(S.items[d][ix].k,d).n+"」"+(sh.edit!=null?"に変えました":"を加えました"))}
  else if(ds.seg)keep(()=>{S[ds.seg]=+ds.v});
  else if(ds.dc)keep(()=>{S.dc=ds.dc});
@@ -529,8 +536,9 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  else if(ds.room)keep(()=>{S.room=S.room===ds.room?"":ds.room});
  else if(ds.day)keep(()=>{S.day=+ds.day});
  else if(ds.cat)keep(()=>{S.cat=ds.cat});
- else if(ds.add)keep(()=>{const I=info(ds.add,S.day);S.sheet={k:ds.add,at:I.tf?420:"auto"}});
- else if(ds.ed)keep(()=>{const it=S.items[S.day][+ds.ed],o=lay(S.day).out.find(o=>o.ix===+ds.ed);S.sheet={k:it.k,at:it.at!=null?it.at:(o&&!o.auto?o.s:"auto"),edit:+ds.ed}});
+ else if(ds.add)keep(()=>{const I=info(ds.add,S.day);S.sheet={k:ds.add,at:I.tf?420:"auto",a:S.ppl,c:S.kid}});
+ else if(ds.sp)keep(()=>{const sh=S.sheet,k=ds.sp,mx=k==="a"?S.ppl:S.kid;sh[k]=Math.max(0,Math.min(mx,(sh[k]??mx)+ +ds.v));if(sh.a+sh.c<1)sh[k]=1});
+ else if(ds.ed)keep(()=>{const it=S.items[S.day][+ds.ed],o=lay(S.day).out.find(o=>o.ix===+ds.ed);S.sheet={k:it.k,at:it.at!=null?it.at:(o&&!o.auto?o.s:"auto"),edit:+ds.ed,a:PA(it),c:PC(it)}});
  else if(ds.rm)keep(()=>{S.items[S.day].splice(+ds.rm,1)});
  else if(b.classList.contains("addb"))keep(()=>{S.open=!S.open})});
 box.addEventListener("input",ev=>{const t=ev.target;if(t.closest(".scf")&&t.name){S.f[t.name]=t.value;if(S.fst&&S.fst!=="sending")S.fst=""}});
