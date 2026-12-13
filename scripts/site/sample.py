@@ -399,11 +399,12 @@ def sim_html(exps, P=''):
 .sim .rmw{display:flex;flex-direction:column}
 .sim .rmd{align-self:flex-start;margin-top:6px;padding:6px 0;font-size:12px;letter-spacing:.16em;color:var(--g);background:linear-gradient(var(--g),var(--g)) 0 100%/100% 1px no-repeat}
 .sim .rmd::after{content:" ›"}
+.sim .reset{display:block;margin:14px auto 0;padding:8px 4px;font:inherit;font-size:12px;letter-spacing:.12em;color:#8c8473;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.sim .reset:hover{color:var(--kami2)}
 @media (prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>'''
     js = r'''<script>{const D=__DATA__,box=document.getElementById("simbox"),
 S={date:"",days:1,ppl:2,kid:0,inf:0,plan:2,dc:"kappo",room:"",f:{},cons:false,fst:"",rest:{},arr:13,day:0,items:{},open:false,cat:"x",fresh:null,sheet:null};
-const SV=()=>{try{const o=Object.assign({},S,{sheet:null,cal:false,fst:"",cons:false,fresh:null});sessionStorage.setItem("mh-sim",JSON.stringify(o))}catch(e){}};
+const S0=JSON.stringify(S),SV=()=>{try{const o=Object.assign({},S,{sheet:null,cal:false,fst:"",cons:false,fresh:null,f:{},rz:0});localStorage.setItem("mh-sim",JSON.stringify({t:Date.now(),s:o}))}catch(e){}};
 const hm=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0"),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),Y=n=>"¥"+n.toLocaleString();
 const WK="日月火水木金土",N=()=>S.days===0?1:S.days+1,KJ=["一","二","三","四","五"],B=15,r15=m=>Math.ceil(m/15)*15;
 const dlabel=d=>{if(!S.date)return"";const t=new Date(S.date+"T00:00:00");t.setDate(t.getDate()+d);return(t.getMonth()+1)+"/"+t.getDate()+"（"+WK[t.getDay()]+"）"};
@@ -519,7 +520,7 @@ function render(){SV();const n=N();if(S.day>=n)S.day=n-1;const tot=S.ppl+S.kid;l
   (S.days?'<div class="stayy"><div><span>宿泊の目安<em>仮</em></span><b>'+(stayY?"¥"+stayY.toLocaleString():"—")+'</b><small>'+(rm?E(rm.n)+"・"+PL[S.plan]+"・大人"+S.ppl+"名×"+S.days+"泊"+(S.kid?"（子どもの料金は別）":""):"お泊まりの棟を選ぶと表示します")+'</small></div><div class="tot"><span>合計の目安</span><b>'+(totY?"¥"+totY.toLocaleString():"—")+'</b><small>宿泊＋体験</small></div></div><p class="kari">※ 宿泊の金額は、サンプル用の仮の計算です（ホームページに載せている1名あたりの最低料金×人数×泊数）。実際の料金は、日にち・人数で変わります。</p>':'')+
   (worst===2?'<p class="tight l2">かなりタイトな日程になります。予定の間にゆとりをもたせると、落ち着いて過ごせます。</p>':worst===1?'<p class="tight l1">少しタイトな日があります。移動や着替えの時間にご注意ください。</p>':'')+
   '<p class="det">体験の料金は税込の目安です。'+(stayY?'':'宿泊・お食事の料金は含みません。')+'<br>時刻は目安です。体験の時間は、ご予約の状況により変わることがあります。</p>'+
-  '<button type="button" class="pdf" data-print>しおりを保存する（PDF）</button></div>'+book(nx);
+  '<button type="button" class="pdf" data-print>しおりを保存する（PDF）</button><button type="button" class="reset" data-reset>'+(S.rz?"もう一度押すと、すべて消えます":"予定を消して、最初からやり直す")+'</button></div>'+book(nx);
  const ni=Array.from({length:n},(_,d)=>S.rest[d]?0:(S.items[d]||[]).length).reduce((a,b)=>a+b,0)+(stayY?1:0),bump=totY!==S.lastP;S.lastP=totY;
  h+='<button type="button" class="cart" data-tosum aria-label="旅のしおりを見る"><span class="cn">'+(stayY?"宿＋":"")+'予定 <b>'+(ni-(stayY?1:0))+'</b></span><span class="cp"><small>'+(stayY?"合計（仮）":"体験の料金")+'</small>'+"¥"+(stayY?totY:price).toLocaleString()+'</span><span class="cg" aria-hidden="true"></span></button>';
  h+='<div class="toast" role="status" aria-live="polite"></div>'+(S.sheet?sheet():'');
@@ -536,6 +537,7 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
   S.fresh=d+":"+ix;S.sheet=null;keep(()=>{});const o=lay(d).out.find(o=>o.ix===ix);toast((dname(d)?dname(d)+" ":"")+(o?hm(o.s)+"から":"")+"「"+info(S.items[d][ix].k,d).n+"」"+(sh.edit!=null?"に変えました":"を加えました"))}
  else if(ds.seg)keep(()=>{S[ds.seg]=+ds.v});
  else if(ds.dc)keep(()=>{S.dc=ds.dc});
+ else if(ds.reset!=null){if(!S.rz){keep(()=>{S.rz=1});setTimeout(()=>{if(S.rz)keep(()=>{S.rz=0})},4000)}else{Object.assign(S,JSON.parse(S0));render();const t=box.querySelector(".shero");if(t)t.scrollIntoView({behavior:"smooth"})}}
  else if(ds.tosum!=null){const sm=box.querySelector(".sum");if(sm)sm.scrollIntoView({behavior:"smooth",block:"start"})}
  else if(ds.cal!=null)keep(()=>{S.cal=!S.cal});
  else if(ds.cm)keep(()=>{let[y,m]=S.cm;m+=+ds.cm;if(m<0){m=11;y--}if(m>11){m=0;y++}S.cm=[y,m]});
@@ -559,7 +561,7 @@ box.addEventListener("input",ev=>{const t=ev.target;if(t.closest(".scf")&&t.name
 box.addEventListener("focusout",ev=>{const t=ev.target;if(t.id==="sim-date"&&t.dataset.dirty)setTimeout(()=>keep(()=>{}),0)});
 box.addEventListener("change",ev=>{const t=ev.target;if(t.id==="sim-date"){S.date=t.value;if(document.activeElement===t)t.dataset.dirty=1;else keep(()=>{})}else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)keep(()=>{S.sheet=null})});
-try{const sv=JSON.parse(sessionStorage.getItem("mh-sim")||"null");if(sv)Object.assign(S,sv,{sheet:null,cal:false,fst:"",cons:false,fresh:null});const back=sessionStorage.getItem("mh-sim-back")==="1",y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem("mh-sim")||"null");if(sv&&sv.s&&Date.now()-sv.t<7*864e5)Object.assign(S,sv.s,{sheet:null,cal:false,fst:"",cons:false,fresh:null,f:{},rz:0});const back=sessionStorage.getItem("mh-sim-back")==="1",y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
 box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-leave]");if(!a)return;SV();try{sessionStorage.setItem("mh-sim-back","1");sessionStorage.setItem("mh-sim-y",String(scrollY))}catch(e){}},true);
 render()}</script>'''.replace('__DATA__', data)
     return css + '<div class="sim" id="simbox"></div>' + js
