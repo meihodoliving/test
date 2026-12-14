@@ -4193,5 +4193,5 @@ html[data-ul="en"] .home-h b small,html[data-ul="en"] .mid-br .j{display:none!im
  function tick(){try{var l=lg();if(document.documentElement.getAttribute("data-ul")!==l)document.documentElement.setAttribute("data-ul",l);noteDates();oth();}catch(e){}}
  setInterval(tick,900);tick();
 }catch(e){}})();</script>
-<div id="ops-badge">試作 meihodo.com</div></body>
+<div id="ops-badge">試作 meihodo.com</div><script>/* 試作だけ: お客様ページを開くリンクの下に「試作で開く」を足す(鍵は#の後ろで渡す) */(function(){function add(a){if(a.__gs)return;a.__gs=1;try{var u=new URL(a.href);if(!/\/guest\/?$/.test(u.pathname)||!u.searchParams.get("g"))return;var b=a.cloneNode(false);b.removeAttribute("id");b.textContent="試作で開く（新しいお客様ページ）";b.href="https://www.meihodo.com/guest/s/#g="+encodeURIComponent(u.searchParams.get("g"))+"&k="+encodeURIComponent(u.searchParams.get("k")||"");b.target="_blank";b.style.marginTop="8px";b.style.borderColor="#b3261e";b.style.color="#b3261e";a.parentNode.insertBefore(b,a.nextSibling);}catch(e){}}function sc(){[].forEach.call(document.querySelectorAll('a[href*="meihodo.com/guest?"]'),add);}try{new MutationObserver(sc).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}sc();})();</script></body>
 </html>
