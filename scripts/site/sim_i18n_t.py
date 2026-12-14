@@ -312,4 +312,5 @@ T += [
     ("ご紹介します。", " a night and two days.", "一晚两天的度过方式。", " 소개합니다."),
     ("一日", "一日", "一日", "一日"),
     ("石庭の岩", "Rocks in the stone garden", "石庭中的岩石", "석정의 바위"),
+    ("石庭を歩く人", "A person walking in the stone garden", "在石庭中行走的人", "석정을 걷는 사람"),
 ]
