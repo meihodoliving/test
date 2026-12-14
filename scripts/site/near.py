@@ -11,6 +11,7 @@ MEI = (32.9235488, 131.0129356)
 # 2026-12-09: 観光10件と「少し足をのばして」5件の車の時間は、Claude が道のりから見積もった目安(5分単位)。ゲストサービス由来ではない。
 # 2026-12-09: 西湯浦園地展望所を施設長の指示で追加。車の時間は Claude の見積もり、公式サイトは見つからないので空欄。
 # 2026-12-09: 「レストラン 藤屋」は公式サイトに長期休業とあるため一覧から外した(再開したら戻す)。
+# 2026-12-15: ASO MILK FACTORY を外し、乗馬・サイクリング・牧場と動物の10件を ROWS の末尾に追加(施設長の指示)。
 ROWS = """
 s||阿蘇神社|Aso Shrine|阿蘇市 一の宮町|Ichinomiya, Aso City|阿蘇の総社として知られる古社。門前町の散策も楽しめます。|An old shrine, the head shrine of Aso. The street in front of it is good for a walk.|20|32.9481|131.1157|asojinja.or.jp/
 s||大観峰|Daikanbo|阿蘇市 北外輪山|Northern rim, Aso City|外輪山の展望所。阿蘇五岳とカルデラを一望できます。|A lookout on the outer rim, with a view over the five peaks of Aso and the caldera.|25|32.9964|131.0673|www.asocity-kanko.jp/spot/daikanbou/
@@ -38,7 +39,6 @@ a|i|南阿蘇ふれあい農園|Minamiaso Fureai Farm|南阿蘇村 一関|Ichino
 a|i|南阿蘇 岩下さんちのいちご園|Iwashita Strawberry Farm|南阿蘇村 両併|Ryohei, Minamiaso|南阿蘇のいちご狩りの農園です。|A strawberry-picking farm in Minamiaso.|30|32.8170|131.1016|
 a|i|やっと見つけたとっておきのいちご畑|Yatto Mitsuketa Totteoki no Ichigo-batake|南阿蘇村 両併|Ryohei, Minamiaso|南阿蘇のいちご狩りの農園です。|A strawberry-picking farm in Minamiaso.|31|32.8171|131.0899|
 a|f|阿蘇カドリー・ドミニオン|Aso Cuddly Dominion|阿蘇市 黒川|Kurokawa, Aso City|クマや犬・猫、カピバラなどの動物とふれあえる施設です。|Meet bears, dogs, cats, capybaras and more.|9|32.9326|131.0669|www.cuddly.co.jp/
-a|f|ASO MILK FACTORY|ASO MILK FACTORY|阿蘇市 小里|Ozato, Aso City|チーズ工房・いちご狩り・バラ園がある牧場の施設です。|A dairy-farm facility with a cheese workshop, strawberry picking and a rose garden.|16|32.9761|131.0511|asomilkfactory.com/
 e|n|馬方そば屋|Umakata Sobaya|阿蘇市 永草(鳴鳳堂のすぐ近く)|Nagakusa, very close to Meihodo|石臼挽きの十割そば。山芋とろろそばや高菜を使ったそばのほか、そばとご飯物のセットもあります。|Stone-ground 100% buckwheat soba, including yam and takana soba, and set meals with rice.|4|32.9304|131.0208|
 e|u|文吾うどん|Bungo Udon|阿蘇市 西町|Nishimachi, Aso City|甘めの出汁ともちもちの麺。大きな海老天がのる一杯があります。|Sweet broth and chewy noodles, with a bowl topped by a large shrimp tempura.|15|32.9371|131.0968|www.instagram.com/bungo_udon/
 e|u|しんちゃんうどん|Shinchan Udon|阿蘇市 一の宮町|Ichinomiya, Aso City|古民家の雰囲気が残るうどん店。うどん定食や豆乳キムチうどんがあります。|An udon shop in an old house, with udon set meals and soy-milk kimchi udon.|20|32.9659|131.1148|
@@ -88,6 +88,16 @@ e|t|ごはん屋OKAGE|Gohan-ya OKAGE|阿蘇市 永草(鳴鳳堂の近く)|Nagaku
 e|t|あおい食堂|Aoi Shokudo|阿蘇市 永草(鳴鳳堂の近く)|Nagakusa, Aso City (near Meihodo)|定食やハンバーガーなどが食べられる食堂です。|A diner serving set meals and burgers.|5|32.9349|131.0314|
 e|t|Shokuzen家(植前家)|Shokuzen-ya|阿蘇市 赤水(鳴鳳堂の近く)|Akamizu, Aso City (near Meihodo)|定食や丼ものが食べられる食堂です。|A small diner serving set meals and rice bowls.|6|32.9154|130.9937|
 e|t|おべんとうのヒライ 阿蘇坊中店|Obento no Hirai (Aso Bochu)|阿蘇市 黒川(JR阿蘇駅の近く)|Kurokawa, Aso City (near JR Aso Station)|お弁当とお惣菜のお店。店内でうどん・ラーメン・丼ものなどの食事もできます。|A bento and deli shop where you can also eat in: udon, ramen and rice bowls.|12|32.9335|131.0706|
+a|h|阿蘇草千里乗馬クラブ|Aso Kusasenri Riding Club|阿蘇市 赤水(草千里ヶ浜)|Akamizu, Aso City (Kusasenri)|草千里ヶ浜の草原を、スタッフが引く馬に乗って回ります。5分から25分までのコースがあります。冬は休みの期間があります。|Staff-led horse rides across the Kusasenri grassland, with courses from 5 to 25 minutes. Closed for part of the winter.|25|32.8849|131.0525|aso-visitorcenter.com/
+a|h|阿蘇 乗馬クラブ ブルーグラス|Aso Riding Club Bluegrass|高森町 高森|Takamori, Takamori Town|草原などを馬で進む外乗りのコースがある乗馬クラブです。食事処と宿も併設しています。|A riding club with trail rides out across the grasslands. It also has a restaurant and lodging.|35|32.8273|131.1285|aso-bluegrass.com/
+a|c|MOYAI Tourist hub/Rental BICYCLE|MOYAI Tourist hub/Rental BICYCLE|阿蘇市 黒川(JR阿蘇駅前)|Kurokawa, by JR Aso Station|JR阿蘇駅前で、自転車を借りられる観光の拠点です。|A tourist hub by JR Aso Station where you can rent bicycles.|15|32.9371|131.0799|moyai-moyai.com/
+a|c|阿蘇サイクル・クライミングベース CLAMP|Aso Cycle & Climbing Base CLAMP|阿蘇市 内牧温泉|Uchinomaki Onsen|内牧温泉にある、レンタサイクルと屋内のボルダリングの施設です。阿蘇山上から下るサイクリングもあります。|Bicycle rental and an indoor bouldering wall in Uchinomaki Onsen. There is also a downhill ride from the top of Mt. Aso.|20|32.9774|131.0464|aso.ne.jp/clamp/
+a|c|アクティビティセンター南阿蘇|Activity Center Minamiaso|南阿蘇村 久石(道の駅 あそ望の郷くぎの内)|Kuseki, Minamiaso (Aso-bo-no-Sato Kugino roadside station)|道の駅 あそ望の郷くぎのの中にある、自転車を借りられる施設です。|A bicycle rental inside the Aso-bo-no-Sato Kugino roadside station.|30|32.8183|131.0410|minamiaso.info/
+a|f|阿蘇ファームランド ふれあい動物王国|Aso Farm Land Fureai Animal Kingdom|南阿蘇村 河陽|Kawayo, Minamiaso|阿蘇ファームランドの中にある動物園です。約35種類の動物に、エサやりなどでふれあえます。大人の付き添いが必要です(子どもだけでは入れません)。|A petting zoo inside Aso Farm Land, with about 35 kinds of animals to meet and feed. Children must come with an adult.|15|32.8980|131.0069|asofarmland.co.jp/
+a|f|モーモーファーム竹原牧場|Moomoo Farm Takehara Ranch|阿蘇市 西町|Nishimachi, Aso City|動物とふれあえる牧場です。乳しぼりや乗馬、ソーセージやバターづくりの体験があります。|A farm where you can meet the animals, with milking, horse riding, and sausage- and butter-making.|15|32.9297|131.0985|www.aso.ne.jp/~momo/
+a|f|南阿蘇ふれあい動物園 フェアリーテール|Minamiaso Fureai Zoo Fairy Tale|高森町 色見|Shikimi, Takamori Town|牛舎の跡を使った小さな動物園です。カピバラやヤギ、ヒツジなどにふれたり、エサをあげたりできます。|A small zoo in a former cattle barn. Touch and feed capybaras, goats, sheep and more.|35|32.8394|131.1127|fairytale-zoo.com/
+a|f|熊本市動植物園|Kumamoto City Zoological and Botanical Gardens|熊本市 東区|Higashi-ku, Kumamoto City|動物園と植物園がひとつになった熊本市の施設です。|Kumamoto City's zoo and botanical garden in one place.|60|32.7746|130.7477|www.ezooko.jp/
+a|f|くじゅう自然動物園|Kuju Nature Zoo|大分県 九重町(やまなみハイウェイ沿い)|Kokonoe, Oita (Yamanami Highway)|放し飼いのヤギやヒツジ、シカ、ラマなどに、ふれたりエサをあげたりできる動物園です。|A zoo where goats, sheep, deer, llamas and others roam free; you can touch and feed them.|65|33.1418|131.2394|oita-zoo.com/
 """
 
 # 2026-12-12 施設長の指示: 食事のジャンルはゲストサービスと同じ分け方にし、郷土料理→和食→あか牛・焼肉→ラーメン→定食・食堂→うどん→そば の順に並べる。
@@ -236,7 +246,6 @@ ROAD = {
     '南阿蘇 岩下さんちのいちご園': (23.3, 30),
     'やっと見つけたとっておきのいちご畑': (22.1, 30),
     '阿蘇カドリー・ドミニオン': (6.2, 10),
-    'ASO MILK FACTORY': (10.2, 15),
     '馬方そば屋': (1.5, 5),
     '文吾うどん': (8.9, 15),
     'しんちゃんうどん': (14.3, 20),
@@ -282,6 +291,16 @@ ROAD = {
     '高千穂峡': (59.8, 70),
     '湯布院': (71.3, 90),
     '別府': (94.6, 100),
+    '阿蘇草千里乗馬クラブ': (17.6, 25),
+    '阿蘇 乗馬クラブ ブルーグラス': (24.6, 35),
+    'MOYAI Tourist hub/Rental BICYCLE': (7.4, 15),
+    '阿蘇サイクル・クライミングベース CLAMP': (10.3, 20),
+    'アクティビティセンター南阿蘇': (18.6, 30),
+    '阿蘇ファームランド ふれあい動物王国': (8.4, 15),
+    'モーモーファーム竹原牧場': (9.6, 15),
+    '南阿蘇ふれあい動物園 フェアリーテール': (23.7, 35),
+    '熊本市動植物園': (39.7, 60),
+    'くじゅう自然動物園': (49.4, 65),
 }
 # 2026-12-12 施設長の指示: Googleマップの道順の図で、鳴鳳堂の位置(白い丸)に丸く小さくしたロゴを重ねる。
 # 図は Google の枠(中は触れない・位置も読めない)なので、枠の大きさを 横560×縦400 に固定し、縮尺(z)を決め、
@@ -314,7 +333,6 @@ GPOS = {
     '南阿蘇 岩下さんちのいちご園': (11, 239, 110),
     'やっと見つけたとっておきのいちご畑': (11, 248, 110),
     '阿蘇カドリー・ドミニオン': (13, 131, 237),
-    'ASO MILK FACTORY': (12, 234, 277),
     '馬方そば屋': (14, 234, 248),
     '文吾うどん': (12, 158, 224),
     'しんちゃんうどん': (12, 132, 273),
@@ -364,6 +382,16 @@ GPOS = {
     'あおい食堂': (14, 172, 279),
     'Shokuzen家(植前家)': (14, 354, 188),
     'おべんとうのヒライ 阿蘇坊中店': (13, 113, 244),
+    '阿蘇草千里乗馬クラブ': (12, 181, 150),
+    '阿蘇 乗馬クラブ ブルーグラス': (11, 217, 119),
+    'MOYAI Tourist hub/Rental BICYCLE': (12, 181, 223),
+    '阿蘇サイクル・クライミングベース CLAMP': (12, 231, 295),
+    'アクティビティセンター南阿蘇': (11, 282, 113),
+    '阿蘇ファームランド ふれあい動物王国': (13, 326, 118),
+    'モーモーファーム竹原牧場': (12, 155, 220),
+    '南阿蘇ふれあい動物園 フェアリーテール': (11, 228, 122),
+    '熊本市動植物園': (10, 375, 137),
+    'くじゅう自然動物園': (10, 197, 294),
 }
 
 GM_HL = {'ja': 'ja', 'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'ko': 'ko'}
@@ -529,6 +557,18 @@ def svg_map(L, t, c='s', lang='ja', yoko=False):
             b = (ax - w / 2, ay - 16, ax + w / 2, ay + 6)
             if free(b):
                 boxes.append(b); ar += f'<text class="ar" x="{ax:.1f}" y="{ay:.1f}">{E(nm)}</text>'
+    # 2026-12-15: 名前を書かない分類でも、図の外にある場所(熊本市動植物園・くじゅう自然動物園など)は丸の横に「この先」と書く
+    if c not in NAMED:
+        for n, o, i, px, py, off in pins:
+            if not off:
+                continue
+            w = _tw_(X['off'])
+            for bx, by, an, tx, ty in ((px + 17, py - 9, 'start', px + 17, py + 4.5), (px - 17 - w, py - 9, 'end', px - 17, py + 4.5),
+                                       (px - w / 2, py - 33, 'middle', px, py - 19), (px - w / 2, py + 15, 'middle', px, py + 28)):
+                b = (bx, by, bx + w, by + 18)
+                if free(b):
+                    boxes.append(b); lab += f'<text class="nm" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{an}">{E(X["off"])}</text>'
+                    break
     g += ar + lab
     for n, o, i, px, py, off in pins:
         g += f'<a class="pt" href="#{i}"><circle cx="{px:.1f}" cy="{py:.1f}" r="12"/><text x="{px:.1f}" y="{py+4.5:.1f}">{n}</text></a>'
@@ -560,7 +600,8 @@ def render(lang):
         k = 0
         for s in order:
             G = []
-            for o in [x for x in L if x['s'] == s]:
+            # 2026-12-15: アクティビティは、種類ごとに車の時間の近い順(同じ時間は ROWS の並び)
+            for o in sorted([x for x in L if x['s'] == s], key=lambda x: ROAD[x['n']['ja']][1] if c == 'a' else 0):
                 k += 1
                 G.append((k, o, f'nr-{c}{k}'))
             groups.append((s, G)); num += G
