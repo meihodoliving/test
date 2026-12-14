@@ -25,6 +25,7 @@ PLACE = {'kyudo': ['kyudojo'], 'iaido': ['budojo'], 'kendo': ['budojo'], 'karate
 MORE = {'kyudo': ['12.webp'], 'iaido': ['iaido.webp', '10.webp'], 'kendo': ['yoroi.webp'], 'kado': ['20.webp'], 'chado': ['15.webp'], 'bonseki': ['13.webp'], 'taiko': ['08.webp']}
 LANG_NOTE = '体験は日本語・英語・中国語で対応できます。'
 
+TAG = '<div class="smp-tag" aria-hidden="true">サンプル（確認用）</div>'
 CSS = """<style id="smp">
 /* 2026-12-14 施設長: パソコンでは上のメニューとロゴを大きく */
 @media (min-width:1200px){.gn .lg img{height:68px!important}.gn>a:not(.lg){font-size:18px!important}.gn .gl a{font-size:15.5px!important}.gn button.rsv{font-size:17px!important;padding:10px 24px!important}}
@@ -62,7 +63,7 @@ CSS = """<style id="smp">
 .lpr{white-space:pre-line}
 .story p{font-size:14.5px;line-height:2.2;letter-spacing:.06em;color:#d6cdbb;margin:0 0 14px}
 @media (min-width:1025px){.scene{font-size:19px}.day li{grid-template-columns:110px minmax(0,1fr);gap:0 30px}.day li::before{left:54px}.day time{font-size:22px}.day h3{font-size:24px}.day p{font-size:17px}.day figure{max-width:640px}.place.multi{grid-template-columns:repeat(4,1fr)}.place:not(.multi){max-width:760px;margin:0 auto}.sensei{max-width:760px;margin:0 auto}}
-</style><div class="smp-tag" aria-hidden="true">サンプル（確認用）</div>"""
+</style>""" + TAG
 
 # 予約・電話・フォームのタップを記録する(見た目は変わらない)
 # 2026-12-13 施設長: 予定の組み立てから棟の詳細を見たら、元の予定に戻れる動線(サンプル)
@@ -71,7 +72,7 @@ CSS = """<style id="smp">
 #   旅のしおり(予定の組み立て)からの「詳細を見る」は、これまでどおり「旅のしおりに戻る」(こちらが優先)
 #   ページの移り先の名前(「阿蘇を巡る」など)は、元のページがそのページの言語で書いておく
 BACK = ("""<script>(function(){try{var P=location.pathname.replace(/\\.html$/,''),SS=sessionStorage,mk=function(h,t){var b=document.createElement('a');b.href=h;b.className='simback';b.innerHTML='<span>‹</span>'+t;document.body.appendChild(b);return b};
-if(SS.getItem('mh-sim-back')==='1'&&!/\\/ichinichi$/.test(P)){mk('ichinichi.html#sim','旅のしおりに戻る');return}
+if(SS.getItem('mh-sim-back')==='1'&&!/\\/ichinichi\\/?$/.test(P)){mk('ichinichi.html#sim','旅のしおりに戻る');return}
 var g=JSON.parse(SS.getItem('mh-pg-back')||'null');if(!g)return;if(Date.now()-g.at>36e5){SS.removeItem('mh-pg-back');return}
 if(g.p===P){SS.removeItem('mh-pg-back');if(g.y&&!location.hash)setTimeout(function(){scrollTo(0,g.y)},80);return}
 var b=mk(g.u,g.t);b.addEventListener('click',function(){try{SS.setItem('mh-pg-y',String(g.y||0))}catch(e){}})}catch(e){}})()</script>"""
@@ -80,7 +81,7 @@ var b=mk(g.u,g.t);b.addEventListener('click',function(){try{SS.setItem('mh-pg-y'
 def BACK_FROM(label):
     return ("<script>(function(){var T=" + repr("「" + label + "」に戻る").replace("'", '"') + ";"
             "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-leave')||a.target==='_blank')return;"
-            "var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel|mailto|https?):/.test(h)||/(ichinichi|plan-[a-z]+)(\\.html)?([?#]|$)/.test(h))return;"
+            "var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel|mailto|https?):/.test(h)||/(ichinichi|plan-[a-z]+)(\\.html|\\/[a-z]*\\/?)?([?#]|$)/.test(h))return;"
             "try{sessionStorage.setItem('mh-pg-back',JSON.stringify({p:location.pathname.replace(/\\.html$/,''),u:location.pathname+location.search,y:Math.round(scrollY),t:T,at:Date.now()}))}catch(x){}},true)})()</script>")
 
 TRACK = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',t='';

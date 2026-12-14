@@ -364,6 +364,7 @@ CRUMB = {
     "contact": {"ja": "お問い合わせ", "en": "Contact", "zh-cn": "联系我们", "zh-tw": "聯絡我們"},
     "company": {"ja": "会社概要", "en": "Company", "zh-cn": "公司概要", "zh-tw": "公司概要"},
     "around": {"ja": "周辺情報", "en": "Around Meihodo", "zh-cn": "周边信息", "zh-tw": "周邊資訊"},
+    "ichinichi": {"ja": "鳴鳳堂での一日", "en": "A Day at Meihodo", "zh-cn": "在鸣凤堂的一天", "zh-tw": "在鳴鳳堂的一天"},
     "things-to-do": {
         "ja": "鳴鳳堂での過ごし方", "en": "Things to Do",
         "zh-cn": "鸣凤堂的度过方式", "zh-tw": "鳴鳳堂的度過方式",
@@ -959,6 +960,15 @@ def build_registry() -> list[Page]:
             pages.append(Page(path, lang, sec, sec, canonical_for(path), True,
                               _crumb(lang, (CRUMB[sec][lang], canonical_for(path)))))
 
+        # 2026-12-14 施設長の指示: 「鳴鳳堂での一日」(旅のしおり)と過ごし方の3つのプランを本番へ
+        day_path = f"{lang}/ichinichi/index.html"
+        pages.append(Page(day_path, lang, "ichinichi", "ichinichi", canonical_for(day_path), True,
+                          _crumb(lang, (CRUMB["ichinichi"][lang], canonical_for(day_path)))))
+        for slug in ("yukkuri", "sukoshi", "jikkuri"):
+            path = f"{lang}/ichinichi/{slug}/index.html"
+            pages.append(Page(path, lang, "plan", slug, canonical_for(path), True,
+                              _crumb(lang, (CRUMB["ichinichi"][lang], canonical_for(day_path)), (None, canonical_for(path)))))
+
         # The news index and the articles under it. Every language tree now
         # carries all three, so they go through the same loop as the rest and
         # alternates_for() finds a sibling in each language instead of
@@ -1068,7 +1078,7 @@ _KO = {
                        "seiseisya": "세이세이샤", "hinokinoma": "히노키노마"},
     "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "주주쓰당"},
     "CRUMB": {"home": "홈", "about": "소개", "access": "오시는 길", "accommodations": "숙소", "experiences": "체험",
-              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "contact": "문의", "company": "회사 개요", "around": "주변 정보", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
+              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "contact": "문의", "company": "회사 개요", "ichinichi": "메이호도에서의 하루", "around": "주변 정보", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
               "campaign-aso-fukkou": "아소 부흥 할인", "information": "공지사항",
               "news-aso-nakadake-alert-level-2": "아소산 나카다케 분화 경계 레벨 하향에 대하여",
               "news-kyushu-fukkowari-reservations": "규슈 부흥 할인 접수에 대하여"},
@@ -1142,6 +1152,23 @@ _PLANS_DESC = {
     'zh-tw': '鳴鳳堂（熊本縣阿蘇市）的住宿方案一覽。可從含壽司割烹或割烹晚餐、含日式早餐、不含餐的5個方案中選擇，並依6棟包棟住宿分別查看空房與價格後預約。',
     'ko': '메이호도(구마모토현 아소시)의 숙박 플랜 목록입니다. 스시 갓포 또는 갓포 코스 석식 포함, 일본식 조식 포함, 식사 없음의 5개 플랜 중에서 선택하고, 독채 6동별로 빈 객실과 요금을 확인해 예약할 수 있습니다.',
 }
+# 2026-12-14 「鳴鳳堂での一日」と3つのプラン
+_ICHI_DESC = {
+    'ja': ('鳴鳳堂（熊本県阿蘇市）での一泊二日の過ごし方の例と、旅のしおりづくり。日にちと人数、お泊まりの棟、お食事、体験を選ぶと、予定表と料金の目安ができ、そのままご予約のリクエストを送れます。',
+           {'yukkuri': '阿蘇を巡る一泊二日。鳴鳳堂に泊まり、阿蘇の景色をめぐる過ごし方の例です。', 'sukoshi': '道に触れる一泊二日。宿とお食事に、体験をひとつ加える過ごし方の例です。', 'jikkuri': '道に浸る一泊二日。到着した日から体験を重ねる過ごし方の例です。'}),
+    'en': ('Sample one-night stays at Meihodo in Aso, Kumamoto, and a trip planner. Choose your dates, party size, building, meals and experiences to get a schedule and price estimate, then send a booking request.',
+           {'yukkuri': 'Touring Aso: a sample one-night stay at Meihodo with time to see the Aso landscape.', 'sukoshi': 'A Taste of the Way: a sample one-night stay with lodging, meals and one experience.', 'jikkuri': 'Immersed in the Way: a sample one-night stay with experiences from the day you arrive.'}),
+    'zh-cn': ('鸣凤堂（熊本县阿苏市）一晚两天的度过方式示例与旅行手册制作。选择日期、人数、住宿栋、餐食和体验，即可生成行程表和参考价格，并可直接发送预约请求。',
+           {'yukkuri': '游览阿苏的一晚两天：入住鸣凤堂，游览阿苏风景的度过方式示例。', 'sukoshi': '初识“道”的一晚两天：住宿与餐食，再加一项体验的度过方式示例。', 'jikkuri': '沉浸于“道”的一晚两天：从抵达当天开始体验的度过方式示例。'}),
+    'zh-tw': ('鳴鳳堂（熊本縣阿蘇市）一晚兩天的度過方式範例與旅行手冊製作。選擇日期、人數、住宿棟、餐食和體驗，即可產生行程表和參考價格，並可直接送出預約請求。',
+           {'yukkuri': '遊覽阿蘇的一晚兩天：入住鳴鳳堂，遊覽阿蘇風景的度過方式範例。', 'sukoshi': '初識「道」的一晚兩天：住宿與餐食，再加一項體驗的度過方式範例。', 'jikkuri': '沉浸於「道」的一晚兩天：從抵達當天開始體驗的度過方式範例。'}),
+    'ko': ('메이호도(구마모토현 아소시)에서 1박 2일을 보내는 방법의 예와 여행 일정표 만들기. 날짜와 인원, 묵을 동, 식사, 체험을 고르면 일정표와 예상 요금이 나오고, 그대로 예약 요청을 보낼 수 있습니다.',
+           {'yukkuri': '아소 둘러보기 1박 2일. 메이호도에 묵으며 아소의 풍경을 둘러보는 방법의 예입니다.', 'sukoshi': '도(道)를 접하다 1박 2일. 숙소와 식사에 체험을 하나 더하는 방법의 예입니다.', 'jikkuri': '도(道)에 잠기다 1박 2일. 도착한 날부터 체험을 이어가는 방법의 예입니다.'}),
+}
+for _l, (_d, _ps) in _ICHI_DESC.items():
+    PAGE_DESCRIPTIONS[_l + "/ichinichi/index.html"] = _d
+    for _k, _v in _ps.items():
+        PAGE_DESCRIPTIONS[_l + f"/ichinichi/{_k}/index.html"] = _v
 for _l, _v in _PLANS_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/plans/index.html"] = _v
 import sys as _sys, os as _os

@@ -172,6 +172,15 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/en/ichinichi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/en/information</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
@@ -350,6 +359,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ja/ichinichi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/information</loc>
@@ -532,6 +550,15 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/ko/ichinichi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/ko/information</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
@@ -710,6 +737,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/hinokinoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/hinokinoma"/>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-cn/ichinichi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-cn/information</loc>
@@ -892,6 +928,15 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/zh-tw/ichinichi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/zh-tw/information</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information"/>
@@ -1052,6 +1097,33 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/en/ichinichi/jikkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/en/ichinichi/sukoshi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/en/ichinichi/yukkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/en/information/aso-nakadake-alert-level-2</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
@@ -1170,6 +1242,33 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ja/ichinichi/jikkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ja/ichinichi/sukoshi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ja/ichinichi/yukkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2</loc>
@@ -1292,6 +1391,33 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/ko/ichinichi/jikkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/ichinichi/sukoshi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ko/ichinichi/yukkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/ko/information/aso-nakadake-alert-level-2</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
@@ -1412,6 +1538,33 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/zh-cn/ichinichi/jikkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-cn/ichinichi/sukoshi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-cn/ichinichi/yukkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/zh-cn/information/aso-nakadake-alert-level-2</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/information/aso-nakadake-alert-level-2"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/information/aso-nakadake-alert-level-2"/>
@@ -1530,6 +1683,33 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/experiences/takigyo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/experiences/takigyo"/>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-tw/ichinichi/jikkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/jikkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/jikkuri"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-tw/ichinichi/sukoshi</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/sukoshi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/sukoshi"/>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-tw/ichinichi/yukkuri</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/ichinichi/yukkuri"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/ichinichi/yukkuri"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/zh-tw/information/aso-nakadake-alert-level-2</loc>
