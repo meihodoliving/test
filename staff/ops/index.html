@@ -7,7 +7,7 @@
    画面のプログラムは今の業務管理と同じ。google.script.run の呼び出しを、業務管理(Apps Script)の呼び出し口へ送る。
    鍵は「#k=…」で受け取り、この端末にだけ覚えさせる(鍵の値は外に出さない)。記録はGoogleのまま。 */
 (function(){
-  var API="https://script.google.com/macros/s/AKfycbyReg2brI4T8n6xZ8PEINPh6xE9y8_sNyqQDNIYHYrckeaUd3nSX3Qxc155dxLQ6t4e/exec"; /* テスト用の公開版(バージョン680)。本番の公開版とは別 */
+  var API="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec"; /* 本番の公開版 */
   var KS="mhOpsK",key="";
   try{var m=/[#&]k=([A-Za-z0-9_-]{16,})/.exec(location.hash||"");if(m){localStorage.setItem(KS,m[1]);history.replaceState(null,"",location.pathname+location.search);}key=localStorage.getItem(KS)||"";}catch(e){}
   window.__opsKey=function(){return key;};
@@ -4193,5 +4193,13 @@ html[data-ul="en"] .home-h b small,html[data-ul="en"] .mid-br .j{display:none!im
  function tick(){try{var l=lg();if(document.documentElement.getAttribute("data-ul")!==l)document.documentElement.setAttribute("data-ul",l);noteDates();oth();}catch(e){}}
  setInterval(tick,900);tick();
 }catch(e){}})();</script>
+<script> 
+(function(){if(window.__opsKey)return;var done=false;
+function box(u){if(document.getElementById("mh-moved"))return;var d=document.createElement("div");d.id="mh-moved";d.setAttribute("style","position:fixed;inset:0;z-index:2147483000;background:rgba(20,28,48,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#f1dfae;font-family:'Hiragino Mincho ProN','Noto Serif JP',serif");
+d.innerHTML='<div style="font-size:22px;letter-spacing:.2em">鳴鳳堂 業務管理</div><div style="font:15px/1.8 sans-serif;color:#fff">業務管理は新しい画面に移りました。<br>下のボタンから開いてください。<br>业务管理已移至新页面，请点击下方按钮打开。<br>Operations has moved. Tap the button below.</div>';
+var a=document.createElement("a");a.href=u;a.target="_top";a.rel="noopener";a.textContent="新しい画面を開く / 打开新页面 / Open";a.setAttribute("style","display:inline-block;background:#c9a45a;color:#141c30;font:700 18px sans-serif;padding:16px 28px;border-radius:14px;text-decoration:none");d.appendChild(a);
+var b=document.createElement("a");b.href="#";b.textContent="今の画面を使う";b.setAttribute("style","color:#cfd6e6;font:13px sans-serif;margin-top:6px");b.onclick=function(e){e.preventDefault();d.remove();};d.appendChild(b);document.body.appendChild(d);}
+try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=true;try{window.top.location.href=u;}catch(e){}setTimeout(function(){box(u);},1200);}).withFailureHandler(function(){}).opsSiteUrl();}catch(e){}
+})();</script>
 <div id="ops-badge">試作 meihodo.com</div><script>/* 試作だけ: お客様ページを開くリンクの下に「試作で開く」を足す(鍵は#の後ろで渡す) */(function(){function add(a){if(a.__gs)return;a.__gs=1;try{var u=new URL(a.href);if(!/\/guest\/?$/.test(u.pathname)||!u.searchParams.get("g"))return;var b=a.cloneNode(false);b.removeAttribute("id");b.textContent="試作で開く（新しいお客様ページ）";b.href="https://www.meihodo.com/guest/s/#g="+encodeURIComponent(u.searchParams.get("g"))+"&k="+encodeURIComponent(u.searchParams.get("k")||"");b.target="_blank";b.style.marginTop="8px";b.style.borderColor="#b3261e";b.style.color="#b3261e";a.parentNode.insertBefore(b,a.nextSibling);}catch(e){}}function sc(){[].forEach.call(document.querySelectorAll('a[href*="meihodo.com/guest?"]'),add);}try{new MutationObserver(sc).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}sc();})();</script></body>
 </html>

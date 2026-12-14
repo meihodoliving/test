@@ -9,7 +9,7 @@
    鍵は「#g=棟&k=鍵」で受け取り、住所には残さない(この端末のこのタブにだけ保存)。
    中身は業務管理の GUEST_HTML_ の写し。業務管理でお客様ページを直したら、書き出して作り直す(/home/claude/guest-port/build.py)。 */
 (function(){
-  var API="https://script.google.com/macros/s/AKfycbyReg2brI4T8n6xZ8PEINPh6xE9y8_sNyqQDNIYHYrckeaUd3nSX3Qxc155dxLQ6t4e/exec"; /* テスト用の公開版 */
+  var API="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec"; /* 本番の公開版 */
   var P={};
   try{(location.hash.replace(/^#/,"")+"&"+location.search.replace(/^\?/,"")).split("&").forEach(function(s){var i=s.indexOf("=");if(i>0)P[decodeURIComponent(s.slice(0,i))]=decodeURIComponent(s.slice(i+1));});}catch(e){}
   var B=P.g||"",K=P.k||"";
@@ -33,7 +33,7 @@
     }});
   }
   window.google={script:{run:runner({}),
-    url:{getLocation:function(cb){cb({parameter:{g:B,k:K},parameters:{},hash:""});}},
+    url:{getLocation:function(cb){var q={};for(var n in P)q[n]=P[n];q.g=B;q.k=K;cb({parameter:q,parameters:{},hash:""});}},
     host:{close:function(){},setHeight:function(){},setWidth:function(){},editor:{focus:function(){}},origin:location.origin}}};
   /* 棟の名前と鍵の確認(小さい問い合わせ)。画面はこれを待たずに出す */
   window.__gInfo=B?post({ops:2,fn:"guestInfo",a:[{b:B,k:K}]}).then(function(o){return o&&o.r;}):Promise.resolve({ok:0});
