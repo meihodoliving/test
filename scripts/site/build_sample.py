@@ -7,7 +7,12 @@ G = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.d
 LANGS = ['ja', 'en', 'zh-cn', 'zh-tw', 'ko']
 subprocess.run(['rm', '-rf', TMP]); subprocess.run([sys.executable, G + '/gen.py'] + LANGS + ['--out', TMP, '--sample'], check=True)
 os.makedirs(OUT, exist_ok=True)
-for f in glob.glob(OUT + '/*.html') + [x for l in LANGS[1:] for x in glob.glob(f'{OUT}/{l}/*.html')]: os.remove(f)
+# 2026-12-14 ほかの作業で /sample/ に置いたページ(guest-tablet.html など)は消さない。作り直すページだけを消す
+for lang in LANGS:
+    src = TMP if lang == 'ja' else f'{TMP}/{lang}'; dst = OUT if lang == 'ja' else f'{OUT}/{lang}'
+    for f in glob.glob(src + '/*.html'):
+        q = dst + '/' + os.path.basename(f)
+        if os.path.exists(q): os.remove(q)
 n = 0
 for lang in LANGS:
     src = TMP if lang == 'ja' else f'{TMP}/{lang}'; dst = OUT if lang == 'ja' else f'{OUT}/{lang}'; base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
