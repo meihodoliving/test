@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meihodo 鳴鳳堂</title>
+<style>
+html,body{margin:0;height:100%;background:#151b2b;color:#f1dfae;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Mincho ProN","Noto Serif JP",serif}
+.ld{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;box-sizing:border-box}
+.ld b{font-size:26px;letter-spacing:.3em;font-weight:500}
+.ld small{font-size:13px;letter-spacing:.12em;opacity:.75}
+.ld i{display:block;width:40px;height:1px;background:#c9a45a;animation:p 1.2s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:.25;transform:scaleX(.4)}50%{opacity:1;transform:scaleX(1)}}
+.er{font:14px/1.7 sans-serif;color:#fff;max-width:420px}
+</style>
+</head>
+<body>
+<div class="ld" id="ld"><b>鳴鳳堂</b><i></i><small>読み込んでいます / Loading…</small></div>
+<script>
+/* 2026-12-14 施設長: お客様ページ(ゲストサービス)を meihodo.com で開く試作。
+   中身は今と同じお客様ページ(業務管理が作る)。Googleの二重の枠を通さずに表示する。
+   お客様の鍵は「#g=棟&k=鍵」で受け取る(#の後ろはホームページのサーバーに送られない)。記録はGoogleのまま。 */
+(function(){
+  var API="https://script.google.com/macros/s/AKfycbyReg2brI4T8n6xZ8PEINPh6xE9y8_sNyqQDNIYHYrckeaUd3nSX3Qxc155dxLQ6t4e/exec"; /* テスト用の公開版 */
+  var P={};
+  try{(location.hash.replace(/^#/,"")+"&"+location.search.replace(/^\?/,"")).split("&").forEach(function(s){var i=s.indexOf("=");if(i>0)P[decodeURIComponent(s.slice(0,i))]=decodeURIComponent(s.slice(i+1));});}catch(e){}
+  var B=P.g||"",K=P.k||"";
+  function post(o){return fetch(API,{method:"POST",body:JSON.stringify(o),redirect:"follow"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});}
+  function runner(st){
+    return new Proxy({},{get:function(t,n){
+      if(typeof n!=="string"||n==="then"||n==="toJSON")return undefined;
+      if(n==="withSuccessHandler")return function(f){return runner({s:f,f:st.f,u:st.u});};
+      if(n==="withFailureHandler")return function(f){return runner({s:st.s,f:f,u:st.u});};
+      if(n==="withUserObject")return function(u){return runner({s:st.s,f:st.f,u:u});};
+      return function(){var a=[].slice.call(arguments);
+        post({ops:2,fn:n,a:a}).then(function(o){
+          if(o&&o.e){var er=new Error(o.e==="x"?(o.m||"error"):("ops:"+o.e));if(st.f)st.f(er,st.u);return;}
+          if(st.s)st.s(o?o.r:null,st.u);
+        },function(err){if(st.f)st.f(err instanceof Error?err:new Error(String(err)),st.u);});};
+    }});
+  }
+  window.google={script:{run:runner({}),
+    url:{getLocation:function(cb){cb({parameter:P,parameters:{},hash:""});}},
+    host:{close:function(){},setHeight:function(){},setWidth:function(){},editor:{focus:function(){}},origin:location.origin}}};
+  function fail(m){document.getElementById("ld").innerHTML='<b>鳴鳳堂</b><div class="er">ページを開けませんでした。もう一度QRコードを読み込んでください。<br>The page could not be opened. Please scan the QR code again.<br><small>'+String(m).replace(/[<>&]/g,"")+'</small></div>';}
+  if(!B){fail("no room");return;}
+  post({ops:2,fn:"__page",b:B,k:K}).then(function(o){
+    if(!o||o.e||typeof o.r!=="string"){fail(o&&(o.m||o.e)||"empty");return;}
+    var h=o.r;
+    document.open();document.write(h);document.close();
+  },function(err){fail(err&&err.message||err);});
+})();
+</script>
+</body>
+</html>
