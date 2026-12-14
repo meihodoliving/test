@@ -467,6 +467,7 @@ def sim_html(exps, P=''):
 .sim .it.arv .cd .op button[data-cipick],.sim .it.arv .cd .op button[data-arrpick]{width:auto;padding:0 8px;font-size:12px;letter-spacing:.1em;color:var(--g)}
 @media (max-width:420px){.sim .arrs2 button{font-size:14px;min-height:38px}}
 .sim .wz{max-width:660px;margin:0 auto}
+.sim .newp{margin:-8px 0 22px;text-align:center}.sim .newp button{font:inherit;font-size:13px;letter-spacing:.16em;color:var(--g);background:none;border:1px solid var(--g2);padding:9px 18px;cursor:pointer;touch-action:manipulation}.sim .newp button:hover{border-color:var(--g)}
 .sim .lp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;margin:24px 0 0;border:1px solid var(--g2);background:var(--g2)}
 .sim .lp div{background:#0d111b;padding:10px 8px;text-align:center}
 .sim .lp span{display:block;font-size:11px;letter-spacing:.12em;color:var(--kami2)}
@@ -755,6 +756,8 @@ function side(){if(!S.quick)autoAssign();const n=N();let h='<aside class="side">
  return h+livePrice('lps')+'</aside>'}
 function render(){SV();avLoad();const n=N(),st=STEPS();if(S.step>=st.length)S.step=st.length-1;const cur=st[S.step],tot=S.ppl+S.kid;let h="";
  h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>旅の始まり</h2><p><span class="nw">いくつかの質問に答えると、</span><span class="nw">滞在の予定表ができあがります。</span></p></div>';
+ // 2026-12-14 施設長の指示: 同じ端末で別のプランも考えられるよう、最初からやり直すボタンを上に置く(2回押しで消す)
+ if(S.step>0||S.dv)h+='<p class="newp"><button type="button" data-reset>'+(S.rz?'もう一度押すと、今の予定を消して最初からになります':'＋ 新しいプランを考える')+'</button></p>';
  if(cur==="days"){h+=wzHead(cur,S.step,st.length,"何日の旅にしますか？")+'<div class="wzo">'+[[0,"日帰り","体験だけを受ける"],[1,"1泊2日",""],[2,"2泊3日",""],[3,"3泊4日",""]].map(([v,l,s])=>'<button type="button" class="wzc" data-wdays="'+v+'" aria-pressed="'+(S.days===v&&S.dv&&!S.dlong?"true":"false")+'"><b>'+l+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>').join("")+'<button type="button" class="wzc wzlong" data-dlong aria-pressed="'+!!S.dlong+'"><b>もっと長く</b><small>4泊以上は、泊数を入れてください</small></button></div>'+
   (S.dlong?'<div class="wzlg"><label for="sim-nights">泊数</label><div><button type="button" data-nt="-1" aria-label="1泊減らす"'+(S.lg<=4?" disabled":"")+'>−</button><input id="sim-nights" type="number" inputmode="numeric" min="4" max="14" value="'+S.lg+'"><span>泊'+(S.lg+1)+'日</span><button type="button" data-nt="1" aria-label="1泊増やす"'+(S.lg>=14?" disabled":"")+'>＋</button></div></div>'+nextB(S.lg+"泊"+(S.lg+1)+"日で次へ"):nextB("次へ",!S.dv))+'</div>'}
  else if(cur==="ppl"){h+=wzHead(cur,S.step,st.length,"何名さまですか？","体験の人数は、あとで体験ごとに変えられます。")+'<div class="ppl wzppl">'+stp("ppl","大人","",1,12)+stp("kid","子ども","小学生",0,8)+stp("inf","7歳未満","体験は無料",0,8)+'</div>'+nextB("次へ")+'</div>'}
@@ -785,7 +788,7 @@ function render(){SV();avLoad();const n=N(),st=STEPS();if(S.step>=st.length)S.st
   (S.days?'<div class="stayy"><div><span>宿泊の目安</span><b>'+(stayY?"¥"+stayY.toLocaleString():sc&&sc.ng?"要相談":"—")+'</b><small>'+(rm?E(rm.n)+"・"+(S.ml?"素泊まりの場合":PL[S.plan])+"・大人"+S.ppl+"名×"+S.days+"泊"+(S.kid?"（子どもの料金は別）":""):"お泊まりの棟を選ぶと表示します")+'</small></div><div class="tot"><span>合計の目安</span><b>'+(totY?"¥"+totY.toLocaleString():"—")+'</b><small>宿泊＋体験</small></div></div><p class="kari">'+(sc&&sc.ng?'※ この人数・お食事の組み合わせは、ご相談で料金をご案内します。':'※ 宿泊の金額は、鳴鳳堂の料金表による税込の目安です（大人の料金'+(S.date?'':'・日にち未定のため通常の日の料金')+'）。'+(S.kid||S.inf?'お子様の料金は別にご案内します。':'')+'実際の料金は、ご予約の画面でご確認ください。')+'</p>':'')+
   (worst===2?'<p class="tight l2">かなりタイトな日程になります。予定の間にゆとりをもたせると、落ち着いて過ごせます。</p>':worst===1?'<p class="tight l1">少しタイトな日があります。移動や着替えの時間にご注意ください。</p>':'')+
   '<p class="det">体験の料金は税込の目安です。'+(stayY?'':'宿泊・お食事の料金は含みません。')+'<br>時刻は目安です。体験の時間は、ご予約の状況により変わることがあります。</p>'+
-  '<div class="shio"><p class="shh">旅のしおり</p><div class="paper" id="sim-paper">'+shioriHTML()+'</div><div class="shs"><button type="button" data-saveimg>画像で保存</button><button type="button" data-savepdf>PDFで保存</button></div><p class="shn">A4の大きさ1枚にまとめて保存します。スマートフォンでは、保存の画面が開きます。「画像を保存」や「"ファイル"に保存」をお選びください。</p></div><button type="button" class="reset" data-reset>'+(S.rz?"もう一度押すと、すべて消えます":"予定を消して、最初からやり直す")+'</button></div>'+book(nx)}
+  '<div class="shio"><p class="shh">旅のしおり</p><div class="paper" id="sim-paper">'+shioriHTML()+'</div><div class="shs"><button type="button" data-saveimg>画像で保存</button><button type="button" data-savepdf>PDFで保存</button></div><p class="shn">A4の大きさ1枚にまとめて保存します。スマートフォンでは、保存の画面が開きます。「画像を保存」や「"ファイル"に保存」をお選びください。</p></div><button type="button" class="reset" data-reset>'+(S.rz?"もう一度押すと、今の予定を消して最初からになります":"新しいプランを考える（今の予定は消えます）")+'</button></div>'+book(nx)}
  if(cur!=="res"){const sd=S.dv?side():'',sh=h.indexOf('</p></div>')+10;h=h.slice(0,sh)+'<div class="sgrid'+(S.dv?' on':'')+'"><div class="smain">'+h.slice(sh)+(S.dv?livePrice('lpm'):'')+'</div>'+sd+'</div>'}
  h+='<div class="toast" role="status" aria-live="polite"></div>'+(S.sheet?sheet():'');
  box.innerHTML=h;whInit();S.fresh=null;S.ni=0;document.documentElement.style.overflow=S.sheet?"hidden":""}
