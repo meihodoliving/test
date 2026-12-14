@@ -13,6 +13,18 @@ G = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
 REPO = '--repo' in sys.argv
 SAMPLE = '--sample' in sys.argv   # 2026-12-13 改善のサンプル(確認用)。付けたときだけ sample.py の内容を足す
+BTN_CSS = """<style id="btn">
+/* 2026-12-14 施設長の指示: ボタンだと分かるよう、すべてのボタンを見本A(細い金の線の札)にそろえる */
+html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd,.acc6 span){display:inline-flex!important;align-items:center;justify-content:center;gap:14px;min-height:0!important;padding:13px 30px!important;border:1px solid rgba(194,161,101,.75)!important;background:rgba(11,14,23,.45)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-weight:300!important;letter-spacing:.3em;color:var(--kami);text-decoration:none;white-space:nowrap;transition:background .4s,border-color .4s!important}
+html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd,.acc6 span)::after{content:""!important;display:block!important;position:static!important;flex:none;width:22px!important;height:1px!important;margin:0!important;border:0!important;background:#c2a165!important;transform:none!important;transition:width .4s}
+html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd):hover,html body .book .bka:hover .m,html body a:hover>.acc6 span,html body .acc6:hover span{background:rgba(194,161,101,.18)!important;border-color:#c2a165!important}
+html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd):hover::after,html body .book .bka:hover .m::after{width:34px!important}
+html body .ma .go{font-size:17px!important;margin-top:22px}html body .ma .go i{display:none}html body :is(a.more,a.go,.lk2,.lk3,.back) i{display:none!important}html body a.more[href$="faq.html"]::after{display:none!important}
+html body .book .bka .m{margin-bottom:10px}
+html body .gn button.rsv{padding:8px 20px!important;border:1px solid rgba(194,161,101,.75)!important;background:rgba(11,14,23,.45)!important;transition:background .4s!important}
+html body .gn button.rsv:hover{background:rgba(194,161,101,.18)!important}
+@media (max-width:600px){html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd,.acc6 span){padding:12px 22px!important;letter-spacing:.22em;font-size:15px!important}html body :is(a.go,a.more){max-width:100%;white-space:normal;letter-spacing:.12em;padding:12px 18px!important;text-align:center}html body .gn button.rsv{padding:7px 12px!important}}
+</style>"""
 import sample as SMP
 REPO_ROOT = os.path.dirname(os.path.dirname(G))
 import posixpath, re
@@ -569,6 +581,7 @@ def build(lang):
         t = pc_big(t)
         t = side_menu(t, C, os.path.basename(path))
         t = t.replace('</body>', TAP_CSS + KEEP_Y + '</body>', 1)
+        t = t.replace('</body>', BTN_CSS + '</body>', 1)
         # 2026-12-13 施設長の指示: デザインは変えずに軽く。フォントの接続を先に張る・最初の大きな写真を優先して読む・次に開きそうなページを先読み(対応ブラウザのみ)
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
