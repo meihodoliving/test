@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>しおりの申し込み｜鳴鳳堂</title>
+<style>.ln{margin:0 0 8px;font-size:13px;color:#8a5a00}.ln:empty{display:none}
+body{margin:0;background:#fff;color:#2b2b2b;font:15px/1.7 "Hiragino Sans","Noto Sans JP",sans-serif}
+header{padding:16px 18px;border-bottom:2px solid #b8975a}header b{color:#8a6d3b;letter-spacing:.1em}
+main{padding:12px 14px 60px;max-width:780px;margin:0 auto}
+.c{border:1px solid #e3d6bd;border-radius:10px;padding:14px;margin:14px 0}
+.h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.no{font-weight:600}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:#f4ede0;color:#7a5b22}
+.tag.paid{background:#e3f3e6;color:#1f6b33}.tag.wait{background:#fff3d6;color:#7a5600}.tag.ng{background:#eee;color:#666}.tag.adj{background:#e6eefb;color:#1d4a8a}
+.m{color:#666;font-size:13px}h4{margin:14px 0 4px;font-size:13px;color:#8a6d3b;font-weight:600;letter-spacing:.05em}
+.it{display:flex;gap:6px;align-items:center;margin:6px 0}.it .nm{flex:1;min-width:0}
+input,textarea,select{font:inherit;padding:6px 8px;border:1px solid #ccb98f;border-radius:6px;box-sizing:border-box}
+.it .am{width:110px;text-align:right}.x{border:0;background:none;color:#a33;font-size:18px;padding:4px 8px;margin:0}
+textarea{width:100%;min-height:180px}select,.sj{width:100%}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #b8975a;background:#b8975a;color:#fff;margin:8px 6px 0 0;cursor:pointer}
+button.s{background:#fff;color:#8a6d3b}.tot{font-weight:600;text-align:right;margin:4px 0}
+.lg{border-left:3px solid #e3d6bd;padding:2px 0 2px 10px;margin:6px 0;font-size:13px;color:#555;white-space:pre-wrap}
+.err{color:#a33;font-size:13px}.ok{color:#1f6b33;font-size:13px}pre{white-space:pre-wrap;font:inherit;font-size:13px;color:#555;margin:6px 0}
+.box{display:none;margin-top:8px;padding:10px;background:#faf7f1;border-radius:8px}.box.on{display:block}
+.me{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3d6bd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+html{-webkit-text-size-adjust:100%}a,button,select,summary,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:rgba(184,151,90,.25)}button:active{opacity:.6}.lgw{float:right;display:inline-flex;gap:6px}.lgb{margin:0;padding:6px 12px;font-size:14px;background:#fff;color:#8a6d3b}.lgb.on{background:#b8975a;color:#fff}.me select{width:auto;min-width:10em;font-size:16px;padding:6px}.me input{font-size:16px;padding:6px;width:10em}.me button{margin:0}.me.need{background:#fff4e5}.me .n{font-size:13px;color:#a33;width:100%}
+</style></head><body><header><b>鳴鳳堂</b>　<span id="ht">しおりの申し込み</span><span class="lgw"><button class="lgb" data-l="ja" onclick="setLang('ja')">日本語</button><button class="lgb" data-l="en" onclick="setLang('en')">English</button></span></header><div class="me" id="mebar"><span id="mel">担当：</span><select id="me" onchange="setMe(this.value)"></select><span id="meadd" style="display:none"><input id="mename" placeholder="名前"><button id="maddb" onclick="addMe()">足す</button></span><span class="n" id="men" style="display:none">ボタンを押す前に、ここで自分の名前を選んでください。</span></div><main>
+<p class="m" id="howto">① 台帳とアソビューで空きを確かめる → ② 難しいものがあれば内容を直して「お客様に連絡する」でご相談 → ③ 内容が決まったら「確保して支払いリンクを送る」（期限3日）。お客様の返信は meihodoliving@gmail.com に届きます。</p>
+<div id="L">読み込み中…</div></main>
+<script>
+/* 2026-12-14 施設長: スタッフ用ページ（旅のしおりの申し込み）。画面はここ、記録と処理はGoogle（支払いの仕組み）。鍵はURLの # の後ろで受け取り、この端末に覚えさせる */
+(function(){var API="https://script.google.com/macros/s/AKfycbyxdq8LHSIlIIjOaEuyz1PcyxMgclESlQBYyNoSH-CnGlfqaZzy0tV5--4KV_dcEcVS/exec";
+var k="";var m=location.hash.match(/k=([^&]+)/);if(m){k=decodeURIComponent(m[1]);try{localStorage.setItem("mh-staff-k",k)}catch(e){}try{history.replaceState(null,"",location.pathname)}catch(e){}}if(!k){try{k=localStorage.getItem("mh-staff-k")||""}catch(e){}}window.__K=k;addEventListener("hashchange",function(){if(/k=/.test(location.hash))location.reload()});
+var OP={staffList:"list",staffNames:"names",staffAddName:"addName",staffHold:"hold",staffMail:"mail",staffSkip:"skip"};
+function run(){var o={s:null,f:null};o.withSuccessHandler=function(fn){o.s=fn;return o};o.withFailureHandler=function(fn){o.f=fn;return o};
+Object.keys(OP).forEach(function(n){o[n]=function(){var a=[].slice.call(arguments),kk=a.shift();fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"staff",op:OP[n],k:kk,args:a})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(o.s)o.s(j.r)}else if(o.f)o.f(new Error(j&&j.error||"error"))}).catch(function(e){if(o.f)o.f(e)})}});return o}
+window.google={script:{get run(){return run()}}};})();
+</script>
+<script>
+var K=window.__K,D=[],ME="";
+try{ME=localStorage.getItem("mh-pay-who")||""}catch(e){}
+function y(n){return "¥"+(+n||0).toLocaleString()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+// 2026-12-14 施設長: スタッフ用ページを日本語と英語で切り替えられるように（お客様のしおりとお客様へのメールは、お客様の言語のまま）
+var LG="ja";try{LG=localStorage.getItem("mh-pay-lang")||"ja"}catch(e){}
+var EN={"しおりの申し込み":"Itinerary requests","担当：":"Staff: ","名前":"Name","足す":"Add","ボタンを押す前に、ここで自分の名前を選んでください。":"Choose your name here before pressing a button.",
+"HOWTO":"1. Check availability in the booking ledger and Asoview → 2. If something is not possible, edit the items and use 「Contact the guest」 → 3. When the details are settled, press 「Hold and send payment link」 (3-day limit). Guest replies arrive at meihodoliving@gmail.com.",
+"読み込み中…":"Loading…","読み込めませんでした：":"Could not load: ","申し込みはまだありません。":"No requests yet."," 様":"",
+"新規":"New","調整中":"Adjusting","確保・支払い待ち":"Held, awaiting payment","未払い":"Unpaid","支払い済み":"Paid","見送り":"Declined","期限切れ":"Expired","取り消し":"Cancelled","送信":"Sent",
+"お客様のしおり（申し込み時の内容）":"Guest's itinerary (as submitted)","支払いリンク：合計 ":"Payment link: total ","　期限 ":"  due ","開く":"Open",
+"内容と金額（直せます）":"Items and amounts (editable)","＋ 項目を足す":"+ Add item","合計 ":"Total ","難しい項目は ✕ で外すか、内容・金額を直してください。0円の項目は請求に入りません。":"Remove items that are not possible with ✕, or edit the item or amount. Items at ¥0 are not charged.",
+"お客様に連絡する":"Contact the guest","内容を直して支払いリンクを送り直す":"Update and resend payment link","確保して支払いリンクを送る":"Hold and send payment link","見送りにする":"Decline",
+"内容の調整のご相談（一部が難しい・別の時間のご提案）":"Propose changes (part is not possible / another time)","確認したいことがある":"Ask the guest a question","今回はお受けできないお知らせ":"We cannot accept this time",
+"この内容でメールを送る":"Send this email","閉じる":"Close","やり取りの記録":"Message history","金額":"Amount","外す":"Remove","選んでください":"Choose","＋ 名前を足す":"+ Add a name",
+"件名と本文を入れてください":"Enter a subject and a message.","「ここに書いてください」の部分を書き換えてください":"Replace the 「ここに書いてください」 (write here) part.","送れませんでした：":"Could not send: ","できませんでした：":"Could not complete: ",
+"金額を入れてください（合計100円以上）":"Enter the amounts (total ¥100 or more).","このページは、業務管理のメニューかスタッフへのメールのリンクから開いてください。":"Please open this page from the menu in the operations app or from the link in the staff email.","日本語":"Japanese","英語":"English","中国語（簡体字）":"Chinese (Simplified)","中国語（繁体字）":"Chinese (Traditional)","韓国語":"Korean"};
+function T(s){return LG==="en"&&EN[s]!=null?EN[s]:s}
+function stat(){$("ht").textContent=T("しおりの申し込み");$("mel").textContent=T("担当：");$("mename").placeholder=T("名前");$("maddb").textContent=T("足す");$("men").textContent=T("ボタンを押す前に、ここで自分の名前を選んでください。");if(LG==="en"){$("howto").textContent=EN.HOWTO}else if(window.HOWTO_JA)$("howto").textContent=HOWTO_JA;[].forEach.call(document.querySelectorAll(".lgb"),function(b){b.classList.toggle("on",b.getAttribute("data-l")===LG)});document.documentElement.lang=LG;if(!D.length&&/読み込み中|Loading/.test(L.textContent))L.textContent=T("読み込み中…")}
+function setLang(l){LG=l;try{localStorage.setItem("mh-pay-lang",l)}catch(e){}stat();meDraw();if(D.length)draw();else if(L.querySelector("p"))draw()}
+function sched(p){if(LG==="en")return"Dates: "+(p.date?esc(p.date)+" · ":"not decided · ")+(p.nights?p.nights+" night(s) · ":"day trip · ")+"adults "+(p.adults||0)+(p.kids?" · children "+p.kids:"")+(p.infants?" · under 7: "+p.infants:"");
+return"ご日程："+(p.date?esc(p.date)+"から・":"日にち未定・")+(p.nights?p.nights+"泊・":"日帰り・")+"大人"+(p.adults||0)+"名"+(p.kids?"・子ども"+p.kids+"名":"")+(p.infants?"・7歳未満"+p.infants+"名":"")}
+function load(){google.script.run.withSuccessHandler(function(d){D=d;draw()}).withFailureHandler(function(e){L.textContent=T("読み込めませんでした：")+e.message}).staffList(K)}
+function stOf(r){return r.pay&&r.state!=="見送り"?r.pay.status:r.state}
+function cls(st){return st==="支払い済み"?"paid":st==="未払い"||st==="確保・支払い待ち"?"wait":st==="調整中"?"adj":st==="見送り"||st==="期限切れ"?"ng":""}
+function draw(){if(!D.length){L.innerHTML="<p>"+T("申し込みはまだありません。")+"</p>";return}
+L.innerHTML=D.map(function(r,ix){var p=r.plan||{},st=stOf(r),open=st!=="支払い済み"&&st!=="見送り";
+var h='<div class="c" id="c'+ix+'"><div class="h"><span class="no">No.'+esc(r.resNo)+'</span><span class="tag '+cls(st)+'">'+esc(T(st))+'</span></div>'+
+'<div class="m">'+esc(r.at)+'　'+esc(r.name)+T(' 様')+'　'+esc(r.email)+(r.tel?'　'+esc(r.tel):'')+'</div>'+
+'<div class="m" style="font-size:15px;color:#2b2b2b">'+sched(p)+'</div>';
+if(r.msg)h+='<h4>'+T('お客様のしおり（申し込み時の内容）')+'</h4><pre>'+esc(r.msg)+'</pre>';
+if(r.pay&&st!=="見送り")h+='<p>'+T('支払いリンク：合計 ')+y(r.pay.total)+T('　期限 ')+esc(r.pay.limit)+'　<a href="'+esc(r.pay.url)+'" target="_blank">'+T('開く')+'</a></p>';
+if(open){h+='<h4>'+T('内容と金額（直せます）')+'</h4><div id="it'+ix+'">'+(p.items||[]).map(function(x){return row(x)}).join("")+'</div>'+
+'<button class="s" onclick="addRow('+ix+')">'+T('＋ 項目を足す')+'</button><div class="tot">'+T('合計 ')+'<span id="t'+ix+'"></span></div>'+
+'<p class="m">'+T('難しい項目は ✕ で外すか、内容・金額を直してください。0円の項目は請求に入りません。')+'</p>'+
+'<button class="s" onclick="tog('+ix+')">'+T('お客様に連絡する')+'</button>'+
+'<button onclick="hold('+ix+')">'+T(r.pay&&r.pay.status==="未払い"?"内容を直して支払いリンクを送り直す":"確保して支払いリンクを送る")+'</button>'+
+'<button class="s" onclick="skip('+ix+')">'+T('見送りにする')+'</button><div id="e'+ix+'"></div>'+
+'<div class="box" id="b'+ix+'"><p class="ln" id="ln'+ix+'"></p><select id="tp'+ix+'" onchange="tpl('+ix+')"><option value="adj">'+T('内容の調整のご相談（一部が難しい・別の時間のご提案）')+'</option><option value="ask">'+T('確認したいことがある')+'</option><option value="ng">'+T('今回はお受けできないお知らせ')+'</option></select>'+
+'<input class="sj" id="sj'+ix+'" style="margin-top:8px"><textarea id="bd'+ix+'" style="margin-top:8px"></textarea>'+
+'<button onclick="mail('+ix+')">'+T('この内容でメールを送る')+'</button><button class="s" onclick="tog('+ix+')">'+T('閉じる')+'</button></div>'}
+if(r.msgs.length)h+='<h4>'+T('やり取りの記録')+'</h4>'+r.msgs.map(function(m){return'<div class="lg">'+esc(m.at)+'　'+esc(m.who)+'　'+esc(T(m.kind))+(m.subject?'　'+esc(m.subject):'')+(m.body&&m.kind==="送信"?'\n'+esc(m.body):'')+'</div>'}).join("");
+return h+'</div>'}).join("");
+D.forEach(function(r,ix){bind(ix);tot(ix)})}
+function row(x){return'<div class="it"><input class="nm" value="'+esc(x.name)+'"><input class="am" inputmode="numeric" value="'+(+x.amount||"")+'" placeholder="'+T('金額')+'"><button class="x" title="'+T('外す')+'" onclick="var c=+this.closest(\'.c\').id.slice(1);this.parentNode.remove();tot(c)">✕</button></div>'}
+function bind(ix){var w=$("it"+ix);if(w)w.oninput=function(){tot(ix)}}
+function addRow(ix){$("it"+ix).insertAdjacentHTML("beforeend",row({name:"",amount:""}));tot(ix)}
+function vals(ix){var w=$("it"+ix);if(!w)return[];return[].map.call(w.querySelectorAll(".it"),function(e){return{name:e.querySelector(".nm").value.trim(),amount:Math.round(+String(e.querySelector(".am").value||0).replace(/[^0-9]/g,""))||0}}).filter(function(x){return x.name})}
+function tot(ix){var e=$("t"+ix);if(e)e.textContent=y(vals(ix).reduce(function(s,x){return s+x.amount},0))}
+function msg(ix,t,ok){$("e"+ix).innerHTML='<p class="'+(ok?"ok":"err")+'">'+esc(t)+'</p>'}
+var NAMES=[];
+function meDraw(){var s=$("me");s.innerHTML='<option value="">'+T('選んでください')+'</option>'+NAMES.map(function(n){return'<option'+(n===ME?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'<option value="+">'+T('＋ 名前を足す')+'</option>';if(ME&&NAMES.indexOf(ME)<0)s.value=""}
+function setMe(v){if(v==="+"){$("meadd").style.display="";$("mename").focus();return}$("meadd").style.display="none";ME=v;try{localStorage.setItem("mh-pay-who",v)}catch(e){}$("mebar").classList.remove("need");$("men").style.display="none"}
+function addMe(){var n=$("mename").value.trim();if(!n)return;google.script.run.withSuccessHandler(function(a){NAMES=a;ME=n;try{localStorage.setItem("mh-pay-who",n)}catch(e){}$("mename").value="";$("meadd").style.display="none";meDraw();setMe(n)}).staffAddName(K,n)}
+function who(){if(ME&&NAMES.indexOf(ME)>=0)return ME;$("mebar").classList.add("need");$("men").style.display="";$("me").focus();scrollTo(0,0);return null}
+google.script.run.withSuccessHandler(function(a){NAMES=a||[];meDraw()}).staffNames(K);
+function list(ix){return vals(ix).filter(function(x){return x.amount>0}).map(function(x){return"・"+x.name+"　"+y(x.amount)}).join("\n")}
+function tpl(ix){var r=D[ix],t=$("tp"+ix).value,v=vals(ix),sum=v.reduce(function(s,x){return s+x.amount},0),L=TP[r.lang]?r.lang:"ja",P=TP[L],H="（ここに書いてください）";
+var bd=P.nm(r.name)+P[t].replace("@@",L==="ja"?H:"（"+P.wr+"　ここに書いてください）").replace("##",list(ix)+"\n"+P.tot+" "+y(sum))+"\n\n"+P.sign;
+$("sj"+ix).value=P.sj[t]+" (No."+r.resNo+")";$("bd"+ix).value=bd;$("ln"+ix).textContent=L==="ja"?"":(LG==="en"?"This guest made the itinerary in "+T(P.ln)+", so the email is in "+T(P.ln)+". Replace the 「ここに書いてください」 (write here) part with text in "+T(P.ln)+" (or English if that is difficult).":"このお客様は"+P.ln+"でしおりを作りました。文面は"+P.ln+"です。「ここに書いてください」の所は"+P.ln+"（難しければ英語）で書いてください。")}
+// 2026-12-14 施設長の指示: お客様へのメールは、お客様の言語で
+var TP={ja:{ln:"日本語",nm:function(n){return n+" 様\n\n"},sign:"鳴鳳堂　0967-24-5090",tot:"合計",wr:"",sj:{adj:"【鳴鳳堂】お申し込み内容のご相談",ask:"【鳴鳳堂】お申し込みについての確認",ng:"【鳴鳳堂】お申し込みについてのお知らせ"},
+adj:"このたびは鳴鳳堂へお申し込みいただき、ありがとうございます。\n空き状況を確かめたところ、ご希望の内容のうち、一部のご用意が難しいものがございました。\n\n@@\n\n以下の内容でよろしければ、このメールにご返信ください。お支払い用のリンクをお送りします。\n\n##（税込）\n\nご不明な点がございましたら、お気軽にお知らせください。",
+ask:"このたびは鳴鳳堂へお申し込みいただき、ありがとうございます。\nご予約を進めるにあたり、確認させていただきたいことがございます。\n\n@@\n\nこのメールにご返信いただけますと幸いです。",
+ng:"このたびは鳴鳳堂へお申し込みいただき、ありがとうございます。\n誠に申し訳ございませんが、ご希望の日程では、お部屋・体験のご用意ができませんでした。\n\n別の日程でよろしければ、ご希望をこのメールにご返信ください。改めてご案内いたします。"},
+en:{ln:"英語",nm:function(n){return "Dear "+n+",\n\n"},sign:"Meihodo  +81-967-24-5090",tot:"Total",wr:"(Write here in English)",sj:{adj:"[Meihodo] About your request",ask:"[Meihodo] A question about your request",ng:"[Meihodo] About your request"},
+adj:"Thank you for your request to Meihodo.\nWe checked availability, and part of your request is difficult to arrange.\n\n@@\n\nIf the following is acceptable, please reply to this email and we will send you a payment link.\n\n## (tax included)\n\nPlease feel free to ask us anything.",
+ask:"Thank you for your request to Meihodo.\nBefore we proceed with your booking, we would like to confirm the following.\n\n@@\n\nWe would appreciate your reply to this email.",
+ng:"Thank you for your request to Meihodo.\nWe are very sorry, but we are unable to arrange a room and experiences for your requested dates.\n\nIf other dates would work, please reply to this email with your preferred dates and we will get back to you."},
+"zh-cn":{ln:"中国語（簡体字）",nm:function(n){return n+" 您好：\n\n"},sign:"鸣凤堂　+81-967-24-5090",tot:"合计",wr:"（请用中文填写）",sj:{adj:"【鸣凤堂】关于您的预约请求",ask:"【鸣凤堂】关于您的预约请求的确认",ng:"【鸣凤堂】关于您的预约请求"},
+adj:"感谢您向鸣凤堂提交预约请求。\n经确认空位，您希望的内容中有部分难以安排。\n\n@@\n\n如以下内容可以接受，请直接回复此邮件，我们将发送付款链接。\n\n##（含税）\n\n如有任何疑问，欢迎随时告知。",
+ask:"感谢您向鸣凤堂提交预约请求。\n为办理预约，有以下事项想向您确认。\n\n@@\n\n烦请回复此邮件。",
+ng:"感谢您向鸣凤堂提交预约请求。\n非常抱歉，您希望的日程无法安排房间和体验。\n\n如其他日程也可以，请回复此邮件告知您的希望，我们将再次为您安排。"},
+"zh-tw":{ln:"中国語（繁体字）",nm:function(n){return n+" 您好：\n\n"},sign:"鳴鳳堂　+81-967-24-5090",tot:"合計",wr:"（請用中文填寫）",sj:{adj:"【鳴鳳堂】關於您的預約請求",ask:"【鳴鳳堂】關於您的預約請求的確認",ng:"【鳴鳳堂】關於您的預約請求"},
+adj:"感謝您向鳴鳳堂提交預約請求。\n經確認空位，您希望的內容中有部分難以安排。\n\n@@\n\n如以下內容可以接受，請直接回覆此郵件，我們將寄送付款連結。\n\n##（含稅）\n\n如有任何疑問，歡迎隨時告知。",
+ask:"感謝您向鳴鳳堂提交預約請求。\n為辦理預約，有以下事項想向您確認。\n\n@@\n\n煩請回覆此郵件。",
+ng:"感謝您向鳴鳳堂提交預約請求。\n非常抱歉，您希望的日程無法安排房間和體驗。\n\n如其他日程也可以，請回覆此郵件告知您的希望，我們將再次為您安排。"},
+ko:{ln:"韓国語",nm:function(n){return n+" 님\n\n"},sign:"메이호도　+81-967-24-5090",tot:"합계",wr:"(한국어 또는 영어로 작성)",sj:{adj:"[메이호도] 요청 내용 상담",ask:"[메이호도] 요청 내용 확인",ng:"[메이호도] 요청 관련 안내"},
+adj:"메이호도에 요청해 주셔서 감사합니다.\n빈자리를 확인한 결과, 희망하신 내용 중 일부는 준비가 어렵습니다.\n\n@@\n\n아래 내용으로 괜찮으시면 이 메일에 회신해 주세요. 결제 링크를 보내 드리겠습니다.\n\n##(세금 포함)\n\n궁금하신 점은 편하게 문의해 주세요.",
+ask:"메이호도에 요청해 주셔서 감사합니다.\n예약을 진행하기 위해 확인하고 싶은 사항이 있습니다.\n\n@@\n\n이 메일에 회신해 주시면 감사하겠습니다.",
+ng:"메이호도에 요청해 주셔서 감사합니다.\n대단히 죄송하지만 희망하신 일정에는 객실과 체험을 준비할 수 없습니다.\n\n다른 일정도 괜찮으시면 희망 일정을 이 메일에 회신해 주세요. 다시 안내해 드리겠습니다."}};
+function tog(ix){var b=$("b"+ix);b.classList.toggle("on");if(b.classList.contains("on")&&!$("bd"+ix).value)tpl(ix)}
+function busy(on){L.style.opacity=on?.5:1;L.style.pointerEvents=on?"none":""}
+function mail(ix){var r=D[ix],w=who();if(!w)return;var sj=$("sj"+ix).value.trim(),bd=$("bd"+ix).value.trim();
+if(!sj||!bd){msg(ix,T("件名と本文を入れてください"));return}if(/（.*ここに書いてください）/.test(bd)){msg(ix,T("「ここに書いてください」の部分を書き換えてください"));return}
+if(!confirm(LG==="en"?"Send this email to "+r.email+"?":r.email+" にこのメールを送ります。よろしいですか？"))return;busy(1);
+google.script.run.withSuccessHandler(function(){busy(0);load()}).withFailureHandler(function(e){busy(0);msg(ix,T("送れませんでした：")+e.message)}).staffMail(K,r.resNo,vals(ix),w,sj,bd)}
+function hold(ix){var r=D[ix],v=vals(ix),t=v.reduce(function(s,x){return s+x.amount},0);if(t<100){msg(ix,T("金額を入れてください（合計100円以上）"));return}
+var w=who();if(!w)return;var re=r.pay&&r.pay.status==="未払い";
+if(!confirm(LG==="en"?"No."+r.resNo+"  Total "+y(t)+"\n"+(re?"Stop the current payment link and send ":"Send ")+"a payment link to "+r.email+"?":"No."+r.resNo+"　合計 "+y(t)+"\n"+(re?"いまの支払いリンクを止めて、新しい内容で ":"")+r.email+" に支払いリンクを送ります。よろしいですか？"))return;busy(1);
+google.script.run.withSuccessHandler(function(x){busy(0);if(!x.ok){msg(ix,T("送れませんでした：")+x.error);return}load()}).withFailureHandler(function(e){busy(0);msg(ix,T("送れませんでした：")+e.message)}).staffHold(K,r.resNo,v,w)}
+function skip(ix){var r=D[ix],w=who();if(!w)return;if(!confirm(LG==="en"?"Decline No."+r.resNo+"? "+(r.pay&&r.pay.status==="未払い"?"The payment link already sent will also be stopped. ":"")+"Use 「Contact the guest」 to tell the guest.":"No."+r.resNo+" を見送りにします。"+(r.pay&&r.pay.status==="未払い"?"送った支払いリンクも止めます。":"")+"お客様へのお知らせは「お客様に連絡する」から送ってください。"))return;busy(1);
+google.script.run.withSuccessHandler(function(){busy(0);load()}).withFailureHandler(function(e){busy(0);msg(ix,T("できませんでした：")+e.message)}).staffSkip(K,r.resNo,w)}
+var HOWTO_JA=$("howto").textContent;stat();
+if(!K){L.textContent=T("このページは、業務管理のメニューかスタッフへのメールのリンクから開いてください。")}else load();
+</script></body></html>
