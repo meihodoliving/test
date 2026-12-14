@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This site is **in production**. Every push to `main` deploys to both
 - Vercel: `https://www.meihodo.com` (custom domain; `meihodo.com` apex redirects to `www`)
-- GitHub Pages: `https://meihodoliving.github.io/test/`
+- GitHub Pages: `https://meihodoliving.github.io/test/` — **redirect-only since 2026-12-15**: every page there is a noindex stub that forwards to the same page on www.meihodo.com (built by `scripts/build_pages_redirect.py` in CI). It is not a second copy of the site any more.
 
 **The deployed site must stay rendering correctly at all times.** A broken deploy is the most expensive kind of failure here, because real visitors see it. Optimize every change around this priority.
 
@@ -168,7 +168,7 @@ After running it, re-check the deployed pages per "Before pushing to main" — t
 Two deploy targets are wired up. Both serve the repo root.
 
 - **Vercel** — [vercel.json](vercel.json) sets `framework: null`, `outputDirectory: "."`, `cleanUrls: true`, no install/build. [.vercelignore](.vercelignore) excludes `node_modules`, `meihodo-rebuild`, `scripts`, `.claude`, `portfolio`.
-- **GitHub Pages** — [.github/workflows/deploy.yml](.github/workflows/deploy.yml) uploads the entire repo as the Pages artifact on push to `main`.
+- **GitHub Pages** — [.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs on push to `main` and publishes **only redirect stubs** (`scripts/build_pages_redirect.py --out _pages`): each HTML path forwards to www.meihodo.com, unknown paths go through `404.html`, and nothing else (images, CSS, `scripts/`, working files) is served. Owner decision 2026-12-15: the old full mirror duplicated the site and exposed working files. `scripts/build_pages_base.py` is no longer used by the workflow; do not bring the full mirror back.
 
 Because `cleanUrls: true` is set on Vercel, prefer linking to `/ja/about/` rather than `/ja/about/index.html` for new internal links (existing links use `index.html` and still work).
 
