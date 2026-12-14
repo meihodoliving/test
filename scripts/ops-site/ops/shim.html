@@ -1,0 +1,43 @@
+<link rel="apple-touch-icon" href="/images/staff/ops-icon-180.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/staff/ops-icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="業務管理">
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* 2026-12-14 施設長: 業務管理の画面を meihodo.com/staff/ops/ で動かすためのつなぎ。
+   画面のプログラムは今の業務管理と同じ。google.script.run の呼び出しを、業務管理(Apps Script)の呼び出し口へ送る。
+   鍵は「#k=…」で受け取り、この端末にだけ覚えさせる(鍵の値は外に出さない)。記録はGoogleのまま。 */
+(function(){
+  var API="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec"; /* 本番の公開版 */
+  var KS="mhOpsK",key="";
+  try{var m=/[#&]k=([A-Za-z0-9_-]{16,})/.exec(location.hash||"");if(m){localStorage.setItem(KS,m[1]);history.replaceState(null,"",location.pathname+location.search);}key=localStorage.getItem(KS)||"";}catch(e){}
+  window.__opsKey=function(){return key;};
+  function call(fn,args,st){
+    var body=JSON.stringify({ops:1,k:key,fn:fn,a:args});
+    var fail=function(msg){var er=new Error(msg);if(st.f){try{st.f(er,st.u);}catch(x){console.error(x);}}else console.error("ops",fn,msg);};
+    if(!key){setTimeout(function(){fail("鍵がありません");},0);return;}
+    fetch(API,{method:"POST",body:body,redirect:"follow"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+      .then(function(o){
+        if(o&&o.e){if(o.e==="key"){window.__opsNoKey&&window.__opsNoKey();}fail(o.e==="x"?(o.m||"エラー"):("ops:"+o.e));return;}
+        if(st.s){try{st.s(o?o.r:null,st.u);}catch(x){console.error(x);}}
+      },function(err){fail(String(err&&err.message||err||"Failed to fetch"));});
+  }
+  function runner(st){
+    return new Proxy({},{get:function(t,n){
+      if(typeof n!=="string"||n==="then"||n==="toJSON")return undefined;
+      if(n==="withSuccessHandler")return function(f){return runner({s:f,f:st.f,u:st.u});};
+      if(n==="withFailureHandler")return function(f){return runner({s:st.s,f:f,u:st.u});};
+      if(n==="withUserObject")return function(u){return runner({s:st.s,f:st.f,u:u});};
+      return function(){call(n,[].slice.call(arguments),st);};
+    }});
+  }
+  window.google=window.google||{};
+  window.google.script={
+    run:runner({}),
+    url:{getLocation:function(cb){var p={};try{new URLSearchParams(location.search).forEach(function(v,k){p[k]=v;});}catch(e){}cb({parameter:p,parameters:{},hash:""});}},
+    host:{close:function(){},setHeight:function(){},setWidth:function(){},editor:{focus:function(){}},origin:location.origin}
+  };
+  window.__opsNoKey=function(){if(document.getElementById("ops-nokey"))return;var d=document.createElement("div");d.id="ops-nokey";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#7a1f1f;color:#fff;padding:12px 16px;font:15px/1.6 sans-serif";d.innerHTML='<div>この端末には業務管理の鍵が入っていません。届いたリンク（#k=…が付いたもの）をコピーして、下に貼り付けてください。<br>此设备没有业务管理的钥匙。请复制收到的链接并粘贴到下面。<br>No staff key on this device. Copy the link you received and paste it below.</div>'+'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="ops-k-in" type="text" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://www.meihodo.com/staff/ops/#k=…" style="flex:1;min-width:200px;font:16px sans-serif;padding:10px;border-radius:10px;border:0;color:#111">'+'<button id="ops-k-paste" type="button" style="font:700 15px sans-serif;padding:10px 14px;border-radius:10px;border:0;background:#f1dfae;color:#141c30">貼り付け / 粘贴 / Paste</button>'+'<button id="ops-k-ok" type="button" style="font:700 15px sans-serif;padding:10px 14px;border-radius:10px;border:0;background:#c9a45a;color:#141c30">鍵を入れる / 确定 / OK</button></div><div id="ops-k-msg" style="margin-top:6px"></div>';(document.body||document.documentElement).appendChild(d);function use(t){var m=/[#&?]k=([A-Za-z0-9_-]{16,})/.exec(String(t||""))||/^\s*([A-Za-z0-9_-]{30,})\s*$/.exec(String(t||""));var g=document.getElementById("ops-k-msg");if(!m){g.textContent="鍵が見つかりません。リンク全体を貼り付けてください。 / 未找到钥匙 / Key not found in the link.";return;}try{localStorage.setItem(KS,m[1]);}catch(e){}g.textContent="OK…";location.replace(location.pathname+location.search);}document.getElementById("ops-k-ok").onclick=function(){use(document.getElementById("ops-k-in").value);};document.getElementById("ops-k-in").addEventListener("keydown",function(e){if(e.key==="Enter")use(this.value);});document.getElementById("ops-k-paste").onclick=function(){try{navigator.clipboard.readText().then(function(t){document.getElementById("ops-k-in").value=t;use(t);},function(){document.getElementById("ops-k-in").focus();});}catch(e){document.getElementById("ops-k-in").focus();}};};
+  if(!key)document.addEventListener("DOMContentLoaded",window.__opsNoKey);
+})();
+</script>
+<style id="ops-badge-css">#ops-badge{position:fixed;left:8px;bottom:8px;z-index:2147483000;background:rgba(122,31,31,.88);color:#fff;font:11px/1.4 sans-serif;padding:3px 8px;border-radius:10px;pointer-events:none}</style>

@@ -1,0 +1,15 @@
+import re,sys,os
+R=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(os.path.join(R,'..','..','..'))
+h=open(os.path.join(R,'Index.html'),encoding='utf-8').read()
+shim=open(os.path.join(R,'shim.html'),encoding='utf-8').read()
+m=re.search(r'<head[^>]*>',h); assert m
+out=h[:m.end()]+'\n'+shim+h[m.end():]
+badge=''
+# (12/14 23:1x 施設長: お客様ページは新しい作りがメインになったため「試作で開く」ボタンは外した)
+i=out.rfind('</body>'); assert i>0
+out=out[:i]+badge+out[i:]
+A='function showNewVer(){if($("newver"))return;'
+assert out.count(A)==1
+out=out.replace(A,'function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");location.reload();});document.body.appendChild(a0);return;}')
+open(os.path.join(ROOT,'staff','ops','index.html'),'w',encoding='utf-8').write(out)
+print(len(h),len(out))

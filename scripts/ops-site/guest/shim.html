@@ -1,0 +1,38 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meihodo 鳴鳳堂</title>
+<script>
+/* 2026-12-14 施設長: お客様ページ(ゲストサービス)の試作。ページの中身はこのファイル(鳴鳳堂側)、記録とメッセージはGoogle(業務管理)のまま。
+   鍵は「#g=棟&k=鍵」で受け取り、住所には残さない(この端末のこのタブにだけ保存)。
+   中身は業務管理の GUEST_HTML_ の写し。業務管理でお客様ページを直したら、書き出して作り直す(/home/claude/guest-port/build.py)。 */
+(function(){
+  var API="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec"; /* 本番の公開版 */
+  var P={};
+  try{(location.hash.replace(/^#/,"")+"&"+location.search.replace(/^\?/,"")).split("&").forEach(function(s){var i=s.indexOf("=");if(i>0)P[decodeURIComponent(s.slice(0,i))]=decodeURIComponent(s.slice(i+1));});}catch(e){}
+  var B=P.g||"",K=P.k||"";
+  try{if(location.hash||P.k)history.replaceState(null,"",location.pathname+"?g="+encodeURIComponent(B));}catch(e){}
+  try{if(K)sessionStorage.setItem("mhGk_"+B,K);else K=sessionStorage.getItem("mhGk_"+B)||"";}catch(e){}
+  var C={};try{C=JSON.parse(localStorage.getItem("mhGn_"+B)||"{}")||{};}catch(e){}
+  window.__G={b:B,k:K,nm:C.nm||"",en:C.en||"",ph:"https://www.meihodo.com/images/guest/aerial.webp",api:API};
+  function post(o){return fetch(API,{method:"POST",body:JSON.stringify(o),redirect:"follow"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});}
+  window.__gPost=post;
+  function runner(st){
+    return new Proxy({},{get:function(t,n){
+      if(typeof n!=="string"||n==="then"||n==="toJSON")return undefined;
+      if(n==="withSuccessHandler")return function(f){return runner({s:f,f:st.f,u:st.u});};
+      if(n==="withFailureHandler")return function(f){return runner({s:st.s,f:f,u:st.u});};
+      if(n==="withUserObject")return function(u){return runner({s:st.s,f:st.f,u:u});};
+      return function(){var a=[].slice.call(arguments);
+        post({ops:2,fn:n,a:a}).then(function(o){
+          if(o&&o.e){var er=new Error(o.e==="x"?(o.m||"error"):("ops:"+o.e));if(st.f)st.f(er,st.u);return;}
+          if(st.s)st.s(o?o.r:null,st.u);
+        },function(err){if(st.f)st.f(err instanceof Error?err:new Error(String(err)),st.u);});};
+    }});
+  }
+  window.google={script:{run:runner({}),
+    url:{getLocation:function(cb){var q={};for(var n in P)q[n]=P[n];q.g=B;q.k=K;cb({parameter:q,parameters:{},hash:""});}},
+    host:{close:function(){},setHeight:function(){},setWidth:function(){},editor:{focus:function(){}},origin:location.origin}}};
+  /* 棟の名前と鍵の確認(小さい問い合わせ)。画面はこれを待たずに出す */
+  window.__gInfo=B?post({ops:2,fn:"guestInfo",a:[{b:B,k:K}]}).then(function(o){return o&&o.r;}):Promise.resolve({ok:0});
+})();
+</script>
