@@ -250,7 +250,7 @@ def day_page(P, exps=None, lang='ja', rooms_l=None, aso='ja'):
     js = ('<script>{const h=location.hash.slice(1);if(["yukkuri","sukoshi","jikkuri"].includes(h))location.replace("plan-"+h+".html");'
           'else if(h==="sim")setTimeout(()=>document.getElementById("sim").scrollIntoView(),60)}</script>')
     html_ = (f'<section class="phb" style="--bg:url({P}images/zz/shikichi2.webp);--bp:50% 55%"><small>A DAY AT MEIHODO</small><h1>鳴鳳堂での一日</h1></section><main class="wrap">'
-            '<section class="lead f"><p><span class="nw">武道場も、茶室も、大太鼓も、</span><span class="nw">宿も、料亭も、</span><span class="nw">ひとつの敷地の中にあります。</span></p><p><span class="nw">過ごし方に合わせた一泊二日を、</span><span class="nw">三つの例でご紹介します。</span></p><p><span class="nw">ご自分で予定を組み立てることもできます。</span></p></section>'
+            '<section class="lead f"><p><span class="nw">一泊二日の過ごし方を、</span><span class="nw">三つの例でご紹介します。</span></p><p><span class="nw">旅のしおりで、</span><span class="nw">ご自身の予定をつくることもできます。</span></p></section>'
             '<i class="sen" aria-hidden="true"></i>'
             f'{css}<p class="dhint f" id="plans">過ごし方の例（押すと、それぞれのページが開きます）</p><div class="dtabs f" aria-label="過ごし方の例">{tabs}</div><p class="dnote3 f">上の過ごし方は一例です。体験は10種類からお選びいただけます。</p>{panes}{js}'
             + '<ul class="notes f"><li>体験は、チェックインの前やチェックアウトの後にもご参加いただけます。チェックアウトの日の体験は、次のご予約の状況により、レイトチェックアウトでご参加いただける場合と、チェックアウトを済ませてからご参加いただく場合があります。</li><li>体験とお食事は、事前のご予約が必要です。お食事は、ご宿泊の3日前までにお知らせください。</li><li>ご予約の状況により、ご希望に添えない場合があります。</li><li>ご宿泊されない方も、体験のみ・お食事のみでご利用いただけます。居合道・茶の湯・弓道・大太鼓を通して体験する「侍体験」（約3時間）もあります。</li></ul>'
