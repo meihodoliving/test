@@ -26,6 +26,8 @@ MORE = {'kyudo': ['12.webp'], 'iaido': ['iaido.webp', '10.webp'], 'kendo': ['yor
 LANG_NOTE = '体験は日本語・英語・中国語で対応できます。'
 
 CSS = """<style id="smp">
+/* 2026-12-14 施設長: パソコンでは上のメニューとロゴを大きく */
+@media (min-width:1200px){.gn .lg img{height:68px!important}.gn>a:not(.lg){font-size:18px!important}.gn .gl a{font-size:15.5px!important}.gn button.rsv{font-size:17px!important;padding:10px 24px!important}}
 .smp-tag{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;padding:5px 12px;font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.2em;color:#0b0e17;background:rgba(194,161,101,.92);pointer-events:none;white-space:nowrap}
 .scene{margin:34px auto 34px;max-width:30em;text-align:center;font-size:16px;line-height:2.3;letter-spacing:.1em;color:var(--kami)}
 .scene .nw{display:inline-block}
