@@ -111,6 +111,7 @@ T = [
 # ---- リクエストの欄 ----
 ("このしおりで予約する", "Book with this itinerary", "按此手册预约", "이 일정표로 예약하기"), ("お電話でお問い合わせください", "Please contact us by phone", "请来电咨询", "전화로 문의해 주세요"),
 ("ご到着の3日前を過ぎた日程は、空き状況の確認とご案内が間に合わない場合があるため、お電話でお問い合わせください。", "For arrivals less than 3 days away, we may not be able to check availability and reply in time, so please call us.", "距抵达不足3天的日程，可能来不及确认空位并答复，请来电咨询。", "도착 3일 전이 지난 일정은 빈자리 확인과 안내가 늦어질 수 있으니 전화로 문의해 주세요."),
+("お電話が難しい場合は、下のフォームからリクエストをお送りください。", "If you cannot call, please send a request with the form below.", "如果无法致电，请通过下方表格发送请求。", "전화가 어려우신 경우 아래 양식으로 요청을 보내 주세요."),
 ("送信しても、ご予約はまだ確定しません。料金もかかりません。", "Sending a request does not confirm a booking, and no charge is made.", "发送后预约尚未确定，也不会产生费用。", "보내셔도 예약은 아직 확정되지 않으며, 요금도 발생하지 않습니다."),
 ("スタッフが空きを確かめてメールでご連絡し、カードでのお支払いで確定します。", "Our staff check availability and email you; the booking is confirmed when you pay by card.", "工作人员确认空位后通过邮件联系您，刷卡付款后预约即确定。", "직원이 빈자리를 확인해 이메일로 연락드리며, 카드 결제로 확정됩니다."),
 ("リクエストの流れをくわしく見る", "See how a request works", "查看预约请求的详细流程", "요청 절차 자세히 보기"), ("リクエストを送る", "Send request", "发送预约请求", "요청 보내기"),
