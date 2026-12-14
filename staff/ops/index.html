@@ -1865,7 +1865,7 @@ function urkClick(ev){var t=ev.target.closest&&ev.target.closest("[data-urk]");i
 setInterval(function(){try{if(S.loaded)urkDraw();}catch(e){}},1200);
  
 function hprDt(x){if(!x.date)return OL("日にち未定","Dates TBD","日期未定");var d=new Date(x.date+"T12:00:00+09:00");if(isNaN(d))return x.date;var w=S.lang==="en"?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:S.lang==="zh"?["日","一","二","三","四","五","六"]:["日","月","火","水","木","金","土"];return (d.getMonth()+1)+"/"+d.getDate()+" ("+w[d.getDay()]+")";}
-/* 2026-12-14 施設長: 旅のしおりのスタッフ用ページは meihodo.com/staff/shiori/ をメインに */function shU(u){var mk=/[?&]k=([^&#]+)/.exec(String(u||""));return mk?"https://www.meihodo.com/staff/shiori/#k="+mk[1]:u;}
+/* 2026-12-14 施設長: 旅のしおりのスタッフ用ページは meihodo.com/staff/shiori/ をメインに */window.shU=function(u){var mk=/[?&]k=([^&#]+)/.exec(String(u||""));return mk?"https://www.meihodo.com/staff/shiori/#k="+mk[1]:u;};
 function hprH(){var o=S.hpr||{},L=o.list||[];if(!L.length)return "";
  var n=L.filter(function(x){return x.st!=="確保・支払い待ち";}).length;
  var h='<div class="urk-hd"><b>'+esc(OL("旅のしおりからのリクエスト","Trip planner requests","行程手册的预约请求"))+'</b>'+(n?'<span class="urk-n">'+n+esc(OL("件","",""))+'</span>':"")+"</div>";
@@ -4205,5 +4205,5 @@ var a=document.createElement("a");a.href=u;a.target="_top";a.rel="noopener";a.te
 var b=document.createElement("a");b.href="#";b.textContent="今の画面を使う";b.setAttribute("style","color:#cfd6e6;font:13px sans-serif;margin-top:6px");b.onclick=function(e){e.preventDefault();d.remove();};d.appendChild(b);document.body.appendChild(d);}
 try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=true;try{window.top.location.href=u;}catch(e){}setTimeout(function(){box(u);},1200);}).withFailureHandler(function(){}).opsSiteUrl();}catch(e){}
 })();</script>
-<script>/* 試作だけ: お客様ページを開くリンクの下に「試作で開く」を足す(鍵は#の後ろで渡す) */(function(){function add(a){if(a.__gs)return;a.__gs=1;try{var u=new URL(a.href);if(!/\/guest\/?$/.test(u.pathname)||!u.searchParams.get("g"))return;var b=a.cloneNode(false);b.removeAttribute("id");b.textContent="試作で開く（新しいお客様ページ）";b.href="https://www.meihodo.com/guest/s/#g="+encodeURIComponent(u.searchParams.get("g"))+"&k="+encodeURIComponent(u.searchParams.get("k")||"");b.target="_blank";b.style.marginTop="8px";b.style.borderColor="#b3261e";b.style.color="#b3261e";a.parentNode.insertBefore(b,a.nextSibling);}catch(e){}}function sc(){[].forEach.call(document.querySelectorAll('a[href*="meihodo.com/guest?"]'),add);}try{new MutationObserver(sc).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}sc();})();</script></body>
+</body>
 </html>
