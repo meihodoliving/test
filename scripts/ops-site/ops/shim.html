@@ -15,7 +15,7 @@
     var body=JSON.stringify({ops:1,k:key,fn:fn,a:args});
     var fail=function(msg){var er=new Error(msg);if(st.f){try{st.f(er,st.u);}catch(x){console.error(x);}}else console.error("ops",fn,msg);};
     if(!key){setTimeout(function(){fail("鍵がありません");},0);return;}
-    fetch(API,{method:"POST",body:body,redirect:"follow"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    fetch(API,{method:"POST",body:body,redirect:"follow",keepalive:body.length<60000})/* 2026-12-15: 画面を閉じても送信を最後まで届ける */.then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
       .then(function(o){
         if(o&&o.e){if(o.e==="key"){window.__opsNoKey&&window.__opsNoKey();}fail(o.e==="x"?(o.m||"エラー"):("ops:"+o.e));return;}
         if(st.s){try{st.s(o?o.r:null,st.u);}catch(x){console.error(x);}}

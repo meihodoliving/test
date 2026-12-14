@@ -18,7 +18,7 @@
     var body=JSON.stringify({ops:1,k:key,fn:fn,a:args});
     var fail=function(msg){var er=new Error(msg);if(st.f){try{st.f(er,st.u);}catch(x){console.error(x);}}else console.error("ops",fn,msg);};
     if(!key){setTimeout(function(){fail("鍵がありません");},0);return;}
-    fetch(API,{method:"POST",body:body,redirect:"follow"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    fetch(API,{method:"POST",body:body,redirect:"follow",keepalive:body.length<60000})/* 2026-12-15: 画面を閉じても送信を最後まで届ける */.then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
       .then(function(o){
         if(o&&o.e){if(o.e==="key"){window.__opsNoKey&&window.__opsNoKey();}fail(o.e==="x"?(o.m||"エラー"):("ops:"+o.e));return;}
         if(st.s){try{st.s(o?o.r:null,st.u);}catch(x){console.error(x);}}
@@ -1465,12 +1465,13 @@ var mhLast=null;(function(){var ap0=apply;apply=function(st){if(st&&st.part&&!st
 var MH_LITE={ciDone:1,tickExp:1,ciTestClear:1,revDone:1,urkNote:1,urkAct:1,ciMailInvoice:1,gAlert:1,gAlertClear:1},MH_RETRY={ciSaveGuest:1,ciKeySet:1,rateSave:1,supOrdSet:1,carSet:1},MH_QUIET={perfLog:1};
 function mhApi(g,s,f){
   var o={withSuccessHandler:function(x){return mhApi(g,x,f);},withFailureHandler:function(x){return mhApi(g,s,x);},withUserObject:function(){return o;}};
-  var call=function(n,args,tries){
+  var call=function(n,args,tries,oid){
+    if(!oid)oid=mhOutAdd("a",n,args);
     S.pending++;savInd();
-    var r=g.withSuccessHandler(function(res){S.pending--;savInd(1);if(s)s(res);else if(res&&(res.part||res.buildings))apply(res);if(res&&res.lite&&!res.part)mhRefresh();})
+    var r=g.withSuccessHandler(function(res){S.pending--;mhOutDel(oid);savInd(1);if(s)s(res);else if(res&&(res.part||res.buildings))apply(res);if(res&&res.lite&&!res.part)mhRefresh();})
       .withFailureHandler(function(e){S.pending--;var m=String(e&&e.message||e||"");
-        if(tries<8&&mhRetryable(m)){var q={};mhRq.push(q);S.pending++;savInd();setTimeout(function(){var i=mhRq.indexOf(q);if(i>=0)mhRq.splice(i,1);S.pending--;call(n,args,tries+1);},Math.min(30000,1500*Math.pow(2,Math.min(tries,4))));return;}
-        savInd();if(f)f(e);else{try{toast(t("tFail"));}catch(x){}}});
+        if(tries<8&&mhRetryable(m)){var q={};mhRq.push(q);S.pending++;savInd();setTimeout(function(){var i=mhRq.indexOf(q);if(i>=0)mhRq.splice(i,1);S.pending--;call(n,args,tries+1,oid);},Math.min(30000,1500*Math.pow(2,Math.min(tries,4))));return;}
+        savInd();mhOutFail(oid);if(f)f(e);else{try{toast(t("tFail"));}catch(x){}}});
     if(MH_LITE[n])r.runLite({fn:n,p:args[0]});else r[n].apply(r,args);
   };
   return new Proxy(o,{get:function(tg,n){if(n in tg)return tg[n];if(MH_QUIET[n])return function(p){try{g.withFailureHandler(function(){}).runLite({fn:n,p:p});}catch(e){}};if(MH_LITE[n]||MH_RETRY[n])return function(){call(n,[].slice.call(arguments),0);};var r=g;if(s)r=r.withSuccessHandler(s);if(f)r=r.withFailureHandler(f);var fn=r[n];return typeof fn==="function"?function(){return fn.apply(r,arguments);}:fn;}});
@@ -1483,22 +1484,48 @@ function mhMerge(res){var P=res.part;if(!mhLast||!P){mhRefresh();return;}
   var clean=!!(res.prev&&res.ver&&mhLast.ver===res.prev);st.ver=clean?res.ver:"";st.at=Date.now();if(!st.own||st.ownSame)st.own=S.own;delete st.ownSame;
   if(S.pending===0)apply(st);else mhLast=st;
   if(!clean)mhRefresh();}
-function mhSend(fn,p,tries){
-  var r=gs();if(!r){mhRetry(fn,p,tries);return;}
+function mhSend(fn,p,tries,oid){
+  if(!oid)oid=mhOutAdd("s",fn,[p]);
+  var r=gs();if(!r){mhRetry(fn,p,tries,oid);return;}
   S.pending++;S.sig="";S.ver="";savInd();
-  r.withSuccessHandler(function(res){S.pending--;savInd(1);if(res&&res.buildings){if(S.pending===0)apply(res);}else if(res&&res.part)mhMerge(res);else mhRefresh();})
+  r.withSuccessHandler(function(res){S.pending--;mhOutDel(oid);savInd(1);if(res&&res.buildings){if(S.pending===0)apply(res);}else if(res&&res.part)mhMerge(res);else mhRefresh();})
    .withFailureHandler(function(e){S.pending--;var m=String(e&&e.message||e||"");
-     if(tries<12&&mhRetryable(m)){mhRetry(fn,p,tries);return;}
-     savInd();toast(t("tFail"));if(S.pending===0)load();})
+     if(tries<12&&mhRetryable(m)){mhRetry(fn,p,tries,oid);return;}
+     savInd();mhOutFail(oid);toast(t("tFail"));if(S.pending===0)load();})
    .runLite({fn:fn,p:p});
 }
-function mhRetry(fn,p,tries){
+function mhRetry(fn,p,tries,oid){
   var o={};mhRq.push(o);S.pending++;savInd();
-  var go=function(){var i=mhRq.indexOf(o);if(i>=0)mhRq.splice(i,1);S.pending--;mhSend(fn,p,tries+1);};
+  var go=function(){var i=mhRq.indexOf(o);if(i>=0)mhRq.splice(i,1);S.pending--;mhSend(fn,p,tries+1,oid);};
   if(navigator.onLine===false){var on=function(){window.removeEventListener("online",on);setTimeout(go,800);};window.addEventListener("online",on);}
   else setTimeout(go,Math.min(30000,1500*Math.pow(2,Math.min(tries,5))));
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden)mhFlush();});
+/* 2026-12-15 施設長「保存は正確に」: 送った保存を、届いたと分かるまでこの端末に控えておく(mhOut)。
+   画面を閉じた・電波が切れたなどで届いたか分からないまま終わった保存は、次に開いたときに
+   ・同じ値に合わせるだけの保存(チェック・状態・数など)で30分以内のもの → 自動でもう一度送る
+   ・追加する保存(連絡事項・コメント・報告・お客様への返信など)や古いもの → 内容を見せて「送る／送らない」を選んでもらう */
+var MH_IDEM={tick:1,tickExp:1,tickWalk:1,setField:1,setSupply:1,setMealTime:1,saveDrink:1,setExpMemo:1,setExpWho:1,setAttend:1,closeNote:1,closeIssue:1,inspect:1,gRead:1,gDone:1,editNote:1,setPayFilePaid:1,ciKeySet:1,rateSave:1,supOrdSet:1,carSet:1,ciDone:1,revDone:1,urkNote:1};
+var MH_OUTK="mhOut";
+function mhOutGet(){try{return JSON.parse(localStorage.getItem(MH_OUTK)||"[]")||[];}catch(e){return [];}}
+function mhOutPut(L){try{if(L.length)localStorage.setItem(MH_OUTK,JSON.stringify(L));else localStorage.removeItem(MH_OUTK);}catch(e){}}
+function mhOutAdd(k,fn,a){if(MH_QUIET[fn]||fn==="gRead")return "";var id="o"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{var js=JSON.stringify(a);if(js.length>50000)return "";var L=mhOutGet();L.push({id:id,k:k,fn:fn,a:a,t:Date.now(),pg:mhPage});mhOutPut(L.slice(-60));}catch(e){return "";}return id;}
+function mhOutDel(id){if(!id)return;var L=mhOutGet(),n=L.filter(function(x){return x.id!==id;});if(n.length!==L.length)mhOutPut(n);}
+function mhOutFail(id){if(!id)return;var L=mhOutGet();L.forEach(function(x){if(x.id===id)x.fail=1;});mhOutPut(L);}
+var mhPage="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+var MH_OUTL={tick:["清掃チェック","Cleaning check","清扫勾选"],tickExp:["体験のチェック","Experience check","体验勾选"],tickWalk:["犬の散歩","Dog walk","遛狗"],setSupply:["備品の数","Supplies","备品"],setMealTime:["食事の時間","Meal time","用餐时间"],saveDrink:["飲み物","Drinks","饮料"],addNote:["連絡事項の追加","New note","新增事项"],addNoteCmt:["連絡事項へのコメント","Note comment","事项评论"],editNote:["連絡事項の編集","Edit note","编辑事项"],closeNote:["連絡事項の完了","Note done","事项完成"],addIssue:["不具合の報告","Issue report","故障报告"],closeIssue:["不具合の対応済み","Issue fixed","故障已处理"],gReply:["お客様への返信","Reply to guest","回复客人"],addExpManual:["体験の手入力","Manual experience","手动体验"],addDayPhoto:["今日の写真","Day photo","今日照片"],addDayPhotoCmt:["写真へのコメント","Photo comment","照片评论"],ciSaveGuest:["名簿・パスポート","Guest register","住客名册"],ciDone:["チェックイン完了","Check-in done","入住完成"],setField:["棟の設定","Building setting","栋设置"],resetBuilding:["清掃のリセット","Cleaning reset","清扫重置"]};
+function mhOutLbl(x){var l=MH_OUTL[x.fn];return l?OL(l[0],l[1],l[2]):OL("保存","Save","保存")+" ("+x.fn+")";}
+function mhOutSend(x){if(x.k==="s")mhSend(x.fn,x.a[0],0);else{var r=gs();if(r&&typeof r[x.fn]==="function")r[x.fn].apply(r,x.a);}}
+function mhOutCheck(){var L=mhOutGet(),now=Date.now(),old=L.filter(function(x){return x.pg!==mhPage&&(x.fail||now-x.t>120000);});/* 別のタブで送っている最中のものは数えない */if(!old.length)return;
+  var ask=[];old.forEach(function(x){if(MH_IDEM[x.fn]&&now-x.t<30*60000&&!x.fail){mhOutDel(x.id);mhOutSend(x);}else ask.push(x);});
+  if(ask.length)mhOutAsk(ask);}
+function mhOutAsk(L){var o=document.getElementById("mh-out");if(o)o.remove();o=document.createElement("div");o.id="mh-out";o.setAttribute("role","alertdialog");o.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99992;width:min(94vw,560px);max-height:70vh;overflow:auto;background:#fffdf7;color:#1d2433;border:2px solid #b8913a;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:14px 16px;font-size:14px;line-height:1.6";
+  var h='<b style="display:block;font-size:15px;margin-bottom:6px">'+esc(OL("前回、届いたか確認できなかった保存があります","Some saves from last time may not have arrived","上次有未能确认送达的保存"))+'</b><small style="display:block;color:#6b6250;margin-bottom:8px">'+esc(OL("内容を見て、送るか送らないかを選んでください。すでに画面に反映されていれば「送らない」を選んでください。","Check each one. If it is already shown on screen, choose Don't send.","请查看内容后选择是否发送。如果画面上已经反映，请选择不发送。"))+"</small>";
+  L.forEach(function(x){var d=new Date(x.t),sm="";try{var p=x.a&&x.a[0];sm=p&&typeof p==="object"?(p.text||p.t||p.msg||p.name||p.bid||""):String(p||"");}catch(e){}h+='<div data-oid="'+esc(x.id)+'" style="border-top:1px solid #eadfc4;padding:8px 0"><div><b>'+esc(mhOutLbl(x))+'</b> <small style="color:#8a7a55">'+(d.getMonth()+1)+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+"</small></div>"+(sm?'<div style="color:#444;word-break:break-all">'+esc(String(sm).slice(0,120))+"</div>":"")+'<div style="display:flex;gap:8px;margin-top:6px"><button type="button" data-o="send" style="flex:1;padding:9px;border-radius:10px;border:0;background:#1f2430;color:#fff;font-weight:700">'+esc(OL("送る","Send","发送"))+'</button><button type="button" data-o="drop" style="flex:1;padding:9px;border-radius:10px;border:1px solid #b8913a;background:#fff;color:#1f2430">'+esc(OL("送らない","Don't send","不发送"))+"</button></div></div>";});
+  o.innerHTML=h;document.body.appendChild(o);
+  o.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-o]");if(!b)return;var row=b.closest("[data-oid]"),id=row.getAttribute("data-oid"),x=null;L.forEach(function(y){if(y.id===id)x=y;});mhOutDel(id);if(x&&b.getAttribute("data-o")==="send")mhOutSend(x);row.remove();if(!o.querySelector("[data-oid]"))o.remove();});}
+setTimeout(function(){var w=function(){if(S.loaded&&!S.stale){try{mhOutCheck();}catch(e){}}else setTimeout(w,1500);};w();},2500);
+
 (function(){var box=null,tm=0;window.alert=function(msg){try{if(!box){box=document.createElement("div");box.setAttribute("role","alert");box.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99991;max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:#7a1f1f;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.3);white-space:pre-wrap;cursor:pointer";box.onclick=function(){box.style.display="none";};document.body.appendChild(box);}box.textContent=String(msg==null?"":msg);box.style.display="block";clearTimeout(tm);tm=setTimeout(function(){box.style.display="none";},9000);}catch(e){}};})();
 
 
