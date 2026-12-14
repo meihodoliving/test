@@ -2593,6 +2593,9 @@ setTimeout(function(){window.mhReveal();},4500);
 try{var c0=JSON.parse(localStorage.getItem("mhd_state")||"null");if(c0&&c0.buildings){apply(c0);setTimeout(function(){window.mhReveal();},650);S.ver="";S.sig="";S.stale=true;S.appv="";PF.cache=Math.round(performance.now());}}catch(e0){}
 load();
  
+(function(){var pill=null;function pillSet(on){try{if(on&&!pill){pill=document.createElement("div");pill.id="mh-upd";pill.setAttribute("role","status");pill.style.cssText="position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99980;padding:5px 14px;border-radius:99px;background:rgba(20,28,48,.88);color:#f1dfae;font-size:12.5px;letter-spacing:.05em;box-shadow:0 3px 12px rgba(0,0,0,.25);pointer-events:none";pill.textContent=OL("最新に更新中…","Updating…","正在更新…");document.body.appendChild(pill);}if(pill)pill.style.display=on?"block":"none";}catch(e){}}
+  /* 2026-12-15: 前回のデータで表示している間は「最新に更新中…」を出す。最新が届いたら消す */
+  var iv=setInterval(function(){if(!S.loaded)return;if(S.stale){pillSet(window.MHR?true:false);}else{pillSet(false);clearInterval(iv);}},250);})();
 (function(){var sent=false,ap=apply;apply=function(st){ap.apply(this,arguments);if(!S.stale&&st&&st.buildings)setTimeout(function(){window.mhReveal&&window.mhReveal();},300);if(!sent&&!S.stale&&st&&st.buildings){sent=true;try{var r=gs();var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};if(r)r.withFailureHandler(function(){}).perfLog({js:PF.js,cache:PF.cache||0,fresh:Math.round(performance.now()),dl:Math.round(nav.responseEnd||0),mob:/Mobi|Android|iPhone/.test(navigator.userAgent)?1:0,net:(navigator.connection&&navigator.connection.effectiveType)||""});}catch(e){}}};})();
 setInterval(function(){
   if(document.hidden||S.pending>0)return;
