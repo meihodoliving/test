@@ -117,7 +117,7 @@ DAYS = [
   [('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
    ('9:30', '弓道', '弓道着に着替え、的まで28メートルの弓道場へ。指導者のもとで、ご自身の手で矢を放ちます（60分）。茶道など、ほかの体験に替えることもできます。', 'images/experience/kyudo-shido.webp', 'taiken-kyudo.html', '弓道の体験を見る'),
    ('11:00', 'チェックアウト', 'フロントで鍵をお返しします。事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
- # 2026-12-13 施設長の指示: 道に浸るは2パターン。(1)13時から侍体験→チェックイン→夕食、翌朝7時滝行→朝食→盆石→チェックアウト (2)チェックイン→大太鼓の紹介→盆石→夕食、翌朝7時滝行→朝食→侍体験→チェックアウト
+ # 2026-12-13 施設長の指示: 道に浸るは2パターン。(1)13時から侍体験→チェックイン→夕食、翌朝7時滝行→朝食→お好きな体験→チェックアウト (2)チェックイン→大太鼓の紹介→お好きな体験→夕食、翌朝7時滝行→朝食→侍体験→チェックアウト
  ('jikkuri', '道に浸る', ['到着した日から体験を重ねて。', '武道も、茶も、太鼓も、滝行も。'], {'patterns': [
   ('侍体験から始める', [
   [('12:30', 'ご到着', 'フロントで体験の受付をします。', 'images/zz/shikichi2.webp', None, None),
@@ -126,12 +126,12 @@ DAYS = [
    ('18:30', '夕食', '料亭 鳴鳳堂で、阿蘇と熊本の食材を使った夕食を。目の前で職人が握る鮨割烹コースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
   [('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
    ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
-   ('9:30', '盆石', '黒い盆の上に、白い砂と石で景色を描きます。講師の手本を見てから、ご自身で形を決めて作ります（60分）。', 'images/experience/bonseki.webp', 'taiken-bonseki.html', '盆石の体験を見る'),
+   ('9:30', 'お好きな体験', '10種類の体験から、お好きなものをひとつお選びください。たとえば、黒い盆の上に白い砂と石で景色を描く盆石（60分）など。', 'images/experience/bonseki.webp', 'michi.html', '体験の一覧を見る'),
    ('11:00', 'チェックアウト', 'フロントで鍵をお返しします。事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
-  ('大太鼓と盆石から始める', [
+  ('侍体験を二日目にする', [
   [('15:00', 'チェックイン', 'フロントで受付をして、一棟貸しの宿泊棟へ。', 'images/zz/shikichi2.webp', None, None),
    ('15:30', '大太鼓の紹介', 'スタッフの案内で、世界最大級の大太鼓をご紹介します。', 'images/experience/odaiko.webp', 'about.html', '鳴鳳堂について'),
-   ('16:30', '盆石', '黒い盆の上に、白い砂と石で景色を描きます。講師の手本を見てから、ご自身で形を決めて作ります（60分）。', 'images/experience/bonseki.webp', 'taiken-bonseki.html', '盆石の体験を見る'),
+   ('16:30', 'お好きな体験', '10種類の体験から、お好きなものをひとつお選びください。たとえば、黒い盆の上に白い砂と石で景色を描く盆石（60分）など。', 'images/experience/bonseki.webp', 'michi.html', '体験の一覧を見る'),
    ('18:30', '夕食', '料亭 鳴鳳堂で、阿蘇と熊本の食材を使った夕食を。目の前で職人が握る鮨割烹コースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
   [('7:00', '滝行', '朝7時から滝行にご参加いただけます。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます（前日までにお知らせください）。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
    ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
@@ -144,8 +144,8 @@ DAY = [x for _, _, _, ds in DAYS[1:2] for d in (ds if isinstance(ds, list) else 
 # 旅の始まりに入れる内容: 体験名・日(0=1日目)・時刻(分)、気になる場所、お食事のプラン(2=朝夕2食付き)
 PLANP = {'yukkuri': {'t': '阿蘇を巡る', 'x': [], 's': ['阿蘇神社', '草千里ヶ浜', '大観峰', '押戸石の丘'], 'plan': 2},
          'sukoshi': {'t': '道に触れる', 'x': [['弓道', 1, 570]], 's': [], 'plan': 2},
-         'jikkuri-0': {'t': '道に浸る（侍体験から始める）', 'x': [['侍体験', 0, 810], ['滝行', 1, 420], ['盆石', 1, 570]], 's': [], 'plan': 2},
-         'jikkuri-1': {'t': '道に浸る（大太鼓と盆石から始める）', 'x': [['盆石', 0, 930], ['滝行', 1, 420], ['侍体験', 1, 570]], 's': [], 'plan': 2}}
+         'jikkuri-0': {'t': '道に浸る（侍体験から始める）', 'x': [['侍体験', 0, 810], ['滝行', 1, 420]], 's': [], 'plan': 2, 'free': 1},
+         'jikkuri-1': {'t': '道に浸る（侍体験を二日目にする）', 'x': [['滝行', 1, 420], ['侍体験', 1, 570]], 's': [], 'plan': 2, 'free': 1}}
 
 def plan_page(P, k):
     n, lead, ds = next((n, lead, ds) for kk, n, lead, ds in DAYS if kk == k)
@@ -806,7 +806,7 @@ function side(){if(!S.quick)autoAssign();const n=N();let h='<aside class="side'+
 function render(){SV();avLoad();const n=N(),st=STEPS();if(S.step>=st.length)S.step=st.length-1;const cur=st[S.step],tot=S.ppl+S.kid;let h="";
  h+='<div class="shero"><small>PLAN YOUR STAY</small><h2>旅の始まり</h2><p><span class="nw">いくつかの質問に答えると、</span><span class="nw">滞在の予定表ができあがります。</span></p></div>';
  // 2026-12-14 施設長の指示: 同じ端末で別のプランも考えられるよう、最初からやり直すボタンを上に置く(2回押しで消す)
- if(S.fromPlan&&S.step<STEPS().length-1)h+='<p class="fromp">「'+E(S.fromPlan)+'」のプランをもとに組み立てています。<br>体験や時刻、日数は、自由に変えられます。</p>';
+ if(S.fromPlan&&S.step<STEPS().length-1)h+='<p class="fromp">「'+E(S.fromPlan)+'」のプランをもとに組み立てています。<br>'+(S.fromFree?'お好きな体験を、もうひとつ加えてください。<br>':'')+'体験や時刻、日数は、自由に変えられます。</p>';
  if(S.step>0||S.dv)h+='<p class="newp"><button type="button" data-reset>'+(S.rz?'もう一度押すと、今の予定を消して最初からになります':'＋ 新しいプランを考える')+'</button></p>';
  if(cur==="when"){const ok=S.date&&!S.rp;h+=wzHead(cur,S.step,st.length,"いつ来られますか？","チェックインの日、チェックアウトの日の順に押してください。日帰りの場合は、同じ日をもう一度押してください。")+'<button type="button" class="wzun" data-nodate2>日にちは、まだ決めていない</button>'+cal()+(S.rp?'<button type="button" class="wzun" data-daytrip>この日だけ（日帰り）にする</button>':'')+nextB(ok?(S.days?S.days+"泊"+(S.days+1)+"日で次へ":"日帰りで次へ"):"次へ",!ok)+'</div>'}
  else if(cur==="days"){h+=wzHead(cur,S.step,st.length,"何日の旅にしますか？","日にちが決まっていない場合の、だいたいの日数です。")+'<div class="wzo">'+[[0,"日帰り","体験だけを受ける"],[1,"1泊2日",""],[2,"2泊3日",""],[3,"3泊4日",""]].map(([v,l,s])=>'<button type="button" class="wzc" data-wdays="'+v+'" aria-pressed="'+(S.days===v&&S.dv&&!S.dlong?"true":"false")+'"><b>'+l+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>').join("")+'<button type="button" class="wzc wzlong" data-dlong aria-pressed="'+!!S.dlong+'"><b>もっと長く</b><small>4泊以上は、泊数を入れてください</small></button></div>'+
@@ -944,7 +944,7 @@ box.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("[data
 box.addEventListener("contextmenu",ev=>{if(ev.target.closest&&ev.target.closest("li[data-di]"))ev.preventDefault()});
 box.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&(t.dataset.pd!=null||t.dataset.ptm!=null)){const k=t.dataset.pd||t.dataset.ptm;S.pa=S.pa||{};const o=S.pa[k]=Object.assign({a:PAK(k),c:PCK(k)},S.pa[k]||{});if(t.dataset.pd!=null){o.d=t.value===""?null:+t.value;if(o.d===0&&S.days&&o.t!=null&&(o.t<CI()*60||o.t>1020))o.t=null;keep(()=>{});return}else o.t=t.value===""?null:+t.value;SV();return}if(t.id==="sim-nights"){keep(()=>{S.lg=Math.max(4,Math.min(14,Math.round(+t.value)||4));S.days=S.lg});return}if(t.id==="sim-date"){S.date=t.value;if(document.activeElement===t)t.dataset.dirty=1;else keep(()=>{})}else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)keep(()=>{S.sheet=null})});
-try{const q=new URLSearchParams(location.search).get("plan"),P0=PLANP[q];if(P0){localStorage.removeItem("mh-sim");Object.assign(S,JSON.parse(S0));S.sel={x:[],s:[]};S.pa={};P0.x.forEach(([n,d,t])=>{const i=D.ex.findIndex(e=>e.n===n);if(i>=0){S.sel.x.push("x"+i);S.pa["x"+i]={d:d,t:t}}});P0.s.forEach(n=>{const i=D.sp.findIndex(p=>p.n===n);if(i>=0)S.sel.s.push("s"+i)});S.plan=P0.plan;S.dc="kappo";S.mv=1;S.fromPlan=P0.t;history.replaceState(null,"",location.pathname+"#sim")}}catch(e){}
+try{const q=new URLSearchParams(location.search).get("plan"),P0=PLANP[q];if(P0){localStorage.removeItem("mh-sim");Object.assign(S,JSON.parse(S0));S.sel={x:[],s:[]};S.pa={};P0.x.forEach(([n,d,t])=>{const i=D.ex.findIndex(e=>e.n===n);if(i>=0){S.sel.x.push("x"+i);S.pa["x"+i]={d:d,t:t}}});P0.s.forEach(n=>{const i=D.sp.findIndex(p=>p.n===n);if(i>=0)S.sel.s.push("s"+i)});S.plan=P0.plan;S.dc="kappo";S.mv=1;S.fromPlan=P0.t;S.fromFree=!!P0.free;history.replaceState(null,"",location.pathname+"#sim")}}catch(e){}
 try{const sv=S.fromPlan?null:JSON.parse(localStorage.getItem("mh-sim")||"null");if(sv&&sv.s&&Date.now()-sv.t<7*864e5)Object.assign(S,sv.s,{sheet:null,cal:false,fst:"",cons:false,fresh:null,f:{},rz:0});const back=sessionStorage.getItem("mh-sim-back")==="1",y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
 box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-leave]");if(!a)return;SV();try{sessionStorage.setItem("mh-sim-back","1");sessionStorage.setItem("mh-sim-y",String(scrollY))}catch(e){}},true);
 render()}</script>'''.replace('__DATA__', data).replace('const D=', 'const PLANP=' + _j.dumps(PLANP, ensure_ascii=False) + ',D=', 1)
