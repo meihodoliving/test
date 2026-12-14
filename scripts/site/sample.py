@@ -71,18 +71,18 @@ CSS = """<style id="smp">
 # 2026-12-14 施設長: 「鳴鳳堂での一日」とプランのページから、宿・料亭・周辺情報などへ移ったら、元のページへ戻れるボタンを出す
 #   旅のしおり(予定の組み立て)からの「詳細を見る」は、これまでどおり「旅のしおりに戻る」(こちらが優先)
 #   ページの移り先の名前(「阿蘇を巡る」など)は、元のページがそのページの言語で書いておく
-BACK = ("""<script>(function(){try{var P=location.pathname.replace(/\\.html$/,''),SS=sessionStorage,mk=function(h,t){var b=document.createElement('a');b.href=h;b.className='simback';b.innerHTML='<span>‹</span>'+t;document.body.appendChild(b);return b};
-if(SS.getItem('mh-sim-back')==='1'&&!/\\/ichinichi\\/?$/.test(P)){mk('ichinichi.html#sim','旅のしおりに戻る');return}
+BACK = ("""<script>(function(){try{var N=function(x){return String(x).replace(/\\.html$/,'').replace(/\\/index$/,'').replace(/\\/$/,'')},P=N(location.pathname),SS=sessionStorage,mk=function(h,t){var b=document.createElement('a');b.href=h;b.className='simback';b.innerHTML='<span>‹</span>'+t;document.body.appendChild(b);return b};
+var sb=SS.getItem('mh-sim-back');if(sb&&!/\\/ichinichi$/.test(P)){if(N(sb)===P){mk('ichinichi.html#sim','旅のしおりに戻る');return}SS.removeItem('mh-sim-back')}
 var g=JSON.parse(SS.getItem('mh-pg-back')||'null');if(!g)return;if(Date.now()-g.at>36e5){SS.removeItem('mh-pg-back');return}
-if(g.p===P){SS.removeItem('mh-pg-back');if(g.y&&!location.hash)setTimeout(function(){scrollTo(0,g.y)},80);return}
+if(N(g.p)===P){SS.removeItem('mh-pg-back');if(g.y&&!location.hash)setTimeout(function(){scrollTo(0,g.y)},80);return}if(!g.d||N(g.d)!==P){SS.removeItem('mh-pg-back');return}
 var b=mk(g.u,g.t);b.addEventListener('click',function(){try{SS.setItem('mh-pg-y',String(g.y||0))}catch(e){}})}catch(e){}})()</script>"""
         """<style>.simback{position:fixed;z-index:45;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100% - 170px);min-height:48px;padding:0 20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;letter-spacing:.12em;color:#ece4d3;background:rgba(11,14,23,.92);border:1px solid rgba(194,161,101,.55);box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.simback span{color:#c2a165;font-size:18px}.simback:hover{border-color:#c2a165}@media (min-width:1025px){.simback{max-width:none}}</style>""")
 # 元のページ(鳴鳳堂での一日・プランのページ)に置く: ほかのページへ移るときに、戻り先と名前を残す
 def BACK_FROM(label):
     return ("<script>(function(){var T=" + repr("「" + label + "」に戻る").replace("'", '"') + ";"
-            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-leave')||a.target==='_blank')return;"
+            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-leave')||a.target==='_blank'||a.closest('header,nav,footer,.gn,.hmd,.sf,.simback'))return;"
             "var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel|mailto|https?):/.test(h)||/(ichinichi|plan-[a-z]+)(\\.html|\\/[a-z]*\\/?)?([?#]|$)/.test(h))return;"
-            "try{sessionStorage.setItem('mh-pg-back',JSON.stringify({p:location.pathname.replace(/\\.html$/,''),u:location.pathname+location.search,y:Math.round(scrollY),t:T,at:Date.now()}))}catch(x){}},true)})()</script>")
+            "try{sessionStorage.setItem('mh-pg-back',JSON.stringify({p:location.pathname,d:a.pathname,u:location.pathname+location.search,y:Math.round(scrollY),t:T,at:Date.now()}))}catch(x){}},true)})()</script>")
 
 TRACK = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',t='';
 if(/asoview\\.com/.test(h))t='book_experience';else if(/hpdsp\\.net/.test(h))t='book_stay';else if(/^tel:/.test(h))t='tap_tel';else if(/^mailto:/.test(h))t='tap_mail';else if(/contact/.test(h))t='open_contact';else if(/plans/.test(h))t='open_plans';
@@ -257,7 +257,8 @@ def day_page(P, exps=None, lang='ja', rooms_l=None, aso='ja'):
             '<section class="book f"><p><span class="nw">お泊まりの棟とお食事を選んで、</span><span class="nw">ご予約いただけます。</span></p>'
             '<a class="bk bka" href="plans.html"><span class="m">宿泊プランを見る</span><span class="s">空き状況を見る　→</span></a>'
             '<div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p><span class="nw">体験の組み合わせや日程のご相談は、</span><span class="nw">どうぞお気軽にお尋ねください。</span></p>QAROW</div></section></main>')
-    return I18.tr(html_ + BACK_FROM('鳴鳳堂での一日'), lang, 'day').replace('@@PANES@@', panes_real)
+    # 2026-12-14 施設長: 「鳴鳳堂での一日」からの戻るボタンは、旅のしおりで予定を組んでいる途中に移ったときだけ(旅のしおりに戻る)
+    return I18.tr(html_, lang, 'day').replace('@@PANES@@', panes_real)
 
 # 2026-12-13 施設長の指示:「鳴鳳堂について」の上の文章は、一か所に滞在しながらさまざまな日本文化を体験できる魅力をもっと伝える
 ABOUT_LINK = (''
@@ -1033,8 +1034,8 @@ box.addEventListener("contextmenu",ev=>{if(ev.target.closest&&ev.target.closest(
 box.addEventListener("change",ev=>{const t=ev.target;if(t.dataset&&(t.dataset.pd!=null||t.dataset.ptm!=null)){const k=t.dataset.pd||t.dataset.ptm;S.pa=S.pa||{};const o=S.pa[k]=Object.assign({a:PAK(k),c:PCK(k)},S.pa[k]||{});if(t.dataset.pd!=null){o.d=t.value===""?null:+t.value;if(o.d===0&&S.days&&o.t!=null&&(o.t<CI()*60||o.t>1020))o.t=null;keep(()=>{});return}else o.t=t.value===""?null:+t.value;SV();return}if(t.id==="sim-nights"){keep(()=>{S.lg=Math.max(4,Math.min(14,Math.round(+t.value)||4));S.days=S.lg});return}if(t.id==="sim-date"){S.date=t.value;if(document.activeElement===t)t.dataset.dirty=1;else keep(()=>{})}else if(t.id==="sim-arr")keep(()=>{S.arr=+t.value})});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)keep(()=>{S.sheet=null})});
 try{const q=new URLSearchParams(location.search).get("plan"),P0=PLANP[q];if(P0){localStorage.removeItem("mh-sim");Object.assign(S,JSON.parse(S0));S.sel={x:[],s:[]};S.pa={};P0.x.forEach(([n,d,t])=>{const i=D.ex.findIndex(e=>e.k===n);if(i>=0){S.sel.x.push("x"+i);S.pa["x"+i]={d:d,t:t}}});P0.s.forEach(n=>{const i=D.sp.findIndex(p=>p.nj===n);if(i>=0)S.sel.s.push("s"+i)});S.plan=P0.plan;S.dc="kappo";S.mv=1;S.fromPlan=P0.t;S.fromFree=!!P0.free;if(P0.ci)S.ci=P0.ci;S.fromOpt=!!P0.opt;history.replaceState(null,"",location.pathname+"#sim")}}catch(e){}
-try{const sv=S.fromPlan?null:JSON.parse(localStorage.getItem("mh-sim")||"null");if(sv&&sv.s&&Date.now()-sv.t<7*864e5)Object.assign(S,sv.s,{sheet:null,cal:false,fst:"",cons:false,fresh:null,f:{},rz:0});const back=sessionStorage.getItem("mh-sim-back")==="1",y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
-box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-leave]");if(!a)return;SV();try{sessionStorage.setItem("mh-sim-back","1");sessionStorage.setItem("mh-sim-y",String(scrollY))}catch(e){}},true);
+try{const sv=S.fromPlan?null:JSON.parse(localStorage.getItem("mh-sim")||"null");if(sv&&sv.s&&Date.now()-sv.t<7*864e5)Object.assign(S,sv.s,{sheet:null,cal:false,fst:"",cons:false,fresh:null,f:{},rz:0});const back=!!sessionStorage.getItem("mh-sim-back"),y=+sessionStorage.getItem("mh-sim-y")||0;sessionStorage.removeItem("mh-sim-back");if(back&&y)setTimeout(()=>scrollTo(0,y),120)}catch(e){}
+box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-leave]");if(!a)return;SV();try{if(a.host!==location.host)return;sessionStorage.setItem("mh-sim-back",a.pathname);sessionStorage.setItem("mh-sim-y",String(scrollY))}catch(e){}},true);
 S.quick=0;if(S.step>=STEPS().length)S.step=STEPS().length-1;render()}</script>'''
     PL_ = {k: dict(v, t=I18.t1(v['t'], lang, 'planp')) for k, v in PLANP.items()}
     js = I18.tr(js.replace('__I18N__', I18.helper(lang)).replace('__LG__', lang), lang, 'sim-js')
