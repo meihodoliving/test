@@ -20,10 +20,10 @@ button.s{background:#fff;color:#8a6d3b}.tot{font-weight:600;text-align:right;mar
 .me{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3d6bd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 html{-webkit-text-size-adjust:100%}a,button,select,summary,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:rgba(184,151,90,.25)}button:active{opacity:.6}.lgw{float:right;display:inline-flex;gap:6px}.lgb{margin:0;padding:6px 12px;font-size:14px;background:#fff;color:#8a6d3b}.lgb.on{background:#b8975a;color:#fff}.me select{width:auto;min-width:10em;font-size:16px;padding:6px}.me input{font-size:16px;padding:6px;width:10em}.me button{margin:0}.me.need{background:#fff4e5}.me .n{font-size:13px;color:#a33;width:100%}
 </style></head><body><header><b>鳴鳳堂</b>　<span id="ht">しおりの申し込み</span><span class="lgw"><button class="lgb" data-l="ja" onclick="setLang('ja')">日本語</button><button class="lgb" data-l="en" onclick="setLang('en')">English</button></span></header><div class="me" id="mebar"><span id="mel">担当：</span><select id="me" onchange="setMe(this.value)"></select><span id="meadd" style="display:none"><input id="mename" placeholder="名前"><button id="maddb" onclick="addMe()">足す</button></span><span class="n" id="men" style="display:none">ボタンを押す前に、ここで自分の名前を選んでください。</span></div><main>
-<p class="m" id="howto">① 台帳とアソビューで空きを確かめる → ② 難しいものがあれば内容を直して「お客様に連絡する」でご相談 → ③ 内容が決まったら「確保して支払いリンクを送る」（期限3日）。お客様の返信は meihodoliving@gmail.com に届きます。</p>
+<p class="m" id="trial" style="display:none"></p><p class="m" id="howto">① 台帳とアソビューで空きを確かめる → ② 難しいものがあれば内容を直して「お客様に連絡する」でご相談 → ③ 内容が決まったら「確保して支払いリンクを送る」（期限3日）。お客様の返信は meihodoliving@gmail.com に届きます。</p>
 <div id="L">読み込み中…</div></main>
 <script>
-/* 2026-12-14 施設長: スタッフ用ページ（旅のしおりの申し込み）。画面はここ、記録と処理はGoogle（支払いの仕組み）。鍵はURLの # の後ろで受け取り、この端末に覚えさせる */
+/* 2026-12-14 施設長: スタッフ用ページ（旅のしおりの申し込み）の試作。画面はここ、記録と処理はGoogle（支払いの仕組み）。鍵はURLの # の後ろで受け取り、この端末に覚えさせる */
 (function(){var API="https://script.google.com/macros/s/AKfycbyxdq8LHSIlIIjOaEuyz1PcyxMgclESlQBYyNoSH-CnGlfqaZzy0tV5--4KV_dcEcVS/exec";
 var k="";var m=location.hash.match(/k=([^&]+)/);if(m){k=decodeURIComponent(m[1]);try{localStorage.setItem("mh-staff-k",k)}catch(e){}try{history.replaceState(null,"",location.pathname)}catch(e){}}if(!k){try{k=localStorage.getItem("mh-staff-k")||""}catch(e){}}window.__K=k;addEventListener("hashchange",function(){if(/k=/.test(location.hash))location.reload()});
 var OP={staffList:"list",staffNames:"names",staffAddName:"addName",staffHold:"hold",staffMail:"mail",staffSkip:"skip"};
@@ -127,5 +127,7 @@ google.script.run.withSuccessHandler(function(x){busy(0);if(!x.ok){msg(ix,T("送
 function skip(ix){var r=D[ix],w=who();if(!w)return;if(!confirm(LG==="en"?"Decline No."+r.resNo+"? "+(r.pay&&r.pay.status==="未払い"?"The payment link already sent will also be stopped. ":"")+"Use 「Contact the guest」 to tell the guest.":"No."+r.resNo+" を見送りにします。"+(r.pay&&r.pay.status==="未払い"?"送った支払いリンクも止めます。":"")+"お客様へのお知らせは「お客様に連絡する」から送ってください。"))return;busy(1);
 google.script.run.withSuccessHandler(function(){busy(0);load()}).withFailureHandler(function(e){busy(0);msg(ix,T("できませんでした：")+e.message)}).staffSkip(K,r.resNo,w)}
 var HOWTO_JA=$("howto").textContent;stat();
+// 2026-12-14 施設長: 試作中の新しい画面（ホームページ側）を、この画面から開けるようにする。出来上がったら切り替える
+if(K&&!/meihodo.com$/.test(location.hostname)){var tr=$("trial");tr.innerHTML='<a href="https://www.meihodo.com/staff/shiori/#k='+encodeURIComponent(K)+'" target="_blank" rel="noopener">'+(LG==="en"?"Open the new screen (trial)":"新しい画面（試作）で開く")+' ›</a>';tr.style.display=""}
 if(!K){L.textContent=T("このページは、業務管理のメニューかスタッフへのメールのリンクから開いてください。")}else load();
 </script></body></html>
