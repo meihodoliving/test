@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ボタンの見本｜鳴鳳堂（サンプル）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;500&family=Cormorant+Garamond:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--kami:#ece4d3;--kami2:#a79d89;--kin:#c2a165;--yami:#0b0e17;--ai:#18233a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--yami);color:var(--kami);font-family:"Noto Serif JP",serif;-webkit-font-smoothing:antialiased}
+.intro{max-width:760px;margin:0 auto;padding:48px 22px 28px;text-align:center}
+.intro h1{font-weight:300;font-size:22px;letter-spacing:.3em;margin:0 0 14px}
+.intro p{font-size:13.5px;line-height:2;color:var(--kami2);margin:0}
+.tag{display:inline-block;margin-bottom:14px;padding:2px 12px;background:var(--kin);color:#1a1a1a;font-size:11px;letter-spacing:.2em}
+.opt{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 22px;overflow:hidden}
+.opt::before{content:"";position:absolute;inset:0;background:url(/images/hp/shikichi2.webp) center 40%/cover}
+.opt::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,14,23,.55),rgba(11,14,23,.25) 40%,rgba(11,14,23,.7))}
+.opt>*{position:relative;z-index:1}
+.lbl{position:absolute;top:18px;left:18px;z-index:2;font-size:12px;letter-spacing:.16em;background:rgba(11,14,23,.75);border:1px solid rgba(194,161,101,.5);padding:6px 12px;text-align:left;line-height:1.7;max-width:calc(100% - 36px)}
+.lbl b{color:var(--kin);font-weight:400;font-size:15px;margin-right:8px;font-family:"Cormorant Garamond",serif;letter-spacing:.1em}
+.en{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.5em;color:var(--kami)}
+.opt h2{font-weight:300;font-size:clamp(36px,6vw,58px);letter-spacing:.2em;margin:4px 0 18px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.opt p{margin:0;font-size:clamp(14px,1.6vw,17px);line-height:2.1;letter-spacing:.12em;text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.7)}
+.nw{display:inline-block}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+
+/* A 細い金の線の札（角は四角・字間広め） */
+.a{display:inline-flex;align-items:center;gap:14px;padding:15px 34px;border:1px solid rgba(194,161,101,.75);background:rgba(11,14,23,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-weight:300;font-size:15px;letter-spacing:.35em;transition:background .4s,border-color .4s}
+.a::after{content:"";width:22px;height:1px;background:var(--kin);transition:width .4s}
+.a:hover{background:rgba(194,161,101,.18);border-color:var(--kin)}.a:hover::after{width:34px}
+
+/* B 文字＋丸い矢印 */
+.b{display:inline-flex;align-items:center;gap:18px;font-weight:300;font-size:17px;letter-spacing:.35em;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.b i{width:48px;height:48px;border-radius:50%;border:1px solid rgba(194,161,101,.85);display:grid;place-items:center;background:rgba(11,14,23,.35);transition:background .4s,transform .4s}
+.b i::before{content:"";width:12px;height:12px;border-top:1px solid var(--kami);border-right:1px solid var(--kami);transform:translateX(-3px) rotate(45deg)}
+.b:hover i{background:var(--kin);transform:translateX(4px)}.b:hover i::before{border-color:var(--yami)}
+
+/* C 金の地に紺の字（塗りの札） */
+.c{display:inline-flex;align-items:center;gap:12px;padding:15px 36px;background:linear-gradient(135deg,#d2b57c,#b08d4f);color:#141824;font-weight:500;font-size:15px;letter-spacing:.32em;box-shadow:0 6px 24px rgba(0,0,0,.45);transition:filter .3s,transform .3s}
+.c::after{content:"→";font-family:"Cormorant Garamond",serif;letter-spacing:0;font-size:18px}
+.c:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.c.ghost{background:rgba(11,14,23,.5);color:var(--kami);box-shadow:none;border:1px solid rgba(194,161,101,.7);font-weight:300}
+
+/* D すりガラスの丸い札 */
+.d{display:inline-flex;align-items:center;gap:14px;padding:16px 38px;border-radius:999px;background:rgba(236,228,211,.14);border:1px solid rgba(236,228,211,.35);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);font-weight:300;font-size:15px;letter-spacing:.32em;transition:background .4s}
+.d::after{content:"›";font-size:22px;line-height:1;color:var(--kin);letter-spacing:0}
+.d:hover{background:rgba(236,228,211,.24)}
+
+/* E 菱と線で挟む（和の飾り） */
+.e{display:inline-flex;align-items:center;gap:16px;padding:14px 8px;font-weight:300;font-size:17px;letter-spacing:.4em;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+.e::before,.e::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--kin));transition:width .4s}
+.e::after{background:linear-gradient(90deg,var(--kin),transparent)}
+.e span{position:relative;padding:12px 26px;border-top:1px solid rgba(194,161,101,.7);border-bottom:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.35)}
+.e span::before,.e span::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:var(--kin);transform:translateY(-50%) rotate(45deg)}
+.e span::before{left:-4px}.e span::after{right:-4px}
+.e:hover::before,.e:hover::after{width:70px}
+
+/* F 縦書きの札（和紙の色） */
+.f{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.f span{writing-mode:vertical-rl;padding:22px 13px;background:rgba(236,228,211,.92);color:#1d2233;font-weight:500;font-size:16px;letter-spacing:.35em;box-shadow:0 8px 26px rgba(0,0,0,.5);transition:transform .35s}
+.f small{font-size:11px;letter-spacing:.2em;color:var(--kami);text-shadow:0 1px 10px #000}
+.f:hover span{transform:translateY(-4px)}
+
+.now{display:inline-flex;align-items:center;padding:0 0 12px .4em;font-weight:200;font-size:22px;letter-spacing:.4em;text-shadow:0 1px 16px rgba(0,0,0,.9);border-bottom:1px solid var(--kin)}
+.foot{max-width:760px;margin:0 auto;padding:40px 22px 70px;text-align:center;font-size:13px;line-height:2;color:var(--kami2)}
+@media(max-width:600px){.lbl{font-size:11px}.row{gap:14px;flex-direction:column;align-items:center}.opt{min-height:80vh}}
+</style></head><body>
+
+<div class="intro"><span class="tag">サンプル（確認用）</span>
+<h1>ボタンの見本</h1>
+<p>トップの「鳴鳳堂」の欄で、ボタンの見せ方を比べるための見本です。<br>押すとボタンの動きを確かめられます（移動はしません）。<br>パソコンでは、ボタンの上にマウスを乗せたときの動きも確かめられます。</p></div>
+
+<section class="opt"><div class="lbl"><b>今</b>今の形（文字の下に金の線）</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="now" href="#">鳴鳳堂について</a></div></section>
+
+<section class="opt"><div class="lbl"><b>A</b>細い金の線の札。字の右に短い線、乗せると線が伸びる</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="a" href="#">鳴鳳堂について</a></div></section>
+
+<section class="opt"><div class="lbl"><b>B</b>文字＋丸い矢印。乗せると丸が金色に</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="b" href="#">鳴鳳堂について<i aria-hidden="true"></i></a></div></section>
+
+<section class="opt"><div class="lbl"><b>C</b>金の地に紺の字（いちばん目立つ）。2つ並べる場合は2つ目を線だけに</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="c" href="#">鳴鳳堂について</a><a class="c ghost" href="#">鳴鳳堂での一日</a></div></section>
+
+<section class="opt"><div class="lbl"><b>D</b>すりガラスの丸い札（やわらかい印象）</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="d" href="#">鳴鳳堂について</a></div></section>
+
+<section class="opt"><div class="lbl"><b>E</b>菱と線で挟む和の飾り。乗せると両側の線が伸びる</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="e" href="#"><span>鳴鳳堂について</span></a></div></section>
+
+<section class="opt"><div class="lbl"><b>F</b>縦書きの札（和紙の色）。お品書きや掛け札のような見せ方</div>
+<div class="en">MEIHODO</div><h2>鳴鳳堂</h2>
+<p><span class="nw">阿蘇の山々に抱かれた、静かな地。</span><br><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>
+<div class="row"><a class="f" href="#"><span>鳴鳳堂について</span><small>くわしく見る</small></a></div></section>
+
+<div class="foot">選んだ形は、トップの「鳴鳳堂について」「体験はこちら」などのボタンと、上の「ご予約」にそろえて使う想定です。<br>組み合わせ（例：B の丸い矢印を A の札に付ける）もできます。</div>
+<script>document.querySelectorAll('.opt a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))</script>
+</body></html>
