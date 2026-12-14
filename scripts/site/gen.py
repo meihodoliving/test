@@ -921,6 +921,9 @@ def build(lang):
     if SAMPLE:
         s = H('鳴鳳堂での一日', PAGE_CSS) + top('index.html', L['back_top']) + SMP.day_page(P, C['EXP']).replace('QAROW', qa_row(C['LANGKEY'], 'contact.html', QA_T))
         WR(f'{out}/ichinichi.html', s + FOOT.replace('EXTRA', ''))
+        for pk in ('yukkuri', 'sukoshi', 'jikkuri'):   # 2026-12-14 過ごし方の例をそれぞれのページに
+            n_ = next(n for kk, n, _, _ in SMP.DAYS if kk == pk)
+            WR(f'{out}/plan-{pk}.html', H(n_ + '｜鳴鳳堂での一日', PAGE_CSS) + top('ichinichi.html', '鳴鳳堂での一日') + SMP.plan_page(P, pk) + FOOT.replace('EXTRA', ''))
     # ---- 鳴鳳堂について（施設紹介）
     B = C['ABOUT']
     facts = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in B['facts'])
