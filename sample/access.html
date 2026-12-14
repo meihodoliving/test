@@ -388,6 +388,16 @@ if(a.classList.contains('back')||a.id==='hb'||(a.closest('header.top')&&!a.close
 }catch(x){}})();
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script><style id="smp">
+/* 2026-12-14 施設長の指示: ボタンだと分かるよう、すべてのボタンを見本A(細い金の線の札)にそろえる */
+html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd,.acc6 span){display:inline-flex!important;align-items:center;justify-content:center;gap:14px;min-height:0!important;padding:13px 30px!important;border:1px solid rgba(194,161,101,.75)!important;background:rgba(11,14,23,.45)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-weight:300!important;letter-spacing:.3em;color:var(--kami);text-decoration:none;white-space:nowrap;transition:background .4s,border-color .4s!important}
+html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd,.acc6 span)::after{content:""!important;display:block!important;position:static!important;flex:none;width:22px!important;height:1px!important;margin:0!important;border:0!important;background:#c2a165!important;transform:none!important;transition:width .4s}
+html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd):hover,html body .book .bka:hover .m,html body a:hover>.acc6 span,html body .acc6:hover span{background:rgba(194,161,101,.18)!important;border-color:#c2a165!important}
+html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd):hover::after,html body .book .bka:hover .m::after{width:34px!important}
+html body .ma .go{font-size:17px!important;margin-top:22px}html body .ma .go i{display:none}html body :is(a.more,a.go,.lk2,.lk3,.back) i{display:none!important}html body a.more[href$="faq.html"]::after{display:none!important}
+html body .book .bka .m{margin-bottom:10px}
+html body .gn button.rsv{padding:8px 20px!important;border:1px solid rgba(194,161,101,.75)!important;background:rgba(11,14,23,.45)!important;transition:background .4s!important}
+html body .gn button.rsv:hover{background:rgba(194,161,101,.18)!important}
+@media (max-width:600px){html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd,.acc6 span){padding:12px 22px!important;letter-spacing:.22em;font-size:15px!important}html body :is(a.go,a.more){max-width:100%;white-space:normal;letter-spacing:.12em;padding:12px 18px!important;text-align:center}html body .gn button.rsv{padding:7px 12px!important}}
 .smp-tag{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;padding:5px 12px;font:400 11px/1 "Noto Serif JP",serif;letter-spacing:.2em;color:#0b0e17;background:rgba(194,161,101,.92);pointer-events:none;white-space:nowrap}
 .scene{margin:34px auto 34px;max-width:30em;text-align:center;font-size:16px;line-height:2.3;letter-spacing:.1em;color:var(--kami)}
 .scene .nw{display:inline-block}
