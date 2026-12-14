@@ -14,6 +14,8 @@ ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/s
 REPO = '--repo' in sys.argv
 SAMPLE = '--sample' in sys.argv   # 2026-12-13 改善のサンプル(確認用)。付けたときだけ sample.py の内容を足す
 BTN_CSS = """<style id="btn">
+/* 2026-12-14 施設長の指示: 「鳴鳳堂について」の敷地内の施設は、スマホでは施設名と説明を写真の上に置く */
+@media (max-width:760px){html body .fac{display:flex;flex-direction:column}html body .fac>div,html body .fac:nth-child(even)>div{order:-1;margin:0 0 22px;padding:0 26px}html body .fac figure::after,html body .fac:nth-child(even) figure::after{background:linear-gradient(180deg,var(--yami) 0%,rgba(11,14,23,0) 22%,rgba(11,14,23,0) 80%,var(--yami) 100%)}}
 /* 2026-12-14 施設長の指示: ボタンだと分かるよう、すべてのボタンを見本A(細い金の線の札)にそろえる。トップの「ご案内」の一覧だけは前の形のまま(同日の指示) */
 html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd){display:inline-flex!important;align-items:center;justify-content:center;gap:14px;min-height:0!important;padding:13px 30px!important;border:1px solid rgba(194,161,101,.75)!important;background:rgba(11,14,23,.45)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-weight:300!important;letter-spacing:.3em;color:var(--kami);text-decoration:none;white-space:nowrap;transition:background .4s,border-color .4s!important}
 html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,.book .bka .m,a.more,.sim .rmd)::after{content:""!important;display:block!important;position:static!important;flex:none;width:22px!important;height:1px!important;margin:0!important;border:0!important;background:#c2a165!important;transform:none!important;transition:width .4s}
