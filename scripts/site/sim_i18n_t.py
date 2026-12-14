@@ -304,4 +304,5 @@ T += [
     ("に鳴鳳堂を出発", " leave Meihodo", " 从鸣凤堂出发", " 메이호도 출발"),
     ("行ってみたい場所は「予定に入れる」から、日にちと出発の時刻を選んで予定表に入れられます。行き帰りの車の時間も入ります。", "Use “Add to schedule” to choose the day and departure time for a place you would like to visit. The drive there and back is included.", "想去的地方可点击“加入行程”，选择日期和出发时间加入行程表。往返车程也会算入。", "가 보고 싶은 곳은 “일정에 넣기”에서 날짜와 출발 시각을 골라 일정표에 넣을 수 있습니다. 오가는 차량 시간도 들어갑니다."),
     ("に出発で入れました", " departure, added", " 出发，已加入", " 출발로 넣었습니다"),
+    ("お好きな時刻を選べます。ご希望の時刻でご用意できるかは、スタッフが確かめてご連絡します。", "You can choose any time. Our staff will check whether we can arrange it at that time and let you know.", "可选择任意时间。能否按您希望的时间安排，工作人员确认后会与您联系。", "원하는 시각을 고를 수 있습니다. 그 시각에 준비할 수 있는지는 직원이 확인한 뒤 연락드립니다."),
 ]
