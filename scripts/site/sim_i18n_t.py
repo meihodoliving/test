@@ -313,4 +313,9 @@ T += [
     ("一日", "一日", "一日", "一日"),
     ("石庭の岩", "Rocks in the stone garden", "石庭中的岩石", "석정의 바위"),
     ("石庭を歩く人", "A person walking in the stone garden", "在石庭中行走的人", "석정을 걷는 사람"),
+    ("鳴鳳堂での過ごし方を、", "You can plan your own stay", "在鸣凤堂如何度过，", "메이호도에서 보낼 시간을"),
+    ("ご自身で組み立てられます。", " at Meihodo.", "可以由您自己安排。", " 직접 짜실 수 있습니다."),
+    ("日にちと人数を選ぶと、", "Choose your dates and party size,", "选好日期和人数，", "날짜와 인원을 고르면"),
+    ("旅のしおりと予定表ができあがります。", " and your itinerary and schedule are made for you.", "就能生成旅行手册和行程表。", " 여행 일정표와 시간표가 완성됩니다."),
+    ("旅のしおりをつくる", "Create your itinerary", "制作旅行手册", "여행 일정표 만들기"),
 ]
