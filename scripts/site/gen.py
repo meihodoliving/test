@@ -328,10 +328,23 @@ a:active,button:active,summary:active{opacity:.55!important;transition:none!impo
 </style>
 """
 _HOV = re.compile(r'([^{}]+:hover[^{}]*\{[^{}]*\})')
+def _split_sel(sel):
+    out, d, cur = [], 0, ''
+    for ch in sel:
+        if ch == '(': d += 1
+        elif ch == ')': d -= 1
+        if ch == ',' and d == 0: out.append(cur); cur = ''
+        else: cur += ch
+    out.append(cur); return out
 def _hov1(h):
-    r = h.group(1); sel = r.split('{', 1)[0]
-    if sel.lstrip().startswith('@') or not all(':hover' in x for x in sel.split(',')): return r
-    return '@media (hover:hover){' + r.strip() + '}'
+    # 2026-12-14 施設長: スマホでボタンを2回押さないと進まない。:hover はマウスのある端末だけに効かせる(混ざった指定も分ける)
+    r = h.group(1); sel, body = r.split('{', 1)
+    pre = ''
+    if '*/' in sel: i = sel.rindex('*/') + 2; pre, sel = sel[:i], sel[i:]
+    if sel.lstrip().startswith('@'): return r
+    parts = _split_sel(sel); hv = [x for x in parts if ':hover' in x]; nh = [x for x in parts if ':hover' not in x]
+    w = '@media (hover:hover){' + ','.join(x.strip() for x in hv) + '{' + body + '}'
+    return pre + (','.join(nh) + '{' + body + w if nh else w)
 def hover_only(t):
     """:hover は、マウスのある端末だけに効かせる(スマホで押した後に色が残る・反応が鈍く感じるのを防ぐ)"""
     return re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + _HOV.sub(_hov1, m.group(2)) + m.group(3), t, flags=re.S)
@@ -596,6 +609,7 @@ def build(lang):
         if PREVIEW: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         elif SAMPLE: t = t.replace('</head>', GA_TAG + '</head>', 1).replace('</body>', SMP.CSS.replace(SMP.TAG, '') + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
+        t = hover_only(t)  # 後から足したCSSも含めて、:hover をマウスの端末だけにする
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
             path = f'{REPO_ROOT}/{dest}'
