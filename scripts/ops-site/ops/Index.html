@@ -2560,7 +2560,7 @@ document.addEventListener("touchcancel",function(){y0=null;pull=0;show("",false)
 })();
 S.lang=pickLang();applyStatic();renderSummary();
 window.PF={t0:Date.now(),js:Math.round(performance.now())};
-window.mhReveal=function(){if(window.MHR)return;var left=1200-(Date.now()-PF.t0);if(left>0){if(!window.MHW){window.MHW=1;setTimeout(function(){window.MHW=0;window.mhReveal();},left);}return;}window.MHR=1;var o=document.getElementById("mh-in"),bd=document.body;bd.classList.add("mh-go");requestAnimationFrame(function(){bd.classList.remove("mh-pre");if(o)o.classList.add("out");});setTimeout(function(){if(o&&o.parentNode)o.parentNode.removeChild(o);bd.classList.remove("mh-go");},1800);};
+window.mhReveal=function(){if(window.MHR)return;var left=2000-(Date.now()-PF.t0);/* 2026-12-15 施設長: ロゴの画面は2秒。その間に最新のホームを読み込む */if(left>0){if(!window.MHW){window.MHW=1;setTimeout(function(){window.MHW=0;window.mhReveal();},left);}return;}window.MHR=1;var o=document.getElementById("mh-in"),bd=document.body;bd.classList.add("mh-go");requestAnimationFrame(function(){bd.classList.remove("mh-pre");if(o)o.classList.add("out");});setTimeout(function(){if(o&&o.parentNode)o.parentNode.removeChild(o);bd.classList.remove("mh-go");},1800);};
 setTimeout(function(){window.mhReveal();},4500);
 try{var c0=JSON.parse(localStorage.getItem("mhd_state")||"null");if(c0&&c0.buildings){apply(c0);setTimeout(function(){window.mhReveal();},650);S.ver="";S.sig="";S.stale=true;S.appv="";PF.cache=Math.round(performance.now());}}catch(e0){}
 load();
