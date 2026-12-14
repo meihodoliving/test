@@ -25,6 +25,7 @@ This site is **in production**. Every push to `main` deploys to both
 
 1. `git diff --stat origin/main..HEAD` — eyeball the file count and which trees are touched. If a change you didn't expect appears, investigate before pushing.
 2. Re-run the pre-flight audits above. They must still be clean after your edits.
+   - **Sitemap dates (owner decision, 2026-12-15): keep them current on every release, without asking.** `lastmod` comes from the date of the commit that changed a page, so a run of `build_seo.py` *before* that commit still writes the old date. After committing page changes, run `python3 scripts/build_seo.py` once more; if `sitemap.xml` changed, commit it (`sitemap: 更新日を反映`) and push it together with the page commit. No scheduled job — just do it as part of each push.
 3. If the change touches HTML structure or assets, push and then **curl-verify the live site** before walking away:
    ```bash
    curl -sL https://www.meihodo.com/en/experiences/samurai | grep -c 'class="experience-hero"'    # > 0
