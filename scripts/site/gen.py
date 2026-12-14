@@ -917,11 +917,15 @@ def build(lang):
     _sp = lambda x: '<p>' + (E(x) if isinstance(x, str) else ''.join(f'<span class="nw">{E(y)}</span>' for y in x)) + '</p>'
     story = (f'<h2 class="h f">{E(B["story_h"])}</h2><section class="story f">' + '<i class="sg" aria-hidden="true"></i>'.join(''.join(_sp(x) for x in grp) for grp in B['story'])
              + '</section><style>.story{text-align:center}.story p{font-size:14.5px;color:#d6cdbb;line-height:2.3;letter-spacing:.1em;margin:0 0 6px}.story .sg{display:block;width:1px;height:34px;margin:22px auto;background:linear-gradient(rgba(194,161,101,0),rgba(194,161,101,.6),rgba(194,161,101,0))}html:not([lang="ja"]) .story p{letter-spacing:.04em;line-height:2;margin:0 0 10px}@media (min-width:1025px){.story p{font-size:18px}}</style>')
+    lead = B['lead']
+    if SAMPLE:   # 2026-12-14 上の文章と成り立ちを一つに(サンプルのみ)
+        lead = '<div class="story one">' + '<i class="sg" aria-hidden="true"></i>'.join(''.join(_sp(x) for x in grp) for grp in SMP.ABOUT_ONE) + '</div>' + story[story.index('<style>'):]
+        story = ''
     s = H(B['title'], ABOUT_CSS) + top('index.html', L['back_top'])
     s += f"""<section class="hero wide" style="--p:50% 40%"><img src="{P}images/zz/meiho.webp" alt="{E(B['top_alt'])}">
   <div class="ttl"><small>ABOUT MEIHODO</small><h1>{E(B['h1'])}</h1><p>{E(B['sub'])}</p></div></section>
 <main class="wrap">
-  <section class="lead f">{B['lead'] + (SMP.ABOUT_LINK if SAMPLE else '')}</section>
+  <section class="lead f">{lead + (SMP.ABOUT_LINK if SAMPLE else '')}</section>
   <i class="sen" aria-hidden="true"></i>
   {story}
   <h2 class="h f">{B['h_fac']}</h2>
