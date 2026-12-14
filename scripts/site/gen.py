@@ -502,7 +502,7 @@ def side_menu(t, C, fname='index.html'):
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
          f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
-         + a('index.html', T['home']) + a('about.html', T['about']) + (a('ichinichi.html', '鳴鳳堂での一日') if SAMPLE else '') + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('index.html#gallery', N_GAL[k])   # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
+         + a('index.html', T['home']) + a('about.html', T['about']) + (a('ichinichi.html', SMP.I18.t1('鳴鳳堂での一日', k)) if SAMPLE else '') + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('index.html#gallery', N_GAL[k])   # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
         
          + '<div class="gap"></div><b>GUIDE</b>'
          + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])
@@ -588,7 +588,7 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
-        if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.BACK + '</body>', 1)
+        if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
@@ -919,11 +919,11 @@ def build(lang):
     WR(f'{out}/access.html', s + FOOT.replace('EXTRA', ''))
 
     if SAMPLE:
-        s = H('鳴鳳堂での一日', PAGE_CSS) + top('index.html', L['back_top']) + SMP.day_page(P, C['EXP']).replace('QAROW', qa_row(C['LANGKEY'], 'contact.html', QA_T))
+        s = H(SMP.I18.t1('鳴鳳堂での一日', lang), PAGE_CSS) + top('index.html', L['back_top']) + SMP.day_page(P, C['EXP'], lang, C['ROOMS'], C['ASO']).replace('QAROW', qa_row(C['LANGKEY'], 'contact.html', QA_T))
         WR(f'{out}/ichinichi.html', s + FOOT.replace('EXTRA', ''))
         for pk in ('yukkuri', 'sukoshi', 'jikkuri'):   # 2026-12-14 過ごし方の例をそれぞれのページに
             n_ = next(n for kk, n, _, _ in SMP.DAYS if kk == pk)
-            WR(f'{out}/plan-{pk}.html', H(n_ + '｜鳴鳳堂での一日', PAGE_CSS) + top('ichinichi.html', '鳴鳳堂での一日') + SMP.plan_page(P, pk, C['EXP']) + FOOT.replace('EXTRA', ''))
+            WR(f'{out}/plan-{pk}.html', H(SMP.I18.t1(n_, lang) + '｜' + SMP.I18.t1('鳴鳳堂での一日', lang), PAGE_CSS) + top('ichinichi.html', SMP.I18.t1('鳴鳳堂での一日', lang)) + SMP.plan_page(P, pk, C['EXP'], lang) + FOOT.replace('EXTRA', ''))
     # ---- 鳴鳳堂について（施設紹介）
     B = C['ABOUT']
     facts = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in B['facts'])
@@ -1079,3 +1079,6 @@ if __name__ == '__main__':
     args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--out']
     for lang in (args or ['ja']):
         build(lang)
+if SAMPLE:   # 2026-12-14 旅のしおりの5言語化: 対訳がまだ無い文字列を書き出す(確認用)
+    import json as _json
+    _json.dump(SMP.I18.MISSING, open('/tmp/i18n_missing.json', 'w'), ensure_ascii=False, indent=0)
