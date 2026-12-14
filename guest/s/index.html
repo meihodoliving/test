@@ -26,6 +26,8 @@ html,body{margin:0;height:100%;background:#151b2b;color:#f1dfae;font-family:-app
   var P={};
   try{(location.hash.replace(/^#/,"")+"&"+location.search.replace(/^\?/,"")).split("&").forEach(function(s){var i=s.indexOf("=");if(i>0)P[decodeURIComponent(s.slice(0,i))]=decodeURIComponent(s.slice(i+1));});}catch(e){}
   var B=P.g||"",K=P.k||"";
+  try{if(location.hash)history.replaceState(null,"",location.pathname+"?g="+encodeURIComponent(B));}catch(e){} /* 鍵を画面の住所に残さない(再読み込み用に端末へ保存) */
+  try{if(K)sessionStorage.setItem("mhGk_"+B,K);else K=sessionStorage.getItem("mhGk_"+B)||"";}catch(e){}
   function post(o){return fetch(API,{method:"POST",body:JSON.stringify(o),redirect:"follow"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});}
   function runner(st){
     return new Proxy({},{get:function(t,n){
