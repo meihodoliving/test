@@ -588,7 +588,6 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
-        if SAMPLE: t = re.sub(r'\s*<p class="mh-tag">.*?</p>', '', t, count=1)   # 2026-12-14 施設長: 理念の最後の一言(日本文化を、世界の人々と)は本文の最後と重なるので、なくした形をサンプルで確かめる
         if SAMPLE: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
         if REPO:
