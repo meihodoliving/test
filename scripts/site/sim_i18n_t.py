@@ -283,4 +283,8 @@ T += [
 ("ご出発", "Departure", "出发", "출발"), ("チェックアウトは、侍体験の前に済ませていただくか、次のご予約の状況によりレイトチェックアウトでご案内します。", "Please check out before the Samurai Experience, or, depending on the next booking, we will offer a late check-out.", "请在武士体验前办理退房，或视下一组预约的情况为您安排延迟退房。", "체크아웃은 사무라이 체험 전에 마치시거나, 다음 예약 상황에 따라 레이트 체크아웃으로 안내해 드립니다."),
 ("：", ": ", "：", ": "),
 ("旅のしおりに戻る", "Back to your itinerary", "返回旅行手册", "여행 일정표로 돌아가기"),
+("「鳴鳳堂での一日」に戻る", "Back to “A Day at Meihodo”", "返回“在鸣凤堂的一天”", "“메이호도에서의 하루”로 돌아가기"),
+("「阿蘇を巡る」に戻る", "Back to “Touring Aso”", "返回“游览阿苏”", "“아소 둘러보기”로 돌아가기"),
+("「道に触れる」に戻る", "Back to “A Taste of the Way”", "返回“初识‘道’”", "“도(道)를 접하다”로 돌아가기"),
+("「道に浸る」に戻る", "Back to “Immersed in the Way”", "返回“沉浸于‘道’”", "“도(道)에 잠기다”로 돌아가기"),
 ]

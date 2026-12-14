@@ -65,8 +65,22 @@ CSS = """<style id="smp">
 # 予約・電話・フォームのタップを記録する(見た目は変わらない)
 # 2026-12-13 施設長: 予定の組み立てから棟の詳細を見たら、元の予定に戻れる動線(サンプル)
 # 2026-12-14 施設長: 体験の詳細からも戻れるように。ボタン名は「旅のしおりに戻る」
-BACK = ("""<script>try{if(sessionStorage.getItem('mh-sim-back')==='1'&&!/ichinichi\\.html/.test(location.pathname)){var b=document.createElement('a');b.href='ichinichi.html#sim';b.className='simback';b.innerHTML='<span>‹</span>旅のしおりに戻る';document.body.appendChild(b)}}catch(e){}</script>"""
-        """<style>.simback{position:fixed;z-index:45;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;white-space:nowrap;font-size:13px;letter-spacing:.16em;color:#ece4d3;background:rgba(11,14,23,.92);border:1px solid rgba(194,161,101,.55);box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.simback span{color:#c2a165;font-size:18px}.simback:hover{border-color:#c2a165}</style>""")
+# 2026-12-14 施設長: 「鳴鳳堂での一日」とプランのページから、宿・料亭・周辺情報などへ移ったら、元のページへ戻れるボタンを出す
+#   旅のしおり(予定の組み立て)からの「詳細を見る」は、これまでどおり「旅のしおりに戻る」(こちらが優先)
+#   ページの移り先の名前(「阿蘇を巡る」など)は、元のページがそのページの言語で書いておく
+BACK = ("""<script>(function(){try{var P=location.pathname.replace(/\\.html$/,''),SS=sessionStorage,mk=function(h,t){var b=document.createElement('a');b.href=h;b.className='simback';b.innerHTML='<span>‹</span>'+t;document.body.appendChild(b);return b};
+if(SS.getItem('mh-sim-back')==='1'&&!/\\/ichinichi$/.test(P)){mk('ichinichi.html#sim','旅のしおりに戻る');return}
+var g=JSON.parse(SS.getItem('mh-pg-back')||'null');if(!g)return;if(Date.now()-g.at>36e5){SS.removeItem('mh-pg-back');return}
+if(g.p===P){SS.removeItem('mh-pg-back');if(g.y&&!location.hash)setTimeout(function(){scrollTo(0,g.y)},80);return}
+var b=mk(g.u,g.t);b.addEventListener('click',function(){try{SS.setItem('mh-pg-y',String(g.y||0))}catch(e){}})}catch(e){}})()</script>"""
+        """<style>.simback{position:fixed;z-index:45;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:calc(100% - 170px);min-height:48px;padding:0 20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;letter-spacing:.12em;color:#ece4d3;background:rgba(11,14,23,.92);border:1px solid rgba(194,161,101,.55);box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.simback span{color:#c2a165;font-size:18px}.simback:hover{border-color:#c2a165}@media (min-width:1025px){.simback{max-width:none}}</style>""")
+# 元のページ(鳴鳳堂での一日・プランのページ)に置く: ほかのページへ移るときに、戻り先と名前を残す
+def BACK_FROM(label):
+    return ("<script>(function(){var T=" + repr("「" + label + "」に戻る").replace("'", '"') + ";"
+            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-leave')||a.target==='_blank')return;"
+            "var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel|mailto|https?):/.test(h)||/(ichinichi|plan-[a-z]+)(\\.html)?([?#]|$)/.test(h))return;"
+            "try{sessionStorage.setItem('mh-pg-back',JSON.stringify({p:location.pathname.replace(/\\.html$/,''),u:location.pathname+location.search,y:Math.round(scrollY),t:T,at:Date.now()}))}catch(x){}},true)})()</script>")
+
 TRACK = """<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',t='';
 if(/asoview\\.com/.test(h))t='book_experience';else if(/hpdsp\\.net/.test(h))t='book_stay';else if(/^tel:/.test(h))t='tap_tel';else if(/^mailto:/.test(h))t='tap_mail';else if(/contact/.test(h))t='open_contact';else if(/plans/.test(h))t='open_plans';
 if(t&&typeof gtag==='function')gtag('event',t,{page_path:location.pathname,link_text:(a.textContent||'').trim().slice(0,40)})},true);</script>"""
@@ -190,7 +204,7 @@ def plan_page(P, k, exps=None, lang='ja'):
             '<p class="dlead">' + ''.join(f'<span class="nw">{E(x)}</span>' for x in lead) + '</p>'
             '<p class="dnote"><span class="nw">※ 滞在の一例です。</span><span class="nw">体験や時刻は、ご希望に合わせて変えられます。</span></p>'
             + body + '<p class="pback"><a class="back" href="ichinichi.html#plans">← ほかの過ごし方を見る</a></p></main>' + js)
-    return I18.tr(html_, lang, 'plan')
+    return I18.tr(html_ + BACK_FROM(n), lang, 'plan')
 
 def day_page(P, exps=None, lang='ja', rooms_l=None, aso='ja'):
     def ol(items):
@@ -240,7 +254,7 @@ def day_page(P, exps=None, lang='ja', rooms_l=None, aso='ja'):
             '<section class="book f"><p><span class="nw">お泊まりの棟とお食事を選んで、</span><span class="nw">ご予約いただけます。</span></p>'
             '<a class="bk bka" href="plans.html"><span class="m">宿泊プランを見る</span><span class="s">空き状況を見る　→</span></a>'
             '<div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p><span class="nw">体験の組み合わせや日程のご相談は、</span><span class="nw">どうぞお気軽にお尋ねください。</span></p>QAROW</div></section></main>')
-    return I18.tr(html_, lang, 'day').replace('@@PANES@@', panes_real)
+    return I18.tr(html_ + BACK_FROM('鳴鳳堂での一日'), lang, 'day').replace('@@PANES@@', panes_real)
 
 # 2026-12-13 施設長の指示:「鳴鳳堂について」の上の文章は、一か所に滞在しながらさまざまな日本文化を体験できる魅力をもっと伝える
 ABOUT_LINK = (''
