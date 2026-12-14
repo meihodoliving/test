@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お部屋のタブレット 見本</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="宿泊棟に置くiPadのゲストサービス画面の動きを試せる見本です。右のスタッフ操作のボタンで、チェックイン受付・ご出発の日・チェックアウト・次のお客様を順に起こすと、iPadの画面が待ち受けとお客様のページの間で切り替わります。紺と金の和風のデザインで、タブレットの枠の中に画面を表示します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12141c);--ink:light-dark(#1b2238,#ece6d8);--sub:light-dark(#5c5547,#b9b09c);--gold:#b08d4a;--gold2:light-dark(#8a6a2a,#d2b06b);--card:light-dark(#fff,#1c1f2a);--line:light-dark(#e3d8c2,#343849)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.mc{font-family:"Shippori Mincho",serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:0 auto;padding:24px 16px 8px}
+.top h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 6px;font-weight:700}
+.top p{margin:0;color:var(--sub);max-width:70ch}
+.note{font-size:13px;color:var(--sub);margin-top:6px}
+</style>
+<header class="top">
+  <h1>お部屋のiPad（ゲストサービス）見本</h1>
+  <p>「スタッフの操作」を上から順に押すと（スマホでは画面の下の「押す」）、宿泊棟に置いたiPadの画面がどう切り替わるかを試せます。お客様のページは今のゲストサービスそのもので、中も触れます。</p>
+  <p class="note">見本です。お客様のページの部分は、清禅のゲストサービスのテスト表示をそのまま映しています（送信・保存はされません）。お客様の名前は架空です。</p>
+</header>
+
+<style>
+.main{max-width:1240px;margin:0 auto;padding:12px 16px 24px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.pad{background:#0c0d10;border-radius:34px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.scr{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#141a2b;color:#ece6d8}
+@media(max-width:600px){.pad{padding:12px;border-radius:22px}.scr{aspect-ratio:3/4}}
+.bar{position:absolute;top:0;left:0;right:0;height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:12px;color:#d8cfbd;z-index:5;background:linear-gradient(rgba(0,0,0,.35),transparent)}
+.lock{border:1px solid rgba(210,176,107,.6);border-radius:10px;padding:0 8px;color:#d2b06b}
+.v{position:absolute;inset:0;display:none;overflow:auto}
+.v.on{display:block}
+/* 待ち受け */
+.sb{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(ellipse at 50% 30%,#26304a,#0f1320 70%)}
+.sb.on{display:flex}
+.sb .k{font-size:13px;letter-spacing:.3em;color:#d2b06b}
+.sb h2{font-size:clamp(30px,6vw,52px);margin:8px 0 2px;font-weight:700;letter-spacing:.12em}
+.sb .ln{width:48px;height:1px;background:#b08d4a;margin:14px auto}
+.sb p{margin:4px 0;color:#d8cfbd;font-size:15px}
+.sb .clk{font-family:"Shippori Mincho",serif;font-size:clamp(34px,7vw,60px);margin-top:18px;letter-spacing:.06em}
+.sb small{display:block;margin-top:8px;font-size:13px;color:#a79f8c}
+</style>
+<main class="main">
+<section>
+  <div class="pad">
+    <div class="scr" id="scr">
+      <div class="bar"><span id="bt">--:--</span><span class="lock">アクセスガイド中（画面固定）</span></div>
+
+      <div class="v sb on" id="v-sb">
+        <div class="k">MEIHODO 鳴鳳堂</div>
+        <h2>清 禅</h2>
+        <div class="ln"></div>
+        <p class="mc" id="sb1">ようこそ鳴鳳堂へ</p>
+        <p id="sb2">お客様のお越しを、心よりお待ちしております。</p>
+        <div class="clk" id="clk">--:--</div>
+        <small id="sb3">Welcome to Meihodo</small>
+      </div>
+
+<style>
+.gp{background:#f7f4ee;color:#1b2238;overflow:hidden}
+.gh{background:linear-gradient(rgba(15,19,32,.55),rgba(15,19,32,.85)),radial-gradient(ellipse at 30% 20%,#3b4a35,#141a2b);color:#ece6d8;text-align:center;padding:40px 16px 20px}
+.gh .k{font-size:12px;letter-spacing:.3em;color:#d2b06b}
+.gh h2{font-size:clamp(26px,4.5vw,40px);margin:4px 0;letter-spacing:.12em}
+.gh .gs{font-size:11px;letter-spacing:.35em;color:#d2b06b}
+.gh .wl{margin-top:10px;font-size:16px}
+.lg{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.lg button{background:none;border:0;color:#d8cfbd;font-size:13px;padding:4px 8px;border-bottom:1px solid transparent;min-height:32px}
+.lg button.on{color:#fff;border-bottom-color:#d2b06b}
+.dep{margin:12px;background:#fffaf0;border:1px solid #c9a45c;border-radius:12px;padding:14px;display:none}
+.dep.on{display:block}
+.dep b{font-family:"Shippori Mincho",serif;font-size:17px}
+.dep p{margin:6px 0 10px;font-size:14px;color:#4a4436}
+.gold{background:#b08d4a;color:#fff;border:0;border-radius:24px;padding:10px 18px;min-height:44px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles button{background:#fff;border:1px solid #e3d8c2;border-radius:12px;padding:12px 8px;min-height:64px;color:#1b2238;font-size:14px;text-align:center}
+.tiles button i{display:block;font-style:normal;font-family:"Shippori Mincho",serif;color:#8a6a2a;font-size:18px}
+.msg{margin:0 12px 14px;background:#fff;border:1px solid #e3d8c2;border-radius:12px;overflow:hidden}
+.msg h3{margin:0;background:#1b2238;color:#ece6d8;font-size:14px;padding:10px 14px;font-weight:500}
+.th{padding:12px;min-height:70px;font-size:14px}
+.th .e{color:#8a8070;text-align:center}
+.b{margin:6px 0;max-width:80%;padding:8px 12px;border-radius:12px}
+.b.g{margin-left:auto;background:#efe6d2}
+.b.s{background:#eef0f4}
+.b small{display:block;font-size:11px;color:#8a8070}
+.in{display:flex;gap:8px;padding:10px;border-top:1px solid #eee5d3}
+.in input{flex:1;font:inherit;font-size:16px;border:1px solid #dccfb4;border-radius:22px;padding:8px 14px;min-height:44px;background:#fff;color:#1b2238}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;color:#1b2238;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;z-index:6;font-size:14px}
+.sheet.on{display:block}
+.sheet b{font-family:"Shippori Mincho",serif;font-size:17px}
+</style>
+      <div class="v gp" id="v-gp"><iframe id="gf" title="ゲストサービス" style="border:0;width:100%;height:100%;display:block;background:#f7f4ee"></iframe></div>
+
+      <div class="v sb" id="v-ty">
+        <div class="k">MEIHODO 鳴鳳堂</div>
+        <h2 id="ty1">ありがとうございました</h2>
+        <div class="ln"></div>
+        <p id="ty2"></p>
+        <small id="ty3"></small>
+      </div>
+
+      
+    </div>
+  </div>
+</section>
+
+<style>
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ctl h2{font-size:22px;margin:0 0 4px}
+.ctl>p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st button{width:100%;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:52px;display:flex;gap:10px;align-items:flex-start}
+.st button:disabled{opacity:.4;cursor:default}
+.st button.nx{border-color:var(--gold);background:light-dark(#fffaf0,#262116)}
+.st .n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:13px}
+.st small{display:block;color:var(--sub);font-size:13px}
+.now{margin-top:14px;padding:12px;border-radius:12px;background:light-dark(#f4efe4,#232634);font-size:14px}
+.now b{color:var(--gold2)}
+.ex{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.ex button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:8px 14px;min-height:44px;font-size:14px}
+.log{margin-top:12px;font-size:13px;color:var(--sub);max-height:150px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+.fab{display:none}
+@media(max-width:900px){.fab{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;gap:8px;align-items:center;background:#1b2238;color:#ece6d8;border:1px solid #b08d4a;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.fab span{flex:1;font-size:14px;line-height:1.4}.fab button{flex:none;background:#b08d4a;color:#fff;border:0;border-radius:22px;padding:10px 16px;min-height:44px}
+body{padding-bottom:96px}}
+</style>
+<aside class="ctl">
+  <h2>スタッフの操作</h2>
+  <p>実物では、業務管理でいつもどおり操作するだけでiPadが切り替わります。</p>
+  <ol class="st" id="st"></ol>
+  <div class="now" id="now"></div>
+  <div class="ex">
+    <button id="rb">iPadが再起動した</button>
+    <button id="rs">最初からやり直す</button>
+  </div>
+  <div class="log" id="log"></div>
+</aside>
+</main>
+
+<style>
+.how{max-width:1240px;margin:0 auto;padding:8px 16px 40px}
+.how h2{font-size:24px;margin:16px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols div{border-top:2px solid var(--gold);padding-top:10px}
+.cols b{font-family:"Shippori Mincho",serif;font-size:18px}
+.cols p{margin:6px 0 0;font-size:15px;color:var(--sub)}
+</style>
+<div class="fab" id="fab"><span id="fabT"></span><button type="button" id="fabB">押す</button></div>
+<section class="how">
+  <h2>仕組みの要点</h2>
+  <div class="cols">
+    <div><b>iPadは「棟の端末」</b><p>お客様のQRコードは読みません。iPadには棟ごとの端末用の合鍵を入れておき、開くたびに業務管理が「今この棟にチェックインしているお客様」を調べて、そのお客様のページを出します。</p></div>
+    <div><b>切り替えは業務管理の操作だけ</b><p>チェックイン受付の完了でお客様のページに、チェックアウト済みでお礼の画面から待ち受けに戻ります。iPadを触る作業は増えません。</p></div>
+    <div><b>前のお客様は見えない</b><p>待ち受けの間と次のお客様には、前のお客様のメッセージや依頼は一切出ません。お客様のスマホには今までどおり専用のQRコードを渡し、iPadとスマホは同じメッセージ一覧になります。</p></div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const G={A:{ja:"山田 太郎 様",en:"Mr. Taro Yamada",lang:"ja"},B:{ja:"エマ・スミス 様",en:"Ms. Emma Smith",lang:"en"}};
+const T={
+ ja:{wl:n=>n+"、ようこそ鳴鳳堂へ",tiles:[["室","お部屋のこと"],["図","館内図"],["道","体験の予約"],["巾","タオル・アメニティ"],["清","清掃のご依頼"],["車","タクシーの予約"]],mh:"スタッフへのメッセージ",e:"まだメッセージはありません。",ph:"メッセージを入力",send:"送信",d1:"本日はご出発の日です",d2:"チェックアウトは11時です。追加のお支払いがなければ、そのままご出発いただけます。",co:"チェックアウトしました",sh:"実物では、今のゲストサービスのその画面がそのまま開きます。",ty2:"またのお越しを心よりお待ちしております。",ty3:"Thank you for staying with us.",auto:"ご到着ありがとうございます。何かあればこちらからお送りください。"},
+ en:{wl:n=>"Welcome to Meihodo, "+n,tiles:[["室","Your room"],["図","Facility map"],["道","Book an experience"],["巾","Towels & amenities"],["清","Room cleaning"],["車","Book a taxi"]],mh:"Message to our staff",e:"No messages yet.",ph:"Type a message",send:"Send",d1:"Today is your departure day",d2:"Check-out is at 11:00. If you have no additional payment, you may simply leave.",co:"We have checked out",sh:"In the real app, this opens the same screen as the current Guest Services page.",ty2:"We look forward to welcoming you again.",ty3:"ありがとうございました",auto:"Thank you for arriving. Please send us a message here anytime."}
+};
+const LN=[["ja","日本語"],["en","English"],["zh","简体中文"],["zh-TW","繁體中文"],["ko","한국어"],["th","ไทย"]];
+let S={v:"sb",g:null,lang:"ja",dep:false,msgs:[],step:0,next:null};
+const steps=[
+ {t:"お客様A（山田様）のチェックイン受付を完了する",s:"フロントの受付で「受付済」になった時点で、お部屋のiPadがお客様のページに変わります。"},
+ {t:"ご出発の日の朝にする",s:"ゲストサービスにご出発の日の案内が出ます（今の仕組みのまま）。"},
+ {t:"チェックアウト済みにする",s:"お客様がiPadかスマホでボタンを押す、またはスタッフが業務管理で完了にします。お礼の画面のあと待ち受けに戻ります。"},
+ {t:"次のお客様B（Smith様）のチェックイン受付を完了する",s:"新しいお客様のページに替わります。実物では前のお客様のメッセージは出ません（見本は同じテスト表示を使っています）。"}
+];
+function log(t){const d=new Date();const p=document.createElement("div");p.textContent=hm(d)+"　"+t;$("log").prepend(p);}
+function hm(d){return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function tick(){const t=hm(new Date());$("clk").textContent=t;$("bt").textContent=t;}
+function show(v){S.v=v;["sb","gp","ty"].forEach(k=>$("v-"+k).classList.toggle("on",k===v));}
+function L(){return T[S.lang]||T.en;}
+function renderGP(){
+ const u="/guest?g=b12&k=test99d69d7881ec4245"+(S.dep?"&cotest=1":"");
+ const f=$("gf");if(f.dataset.u!==u){f.dataset.u=u;f.src=u;}
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderCtl(){
+ $("st").innerHTML=steps.map((s,i)=>'<li><button type="button" data-i="'+i+'" '+(i!==S.step?"disabled":"")+' class="'+(i===S.step?"nx":"")+'"><span class="n">'+(i+1)+'</span><span>'+s.t+'<small>'+s.s+'</small></span></button></li>').join("");
+ const st={sb:"待ち受け（誰も泊まっていない）",gp:"お客様のページ（"+(S.g?G[S.g].ja:"")+"）",ty:"お礼の画面 → まもなく待ち受け"}[S.v];
+ $("now").innerHTML="今のiPadの画面：<b>"+st+"</b>"+(S.v==="gp"?"<br>お客様のページは今のゲストサービスをそのまま表示しています。":"");
+ const nx=steps[S.step];$("fabT").textContent=nx?"次："+nx.t:"一巡しました";$("fabB").textContent=nx?"押す":"最初から";
+ if(S.step>=steps.length)$("now").innerHTML+="<br>一巡しました。「最初からやり直す」で、もう一度試せます。";
+}
+function checkin(k){S.g=k;S.lang=G[k].lang;S.dep=false;S.msgs=[{w:"s",t:hm(new Date())+" 鳴鳳堂",x:T[S.lang].auto}];renderGP();show("gp");}
+function checkout(){clearTimeout(S.next);show("ty");const t=L();$("ty2").textContent=t.ty2;$("ty3").textContent=t.ty3;$("ty1").textContent=S.lang==="ja"?"ありがとうございました":"Thank you";
+ S.next=setTimeout(()=>{S.g=null;S.msgs=[];S.dep=false;S.lang="ja";show("sb");log("待ち受けに戻りました（見本は6秒、実物は数分後）");renderCtl();},6000);
+ if(S.step===2)S.step=3;renderCtl();}
+function pad(){const r=$("scr").getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-90)$("scr").scrollIntoView({behavior:"smooth",block:"start"});}
+$("fabB").addEventListener("click",()=>{if(S.step>=steps.length){$("rs").click();pad();return;}act(S.step);});
+$("st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;act(+b.dataset.i);});
+function act(i){
+ if(i===0){checkin("A");log("お客様Aのチェックイン受付を完了 → iPadがお客様のページに");}
+ if(i===1){S.dep=true;renderGP();log("ご出発の日の朝 → 案内とチェックアウトのボタンを表示");}
+ if(i===2){log("チェックアウト済み → お礼の画面");S.step=3;checkout();pad();return;}
+ if(i===3){clearTimeout(S.next);checkin("B");log("お客様Bのチェックイン受付を完了 → 新しいお客様のページ");}
+ S.step=i+1;renderCtl();pad();}
+$("rb").addEventListener("click",()=>{const v=S.v;$("scr").style.opacity=0;setTimeout(()=>{$("scr").style.opacity=1;if(v==="gp")renderGP();log("iPadが再起動 → 同じ画面に戻る（実物ではアクセスガイドのかけ直しが必要）");},700);});
+$("rs").addEventListener("click",()=>{clearTimeout(S.next);S={v:"sb",g:null,lang:"ja",dep:false,msgs:[],step:0,next:null};show("sb");$("log").textContent="";renderCtl();});
+$("scr").style.transition="opacity .3s";
+tick();setInterval(tick,10000);renderCtl();
+}
+</script>
+</body>
+</html>
