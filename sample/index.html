@@ -48,6 +48,8 @@ a{color:inherit;text-decoration:none}
 </style>
 <section class="film" aria-label="鳴鳳堂と阿蘇の映像">
   <video id="v" muted playsinline autoplay loop preload="auto" poster="/images/video/hero-poster.webp?v=2">
+    <!-- 2026-12-15: 縦長の画面(スマホ)には、見える部分だけを切り出した軽い映像(3.9MB→1.6MB)を出す -->
+    <source src="/images/video/hero-sp.mp4?v=1" type="video/mp4" media="(max-aspect-ratio: 3/4)">
     <source src="/images/video/hero.mp4?v=2" type="video/mp4">
   </video>
   <div class="cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
