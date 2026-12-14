@@ -168,7 +168,7 @@ T += [
 ("体験や時刻、日数は、自由に変えられます。", "You can freely change the experiences, times and number of days.", "体验、时间和天数都可以自由更改。", "체험·시각·일수는 자유롭게 변경하실 수 있습니다."),
 ("もう一度押すと、今の予定を消して最初からになります", "Press again to clear the current plan and start over", "再按一次将清除当前行程并从头开始", "한 번 더 누르면 지금의 일정을 지우고 처음부터 시작합니다"), ("最初からやり直す", "Start over", "从头开始", "처음부터 다시"),
 ("新しいプランを考える（今の予定は消えます）", "Start a new plan (the current plan will be cleared)", "制定新方案（当前行程将被清除）", "새 플랜 짜기(지금의 일정은 지워집니다)"),
-("ご来訪の日にちをお選びください", "When will you visit?", "您打算什么时候来？", "언제 오시나요?"),
+("ご来鳳の日にちをお選びください", "Please choose the dates of your visit", "请选择您来访的日期", "방문 날짜를 선택해 주세요"),
 ("チェックインの日、チェックアウトの日の順に押してください。日帰りの場合は、同じ日をもう一度押してください。", "Tap your check-in date, then your check-out date. For a day visit, tap the same date again.", "请依次点选入住日和退房日。当日往返请再点一次同一天。", "체크인 날짜, 체크아웃 날짜 순으로 눌러 주세요. 당일치기는 같은 날짜를 한 번 더 눌러 주세요."),
 ("日にちは、まだ決めていない", "I have not decided the dates yet", "日期尚未决定", "날짜는 아직 정하지 않았습니다"), ("この日だけ（日帰り）にする", "This day only (day visit)", "仅此一天（当日往返）", "이 날만(당일치기)"),
 ("で次へ", " – Next", "，下一步", "(으)로 다음"), ("日帰りで次へ", "Day visit – Next", "当日往返，下一步", "당일치기로 다음"), ("次へ", "Next", "下一步", "다음"),
