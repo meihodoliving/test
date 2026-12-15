@@ -963,11 +963,39 @@ def build(lang):
     meal_js = ("<script>{const h=location.hash,k=document.getElementById('c-kind'),m=document.getElementById('c-msg');if(h==='#meal'){if(k)k.selectedIndex=2;if(m)m.placeholder=" + json.dumps(MEAL_T[C['LANGKEY']]['hint'], ensure_ascii=False) + "}"
                "else if(h.indexOf('#stay=')===0){if(k)k.selectedIndex=0;if(m){m.placeholder=" + json.dumps(QA_T[C['LANGKEY']]['hint'], ensure_ascii=False) + ";let n='';try{n=decodeURIComponent(h.slice(6))}catch(e){}if(n&&!m.value)m.value='【'+n.slice(0,40)+'】\\n'}}"
                "else if(h.indexOf('#exp=')===0){if(k)k.selectedIndex=1;if(m){m.placeholder=" + json.dumps(QA_T[C['LANGKEY']]['hint'], ensure_ascii=False) + ";let n='';try{n=decodeURIComponent(h.slice(5))}catch(e){}if(n&&!m.value)m.value='【'+n.slice(0,40)+'】\\n'}}}</script>")   # 2026-12-13 体験のページから来たら、ご用件を「体験について」にし、体験名を書き込んでおく   # 2026-12-13 料亭の「フォームで問い合わせる」から来たら、ご用件を「お食事について」にする
+    if PREVIEW and lang == 'ja':
+        meal_js += "<script>if(location.hash==='#dantai'){var k=document.getElementById('c-kind');if(k)k.selectedIndex=3;}</script>"
+        s = s.replace(f'<h2 id="group">{E(X["g_h"])}</h2><p>{E(X["g_p"].format(n=len(C["ROOMS"]), max=nmax))}</p>', f'<h2 id="group">{E(X["g_h"])}</h2><p>{E(X["g_p"].format(n=len(C["ROOMS"]), max=nmax))}</p><p><a class="lk2" href="dantai.html">くわしく見る</a></p>', 1)
     WR(f'{out}/contact.html', s + EXTRAM.JS + meal_js + FOOT.replace('EXTRA', ''))
     rows = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in X['co_rows'])
     s = H(X['co_h'], PAGE_CSS + EXTRAM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>COMPANY</small><h1>{E(X["co_h"])}</h1></section><main class="wrap co"><dl>{rows}</dl></main>'
     WR(f'{out}/company.html', s + FOOT.replace('EXTRA', ''))
+    if PREVIEW and lang == 'ja':   # 2026-12-15 施設長: 団体・研修・旅行会社の方へのページを作る(まずサンプル・日本語)。事実だけで書く(料金・手数料は載せない)
+        G_ROWS = [('ご宿泊', '一棟貸しの宿泊棟が6棟あり、あわせて約30名様がお泊まりいただけます。'),
+                  ('日本文化の体験', '弓道・居合道・剣道・空手・茶道・華道・和太鼓・盆石・滝行、これらを組み合わせた侍体験。1回1名様から10名様まで承ります。それより多い人数は、組み分けなどをご相談ください。'),
+                  ('研修・講話の場所', '武道場をお使いいただけます。座ってお話を聞く形で、約150名様が入れます。'),
+                  ('お食事', '敷地内の料亭で、懐石・鮨をご用意します。人数と内容はご相談ください。'),
+                  ('バス', '中型バス・マイクロバスは、2台まで敷地内に入れます。大型バスは入れません。'),
+                  ('送迎', 'JR市ノ川駅・JR阿蘇駅まで、無料で送迎します。人数はご相談ください。'),
+                  ('ご案内の言葉', '日本語・英語・中国語で体験をご案内できます。')]
+        G_EX = [('企業研修', '武道場での研修のあと、弓道や茶道で心を整え、宿泊棟に分かれてお泊まりいただけます。'),
+                ('修学旅行・教育旅行', '居合道・茶道・弓道・大太鼓を順に体験する侍体験で、日本の武道と文化にふれていただけます。'),
+                ('海外からのツアー', '和太鼓や茶道など、短い時間の体験を組み合わせ、英語・中国語でご案内します。')]
+        rows = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in G_ROWS)
+        exs = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in G_EX)
+        body = ('<p class="lead">鳴鳳堂では、団体でのご宿泊、企業研修、修学旅行・教育旅行、旅行会社様のツアーを承っています。宿泊・日本文化の体験・お食事を、一つの敷地の中で組み合わせていただけます。</p>'
+                f'<figure class="gp-f"><img src="{P}images/top/budojo2.webp" alt="武道場" loading="lazy" width="1600" height="1067"><figcaption>武道場</figcaption></figure>'
+                f'<h2>受け入れの目安</h2><dl>{rows}</dl>'
+                f'<h2>組み合わせの例</h2><dl>{exs}</dl>'
+                '<h2>旅行会社の方へ</h2><p>料金表（タリフ）をお送りします。ご予約・お問い合わせはメールで承り、2営業日以内にお返事します。仮押さえは7日間まで承ります。</p><p><a href="mailto:meihodoliving@gmail.com">meihodoliving@gmail.com</a></p>'
+                '<h2>お問い合わせ</h2><p>人数・日程・ご希望の体験やお食事をお知らせください。内容に合わせてご提案します。</p>'
+                '<p class="gp-b"><a class="lk2" href="contact.html#dantai">フォームで問い合わせる</a></p><p>TEL <a href="tel:0967245090">0967-24-5090</a></p>')
+        G_CSS = ('<style>.gp p{font-size:15px;line-height:2.1;letter-spacing:.05em}.gp h2{margin:56px 0 18px;font-weight:300;font-size:21px;letter-spacing:.2em;color:var(--kin)}'
+                 '.gp .gp-f{margin:36px 0 0}.gp .gp-f img{width:100%;height:auto;display:block}.gp figcaption{font-size:12px;letter-spacing:.2em;color:var(--kami2);margin-top:8px;text-align:right}.gp .gp-b{margin:26px 0 18px}</style>')
+        s = H('団体・研修・旅行会社の方へ', PAGE_CSS + EXTRAM.CSS + G_CSS) + top('index.html', L['back_top'])
+        s += f'<section class="ph2"><small>GROUPS</small><h1>団体・研修・旅行会社の方へ</h1></section><main class="wrap co gp">{body}</main>'
+        WR(f'{out}/dantai.html', s + FOOT.replace('EXTRA', ''))
     NT_, nbody = NEARM.render(C['LANGKEY'])
     s = H(NT_['h'], PAGE_CSS + EXTRAM.CSS + NEARM.CSS) + top('index.html', L['back_top'])
     s += f'<section class="ph2"><small>{NT_["small"]}</small><h1>{E(NT_["h"])}</h1></section><main class="wrap nr">{nbody}</main>'
