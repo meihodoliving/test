@@ -83,12 +83,13 @@ function addRow(ix){$("it"+ix).insertAdjacentHTML("beforeend",row({name:"",amoun
 function vals(ix){var w=$("it"+ix);if(!w)return[];return[].map.call(w.querySelectorAll(".it"),function(e){return{name:e.querySelector(".nm").value.trim(),amount:Math.round(+String(e.querySelector(".am").value||0).replace(/[^0-9]/g,""))||0}}).filter(function(x){return x.name})}
 function tot(ix){var e=$("t"+ix);if(e)e.textContent=y(vals(ix).reduce(function(s,x){return s+x.amount},0))}
 function msg(ix,t,ok){$("e"+ix).innerHTML='<p class="'+(ok?"ok":"err")+'">'+esc(t)+'</p>'}
-var NAMES=[];
-function meDraw(){var s=$("me");s.innerHTML='<option value="">'+T('選んでください')+'</option>'+NAMES.map(function(n){return'<option'+(n===ME?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'<option value="+">'+T('＋ 名前を足す')+'</option>';if(ME&&NAMES.indexOf(ME)<0)s.value=""}
+// 2026-12-15 施設長: 担当者は業務管理のスタッフ名簿の5名だけを出す（試しに足した名前は出さない）
+var NAMES=["増元大志","彭一航","仲村龍","マリック・マシュー","草部貴史"],NAME_EN={"増元大志":"Daishi Masumoto","彭一航":"Peng Yihang","仲村龍":"Ryo Nakamura","マリック・マシュー":"Matthew Malik","草部貴史":"Takashi Kusakabe"};
+function meDraw(){var s=$("me");s.innerHTML='<option value="">'+T('選んでください')+'</option>'+NAMES.map(function(n){return'<option value="'+esc(n)+'"'+(n===ME?' selected':'')+'>'+esc(LG==="en"?(NAME_EN[n]||n):n)+'</option>'}).join("");if(ME&&NAMES.indexOf(ME)<0)s.value=""}
 function setMe(v){if(v==="+"){$("meadd").style.display="";$("mename").focus();return}$("meadd").style.display="none";ME=v;try{localStorage.setItem("mh-pay-who",v)}catch(e){}$("mebar").classList.remove("need");$("men").style.display="none"}
 function addMe(){var n=$("mename").value.trim();if(!n)return;google.script.run.withSuccessHandler(function(a){NAMES=a;ME=n;try{localStorage.setItem("mh-pay-who",n)}catch(e){}$("mename").value="";$("meadd").style.display="none";meDraw();setMe(n)}).staffAddName(K,n)}
 function who(){if(ME&&NAMES.indexOf(ME)>=0)return ME;$("mebar").classList.add("need");$("men").style.display="";$("me").focus();scrollTo(0,0);return null}
-google.script.run.withSuccessHandler(function(a){NAMES=a||[];meDraw()}).staffNames(K);
+meDraw();
 function list(ix){return vals(ix).filter(function(x){return x.amount>0}).map(function(x){return"・"+x.name+"　"+y(x.amount)}).join("\n")}
 function tpl(ix){var r=D[ix],t=$("tp"+ix).value,v=vals(ix),sum=v.reduce(function(s,x){return s+x.amount},0),L=TP[r.lang]?r.lang:"ja",P=TP[L],H="（ここに書いてください）";
 var bd=P.nm(r.name)+P[t].replace("@@",L==="ja"?H:"（"+P.wr+"　ここに書いてください）").replace("##",list(ix)+"\n"+P.tot+" "+y(sum))+"\n\n"+P.sign;
