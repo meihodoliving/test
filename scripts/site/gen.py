@@ -543,6 +543,33 @@ HB_BACK = ("<script>(function(){try{var b=document.getElementById('hb'),r=docume
            "if(p===N(location.pathname)||/^(\\/sample)?(\\/(ja|en|zh-cn|zh-tw|ko))?$/.test(p))return;"
            "var L='@L@';b.querySelector('span').textContent=L;b.setAttribute('aria-label',L);b.querySelector('path').setAttribute('d','M13 2 7 8l6 6');"
            "b.addEventListener('click',function(e){e.preventDefault();if(history.length>1)history.back();else location.href=r})}catch(e){}})()</script>")
+# 2026-12-15 HP分析(業務管理): ブラウザが日本語以外の人の多くが日本語のページで止まっている → 日本語のページに、その人の言語のページを小さく案内する(まずサンプルだけ)
+LH = {'en': ('This page is in Japanese.', 'View in English', 'English', 'Close'),
+      'zh-cn': ('本页面为日语。', '查看简体中文版', '简体中文', '关闭'),
+      'zh-tw': ('本頁面為日文。', '查看繁體中文版', '繁體中文', '關閉'),
+      'ko': ('이 페이지는 일본어입니다.', '한국어로 보기', '한국어', '닫기')}
+def lang_hint(fname):
+    cards = ''.join(
+        f'<div class="lh-c" data-l="{c}" hidden><p>{E(v[0])}</p><a class="lh-go" href="{c}/{fname}" data-l="{c}">{E(v[1])}</a>'
+        f'<span class="lh-o">' + ' · '.join(f'<a href="{o}/{fname}" data-l="{o}" lang="{o}">{E(LH[o][2])}</a>' for o in LH if o != c) + '</span>'
+        f'<button type="button" class="lh-x" aria-label="{E(v[3])}">×</button></div>' for c, v in LH.items())
+    css = ('<style id="lh">.lh{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px);z-index:60;display:flex;justify-content:center;pointer-events:none}'
+           '.lh-c{position:relative;pointer-events:auto;max-width:440px;width:100%;box-sizing:border-box;padding:16px 44px 14px 20px;background:rgba(11,14,23,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(194,161,101,.75);color:#ece4d3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;letter-spacing:.02em;box-shadow:0 6px 24px rgba(0,0,0,.35)}'
+           '.lh-c p{margin:0 0 10px}.lh-go{display:inline-block;padding:9px 18px;border:1px solid #c2a165;color:#ece4d3;text-decoration:none;font-size:15px;letter-spacing:.06em}'
+           '.lh-o{display:block;margin-top:10px;font-size:13px;color:rgba(236,228,211,.7)}.lh-o a{color:rgba(236,228,211,.85);text-decoration:underline;text-underline-offset:3px}'
+           '.lh-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#ece4d3;font-size:22px;line-height:1;cursor:pointer}'
+           '@media (min-width:1025px){.lh{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 98px)}}'
+           '@media (hover:hover){.lh-go:hover{background:rgba(194,161,101,.2)}}</style>')
+    js = ("<script>(function(){try{var q=new URLSearchParams(location.search).get('hl'),K='mh_lang_hint',ls=null;try{ls=localStorage}catch(e){}"
+          "var l=q||((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
+          "if(!q){if(!l||/^ja/.test(l))return;if(ls&&+ls.getItem(K)>Date.now())return}"
+          "var c=/^zh-(tw|hk|mo)|hant/.test(l)?'zh-tw':/^zh/.test(l)?'zh-cn':/^ko/.test(l)?'ko':'en';"
+          "var w=document.querySelector('.lh'),d=w&&w.querySelector('.lh-c[data-l=\"'+c+'\"]');if(!d)return;d.hidden=false;"
+          "var off=function(){w.remove();try{ls&&ls.setItem(K,Date.now()+2592e6)}catch(e){}};"
+          "d.querySelector('.lh-x').addEventListener('click',off);"
+          "d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){try{window.gtag&&gtag('event','lang_hint',{to:a.getAttribute('data-l'),from_page:location.pathname})}catch(e){}})})"
+          "}catch(e){}})()</script>")
+    return css + '<div class="lh" role="region" aria-label="Language">' + cards + '</div>' + js
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
 N_AROUND_S = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # スマホの帯では短く
 N_AROUND = {'ja': '周辺情報', 'en': 'Around', 'zh-cn': '周边信息', 'zh-tw': '周邊資訊', 'ko': '주변 정보'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
@@ -649,6 +676,7 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
+        if PREVIEW and lang == 'ja': t = t.replace('</body>', lang_hint(os.path.basename(path)) + '</body>', 1)
         if PREVIEW: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         elif SAMPLE: t = t.replace('</head>', GA_TAG + '</head>', 1).replace('</body>', SMP.CSS.replace(SMP.TAG, '') + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
