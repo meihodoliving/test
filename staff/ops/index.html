@@ -3997,13 +3997,13 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
     ファイルの差し替え: Driveの同じファイルの中身を新しい版に入れ替える(ID はそのまま)。更新日は SD の d を直す(本番では Drive の更新日を自動で読む予定) */
  var SD=[
   {g:["旅行会社向けタリフ 2027","Travel agent tariff 2027","旅行社价目表 2027"],n:["旅行会社に送る料金・取引条件。手数料が書いてあるので、旅行会社以外には送らないでください。","Rates and terms for travel agencies. Shows our commission: send only to travel agencies.","发给旅行社的价格・交易条件。内含佣金，请勿发给旅行社以外的人。"],
-   f:[["English","1pXRZ6s8ZnOmf4qINKStt3kukaFENzVj8","2026-12-10"],["日本語","1KrnyQgRr6ca9r20m0Ah4BzhTAOJZJDMb","2026-12-10"],["简体中文","",""],["繁體中文","1-9KNAUXxJSzWbCIytyfciPNzTFv1k_xN","2026-12-10"]]},
-  {g:["キャンセル規定 2027","Cancellation policy 2027","取消规定 2027"],n:["日本語・英語を1枚にまとめたもの。","Japanese and English on one page.","日语・英语合在一页。"],f:[["日本語・English","",""]]},
+   f:[["English","1B3xoLQLo9tR31NM224WISn4MctACBUAR","2026-12-16"],["日本語","1ZcrNxqCgOg9j8PaDoNaDmE1iB7NYhDbK","2026-12-16"],["简体中文","1ltgFVXcX2MwAfkuvmfUoJMJJiFDM3KTA","2026-12-16"],["繁體中文","1mxDrKed36OEFsE8u9G0Dy_oJU4-94dyp","2026-12-16"]]},
+  {g:["キャンセル規定 2027","Cancellation policy 2027","取消规定 2027"],n:["日本語・英語を1枚にまとめたもの。","Japanese and English on one page.","日语・英语合在一页。"],f:[["日本語・English","1KOToos-ZApaiu9M3eF3o4x1_u2mYBpkg","2026-12-16"]]},
   {g:["営業用スライド資料","Sales slides","销售幻灯片"],n:["営業先で見せるスライド（PDF）。","Slides to show at sales visits (PDF).","拜访客户时展示的幻灯片（PDF）。"],f:[["English","1-NXZA-sXEPTZHW2mg_MJ8z0Qbxh0MaUT","2026-12-16"]]}];
  var SL=[];
  function sdE(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function sdD(d){if(!d)return "";var a=d.split("-");return agL(+a[0]+"年"+(+a[1])+"月"+(+a[2])+"日",d.replace(/-/g,"/"),+a[0]+"年"+(+a[1])+"月"+(+a[2])+"日");}
- var SDX=[{g:["厳選営業先の特色","Selected sales targets: profiles","精选销售对象的特点"],n:["営業先ごとの特色をまとめた資料（社内用）。","Profiles of each selected target (internal).","各销售对象的特点汇总（内部用）。"],f:[["日本語","",""],["English","",""]]},{g:["営業の流れと2027年の進め方（イーサンさん向け）","Sales process 2027 (for Ethan)","2027年销售流程（伊森用）"],n:["営業の流れとメールのひな形（社内用）。","Sales flow and email templates (internal).","销售流程与邮件模板（内部用）。"],f:[["日本語","",""],["English","",""]]}];
+ var SDX=[{g:["厳選営業先の特色","Selected sales targets: profiles","精选销售对象的特点"],n:["営業先ごとの特色をまとめた資料（社内用）。","Profiles of each selected target (internal).","各销售对象的特点汇总（内部用）。"],f:[["日本語・English","1hDFC3DNSlKq5hhpTkso7BKsyl_oujZfY","2026-12-16"]]},{g:["営業の流れと2027年の進め方（イーサンさん向け）","Sales process 2027 (for Ethan)","2027年销售流程（伊森用）"],n:["営業の流れとメールのひな形（社内用）。","Sales flow and email templates (internal).","销售流程与邮件模板（内部用）。"],f:[["日本語","19ZaiUj2xs1ZhrxP_3XYYf-m3Y7qpPcmw","2026-12-16"],["English","1f7DMd_imJTuVCzp7lhSQkktW0NCEH5BV","2026-12-16"]]}];
  function sdH(){var h='<div class="sd-sec">'+agL("資料","Documents","资料")+'</div><div class="sd-wrap">';
   (window.__SLON?SD.concat(SDX):SD).forEach(function(g){h+='<div class="sd-g"><div class="sd-gh">'+sdE(agL(g.g[0],g.g[1],g.g[2]))+'</div><div class="sd-gn">'+sdE(agL(g.n[0],g.n[1],g.n[2]))+'</div>';
    g.f.forEach(function(f){h+='<div class="sd-r'+(f[1]?'':' sd-no')+'"><div class="sd-m"><b>'+sdE(f[0])+'</b><small'+(f[1]?' data-sdu="'+f[1]+'"':'')+'>'+(f[1]?agL("更新日 ","Updated ","更新日 ")+sdE(sdD(f[2])):agL("ファイル待ち","Waiting for the file","等待文件"))+'</small></div>'
