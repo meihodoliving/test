@@ -3998,7 +3998,7 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
    f:[["English","1pXRZ6s8ZnOmf4qINKStt3kukaFENzVj8","2026-12-10"],["日本語","1KrnyQgRr6ca9r20m0Ah4BzhTAOJZJDMb","2026-12-10"],["简体中文","",""],["繁體中文","1-9KNAUXxJSzWbCIytyfciPNzTFv1k_xN","2026-12-10"]]},
   {g:["キャンセル規定 2027","Cancellation policy 2027","取消规定 2027"],n:["日本語・英語を1枚にまとめたもの。","Japanese and English on one page.","日语・英语合在一页。"],f:[["日本語・English","",""]]},
   {g:["営業用スライド資料","Sales slides","销售幻灯片"],n:["営業先で見せるスライド（PDF）。","Slides to show at sales visits (PDF).","拜访客户时展示的幻灯片（PDF）。"],f:[["日本語","",""]]}];
- var SL=[["営業先リスト","Sales target list","销售对象名单",""],["イーサンさん向け 営業の流れ・メールのひな形","Sales flow and email templates (for Ethan)","销售流程・邮件模板（伊森用）",""]];
+ var SL=[["イーサンさん向け 営業の流れ・メールのひな形","Sales flow and email templates (for Ethan)","销售流程・邮件模板（伊森用）",""]];
  function sdE(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function sdD(d){if(!d)return "";var a=d.split("-");return agL(+a[0]+"年"+(+a[1])+"月"+(+a[2])+"日",d.replace(/-/g,"/"),+a[0]+"年"+(+a[1])+"月"+(+a[2])+"日");}
  var SDX=[{g:["厳選営業先の特色","Selected sales targets: profiles","精选销售对象的特点"],n:["営業先ごとの特色をまとめた資料（社内用）。","Profiles of each selected target (internal).","各销售对象的特点汇总（内部用）。"],f:[["日本語","",""],["English","",""]]}];
@@ -4381,7 +4381,7 @@ try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=tru
  var STX={"未送信":["Not sent","未发送"],"下書きあり":["Draft ready","有草稿"],"送信済み":["Sent","已发送"],"返信あり":["Replied","已回复"],"やり取り中":["In talks","沟通中"],"視察調整中":["Arranging visit","安排考察中"],"取引開始":["Partner","开始合作"],"返信なし(後追い済み)":["No reply (followed up)","无回复(已跟进)"],"見送り":["Passed","放弃"]};
  var CLOSED={"取引開始":1,"見送り":1};
  /* 紹介動画のリンク(増元さんから届いたら入れる)。空の間は「リンク待ち」 */
- var VIDEO=window.__MH_VIDEO||"";
+ var VIDEO=window.__MH_VIDEO||"https://youtu.be/1aWg4ha-9w0";
  var SELF=/meihodoliving@gmail\.com/i;
  function vEmbed(u){var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{6,})/);if(m)return {t:"if",u:"https://www.youtube-nocookie.com/embed/"+m[1]};m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return {t:"if",u:"https://drive.google.com/file/d/"+m[1]+"/preview"};if(/\.(mp4|m4v|webm|mov)(\?|$)/i.test(u))return {t:"v",u:u};return {t:"if",u:u};}
  window.slVideoH=function(){var h='<div class="sd-g" id="sl-vid"><div class="sd-gh">'+E(L("紹介動画（約2分・中国語と英語の字幕）","Introduction film (about 2 min, Chinese & English subtitles)","介绍视频（约2分钟・中英字幕）"))+'</div><div class="sd-gn">'+E(L("メールには動画を付けず、本文にリンクを入れてください（タリフのPDFと合わせると重くて届かないため）。","Do not attach the video to emails; put the link in the text (with the tariff PDF it is too large to deliver).","邮件中请勿附加视频，请在正文中放链接（与价目表PDF一起太大，可能无法送达）。"))+'</div>';
