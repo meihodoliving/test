@@ -949,6 +949,26 @@ body[data-view]:not([data-view="home"]) #pbanner b small{display:none!important}
   if(el.nextSibling!==home||el.parentNode!==home.parentNode)home.parentNode.insertBefore(el,home);}catch(e){}}
  function load(){try{google.script.run.withSuccessHandler(function(o){H=o||null;draw();}).withFailureHandler(function(){}).getMailHealth();}catch(e){}}
  window.mhMailH=load;setTimeout(load,2500);setInterval(function(){if(!document.hidden)load();},600000);setInterval(draw,3000);document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});})();</script>
+<script id="mh-anchor-js">/* 2026-12-15 施設長: ホームを見ている途中で、あとから届いたデータ（最新の状態・天気・車・写真など）で上の欄の高さが変わっても、見ている所（チェックインなど）が動かないようにする。
+   iPhone・iPad の Safari はこの機能を持たないので自前で行う。画面を指で動かしている間と、その直後は何もしない */
+(function(){try{
+ var A=null,busy=0,lastUser=0,raf=0;
+ function on(){var hm=document.getElementById("home");if(!hm||!hm.offsetParent)return null;var co=document.getElementById("ci-ov");if(co&&co.childElementCount&&co.offsetParent!==null&&getComputedStyle(co).display!=="none")return null;if((window.scrollY||0)<40)return null;return hm;}
+ function key(el,hm){var path=[];var e=el;while(e&&e!==hm&&e!==document.body){var p=e.parentElement;if(!p)break;var sig=e.tagName+"."+String(e.className||"").split(/\s+/).filter(function(c){return c&&!/^(on|open|done|sel|act|cur|ok|ng|lit)$/.test(c);}).sort().join(".");var n=0,c=p.firstElementChild;while(c&&c!==e){var s2=c.tagName+"."+String(c.className||"").split(/\s+/).filter(function(x){return x&&!/^(on|open|done|sel|act|cur|ok|ng|lit)$/.test(x);}).sort().join(".");if(s2===sig)n++;c=c.nextElementSibling;}path.unshift([sig,n,e.id||""]);e=p;}return e===hm?path:null;}
+ function find(path,hm){var e=hm;for(var i=0;i<path.length;i++){var sig=path[i][0],n=path[i][1],id=path[i][2],c=null;if(id){c=document.getElementById(id);if(c&&!e.contains(c))c=null;}if(!c){var k=0,x=e.firstElementChild;while(x){var s2=x.tagName+"."+String(x.className||"").split(/\s+/).filter(function(q){return q&&!/^(on|open|done|sel|act|cur|ok|ng|lit)$/.test(q);}).sort().join(".");if(s2===sig){if(k===n){c=x;break;}k++;}x=x.nextElementSibling;}}if(!c)return null;e=c;}return e;}
+ function pick(hm){var H=window.innerHeight||700,y=Math.min(140,H/4),e=hm,guard=0;
+   /* 画面の上から少し下（見ている所）を含む固まりを、#home の中から上の段から順に探す。大きすぎない固まり（画面の高さの35%未満）まで降りる */
+   while(e&&guard++<30){var c=e.firstElementChild,hit=null;while(c){if(c.offsetParent!==null||getComputedStyle(c).position==="fixed"){var r=c.getBoundingClientRect();if(r.height>0&&r.top<=y&&r.bottom>y){hit=c;break;}}c=c.nextElementSibling;}if(!hit)break;e=hit;if(e.getBoundingClientRect().height<H*0.35)break;}
+   return e&&e!==hm?e:null;}
+ function cap(){var hm=on();if(!hm){A=null;return;}var el=pick(hm);if(!el){A=null;return;}var k=key(el,hm);if(!k){A=null;return;}A={k:k,el:el,top:el.getBoundingClientRect().top};}
+ function fix(){raf=0;if(busy)return;if(Date.now()-lastUser<1200)return;var hm=on();if(!hm||!A){cap();return;}var el=(A.el&&A.el.isConnected&&hm.contains(A.el))?A.el:find(A.k,hm);if(!el){cap();return;}var d=el.getBoundingClientRect().top-A.top;if(Math.abs(d)>1){busy=1;var se=document.scrollingElement||document.documentElement;se.scrollTop=se.scrollTop+d;busy=0;}A.el=el;A.top=el.getBoundingClientRect().top;}
+ function soon(){if(raf)return;fix();}
+ ["touchstart","touchmove","touchend","wheel","keydown","mousedown"].forEach(function(t){window.addEventListener(t,function(){lastUser=Date.now();},{passive:true,capture:true});});
+ var st=0;window.addEventListener("scroll",function(){if(busy)return;clearTimeout(st);st=setTimeout(cap,120);},{passive:true});
+ var mo=new MutationObserver(function(){fix();});var ro=null;try{ro=new ResizeObserver(function(){fix();});}catch(e){}
+ var watched=null;setInterval(function(){var hm=document.getElementById("home");if(hm&&hm!==watched){watched=hm;mo.disconnect();mo.observe(document.body,{childList:true,subtree:true,characterData:true});if(ro){ro.disconnect();ro.observe(hm);}cap();}},500);
+ window.mhAnchorFix=fix;window.mhAnchorCap=cap;
+}catch(e){}})();</script>
 <style id="mh-i18n-css">/* 2026-12-15 英語・中国語のホームの見出しを1行に */html[data-ul=en] .home-fac .hs-h b,html[data-ul=zh] .home-fac .hs-h b,html[data-ul=en] .home-car .hs-h b,html[data-ul=zh] .home-car .hs-h b{letter-spacing:.03em!important;white-space:nowrap}html[data-ul=en] .home-car .car-c b{word-break:normal!important;overflow-wrap:normal!important}html[data-ul=en] .home-fac .hs-h .hs-n,html[data-ul=zh] .home-fac .hs-h .hs-n{white-space:nowrap;letter-spacing:0}</style>
 </head>
 <body class="mh-pre">
@@ -1640,7 +1660,7 @@ function ledgerMaybe(){
   S.ledgerAsk=Date.now();
   r.withSuccessHandler(function(st){if(st&&S.pending===0)apply(st);}).withFailureHandler(function(){}).refreshLedger({});
 }
-function renderAll(){var y0=window.scrollY||0,v0=document.body.getAttribute("data-view");renderSummary();renderSched();renderGrid();renderSup();renderIssues();renderExp();renderMeal();renderHome();renderBanner();if(S.open)renderDetail();try{if(y0>0&&v0===(S.view||"home")&&Math.abs((window.scrollY||0)-y0)>2)window.scrollTo(0,y0);}catch(e){}}
+function renderAll(){var y0=window.scrollY||0,v0=document.body.getAttribute("data-view");renderSummary();renderSched();renderGrid();renderSup();renderIssues();renderExp();renderMeal();renderHome();renderBanner();if(S.open)renderDetail();try{if(y0>0&&v0===(S.view||"home")&&Math.abs((window.scrollY||0)-y0)>2)window.scrollTo(0,y0);}catch(e){}try{if(window.mhAnchorFix)window.mhAnchorFix();}catch(e){}}
 function renderBanner(){
   var v=S.view||"home",el=$("pbanner"),M={clean:["vClean","CLEANING"],sup:["vSup","SUPPLIES"],exp:["vExp","EXPERIENCE"],ryo:["vRyo","RYOTEI"],san:["vSan","SANSUIYA"]}[v];
   document.body.setAttribute("data-view",v);var sw=$("staff-wrap");if(sw)sw.hidden=!(v==="clean"||v==="sup"||v==="exp");
