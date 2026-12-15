@@ -1471,7 +1471,7 @@ ui();poll(true);
 /* 迎賓館(b01) 設備の使い方: 本体は meihodo.com/guest/eq-b01.js (GitHub で管理) */
 try{if(typeof B!=="undefined"&&(B==="b01"||B==="b02")){var s=document.createElement("script");s.src="https://www.meihodo.com/guest/eq-"+B+".js?v=20261207a";document.head.appendChild(s);}}catch(e){}
 /* 清静舎 設備の使い方(2026-12-15): 本体は meihodo.com/guest/eq-seiseisha.js (GitHub で管理)。棟の名前で読む。EQSS_PUB が false の間は、住所に eqp=ss を付けた見本でだけ出す */
-try{(function(){var EQSS_PUB=false,done=0;function go(){if(done)return;done=1;window.__eqSS=1;var s=document.createElement("script");s.src="https://www.meihodo.com/guest/eq-seiseisha.js?v=20261215a";document.head.appendChild(s);}function chk(n){if(n==="清静舎"&&EQSS_PUB)go();}chk(typeof NM!=="undefined"?NM:"");try{if(window.__gInfo)window.__gInfo.then(function(r){if(r&&r.ok)chk(r.nm);});}catch(e){}try{google.script.url.getLocation(function(l){if(l&&l.parameter&&l.parameter.eqp==="ss")go();});}catch(e){}})();}catch(e){}
+try{(function(){var EQSS_PUB=false,done=0;function go(){if(done)return;done=1;window.__eqSS=1;var s=document.createElement("script");s.src="https://www.meihodo.com/guest/eq-seiseisha.js?v=20261215b";document.head.appendChild(s);}function chk(n){if(n==="清静舎"&&EQSS_PUB)go();}chk(typeof NM!=="undefined"?NM:"");try{if(window.__gInfo)window.__gInfo.then(function(r){if(r&&r.ok)chk(r.nm);});}catch(e){}try{google.script.url.getLocation(function(l){if(l&&l.parameter&&l.parameter.eqp==="ss")go();});}catch(e){}})();}catch(e){}
 setInterval(function(){if(!document.hidden)poll(false);},20000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)poll(false);});
 </script>
