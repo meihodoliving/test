@@ -8,6 +8,7 @@
 --repo を付けないと、--out <フォルダ> の試作用（相対パス）に書き出す。
 """
 import json, html, os, sys, re, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import imgset as IMGSET
 E = html.escape
 G = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/tmp/site_preview'
@@ -702,7 +703,7 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
-        if PREVIEW and lang != 'ja':   # 2026-12-15 施設長: 外国のお客様は InstagramのDM でも問い合わせできる(まずサンプル)
+        if lang != 'ja':   # 2026-12-15 施設長: 外国のお客様は InstagramのDM でも問い合わせできる(同日 本番へ)
             _ig = IG_DM[lang]
             t = t.replace('<small>TEL +81-967-24-5090</small>', '<small>TEL +81-967-24-5090</small><small class="igdm"><a href="https://ig.me/m/meihodo_manor" target="_blank" rel="noopener">' + _ig + ' ›</a></small>')
             t = t.replace('meihodoliving@gmail.com</a></p></main>', 'meihodoliving@gmail.com</a><br><a class="tl" href="https://ig.me/m/meihodo_manor" target="_blank" rel="noopener">' + _ig + ' ›</a></p></main>', 1)
@@ -715,6 +716,7 @@ def build(lang):
         t = hover_only(t)  # 後から足したCSSも含めて、:hover をマウスの端末だけにする
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
+            t = IMGSET.fonts_async(IMGSET.add(t))   # 2026-12-15 表示の速さ(同日 本番へ): 携帯には小さい版の写真・文字の読み込みで表示を止めない
             path = f'{REPO_ROOT}/{dest}'
             os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, 'w').write(t)
