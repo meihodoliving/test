@@ -912,7 +912,7 @@ body #mh-in .mh-r{display:none}
 #mh-in .mh-b{width:150px;height:2px;background:rgba(201,168,90,.22);margin-top:26px;overflow:hidden;position:relative}
 #mh-in .mh-b i{position:absolute;left:-45%;top:0;bottom:0;width:45%;background:#c9a85a;animation:mhB 1.2s ease-in-out infinite}
 @keyframes mhT{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@keyframes mhB{to{left:100%}}
+@keyframes mhB{to{transform:translateX(322%)}}
 #mh-in.out{opacity:0;visibility:hidden;pointer-events:none}
 body.mh-pre .wrap{opacity:0;transform:translateY(30px) scale(.985);filter:blur(8px)}
 body.mh-go .wrap{transition:opacity 1.5s cubic-bezier(.2,.7,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1.3s ease;opacity:1;transform:none;filter:none}
@@ -954,14 +954,19 @@ body[data-view]:not([data-view="home"]) #pbanner b small{display:none!important}
  function save(){try{var ks=Object.keys(R);if(ks.length>300){ks.slice(0,ks.length-300).forEach(function(k){delete R[k];});}localStorage.setItem(K,JSON.stringify(R));}catch(e){}}
  function onload(){var w=this.naturalWidth,h=this.naturalHeight;if(!w||!h)return;var r=Math.round(w/h*1000)/1000,id=this.getAttribute("data-f")||"";if(id&&R[id]!==r){R[id]=r;save();}var v=String(r);if(this.__ar!==v){this.__ar=v;this.style.aspectRatio=v;}}
  function apply(){var a=document.querySelectorAll("img.dp-img[data-f]");for(var i=0;i<a.length;i++){var im=a[i];if(im.closest(".dpn2,.dpn3,.dpn4"))continue;var id=im.getAttribute("data-f"),r=R[id]||(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.75),v=String(Math.round(r*1000)/1000);if(im.__ar!==v){im.__ar=v;im.style.aspectRatio=v;}if(!im.__ld){im.__ld=1;im.addEventListener("load",onload);if(im.complete&&im.naturalWidth)onload.call(im);}}}
- var t=0;new MutationObserver(function(){apply();}).observe(document.documentElement,{childList:true,subtree:true});apply();
+ /* 連絡事項・不具合などの写真（note-img）も、一度表示した大きさを覚えて、次からは読み込む前にその大きさで場所を空ける */
+ var KN="mhImgN",N={};try{N=JSON.parse(localStorage.getItem(KN)||"{}")||{};}catch(e){N={};}
+ function nsave(){try{var ks=Object.keys(N);if(ks.length>300){ks.slice(0,ks.length-300).forEach(function(k){delete N[k];});}localStorage.setItem(KN,JSON.stringify(N));}catch(e){}}
+ function nload(){var im=this,id=im.getAttribute("data-nf");im.style.width="";im.style.height="";if(!id)return;requestAnimationFrame(function(){var w=im.offsetWidth,h=im.offsetHeight;if(w>20&&h>20){var v=[w,h];if(!N[id]||N[id][0]!==w||N[id][1]!==h){N[id]=v;nsave();}}});}
+ function napply(){var a=document.querySelectorAll("img.note-img[data-nf]");for(var i=0;i<a.length;i++){var im=a[i],id=im.getAttribute("data-nf");if(!im.getAttribute("src")&&N[id]){var w=N[id][0]+"px",h=N[id][1]+"px";if(im.style.width!==w)im.style.width=w;if(im.style.height!==h)im.style.height=h;}if(!im.__ln){im.__ln=1;im.addEventListener("load",nload);if(im.complete&&im.naturalWidth)nload.call(im);}}}
+ new MutationObserver(function(){apply();napply();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});apply();napply();
 }catch(e){}})();</script>
 <style id="mh-imgratio-css">.dp-list:not(.dpn2):not(.dpn3):not(.dpn4) .dp-it img.dp-img{width:100%;height:auto;max-height:560px;object-fit:contain}.dp-list:not(.dpn2):not(.dpn3):not(.dpn4) .dp-it img.dp-img:not([src]){min-height:0}</style>
 <script id="mh-anchor-js">/* 2026-12-15 施設長: ホームを見ている途中で、あとから届いたデータ（最新の状態・天気・車・写真など）で上の欄の高さが変わっても、見ている所（チェックインなど）が動かないようにする。
    iPhone・iPad の Safari はこの機能を持たないので自前で行う。画面を指で動かしている間と、その直後は何もしない */
 (function(){try{
  var A=null,busy=0,lastUser=0,raf=0;
- function on(){var hm=document.getElementById("home");if(!hm||!hm.offsetParent)return null;var co=document.getElementById("ci-ov");if(co&&co.childElementCount&&co.offsetParent!==null&&getComputedStyle(co).display!=="none")return null;if((window.scrollY||0)<40)return null;return hm;}
+ function on(){/* ホームだけでなく、清掃・体験・料亭・山水家・備品の各タブでも同じように見ている所を保つ */var hm=document.querySelector("body > .wrap")||document.getElementById("home");if(!hm||!hm.offsetParent)return null;var co=document.getElementById("ci-ov");if(co&&co.childElementCount&&co.offsetParent!==null&&getComputedStyle(co).display!=="none")return null;if((window.scrollY||0)<40)return null;return hm;}
  function key(el,hm){var path=[];var e=el;while(e&&e!==hm&&e!==document.body){var p=e.parentElement;if(!p)break;var sig=e.tagName+"."+String(e.className||"").split(/\s+/).filter(function(c){return c&&!/^(on|open|done|sel|act|cur|ok|ng|lit)$/.test(c);}).sort().join(".");var n=0,c=p.firstElementChild;while(c&&c!==e){var s2=c.tagName+"."+String(c.className||"").split(/\s+/).filter(function(x){return x&&!/^(on|open|done|sel|act|cur|ok|ng|lit)$/.test(x);}).sort().join(".");if(s2===sig)n++;c=c.nextElementSibling;}path.unshift([sig,n,e.id||""]);e=p;}return e===hm?path:null;}
  function find(path,hm){var e=hm;for(var i=0;i<path.length;i++){var sig=path[i][0],n=path[i][1],id=path[i][2],c=null;if(id){c=document.getElementById(id);if(c&&!e.contains(c))c=null;}if(!c){var k=0,x=e.firstElementChild;while(x){var s2=x.tagName+"."+String(x.className||"").split(/\s+/).filter(function(q){return q&&!/^(on|open|done|sel|act|cur|ok|ng|lit)$/.test(q);}).sort().join(".");if(s2===sig){if(k===n){c=x;break;}k++;}x=x.nextElementSibling;}}if(!c)return null;e=c;}return e;}
  function pick(hm){var H=window.innerHeight||700,y=Math.min(140,H/4),e=hm,guard=0;
