@@ -335,7 +335,9 @@ import near as NEARM
 import photo_alt as PALT
 
 # Google アナリティクス(GA4)。測定IDは公開情報。プライバシーポリシーの「アクセス解析」と対で入れている。
+# 2026-12-15 施設長の指示: 自分たちの訪問をHP分析から外す。業務管理(同じ meihodo.com)を開いた端末に付く印 mh_staff、または ?staff=1 で印を付けた端末、meihodo.com 以外(手元の確認)では数えない。?staff=0 で印を消す
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VZCDHKERH"></script>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('staff'),s=localStorage;if(q==='1')s.setItem('mh_staff','1');if(q==='0')s.removeItem('mh_staff');if(s.getItem('mh_staff')==='1'||!/meihodo\.com$/.test(location.hostname))window['ga-disable-G-2VZCDHKERH']=true}catch(e){}})()</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2VZCDHKERH');</script>
 """
 
