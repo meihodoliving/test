@@ -25,6 +25,18 @@ html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,a.more,
 html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd):hover::after,html body .book .bka:hover .m::after{width:34px!important}
 html body .ma .go{font-size:17px!important;margin-top:22px}html body .ma .go i{display:none}html body :is(a.more,a.go,.lk2,.lk3,.back) i{display:none!important}html body a.more[href$="faq.html"]::after{display:none!important}
 html body .book .bka .m{margin-bottom:10px}
+/* 2026-12-15 施設長の指示(外部からの指摘への対応): パソコンで下へ送ると、上のメニューの文字が写真に重なって読みにくかった。
+   携帯と同じ暗いぼかしの帯を敷く。また上の帯と左下の丸いメニューが同時に出て重複していたので、
+   帯が出ている間は丸いメニューを隠し、帯の右端の「≡」から同じメニューを開く(開いている間は丸い×を出して閉じられる)。 */
+.gn .gmn{display:none}
+@media (min-width:1025px){
+html body .gn{background:linear-gradient(rgba(11,14,23,.92),rgba(11,14,23,.72) 68%,rgba(11,14,23,0));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html body:has(.gn.s) .hm:not(.open){opacity:0!important;pointer-events:none!important}
+.gn .gmn{display:flex;flex-direction:column;justify-content:center;gap:6px;width:40px;height:40px;margin-left:-14px;padding:0 9px;border:0;background:transparent;cursor:pointer}
+.gn.s .gmn{pointer-events:auto}
+.gn .gmn i{display:block;height:1px;background:#ece4d3}
+@media (hover:hover){.gn .gmn:hover i{background:#c2a165}}
+}
 /* 2026-12-14 施設長の指示: 体験の一覧の「侍体験」の札の「くわしく見る」も、ほかのボタンと同じ形に */
 html body .sam em{display:inline-flex!important;align-items:center;justify-content:center;gap:14px;margin-top:6px;padding:13px 30px!important;border:1px solid rgba(194,161,101,.75)!important;background:rgba(11,14,23,.45)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-style:normal;font-weight:300!important;letter-spacing:.3em;color:var(--kami);white-space:nowrap;transition:background .4s,border-color .4s!important}
 html body .sam em i{display:none!important}html body .sam em::after{content:"";display:block;flex:none;width:22px;height:1px;background:#c2a165;transition:width .4s}
@@ -544,7 +556,8 @@ def side_menu(t, C, fname='index.html'):
              (f'<a href="#" aria-current="true">{lb}</a>' if lk == k else f'<a href="{("" if k == "ja" else "../") + ("" if lk == "ja" else lk + "/") + fname}" hreflang="{lk}">{lb}</a>')
              for lk, lb in (('ja', 'JP'), ('en', 'EN'), ('zh-cn', '简'), ('zh-tw', '繁'), ('ko', '한'))) + '</span>'   # 2026-12-12 施設長の指示: 上のボタンに言語の切り替えも置く
          + f'<div class="rsvw"><button class="rsv" type="button" aria-expanded="false" aria-controls="gnrm">{E(T["n_book"])}</button><div class="rsvm" id="gnrm">'
-         + a('plans.html', C['S']['bk_stay']) + a(f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}', C['S']['bk_exp'], ext=True) + '</div></div></nav>'
+         + a('plans.html', C['S']['bk_stay']) + a(f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}', C['S']['bk_exp'], ext=True) + '</div></div>'
+         + f'<button class="gmn" type="button" aria-label="{E(T["menu"])}" onclick="var h=document.querySelector(\'.hm\');if(h)h.click()"><i></i><i></i><i></i></button></nav>'
          + ('' if top else f'<a class="hb" id="hb" href="index.html" aria-label="{E(T["home"])}"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 7.5 11 1.5l10 6M3.5 6.2V15h15V6.2M9 15v-4.5h4V15"/></svg><span>{E(N_TOP[k])}</span></a>' + HB_BACK.replace('@L@', N_BACK[k]))
          + SIDE_JS + TOP_JS)
     if k in FONTS: h = h.replace('"Noto Serif JP",serif', '"' + FONTS[k] + '","Noto Serif JP",serif')   # 中国語・韓国語は、その言葉の書体を先に(「体验」の片方だけ別の書体になるのを防ぐ)
