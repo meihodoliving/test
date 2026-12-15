@@ -4236,5 +4236,6 @@ var a=document.createElement("a");a.href=u;a.target="_top";a.rel="noopener";a.te
 var b=document.createElement("a");b.href="#";b.textContent="今の画面を使う";b.setAttribute("style","color:#cfd6e6;font:13px sans-serif;margin-top:6px");b.onclick=function(e){e.preventDefault();d.remove();};d.appendChild(b);document.body.appendChild(d);}
 try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=true;try{window.top.location.href=u;}catch(e){}setTimeout(function(){box(u);},1200);}).withFailureHandler(function(){}).opsSiteUrl();}catch(e){}
 })();</script>
+<style id="mh-noxover">/* 2026-12-15 施設長: スマホで画面が横にはみ出して中央がずれる・帯が切れる → ページを画面の幅に収める */html,body{max-width:100%;overflow-x:clip}</style>
 </body>
 </html>
