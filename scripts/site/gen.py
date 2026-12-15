@@ -595,6 +595,7 @@ def gl_mobile(t):
            f'<span class="glc">{cur}</span></button><div class="glm2">{items}</div></div>')
     t = t.replace(m.group(0), m.group(0) + btn, 1)
     return t.replace('</body>', GL_CSS + GL_JS + '</body>', 1)
+IG_DM = {'en': 'You can also message us on Instagram', 'zh-cn': '也可以通过 Instagram 私信联系我们', 'zh-tw': '也可透過 Instagram 私訊與我們聯繫', 'ko': 'Instagram DM으로도 문의하실 수 있습니다'}
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
 N_AROUND_S = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # スマホの帯では短く
 N_AROUND = {'ja': '周辺情報', 'en': 'Around', 'zh-cn': '周边信息', 'zh-tw': '周邊資訊', 'ko': '주변 정보'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
@@ -701,6 +702,11 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
+        if PREVIEW and lang != 'ja':   # 2026-12-15 施設長: 外国のお客様は InstagramのDM でも問い合わせできる(まずサンプル)
+            _ig = IG_DM[lang]
+            t = t.replace('<small>TEL +81-967-24-5090</small>', '<small>TEL +81-967-24-5090</small><small class="igdm"><a href="https://ig.me/m/meihodo_manor" target="_blank" rel="noopener">' + _ig + ' ›</a></small>')
+            t = t.replace('meihodoliving@gmail.com</a></p></main>', 'meihodoliving@gmail.com</a><br><a class="tl" href="https://ig.me/m/meihodo_manor" target="_blank" rel="noopener">' + _ig + ' ›</a></p></main>', 1)
+            t = t.replace('</body>', '<style>.qa small.igdm{display:block;margin-top:10px}.qa small.igdm a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style></body>', 1)
         if lang != 'ja': t = t.replace('www.hpdsp.net/meihodo/hw/', f'www.hpdsp.net/meihodo/{lang}/hw/')   # 2026-12-15 予約画面の外国語表示の点検: 宿泊の予約エンジンは /meihodo/en|zh-cn|zh-tw|ko/ に各言語版がある。外国語のページからはその言語の予約画面へ(同日 本番へ)
         t = gl_mobile(t)   # 2026-12-15 施設長: 案内の枠はやめる。携帯でも上の帯に小さな言語の切り替えを出す(同日 本番へ)
         if PREVIEW: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)

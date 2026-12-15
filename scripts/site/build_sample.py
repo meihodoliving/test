@@ -3,6 +3,7 @@
 gen.py --sample の試作用の出力(相対パス)を、本番で動く絶対パスに直す。検索には出さない(noindex)。
 2026-12-14 施設長の指示: 旅のしおりを5言語で確かめられるよう、/sample/en/ /sample/zh-cn/ /sample/zh-tw/ /sample/ko/ も出す。"""
 import os, re, subprocess, sys, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import imgset as IMGSET
 G = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(G)); TMP = '/tmp/smp_build'; OUT = ROOT + '/sample'
 LANGS = ['ja', 'en', 'zh-cn', 'zh-tw', 'ko']
 subprocess.run(['rm', '-rf', TMP]); subprocess.run([sys.executable, G + '/gen.py'] + LANGS + ['--out', TMP, '--sample'], check=True)
@@ -27,5 +28,6 @@ for lang in LANGS:
         # 旅のしおりの中のリンク(プログラムが作るもの)
         t = t.replace('href="taiken-\'+', f'href="{base}taiken-\'+').replace('href="yado-\'+', f'href="{base}yado-\'+').replace("b.href='ichinichi.html#sim'", f"b.href='{base}ichinichi.html#sim'")
         t = re.sub(r'(?<=["\'`(])(?:\.\./)*images/', '/images/', t).replace('/images/zz/', '/images/hp/')
+        t = IMGSET.fonts_async(IMGSET.add(t))   # 2026-12-15 表示の速さ: 携帯には小さい版の写真・文字の読み込みで表示を止めない
         open(dst + '/' + os.path.basename(f), 'w', encoding='utf-8').write(t); n += 1
 print('sample pages:', n)
