@@ -757,7 +757,7 @@ function sheet(){const sh=S.sheet,d=sh.md!=null?sh.md:S.day,I=info(sh.k,d,{k:sh.
   sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="par"?"与他人同时":st==="ng"?"重叠":st==="tg"?"较紧":st==="pre"?"抵达前":st==="ys"?"需咨询":(I.tf&&t===420?"免费":"&nbsp;"))+'</small></button>').join("")+'</div>')+
   '<p class="spv">'+pv+'</p>'+(wn?'<p class="swn">'+wn+'</p>':'')+'<button type="button" class="sok" data-ok>'+(sh.edit!=null?"改为此时间":(dname(d)?dname(d)+"：":"")+"添加")+'</button></div>'}
 function bookUrl(){const rm=D.rooms.find(r=>r.k===S.room),cd=S.plan===0?"L2979881":S.plan===1?"L2978694":S.plan===3?"L2979885":(S.dc==="sushi"?"L3186367":"L2979886");let y="",m="",dd="";if(S.date){[y,m,dd]=S.date.split("-");m=+m;dd=+dd}
- return"https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
+ return"https://www.hpdsp.net/meihodo/zh-cn/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
 function planText(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null;let t="【旅行手册】\n";
  t+="抵达日期："+(S.date?YD(S.date.slice(0,4),dlabel(0)):"未定")+(S.arr!=null?"　"+hm(S.arr*60)+"左右":"")+(S.days?"　入住 "+hm(CI()*60)+"左右":"")+"\n";
  t+="住宿："+(S.days?ND(S.days):"当日往返")+"\n人数："+WHO(S.ppl,S.kid,S.inf,1)+"\n";

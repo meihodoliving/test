@@ -757,7 +757,7 @@ function sheet(){const sh=S.sheet,d=sh.md!=null?sh.md:S.day,I=info(sh.k,d,{k:sh.
   sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="par"?"Others at same time":st==="ng"?"Overlaps":st==="tg"?"Tight":st==="pre"?"Before arrival":st==="ys"?"Please ask":(I.tf&&t===420?"Free":"&nbsp;"))+'</small></button>').join("")+'</div>')+
   '<p class="spv">'+pv+'</p>'+(wn?'<p class="swn">'+wn+'</p>':'')+'<button type="button" class="sok" data-ok>'+(sh.edit!=null?"Change to this time":(dname(d)?dname(d)+" – ":"")+"Add")+'</button></div>'}
 function bookUrl(){const rm=D.rooms.find(r=>r.k===S.room),cd=S.plan===0?"L2979881":S.plan===1?"L2978694":S.plan===3?"L2979885":(S.dc==="sushi"?"L3186367":"L2979886");let y="",m="",dd="";if(S.date){[y,m,dd]=S.date.split("-");m=+m;dd=+dd}
- return"https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
+ return"https://www.hpdsp.net/meihodo/en/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
 function planText(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null;let t="[Travel itinerary]\n";
  t+="Arrival date: "+(S.date?YD(S.date.slice(0,4),dlabel(0)):"Not decided")+(S.arr!=null?" "+hm(S.arr*60)+" (approx.)":"")+(S.days?" Check-in "+hm(CI()*60)+" (approx.)":"")+"\n";
  t+="Stay: "+(S.days?ND(S.days):"Day visit")+"\nGuests: "+WHO(S.ppl,S.kid,S.inf,1)+"\n";

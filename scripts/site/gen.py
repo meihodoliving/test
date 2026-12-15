@@ -701,7 +701,7 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
-        if PREVIEW and lang != 'ja': t = t.replace('www.hpdsp.net/meihodo/hw/', f'www.hpdsp.net/meihodo/{lang}/hw/')   # 2026-12-15 予約画面の外国語表示の点検: 宿泊の予約エンジンは /meihodo/en|zh-cn|zh-tw|ko/ に各言語版がある。外国語のページからはその言語の予約画面へ(まずサンプル)
+        if lang != 'ja': t = t.replace('www.hpdsp.net/meihodo/hw/', f'www.hpdsp.net/meihodo/{lang}/hw/')   # 2026-12-15 予約画面の外国語表示の点検: 宿泊の予約エンジンは /meihodo/en|zh-cn|zh-tw|ko/ に各言語版がある。外国語のページからはその言語の予約画面へ(同日 本番へ)
         t = gl_mobile(t)   # 2026-12-15 施設長: 案内の枠はやめる。携帯でも上の帯に小さな言語の切り替えを出す(同日 本番へ)
         if PREVIEW: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         elif SAMPLE: t = t.replace('</head>', GA_TAG + '</head>', 1).replace('</body>', SMP.CSS.replace(SMP.TAG, '') + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
