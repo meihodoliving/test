@@ -25,6 +25,24 @@ html body :is(.ma .go,a.go,.back,.back2,.lk2,.lk3,.book .lk,.also .row a,a.more,
 html body :is(.ma .go,a.go,.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd):hover::after,html body .book .bka:hover .m::after{width:34px!important}
 html body .ma .go{font-size:17px!important;margin-top:22px}html body .ma .go i{display:none}html body :is(a.more,a.go,.lk2,.lk3,.back) i{display:none!important}html body a.more[href$="faq.html"]::after{display:none!important}
 html body .book .bka .m{margin-bottom:10px}
+/* 2026-12-15 全ページ点検(携帯): 英語などで横にはみ出していた所を直す
+   ・ボタン形のリンク(「See the Samurai Experience」など)が長いと画面の外へ出ていた → 折り返す
+   ・上の帯(体験・宿泊・料亭・周辺・ご予約)が英語だと幅に入りきらず、ページが横に揺れていた → 帯の中で縮める
+   ・宿の比べる表は横にずらして見る作りなので、携帯ではその案内を出す */
+.cmp .sch{display:none}
+@media (max-width:760px){.cmp .sch{display:block;text-align:center;font-size:12px;letter-spacing:.12em;color:#8e8676;margin:-14px 0 14px}}
+@media (max-width:600px){
+html body :is(.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd){white-space:normal!important;max-width:100%;text-align:center;letter-spacing:.12em!important;padding:12px 18px!important}
+html body .gn{overflow:hidden;max-width:100vw}
+html:not([lang="ja"]) body .gn{gap:9px!important}
+html:not([lang="ja"]) body .gn a{letter-spacing:.04em!important;font-size:12.5px!important}
+html:not([lang="ja"]) body .gn button.rsv{padding:7px 10px!important;letter-spacing:.06em!important}
+html:not([lang="ja"]) body .gn .lg img{height:32px}
+}
+/* 体験のページの最初の2行(「日本の伝統武道である弓道を通じて、」など)が、幅の狭い携帯で2px はみ出していた */
+@media (max-width:420px){html body .lead p,html body .also>p{letter-spacing:.02em}}
+/* さらに狭い携帯(幅360pxなど)では、ひとまとまりの句が画面に入りきらないことがある。その時だけ句の中でも折り返す */
+@media (max-width:400px){html body .nw{white-space:normal!important;max-width:100%;word-break:auto-phrase}}
 /* 2026-12-15 施設長の指示(外部からの指摘への対応): パソコンで下へ送ると、上のメニューの文字が写真に重なって読みにくかった。
    携帯と同じ暗いぼかしの帯を敷く。また上の帯と左下の丸いメニューが同時に出て重複していたので、
    帯が出ている間は丸いメニューを隠し、帯の右端の「≡」から同じメニューを開く(開いている間は丸い×を出して閉じられる)。 */
@@ -518,6 +536,7 @@ new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['class']}
 h.addEventListener('click',()=>{const o=d.classList.toggle('open');h.classList.toggle('open',o);h.setAttribute('aria-expanded',String(o));sync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))h.click()});
 d.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&d.classList.contains('open'))h.click()});}</script>"""
+SWIPE = {'ja': '← 横にずらすと続きが見られます →', 'en': '← Swipe sideways to see more →', 'zh-cn': '← 左右滑动查看更多 →', 'zh-tw': '← 左右滑動查看更多 →', 'ko': '← 옆으로 밀면 더 볼 수 있습니다 →'}   # 2026-12-15 全ページ点検: 比べる表は携帯では横にずらすことを示す
 N_BACK = {'ja': '戻る', 'en': 'Back', 'zh-cn': '返回', 'zh-tw': '返回', 'ko': '뒤로'}   # 2026-12-14 施設長の指示: トップから一つ先のページは「トップ」、そこからさらに先のページは右下を「戻る」(一つ前のページへ)
 HB_BACK = ("<script>(function(){try{var b=document.getElementById('hb'),r=document.referrer;if(!b||!r)return;var u=new URL(r);if(u.origin!==location.origin)return;"
            "var N=function(x){return x.replace(/\\.html$/,'').replace(/\\/index$/,'').replace(/\\/$/,'')},p=N(u.pathname);"
@@ -701,7 +720,7 @@ def build(lang):
             cmp = ('<style>.cmp{max-width:1100px;margin:0 auto;padding:clamp(40px,7vh,80px) 22px 10px}.cmp h2{font-family:var(--serif,serif);font-weight:400;letter-spacing:.2em;font-size:clamp(18px,2.2vw,24px);text-align:center;margin:0 0 26px;color:var(--kami,#e8e0cf)}'
                    '.cmp .sc{overflow-x:auto}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.7}.cmp th,.cmp td{border-bottom:1px solid var(--line,rgba(255,255,255,.12));padding:12px 10px;text-align:left;vertical-align:top;color:#ddd4c2}'
                    '.cmp thead th{font-size:12px;letter-spacing:.18em;color:var(--kin,#b89b5e);font-weight:400}.cmp tbody th a{color:var(--kami,#e8e0cf);text-decoration:none;border-bottom:1px solid var(--kin,#b89b5e);white-space:nowrap}.cmp td:nth-child(2),.cmp td:nth-child(3),.cmp td:nth-child(6){white-space:nowrap}</style>'
-                   f'<section class="cmp f" id="compare" aria-label="{E(C["CMP_H"])}"><h2>{E(C["CMP_H"])}</h2><div class="sc"><table><thead><tr>' + ''.join(f'<th>{E(x)}</th>' for x in C['CMP_COLS']) + f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
+                   f'<section class="cmp f" id="compare" aria-label="{E(C["CMP_H"])}"><h2>{E(C["CMP_H"])}</h2><p class="sch">{E(SWIPE[lang])}</p><div class="sc"><table><thead><tr>' + ''.join(f'<th>{E(x)}</th>' for x in C['CMP_COLS']) + f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
             t = t.replace('<div id="list"></div>', '<div id="list"></div>\n' + cmp, 1)
         t = fill(t)
         if not cjk:
