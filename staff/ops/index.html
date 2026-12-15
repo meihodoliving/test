@@ -2254,7 +2254,7 @@ function xcClick(e){
     return;
   }
 }
-window.xcOpen=xcOpen;window.xcCount=xcCount;setTimeout(xcCount,7000);setInterval(xcCount,300000);
+window.xcOpen=xcOpen;window.xcCount=xcCount;/* 2026-12-15: 件数の確認はGmailを読むので、画面を見ているときだけ15分ごと（Google側でも20分は記憶した数を返す） */setTimeout(xcCount,7000);setInterval(function(){if(!document.hidden)xcCount();},900000);
 function uniOpen(id){
   var x=null;(S.uni||[]).forEach(function(u){if(u.id===id)x=u;});
   S.uniEd=x?{id:x.id,name:x.name,unit:uniUnit(x),sizes:(x.sizes||[]).map(function(s){return[String(s[0]||""),Number(s[1])||0,uniMx(s)];})}:{id:"",name:"",unit:"着",sizes:[["",0,0]]};
