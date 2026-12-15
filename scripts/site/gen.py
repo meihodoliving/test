@@ -33,7 +33,7 @@ html body .book .bka .m{margin-bottom:10px}
 @media (max-width:760px){.cmp .sch{display:block;text-align:center;font-size:12px;letter-spacing:.12em;color:#8e8676;margin:-14px 0 14px}}
 @media (max-width:600px){
 html body :is(.lk2,.lk3,.book .lk,.also .row a,a.more,.sim .rmd){white-space:normal!important;max-width:100%;text-align:center;letter-spacing:.12em!important;padding:12px 18px!important}
-html body .gn{overflow:hidden;max-width:100vw}
+html body .gn{overflow-x:clip;overflow-y:visible;max-width:100vw}
 html:not([lang="ja"]) body .gn{gap:9px!important}
 html:not([lang="ja"]) body .gn a{letter-spacing:.04em!important;font-size:12.5px!important}
 html:not([lang="ja"]) body .gn button.rsv{padding:7px 10px!important;letter-spacing:.06em!important}
@@ -337,7 +337,7 @@ import photo_alt as PALT
 # Google アナリティクス(GA4)。測定IDは公開情報。プライバシーポリシーの「アクセス解析」と対で入れている。
 # 2026-12-15 施設長の指示: 自分たちの訪問をHP分析から外す。業務管理(同じ meihodo.com)を開いた端末に付く印 mh_staff、または ?staff=1 で印を付けた端末、meihodo.com 以外(手元の確認)では数えない。?staff=0 で印を消す
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VZCDHKERH"></script>
-<script>(function(){try{var q=new URLSearchParams(location.search).get('staff'),s=localStorage;if(q==='1')s.setItem('mh_staff','1');if(q==='0')s.removeItem('mh_staff');if(s.getItem('mh_staff')==='1'||!/meihodo\.com$/.test(location.hostname))window['ga-disable-G-2VZCDHKERH']=true}catch(e){}})()</script>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('staff'),s=localStorage;if(q==='1')s.setItem('mh_staff','1');if(q==='0')s.removeItem('mh_staff');if(s.getItem('mh_staff')==='1'||!/meihodo\\.com$/.test(location.hostname))window['ga-disable-G-2VZCDHKERH']=true}catch(e){}})()</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2VZCDHKERH');</script>
 """
 
@@ -572,6 +572,29 @@ def lang_hint(fname):
           "d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){try{window.gtag&&gtag('event','lang_hint',{to:a.getAttribute('data-l'),from_page:location.pathname})}catch(e){}})})"
           "}catch(e){}})()</script>")
     return css + '<div class="lh" role="region" aria-label="Language">' + cards + '</div>' + js
+GL_FULL = {'JP': '日本語', 'EN': 'English', '简': '简体中文', '繁': '繁體中文', '한': '한국어'}
+GL_CSS = ('<style id="glm">.gn .glw{display:none;position:relative}'
+          '@media (max-width:1024px){.gn .glw{display:block}'
+          '.gn button.glb{display:flex;align-items:center;gap:4px;font:inherit;font-weight:300;font-size:12px;letter-spacing:.06em;color:#ece4d3;opacity:.85;padding:8px 2px;border:0;background:none;cursor:pointer;white-space:nowrap}'
+          '.gn button.glb svg{width:14px;height:14px;flex:none}'
+          '.gn .glm2{display:none;position:absolute;right:-10px;top:calc(100% + 8px);flex-direction:column;border:1px solid rgba(194,161,101,.4);background:rgba(11,14,23,.95);z-index:5}'
+          '.gn.s .glw{pointer-events:auto}.gn.s .glw.open .glm2{display:flex}.gn .glm2 a{white-space:nowrap;padding:14px 22px;font-size:14px;letter-spacing:.08em}'
+          '@media (max-width:400px){.gn .glc{display:none}}.gn .glm2 a+a{border-top:1px solid rgba(194,161,101,.2)}.gn .glm2 a[aria-current]{color:#c2a165}}</style>')
+GL_JS = ("<script>(function(){var w=document.querySelector('.gn .glw');if(!w)return;var b=w.querySelector('.glb');"
+         "b.addEventListener('click',function(e){e.stopPropagation();var o=w.classList.toggle('open');b.setAttribute('aria-expanded',o)});"
+         "document.addEventListener('click',function(e){if(!w.contains(e.target)){w.classList.remove('open');b.setAttribute('aria-expanded','false')}});"
+         "addEventListener('scroll',function(){w.classList.remove('open')},{passive:true})})()</script>")
+def gl_mobile(t):
+    m = re.search(r'<span class="gl" role="group" aria-label="Language">(.*?)</span>', t)
+    if not m: return t
+    links = re.findall(r'<a ([^>]*)>([^<]+)</a>', m.group(1))
+    cur = next((x for a, x in links if 'aria-current' in a), 'JP')
+    items = ''.join(f'<a {a}>{GL_FULL.get(x, x)}</a>' for a, x in links)
+    btn = ('<div class="glw"><button class="glb" type="button" aria-label="Language" aria-expanded="false">'
+           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg>'
+           f'<span class="glc">{cur}</span></button><div class="glm2">{items}</div></div>')
+    t = t.replace(m.group(0), m.group(0) + btn, 1)
+    return t.replace('</body>', GL_CSS + GL_JS + '</body>', 1)
 N_TOP = {'ja': 'トップ', 'en': 'Home', 'zh-cn': '首页', 'zh-tw': '首頁', 'ko': '홈'}   # 2026-12-12 施設長の指示: トップページ以外は、上のボタンにトップへ戻るボタンを出す
 N_AROUND_S = {'ja': '周辺', 'en': 'Around', 'zh-cn': '周边', 'zh-tw': '周邊', 'ko': '주변'}   # スマホの帯では短く
 N_AROUND = {'ja': '周辺情報', 'en': 'Around', 'zh-cn': '周边信息', 'zh-tw': '周邊資訊', 'ko': '주변 정보'}   # 2026-12-12 施設長の指示: 上のボタンに周辺情報も入れる
@@ -678,7 +701,7 @@ def build(lang):
         t = t.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', 1)
         t = re.sub(r'(<section class="hero[^"]*"[^>]*><img )', r'\1fetchpriority="high" ', t, count=1)
         t = t.replace('</body>', '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/sample/*"}}]},"eagerness":"moderate"}]}</script></body>', 1)
-        if PREVIEW and lang == 'ja': t = t.replace('</body>', lang_hint(os.path.basename(path)) + '</body>', 1)
+        if PREVIEW: t = gl_mobile(t)   # 2026-12-15 施設長: 案内の枠はやめる。携帯でも上の帯に小さな言語の切り替えを出す(まずサンプル)
         if PREVIEW: t = t.replace('</head>', '<meta name="robots" content="noindex,nofollow"></head>', 1).replace('</body>', SMP.CSS + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         elif SAMPLE: t = t.replace('</head>', GA_TAG + '</head>', 1).replace('</body>', SMP.CSS.replace(SMP.TAG, '') + SMP.TRACK + SMP.I18.tr(SMP.BACK, lang, 'back') + '</body>', 1)
         else: t = t.replace('</head>', GA_TAG + '</head>', 1)
