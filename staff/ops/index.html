@@ -949,6 +949,14 @@ body[data-view]:not([data-view="home"]) #pbanner b small{display:none!important}
   if(el.nextSibling!==home||el.parentNode!==home.parentNode)home.parentNode.insertBefore(el,home);}catch(e){}}
  function load(){try{google.script.run.withSuccessHandler(function(o){H=o||null;draw();}).withFailureHandler(function(){}).getMailHealth();}catch(e){}}
  window.mhMailH=load;setTimeout(load,2500);setInterval(function(){if(!document.hidden)load();},600000);setInterval(draw,3000);document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});})();</script>
+<script id="mh-imgratio-js">/* 2026-12-15 施設長: 「鳴鳳堂のひとこま」の写真が後から読み込まれたとき、写真の高さが変わって下の欄がずれないよう、読み込む前から写真の縦横の比で場所を空けておく。比は一度読み込んだ写真ごとにこの端末に覚え、初めての写真は縦長（3:4）で空けておく */
+(function(){try{var K="mhImgR",R={};try{R=JSON.parse(localStorage.getItem(K)||"{}")||{};}catch(e){R={};}
+ function save(){try{var ks=Object.keys(R);if(ks.length>300){ks.slice(0,ks.length-300).forEach(function(k){delete R[k];});}localStorage.setItem(K,JSON.stringify(R));}catch(e){}}
+ function onload(){var w=this.naturalWidth,h=this.naturalHeight;if(!w||!h)return;var r=Math.round(w/h*1000)/1000,id=this.getAttribute("data-f")||"";if(id&&R[id]!==r){R[id]=r;save();}var v=String(r);if(this.__ar!==v){this.__ar=v;this.style.aspectRatio=v;}}
+ function apply(){var a=document.querySelectorAll("img.dp-img[data-f]");for(var i=0;i<a.length;i++){var im=a[i];if(im.closest(".dpn2,.dpn3,.dpn4"))continue;var id=im.getAttribute("data-f"),r=R[id]||(im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:0.75),v=String(Math.round(r*1000)/1000);if(im.__ar!==v){im.__ar=v;im.style.aspectRatio=v;}if(!im.__ld){im.__ld=1;im.addEventListener("load",onload);if(im.complete&&im.naturalWidth)onload.call(im);}}}
+ var t=0;new MutationObserver(function(){apply();}).observe(document.documentElement,{childList:true,subtree:true});apply();
+}catch(e){}})();</script>
+<style id="mh-imgratio-css">.dp-list:not(.dpn2):not(.dpn3):not(.dpn4) .dp-it img.dp-img{width:100%;height:auto;max-height:560px;object-fit:contain}.dp-list:not(.dpn2):not(.dpn3):not(.dpn4) .dp-it img.dp-img:not([src]){min-height:0}</style>
 <script id="mh-anchor-js">/* 2026-12-15 施設長: ホームを見ている途中で、あとから届いたデータ（最新の状態・天気・車・写真など）で上の欄の高さが変わっても、見ている所（チェックインなど）が動かないようにする。
    iPhone・iPad の Safari はこの機能を持たないので自前で行う。画面を指で動かしている間と、その直後は何もしない */
 (function(){try{
