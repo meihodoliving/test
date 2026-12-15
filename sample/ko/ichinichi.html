@@ -587,7 +587,7 @@ function sheet(){const sh=S.sheet,d=sh.md!=null?sh.md:S.day,I=info(sh.k,d,{k:sh.
   sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="par"?"다른 분과 동시":st==="ng"?"겹침":st==="tg"?"빡빡함":st==="pre"?"도착 전":st==="ys"?"문의 필요":(I.tf&&t===420?"무료":"&nbsp;"))+'</small></button>').join("")+'</div>')+
   '<p class="spv">'+pv+'</p>'+(wn?'<p class="swn">'+wn+'</p>':'')+'<button type="button" class="sok" data-ok>'+(sh.edit!=null?"이 시각으로 변경":(dname(d)?dname(d)+"에 ":"")+"추가")+'</button></div>'}
 function bookUrl(){const rm=D.rooms.find(r=>r.k===S.room),cd=S.plan===0?"L2979881":S.plan===1?"L2978694":S.plan===3?"L2979885":(S.dc==="sushi"?"L3186367":"L2979886");let y="",m="",dd="";if(S.date){[y,m,dd]=S.date.split("-");m=+m;dd=+dd}
- return"https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
+ return"https://www.hpdsp.net/meihodo/ko/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
 function planText(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null;let t="[여행 일정표]\n";
  t+="도착일: "+(S.date?YD(S.date.slice(0,4),dlabel(0)):"미정")+(S.arr!=null?" "+hm(S.arr*60)+"경":"")+(S.days?" 체크인 "+hm(CI()*60)+"경":"")+"\n";
  t+="체류: "+(S.days?ND(S.days):"당일치기")+"\n인원: "+WHO(S.ppl,S.kid,S.inf,1)+"\n";
