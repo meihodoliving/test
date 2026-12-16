@@ -2271,7 +2271,7 @@ function xcSetN(n){window.__xcN=Number(n)||0;window.__xcK=1;var b=document.query
  setInterval(function(){try{xcHome();}catch(e){}},1000);
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xcref]");if(!b)return;e.preventDefault();e.stopPropagation();b.textContent=OL("読み込み中…","Loading…","加载中…");b.disabled=true;try{xcLoad(true);xcCount();}catch(x){}},true);
 function xcCount(){var r=gs();if(!r)return;r.withSuccessHandler(function(x){if(x)xcSetN(x.n);}).withFailureHandler(function(){}).getXcCount();}
-function xcGot(r){XCS.busy=0;if(r&&r.list){XCS.data=r;XCS.at=Date.now();xcSetN(r.n);try{localStorage.setItem("mh_xc_"+(S.lang||"ja"),JSON.stringify({t:Date.now(),d:r}));}catch(e){}}xcDraw();}
+function xcGot(r){XCS.busy=0;if(r&&r.list&&XCS.pend){var pk=0;r.list.forEach(function(g){var p=XCS.pend[g.key];if(p==="done"&&!g.doneAt){g.doneAt=Date.now();g.by=S.staff||"";pk=1;}if(p==="undo"&&g.doneAt){g.doneAt=0;pk=1;}});if(pk)r.n=r.list.filter(function(g){return !g.doneAt;}).length;}if(r&&r.list){XCS.data=r;XCS.at=Date.now();xcSetN(r.n);try{localStorage.setItem("mh_xc_"+(S.lang||"ja"),JSON.stringify({t:Date.now(),d:r}));}catch(e){}}xcDraw();}
 /* 2026-12-16 施設長「毎回読み込み中にせず、前の内容をすぐ出して最新を足していく」: 前回の一覧を端末に覚えておき、開いたらすぐ出す。裏で最新に入れ替える。ホームを開いたあとも裏で先に読んでおく */
 function xcLocal(){if(XCS.data)return;try{var o=JSON.parse(localStorage.getItem("mh_xc_"+(S.lang||"ja"))||"null");if(o&&o.d&&o.d.list&&Date.now()-o.t<3*864e5){XCS.data=o.d;XCS.at=o.t;}}catch(e){}}
 function xcPre(){if(XCS.busy||document.hidden)return;if(XCS.at&&Date.now()-XCS.at<120000)return;var r=gs();if(!r)return;XCS.busy=1;r.withSuccessHandler(xcGot).withFailureHandler(function(){XCS.busy=0;xcDraw();}).getXc({lang:S.lang});}
@@ -2329,7 +2329,14 @@ function xcClick(e){
   if(a==="full"||a==="org"){XCS[a][k]=!XCS[a][k];xcDraw();return;}
   if(a==="rep"){XCS.rk=k;XCS.sk="";xcDraw();var tx=document.getElementById("xc-tx");if(tx)tx.focus();return;}
   if(a==="cancel"){XCS.rk="";XCS.sk="";var c=document.getElementById("xc-tx");if(c)c.value="";xcDraw();return;}
-  if(a==="done"||a==="undo"){if(!r||XCS.busy)return;xcNeedStaff(function(){XCS.busy=1;xcDraw();var q=r.withSuccessHandler(xcGot).withFailureHandler(function(){XCS.busy=0;toast(OL("保存できませんでした","Could not save","无法保存"));xcDraw();});if(a==="done")q.xcDone({key:k,who:S.staff,lang:S.lang});else q.xcUndo({key:k,lang:S.lang});});return;}
+  if(a==="done"||a==="undo"){if(!r)return;xcNeedStaff(function(){
+     /* 2026-12-16 施設長「押したらすぐボタンが切り替わり、そのあと保存」: 先に画面を切り替え、保存は裏で行う。失敗したら元に戻す */
+     var D=XCS.data,g=null;if(D&&D.list)D.list.forEach(function(x){if(x.key===k)g=x;});
+     var old=g?{d:g.doneAt,b:g.by}:null;XCS.pend=XCS.pend||{};XCS.pend[k]=a;
+     if(g){if(a==="done"){g.doneAt=Date.now();g.by=S.staff||"";}else{g.doneAt=0;}D.n=D.list.filter(function(x){return !x.doneAt;}).length;xcSetN(D.n);}
+     xcDraw();toast(a==="done"?OL("対応済みにしました","Marked as handled","已标记为已处理"):OL("未対応に戻しました","Moved back to waiting","已改回未处理"));
+     var q=r.withSuccessHandler(function(res){if(XCS.pend[k]===a)delete XCS.pend[k];xcGot(res);}).withFailureHandler(function(){if(XCS.pend[k]===a)delete XCS.pend[k];if(g&&old){g.doneAt=old.d;g.by=old.b;D.n=D.list.filter(function(x){return !x.doneAt;}).length;xcSetN(D.n);}toast(OL("保存できませんでした。もう一度押してください","Could not save. Please try again","无法保存，请再试一次"));xcDraw();});
+     if(a==="done")q.xcDone({key:k,who:S.staff,lang:S.lang});else q.xcUndo({key:k,lang:S.lang});});return;}
   if(a==="send"){
     var el=document.getElementById("xc-tx"),v=el?el.value.trim():"";
     if(!v){toast(OL("返信を書いてから押してください","Write the reply first","请先填写回复"));if(el)el.focus();return;}
