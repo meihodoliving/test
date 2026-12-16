@@ -57,7 +57,7 @@ EXP_T = {
    lead=['Through ikebana,', 'you meet seasonal flowers and Japanese aesthetics.'],
    body=['In the kado experience you learn the basics of arranging flowers with seasonal materials. It is quiet time spent looking at the flowers and deciding how to place them.'],
    learn=[('Basic arranging', 'The basics, such as the direction and height of each stem.'), ('Seasonal flowers', 'Arranging with the flowers of the season.'), ('Quiet time', 'Time with the flowers to settle the mind.')],
-   price=[('Adult (1 person)', 22500), ('Adults (2–3 people), per person', 22500), ('Adults (4–8 people), per person', 12500)],
+   price=[('Adult (1 person)', 16500)],
    notes=['Kimono rental: ¥5,000 (tax incl.). Depending on the availability of our kimono dresser, we may not be able to offer it. Please tell us when you book if you would like it.', 'We recommend booking 10 days ahead (same-day booking is sometimes possible).', 'Seasonal flowers are used, so the content changes through the year.']),
  'taiko': dict(flow=[('Reception', 'You check in at the front desk.'), ('To the taiko hall', 'You move to the taiko hall.'), ('About taiko', 'An explanation of the taiko drum and its history.'), ('Basic strokes', 'You learn the basic way of striking, including the stance and how to use the sticks.'), ('Striking the great drum', 'You learn how to strike the great taiko drum.'), ('Sounding the great drum', 'At the end, you strike one of the largest taiko drums in the world.')], n='Taiko', r='JAPANESE DRUMS',
    lead=['Play Japanese drums yourself', 'and feel their sound and rhythm.'],

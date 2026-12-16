@@ -28,10 +28,8 @@ PRICES = {
     "chado": {"rows": [("adult", 10000), ("child", 5000)]},
     "taiko": {"rows": [("adult", 12000), ("child", 6000)]},
     "bonseki": {"rows": [("adult", 12000), ("child", 6000)]},
-    "kado": {
-        "rows": [("adult_1", 22500), ("adult_2_3", 22500), ("adult_4_8", 12500)],
-        "per_person": True,
-    },
+    # 2026-12-16 施設長の指示: 華道は人数の段階をなくし、大人1名16,500円(税込)に統一
+    "kado": {"rows": [("adult", 16500)]},
     "takigyo": {"rows": [("adult", 5000)]},
 }
 

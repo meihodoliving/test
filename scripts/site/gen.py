@@ -753,7 +753,7 @@ def build(lang):
     # ---- 入口・一覧（テンプレート）
     def lpr(s):
         o = byS[s]; pr = [v for _, v in o['price']]; a, b = LPR_T[C['LANGKEY']]
-        return (b if s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ',')) + ('\n' + C['TAKI_FREE']['list'] if s == 'takigyo' else '')
+        return (b if len(set(pr)) > 1 and s == 'kado' else a).format(dur=o.get('dur', L['dur_def']), p=format(min(pr) if s == 'kado' else pr[0], ',')) + ('\n' + C['TAKI_FREE']['list'] if s == 'takigyo' else '')
     def item(s):
         o = byS[s]; return [o['n'], o['r'], o['img'], C['SHORT'][s], s, LISTPOS[s], lpr(s)]
     for f in ['index.html', 'michi.html', 'yado.html']:
