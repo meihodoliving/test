@@ -4396,7 +4396,10 @@ try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=tru
  var V={rows:null,busy:0,err:"",fo:"",fs:"",sort:"ord",id:null,saving:0,msg:""};
  function L(a,b,c){try{return typeof OL==="function"?OL(a,b,c):(typeof S!=="undefined"&&S.lang==="en"?b:typeof S!=="undefined"&&S.lang==="zh"?c:a);}catch(e){return a;}}
  /* 2026-12-16 施設長: 営業先の中身(国・次にやること・メモ等)も英語・中国語の画面では訳して出す。訳が届くまでは元の文、届いたら描き直す */
- var TXW=0,TXN=0;function TX(v){v=String(v==null?"":v);try{if(typeof S==="undefined"||S.lang==="ja"||!/[\u3040-\u30ff\u4e00-\u9fff]/.test(v))return v;var t=typeof TRXZ==="function"?TRXZ(v):"";if(t)return t;if(!TXW&&TXN<8){TXW=1;TXN++;setTimeout(function(){TXW=0;draw();if(V.id!==null)drawOv();},2500);}}catch(e){}return v;}
+ var TXC={en:{},zh:{}},TXQ={},TXB=0;try{var c0=JSON.parse(localStorage.getItem("mh_sltx")||"null");if(c0&&c0.en)TXC=c0;}catch(e){}
+ function TXask(){if(TXB)return;var l=S.lang,ks=Object.keys(TXQ).slice(0,40);if(!ks.length)return;var r=null;try{r=google.script.run;}catch(e){}if(!r)return;TXB=1;ks.forEach(function(k){delete TXQ[k];});
+  r.withSuccessHandler(function(o){TXB=0;o=o||{};ks.forEach(function(k){TXC[l][k]=o[k]||k;});try{localStorage.setItem("mh_sltx",JSON.stringify(TXC));}catch(e){}draw();if(V.id!==null)drawOv();if(Object.keys(TXQ).length)setTimeout(TXask,50);}).withFailureHandler(function(){TXB=0;}).trUi({texts:ks,to:l});}
+ function TX(v){v=String(v==null?"":v);try{var l=typeof S!=="undefined"?S.lang:"ja";if(l!=="en"&&l!=="zh"||!/[\u3040-\u30ff\u4e00-\u9fff]/.test(v))return v;var t=typeof TRXZ==="function"?TRXZ(v):"";if(t)return t;if(TXC[l][v]!=null)return TXC[l][v];TXQ[v]=1;clearTimeout(TX.t);TX.t=setTimeout(TXask,30);}catch(e){}return v;}
  function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
  function lab(f){return L(f[1],f[2],f[3]);}
  function stL(s){var x=STX[s];return x?L(s,x[0],x[1]):s;}
