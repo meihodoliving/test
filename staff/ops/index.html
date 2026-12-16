@@ -3263,7 +3263,7 @@ window.ciTs=function(n){CI.ts=n;CI.ke=0;thDraw();};
   function yen(x){return "¥"+String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
   function exPrice(){var e=EX.e,tx=[e.a,e.b].join(" ");if(!EXP.some(function(p){return p[1].test(tx);}))tx+=" "+(e.g||"");var na=exNum(EX.f.na),nc=exNum(EX.f.nc),L=[];
     var sam=EXP[0][1].test(tx);EXP.forEach(function(p){if(!p[1].test(tx))return;if(sam&&p[0]!=="samurai")return;var nm=p[3]?exL(p[3]):(WV[p[0]]?exL(WV[p[0]].n):p[0]);if(p[0]==="iai"&&exSp(e))nm=exL(WV.tameshi.n);
-      var a=p[2]==="kado"?((na+nc)>=4?12500:22500):p[2];L.push({nm:nm,a:a,c:a?a/2:0});});
+      var a=p[2]==="kado"?16500:p[2];L.push({nm:nm,a:a,c:a?a/2:0});});
     if(!L.length)L.push({nm:L3("体験","Experience","体验"),a:0,c:0});
     var t=0,unk=false;L.forEach(function(r){if(!r.a)unk=true;r.st=r.a*na+r.c*nc;t+=r.st;});return {rows:L,na:na,nc:nc,total:t,unk:unk};}
   function exPayTxt(){var p=exPrice(),m={cash:"現金",card:"クレジットカード(端末)",bill:"後日請求",other:"その他:"+String(EX.po||"").trim()}[EX.pm]||"";return (m?m+" ":"")+yen(p.total)+(p.unk?"+要確認":"")+" (大人"+p.na+(p.nc?"・子"+p.nc:"")+")";}
