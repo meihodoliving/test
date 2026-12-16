@@ -2040,7 +2040,13 @@ function revDraw(force){var mn=$("home-main");if(!mn||!mn.parentNode)return;var 
 function revClick(ev){var t=ev.target.closest&&ev.target.closest("[data-rev]");if(!t)return;ev.preventDefault();ev.stopPropagation();if(REVC.busy)return;try{if(typeof okStaff==="function"&&!okStaff())return;}catch(e0){}var id=t.getAttribute("data-id")||"",r=gs();if(!r)return;REVC.busy=id;revDraw(1);
   r.withSuccessHandler(function(st){REVC.busy="";try{apply(st);}catch(e){}revDraw(1);toast("返信済みにしました");}).withFailureHandler(function(e){REVC.busy="";revDraw(1);toast((e&&e.message)||"うまくいきませんでした");}).revDone({id:id,who:S.staff||""});}
 setInterval(function(){try{if(S.loaded)revDraw();}catch(e){}},1200);
-function renderHome(){
+/* 2026-12-17 施設長「開いた時のカクカクをなくす」: ホームを描き直すと、あとから差し込む「今日の状況」(#td-bar)と「お問い合わせ」(#xc-home)が一度消えて、0.5〜1秒後に戻るため画面が上下に動いていた。描き直しの前に取り外し、描き直した直後(画面に出る前)に同じ場所へ戻す */
+function renderHome(){var mn=$("home-main"),kp=[];if(mn){[].forEach.call(mn.children,function(c){if(c.id==="td-bar"||c.id==="xc-home")kp.push(c);});}
+  var r=renderHome0.apply(this,arguments);
+  try{mn=$("home-main");if(mn&&S.view==="home"){var at=null;kp.forEach(function(c){if(c.isConnected)return;if(!at)mn.insertBefore(c,mn.firstChild);else at.insertAdjacentElement("afterend",c);at=c;});}}catch(e){}
+  try{if(window.__tdDraw)window.__tdDraw();var xh=$("xc-home");if(xh&&typeof xcBarH==="function"){var nh=xcBarH();if(xh.__h!==nh){xh.innerHTML=nh;xh.__h=nh;}}}catch(e){}
+  return r;}
+function renderHome0(){
   var on=S.view==="home",el=$("home");
   $("v-home").textContent=t("vHome");$("v-home").setAttribute("aria-pressed",String(on));el.hidden=!on;
   if(!on)return;if(!S.loaded){return;}
@@ -4194,7 +4200,7 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
     var c=cnt(),fut=c.hd>0,PL=H("予定あり","Scheduled","有预定"),s2=[c.hd,c.i,c.o,c.ti,c.to,c.te,c.e,c.tc,c.c,c.rb,c.rd,c.sb,c.sl,c.sd,(S.lang||"ja"),(window.__SLON?window.__slDue||0:0)].join("|");
     if(!bar||!bar.isConnected||bar.parentNode!==host||host.firstElementChild!==bar){if(bar)bar.remove();bar=document.createElement("div");bar.id="td-bar";host.insertBefore(bar,host.firstChild);sig="";
       bar.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-t]");if(!b)return;var t=b.getAttribute("data-t");if(t==="i")go(/^(チェックイン|Check-?in|入住)( \d+)?$/i);else if(t==="o")go(/^(チェックアウト|Check-?out|退房)( \d+)?$/i);else if(t==="e")go(/^(体験|Experiences?|体验)\s*EXPERIENCE\s*[›>]?$/i)||go(/^(体験の受付|Experience check-in|体验登记)[\s\d]*\S{0,4}[\s\d]*$/);else if(t==="c")go(/^(清掃|Cleaning|清扫)\s*CLEANING\s*[›>]?$/i)||tab("v-clean");else if(t==="r")go(/^(料亭|Ryotei)\s*RYOTEI\s*[›>]?$/i)||tab("v-ryo");else if(t==="s")go(/^(山水家|Sansuiya)\s*SANSUIYA\s*[›>]?$/i)||tab("v-san");else if(t==="sl"&&window.pqOpen){pqOpen();setTimeout(function(){var a=document.getElementById("sl-sec"),o=document.getElementById("pq-ov");if(a&&o)o.scrollTop=a.offsetTop-60;},300);}});}
-    if(s2===sig)return;sig=s2;var u=H("件","","件");
+    if(s2===sig)return;sig=s2;var u=H("件","","件");var _oth=document.getElementById("td-oth");
     function bt(t,col,l,main,sub,hot,zero){return '<button type="button" data-t="'+t+'" style="--tdc:'+col+'" class="'+(hot?"on":"")+(zero?" zero":"")+'"><span>'+l+'</span>'+main+'<small>'+sub+'</small></button>';}
     function one(n,un){return '<strong>'+n+'<i>'+un+'</i></strong>';}
     function two(a,b){a=a.filter(function(p){return Number(p[1])>0;});if(!a.length)return one(0,u);return '<strong class="td-2'+(a.length===1?" td-1l":"")+'">'+a.map(function(p){return '<span class="td-l">'+p[0]+' <b>'+p[1]+'</b>'+u+'</span>';}).join("")+'</strong>';}
@@ -4204,7 +4210,8 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
       +bt("o","#b33a2e",H("チェックアウト","Check-out","退房"),one(c.to,u),c.o?H("未完了 "+c.o+"件",c.o+" not done","未完成 "+c.o+"件"):(c.to?(fut?PL:H("すべて完了","All done","全部完成")):none),c.o,!c.to)
       +bt("e","#6b3a9c",H("体験の受付","Experiences","体验登记"),one(c.te,u),c.e?H("未受付 "+c.e+"件",c.e+" not received","未受理 "+c.e+"件"):(c.te?(fut?PL:H("すべて受付済み","All received","全部已受理")):none),c.e,!c.te)
       +bt("c","#1f4a7a",H("チェックインの清掃","Check-in cleaning","入住清扫"),one(c.tc,H("棟","","栋")),c.tc?(c.c?H((c.cd?"清掃中 "+c.cd:"")+(c.cd&&c.cn?"・":"")+(c.cn?"未着手 "+c.cn:""),(c.cd?c.cd+" in progress":"")+(c.cd&&c.cn?", ":"")+(c.cn?c.cn+" not started":""),(c.cd?"清扫中 "+c.cd:"")+(c.cd&&c.cn?"・":"")+(c.cn?"未开始 "+c.cn:"")):(fut?PL:H("すべて完了","All done","全部完成"))):"",c.c,!c.tc) +bt("r","#1c6b45",H("料亭","Ryotei","料亭"),two([[H("朝","AM","早"),c.rb],[H("夜","Dinner","晚"),c.rd]]),rT?((!c.hd&&!c.rr)?H("すべて終了","All finished","全部结束"):H("予約あり","Booked","有预订")):"",0,!rT)
-      +bt("s","#9c2f3a",H("山水家","Sansuiya","山水家"),two(sa),sT?((!c.hd&&!c.sr)?H("すべて終了","All finished","全部结束"):H("予約あり","Booked","有预订")):"",0,!sT)+((window.__SLON&&!c.hd&&window.__slDue)?bt("sl","#8a5a14",H("営業の後追い","Sales follow-ups","销售跟进"),one(window.__slDue,u),H("今日まで・期限切れ","Due / overdue","今天到期・已过期"),1,0):"")+'</div>';}
+      +bt("s","#9c2f3a",H("山水家","Sansuiya","山水家"),two(sa),sT?((!c.hd&&!c.sr)?H("すべて終了","All finished","全部结束"):H("予約あり","Booked","有预订")):"",0,!sT)+((window.__SLON&&!c.hd&&window.__slDue)?bt("sl","#8a5a14",H("営業の後追い","Sales follow-ups","销售跟进"),one(window.__slDue,u),H("今日まで・期限切れ","Due / overdue","今天到期・已过期"),1,0):"")+'</div>';if(_oth&&!_oth.isConnected)bar.appendChild(_oth);}
+  window.__tdDraw=function(){try{draw();}catch(e){}};
   setInterval(function(){try{draw();}catch(e){}},1500);var lastHd=-1;setInterval(function(){try{var q=Number(S.hday)||0;if(q!==lastHd){lastHd=q;draw();}}catch(e){}},250);
    
   var moOn=null;setInterval(function(){try{var hm=document.getElementById("home");if(!hm||moOn===hm)return;moOn=hm;new MutationObserver(function(){try{var b=document.getElementById("td-bar");if(!b||!b.isConnected)draw();}catch(e){}}).observe(hm,{childList:true,subtree:true});}catch(e){}},1000);
