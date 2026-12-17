@@ -3258,7 +3258,7 @@ window.ciTs=function(n){CI.ts=n;CI.ke=0;thDraw();};
     if(v.id)h+='<a class="pv-pdf" href="https://drive.google.com/file/d/'+encodeURIComponent(v.id)+'/view" target="_blank" rel="noopener">'+L3("請求書を開く","Open invoice","打开账单")+' ›</a><details class="pv-prev" open style="margin-top:10px"><summary style="cursor:pointer;color:#8a6d2b;font-size:14px">'+L3("請求書をここで見る","View the invoice here","在此查看账单")+'</summary><div class="pv-pv" data-pvid="'+E(v.id)+'" style="margin-top:8px;border:1px solid #e3d6b0;border-radius:8px;background:#fff;overflow:hidden;min-height:60px"></div></details>';
     else if(v.err)h+='<div class="pv-w">'+E(v.err)+'</div>';else h+='<div class="pv-w">'+L3("請求書を作っています…","Preparing the invoice…","正在生成账单…")+'</div>';
     return h+'</div>';}
-  function exPayH(){var e0=EX.e||{};if(!EX.pm&&/eighty\s*days|80\s*days/i.test([e0.src,e0.g,e0.a,e0.b].join(" ")))EX.pm="bill";var p=exPrice(),h='<div class="ci-bd ci-ts ex-pg"><div class="ts-step">'+exSN(25)+'</div><div class="ts-lead">'+(EX.pm==="bill"?L3("体験料金のご確認をお願いいたします。","Please check your experience fee.","请确认体验费用。"):L3("体験料金のお支払いをお願いいたします。","Please pay for your experience.","请支付体验费用。"))+'</div><div class="ci-card ex-pay">';
+  function exPayH(){var e0=EX.e||{};if(!EX.pm&&/eighty\s*days|80\s*days/i.test([e0.src,e0.g,e0.a,e0.b].join(" ")))EX.pm="bill";/* 2026-12-17 施設長: 後日精算を選んだ体験は、受付でも後日請求（請求書払い）にする */if(!EX.pm&&!EX.test&&(S.expChecks||{})[e0.d+"|"+e0.s+"|paylaterx"])EX.pm="bill";var p=exPrice(),h='<div class="ci-bd ci-ts ex-pg"><div class="ts-step">'+exSN(25)+'</div><div class="ts-lead">'+(EX.pm==="bill"?L3("体験料金のご確認をお願いいたします。","Please check your experience fee.","请确认体验费用。"):L3("体験料金のお支払いをお願いいたします。","Please pay for your experience.","请支付体验费用。"))+'</div><div class="ci-card ex-pay">';
     p.rows.forEach(function(r){h+='<div class="ex-pr"><div class="ex-pn">'+E(r.nm)+"</div>";
       if(!r.a){h+='<div class="ex-pl q">'+L3("料金はスタッフにご確認ください","Please ask staff for the price","请向工作人员确认价格")+"</div></div>";return;}
       h+='<div class="ex-pl"><span>'+L3("大人","Adult","成人")+" "+yen(r.a)+" × "+p.na+'</span><b>'+yen(r.a*p.na)+"</b></div>";
@@ -3393,7 +3393,7 @@ setTimeout(go,350);if(window.visualViewport){var vr=function(){window.visualView
   window.ciBy=function(i){if(i<0){CI.by="";}else{CI.by=(S.staffList||[])[i]||"";if(CI.by){S.staff=CI.by;try{localStorage.setItem("seisou-staff",CI.by);}catch(e){}try{if(typeof fillStaff==="function")fillStaff();}catch(e){}}}ciDraw();};
   function frQ(t){return '<span class="fr-q">'+E(t)+"</span>";}
   function frHx(t){var l=S.lang;if(l!=="en"&&l!=="zh")return t;var k=l==="en"?1:2;for(var i=0;i<DX.length;i++)if(DX[i][0]===t&&typeof DX[i][k]==="string")return DX[i][k];return t;}
-  function frChips(x){if(!x||!x.g||!x.ci)return"";var o=frData(x),p=frPay(x);return '<div class="fr-chips" data-notr="1"><span class="fr-plan">'+E(frHx(frPlan(o)))+'</span><span class="fr-tag fr-paysel '+p[0]+'" role="button" data-pay="'+E(x.ci+"|"+x.b)+'">'+E(frHx(p[1]))+"</span>"+(o.es.length?'<span class="fr-tag ex">'+(S.lang==="en"?"Experiences "+o.es.length:S.lang==="zh"?"体验 "+o.es.length+"项":"体験 "+o.es.length+"件")+"</span>":"")+"</div>";}
+  function frChips(x){if(!x||!x.g||!x.ci)return"";var o=frData(x),p=frPay(x);return '<div class="fr-chips" data-notr="1"><span class="fr-plan">'+E(frHx(frPlan(o)))+'</span><span class="fr-tag fr-paysel '+p[0]+'" role="button" data-pay="'+E(x.ci+"|"+x.b)+'">'+E(frHx(p[1]))+"</span>"+(o.es.length?(function(){/* 2026-12-17 施設長: 体験もまとめて後日精算（請求書払い）を選べるように */var C=S.expChecks||{},ks=[],nl=0;o.es.forEach(function(e){if(e.s==null||e.s===""||/ウラカタ|urakata|裏方/i.test([e.g,e.a,e.b,e.src].join(" ")))return;var k=e.d+"|"+e.s;ks.push(k);if(C[k+"|paylaterx"])nl++;});var lt=ks.length&&nl===ks.length;return '<span class="fr-tag ex'+(ks.length?' fr-exsel':'')+(lt?' exlt':'')+'"'+(ks.length?' role="button" data-exs="'+E(ks.join(","))+'" data-exl="'+(lt?1:0)+'"':'')+'>'+(S.lang==="en"?"Experiences "+o.es.length:S.lang==="zh"?"体验 "+o.es.length+"项":"体験 "+o.es.length+"件")+(lt?'<small class="exlt-s">'+(S.lang==="en"?"Invoice later":S.lang==="zh"?"日后结算（账单）":"後日精算（請求書払い）")+'</small>':'')+"</span>";})():"")+"</div>";}
   function frH(x){var b=bOf(CI.bid),o=frData(x),h='<div class="ci-sec">フロント確認</div><div class="ci-card"><div class="fr-nm">'+E(x.g?x.g+" 様":"（台帳に名前なし）")+'</div><div class="fr-sub">'+E([b.name,md(x.ci)+"〜"+md(x.co)+" "+nights(x.ci,x.co),x.n||"",x.r||""].filter(function(v){return v;}).join(" ・ "))+"</div>"+(x.g?'<span class="fr-plan">'+frPlan(o)+"</span>":'<div class="fr-none" style="margin-top:8px">台帳にお名前がないため、食事・体験を照合できません。台帳をご確認ください。</div>')+"</div>";
     if(!x.g)return h;h+="<!--SPL-->";
     var WD="日月火水木金土",items=[];function mn(t){var m=/^([0-9]{1,2}):([0-9]{2})/.exec(t||"");return m?(+m[1])*60+(+m[2]):-1;}
@@ -4575,6 +4575,37 @@ try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=tru
     var r=tag.getBoundingClientRect(),W=m.offsetWidth,H=m.offsetHeight,vw=window.innerWidth,vh=window.innerHeight,lf=Math.max(8,Math.min(r.left,vw-W-8)),tp=r.bottom+6;if(tp+H>vh-8&&r.top-H-6>8)tp=r.top-H-6;m.style.left=(lf+window.pageXOffset)+"px";m.style.top=(tp+window.pageYOffset)+"px";
     m.addEventListener("click",function(ev){var b=ev.target.closest("button[data-ps]");if(!b)return;ev.stopPropagation();var v=b.getAttribute("data-ps");if(v==="x")close();else set(base,v==="auto"?"":v);});}
   document.addEventListener("click",function(ev){var t=ev.target&&ev.target.closest?ev.target.closest(".fr-paysel[data-pay]"):null;if(t){ev.preventDefault();ev.stopPropagation();open(t);return;}var m=document.getElementById("paysel-m");if(m&&!m.contains(ev.target))close();},true);
+})();
+</script>
+<style id="exsel-css">
+.fr-exsel{cursor:pointer;position:relative}
+#home .fr-chips.rc .fr-exsel::after{content:"選ぶ ▾";position:absolute;right:10px;top:8px;font-size:11px;font-weight:700;opacity:.75}
+#home .fr-chips.rc .fr-tag.ex.exlt{background:#f5ecd2;color:#8a6a14}
+.fr-tag .exlt-s{display:block;font-size:12px;font-weight:700}
+</style>
+<script id="exsel-js">
+/* 2026-12-17 施設長: チェックインのカードの「ご予約 体験」から、そのお客様の体験をまとめて後日精算（請求書払い）にできるように。
+   選ぶと各体験に「後日払い」(paylaterx) を付け、体験の受付のお支払いでは最初から「後日請求」になる。ウラカタ（事前決済）の体験は対象外。 */
+(function(){
+  function L3(a,b,c){var l="ja";try{l=S.lang||"ja";}catch(e){}return l==="en"?b:l==="zh"?c:a;}
+  function close(){var m=document.getElementById("paysel-m");if(m)m.remove();}
+  function note(t){var n=document.createElement("div");n.textContent=t;n.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#a5322a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700";document.body.appendChild(n);setTimeout(function(){n.remove();},4000);}
+  function set(ks,late){var m=document.getElementById("paysel-m");if(!S.staff){var h=m&&m.querySelector(".ps-h");if(h){h.textContent=L3("先に上で名前を選んでください","Please choose your name at the top first","请先在上方选择姓名");h.style.color="#a5322a";}return;}
+    S.expChecks=S.expChecks||{};var who=S.staff,jobs=[],back={};
+    var put=function(kk,on){var has=!!S.expChecks[kk];if(on===has)return;back[kk]=S.expChecks[kk];if(on)S.expChecks[kk]={by:who,at:Date.now()};else delete S.expChecks[kk];jobs.push({key:kk,on:on,who:who});};
+    ks.forEach(function(b){put(b+"|paylaterx",late);if(late)put(b+"|payneedx",false);});
+    close();try{renderAll();}catch(e){}if(!jobs.length)return;
+    var fail=function(){Object.keys(back).forEach(function(kk){if(back[kk])S.expChecks[kk]=back[kk];else delete S.expChecks[kk];});try{renderAll();}catch(e){}note(L3("保存できませんでした。もう一度選んでください","Could not save. Please choose again.","保存失败，请重新选择"));};
+    var step=function(i){if(i>=jobs.length)return;var r=null;try{r=google.script.run;r=(typeof mhApi==="function")?mhApi(r):r;}catch(e){}if(!r){fail();return;}r.withSuccessHandler(function(){step(i+1);}).withFailureHandler(fail).tickExp(jobs[i]);};step(0);}
+  function open(tag){close();var ks=String(tag.getAttribute("data-exs")||"").split(",").filter(function(k){return /^\d{4}-\d{2}-\d{2}\|[0-9A-Za-z_.-]+$/.test(k);});if(!ks.length)return;var lt=tag.getAttribute("data-exl")==="1",m=document.createElement("div");m.id="paysel-m";m.setAttribute("data-notr","1");
+    var h='<div class="ps-h">'+L3("体験のお支払いを選ぶ（"+ks.length+"件まとめて）","Experience payment ("+ks.length+" items)","体验付款（共"+ks.length+"项）")+'</div>';
+    h+='<button type="button" data-xs="site"'+(!lt?' class="on"':'')+'>'+(!lt?'✓ ':'')+L3("体験の時に支払い","Pay at the experience","体验时支付")+'<small>'+L3("体験の受付でお支払い方法を選びます","Payment is chosen at the experience reception","在体验接待时选择付款方式")+'</small></button>';
+    h+='<button type="button" data-xs="late"'+(lt?' class="on"':'')+'>'+(lt?'✓ ':'')+L3("後日精算（請求書払い）","Invoice later","日后结算（账单）")+'<small>'+L3("体験の受付では「後日請求」になります","Set to \"Invoice later\" at the reception","体验接待时为“日后请款”")+'</small></button>';
+    h+='<button type="button" class="ps-x" data-xs="x">'+L3("閉じる","Close","关闭")+'</button>';
+    m.innerHTML=h;document.body.appendChild(m);
+    var r=tag.getBoundingClientRect(),W=m.offsetWidth,H=m.offsetHeight,vw=window.innerWidth,vh=window.innerHeight,lf=Math.max(8,Math.min(r.left,vw-W-8)),tp=r.bottom+6;if(tp+H>vh-8&&r.top-H-6>8)tp=r.top-H-6;m.style.left=(lf+window.pageXOffset)+"px";m.style.top=(tp+window.pageYOffset)+"px";
+    m.addEventListener("click",function(ev){var b=ev.target.closest("button[data-xs]");if(!b)return;ev.stopPropagation();var v=b.getAttribute("data-xs");if(v==="x")close();else set(ks,v==="late");});}
+  document.addEventListener("click",function(ev){var t=ev.target&&ev.target.closest?ev.target.closest(".fr-exsel[data-exs]"):null;if(t){ev.preventDefault();ev.stopPropagation();open(t);}},true);
 })();
 </script>
 </body>
