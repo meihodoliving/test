@@ -213,7 +213,7 @@ T['ko'] = dict(
 CSS = """<style>
 .ts{max-width:960px}.ts p{line-height:2.05;letter-spacing:.04em}
 .ts h2{margin:64px 0 20px;font-weight:300;font-size:22px;letter-spacing:.2em;color:var(--kin)}
-.ts .ld{font-size:17px;margin:24px 0 0}.ts .hero::after,.ts .hero::before{content:none!important}.ts .hero img{filter:none!important}.ts .hero{position:relative;margin:0;height:auto;aspect-ratio:1707/1280;display:flex;align-items:flex-end;overflow:hidden}
+.ts .ld{font-size:17px;margin:24px 0 0}.ts .hero::after,.ts .hero::before{content:none!important}.ts .hero img{filter:none!important}.ts .hero{position:relative;width:min(100vw,1280px);margin:0 0 0 50%;transform:translateX(-50%);height:auto;aspect-ratio:1707/1280;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 10%,#000 86%,transparent);mask-composite:intersect;display:flex;align-items:flex-end;overflow:hidden}
 .ts .hero img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover}
 .ts .hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,23,.1),rgba(11,14,23,.85))}
 .ts .hero p{position:relative;padding:28px 24px;font-size:16px;margin:0}
