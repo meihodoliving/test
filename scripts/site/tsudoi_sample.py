@@ -213,7 +213,7 @@ T['ko'] = dict(
 CSS = """<style>
 .ts{max-width:960px}.ts p{line-height:2.05;letter-spacing:.04em}
 .ts h2{margin:64px 0 20px;font-weight:300;font-size:22px;letter-spacing:.2em;color:var(--kin)}
-.ts .ld{font-size:17px;margin:24px 0 0}.ts .hero{position:relative;margin:0;height:420px;display:flex;align-items:flex-end;overflow:hidden}
+.ts .ld{font-size:17px;margin:24px 0 0}.ts .hero{position:relative;margin:0;height:auto;aspect-ratio:1707/1280;display:flex;align-items:flex-end;overflow:hidden}
 .ts .hero img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover}
 .ts .hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,23,.1),rgba(11,14,23,.85))}
 .ts .hero p{position:relative;padding:28px 24px;font-size:16px;margin:0}
@@ -245,7 +245,7 @@ CSS = """<style>
 .ts ol.fl{list-style:none;padding:0;margin:0 0 24px}.ts ol.fl li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .ts ol.fl .n{font-size:24px;color:var(--kin);font-family:"Cormorant Garamond",serif}.ts ol.fl b{font-weight:400;display:block}.ts ol.fl span{font-size:14px;color:var(--kami2)}
 .ts dl.rw div{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.ts dl.rw dt{color:var(--kin)}.ts dl.rw dd{margin:0}
-@media (max-width:760px){.ts .hero{height:auto;aspect-ratio:4/3}.ts .pl,.ts .two,.ts .cr{grid-template-columns:1fr}.ts .cb{grid-template-columns:repeat(2,1fr)}.ts .dy>div{grid-template-columns:1fr}.ts dl.rw div{grid-template-columns:1fr}.ts .st b{font-size:16px}.ts .bn img{width:64px;height:46px}.ts table.vt tr:first-child{display:none}.ts table.vt tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}.ts table.vt td{border:0;padding:4px 2px;text-align:left}.ts table.vt td:first-child{grid-column:1/-1}.ts table.vt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--kin);letter-spacing:.08em}}
+@media (max-width:760px){.ts .pl,.ts .two,.ts .cr{grid-template-columns:1fr}.ts .cb{grid-template-columns:repeat(2,1fr)}.ts .dy>div{grid-template-columns:1fr}.ts dl.rw div{grid-template-columns:1fr}.ts .st b{font-size:16px}.ts .bn img{width:64px;height:46px}.ts table.vt tr:first-child{display:none}.ts table.vt tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}.ts table.vt td{border:0;padding:4px 2px;text-align:left}.ts table.vt td:first-child{grid-column:1/-1}.ts table.vt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--kin);letter-spacing:.08em}}
 </style>"""
 
 def yen(n): return '¥{:,}'.format(n)
