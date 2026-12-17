@@ -14,6 +14,12 @@ for lang in LANGS:
     for f in glob.glob(src + '/*.html'):
         q = dst + '/' + os.path.basename(f)
         if os.path.exists(q): os.remove(q)
+BTN6 = """<style>@media (min-width:901px){.access .acc6{gap:28px 28px;background:none}
+.access .acc6 a{width:300px;height:118px;justify-content:center;gap:12px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:20px;letter-spacing:.3em;transition:background .4s,border-color .4s}
+.access .acc6 a:hover{background:rgba(194,161,101,.22);border-color:#d8b97a}
+.access .acc6 span{padding-bottom:0;background:none;text-shadow:none}
+html[lang="en"] .access .acc6 a{font-size:16px;letter-spacing:.15em}}
+@media (min-width:901px) and (max-width:1240px){.access .acc6 a{width:250px;font-size:17px}}</style>"""
 n = 0
 for lang in LANGS:
     src = TMP if lang == 'ja' else f'{TMP}/{lang}'; dst = OUT if lang == 'ja' else f'{OUT}/{lang}'; base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
@@ -29,5 +35,7 @@ for lang in LANGS:
         t = t.replace('href="taiken-\'+', f'href="{base}taiken-\'+').replace('href="yado-\'+', f'href="{base}yado-\'+').replace("b.href='ichinichi.html#sim'", f"b.href='{base}ichinichi.html#sim'")
         t = re.sub(r'(?<=["\'`(])(?:\.\./)*images/', '/images/', t).replace('/images/zz/', '/images/hp/')
         t = IMGSET.fonts_async(IMGSET.add(t))   # 2026-12-15 表示の速さ: 携帯には小さい版の写真・文字の読み込みで表示を止めない
+        # 2026-12-17 試作(サンプルだけ): トップの案内6つをボタンの形にした場合。了承されたら tpl/index.html に移す
+        if os.path.basename(f) == 'index.html': t = t.replace('</head>', BTN6 + '</head>', 1)
         open(dst + '/' + os.path.basename(f), 'w', encoding='utf-8').write(t); n += 1
 print('sample pages:', n)
