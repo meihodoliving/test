@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>見本：滝行のべ体験数の書き換え（業務管理）</title>
+<style>
+body{margin:0;background:#f5f1e8;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:#2b2418}
+.note{background:#b8913c;color:#fff;text-align:center;font-size:13px;padding:6px}
+.w{max-width:560px;margin:0 auto;padding:16px}
+.sec{font-size:13px;color:#8a6d2c;letter-spacing:.1em;margin:22px 4px 8px}
+.card{background:#fff;border:1px solid #e6dcc6;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid #efe7d6;cursor:pointer}
+.row:first-child{border-top:0}
+.row b{display:block;font-size:16px}.row small{color:#8b7f6a;font-size:12.5px}
+.row .bd{margin-left:auto;background:#f3ead5;color:#7a5c1e;border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.ic{width:34px;height:34px;border-radius:10px;background:#f3ead5;display:grid;place-items:center;color:#b8913c;font-size:18px;flex:none}
+.pn{display:none;background:#fff;border:1px solid #e6dcc6;border-radius:16px;margin-top:16px;padding:18px}
+.pn.on{display:block}
+.pn h3{margin:0 0 4px;font-size:17px}.pn p{margin:0 0 14px;font-size:13px;color:#7b705d;line-height:1.7}
+.nb{display:flex;align-items:center;gap:10px;justify-content:center}
+.nb button{width:52px;height:52px;border-radius:14px;border:1px solid #d8c69c;background:#fffaf0;font-size:24px;color:#8a6d2c}
+.nb input{width:130px;height:52px;text-align:center;font-size:28px;border:1px solid #d8c69c;border-radius:14px;font-variant-numeric:tabular-nums}
+.nb span{font-size:18px}
+.sv{display:block;width:100%;margin-top:16px;height:50px;border:0;border-radius:14px;background:#b8913c;color:#fff;font-size:16px;letter-spacing:.1em}
+.last{margin-top:10px;font-size:12.5px;color:#8b7f6a;text-align:center}
+.hp{margin-top:26px;background:#0d0f17;color:#e8dcc0;border-radius:16px;padding:26px 16px;text-align:center}
+.hp small{display:block;font-size:13px;letter-spacing:.2em;color:#c2a165}
+.hp b{display:block;font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:400;color:#c2a165;line-height:1.2}
+.hp b i{font-style:normal;font-size:18px;margin-left:4px}
+.hp p{font-size:12px;margin:6px 0 0;color:#b9ad93}
+.cap{font-size:12.5px;color:#7b705d;margin:8px 4px 0;line-height:1.7}
+</style></head><body>
+<div class="note">見本（確認用）　保存はされません</div>
+<div class="w">
+<div class="sec">鳴鳳堂のページ</div>
+<div class="card">
+<div class="row"><div class="ic">⌂</div><div><b>ホームページ</b><small>meihodo.com を開く</small></div></div>
+<div class="row" onclick="document.getElementById('pn').classList.toggle('on')"><div class="ic">≋</div><div><b>滝行 のべ体験数</b><small>ホームページの人数を書き換える</small></div><span class="bd" id="bd">189名</span></div>
+</div>
+<div class="pn on" id="pn">
+<h3>滝行 のべ体験数</h3>
+<p>ホームページの滝行のページに出る人数です。滝行のあと、合計の数を書き換えて保存してください。</p>
+<div class="nb"><button type="button" onclick="ch(-1)">−</button><input id="n" type="number" inputmode="numeric" min="0" value="189"><span>名</span><button type="button" onclick="ch(1)">＋</button></div>
+<button class="sv" type="button" onclick="sv()">保存する</button>
+<div class="last" id="last">前回の保存：12/17 22:10　増元</div>
+</div>
+<div class="hp"><small>2026年 のべ体験数</small><b id="hpn">189<i>名</i></b><p>鳴鳳堂の滝行部では、週に1回活動を行っています。</p></div>
+<div class="cap">↑ ホームページの表示（保存すると、ページを開いたときにこの数字になります）。</div>
+</div>
+<script>
+function ch(d){var i=document.getElementById('n');i.value=Math.max(0,(parseInt(i.value,10)||0)+d);}
+function sv(){var v=Math.max(0,parseInt(document.getElementById('n').value,10)||0);document.getElementById('bd').textContent=v+'名';document.getElementById('hpn').innerHTML=v+'<i>名</i>';var d=new Date();document.getElementById('last').textContent='前回の保存：'+(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'　（見本のため保存はされません）';}
+</script>
+</body></html>
