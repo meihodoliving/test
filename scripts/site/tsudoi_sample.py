@@ -12,9 +12,11 @@ E = html.escape
 
 # 棟: キー, 平日の料金, 最少, 最大
 B = [('geihinkan', 192000, 4, 8), ('korokan', 192000, 4, 8), ('seiseisya', 97700, 1, 4),
-     ('bunshinkan', 97700, 1, 4), ('edokan', 42000, 1, 2), ('hinokinoma', 64300, 1, 2)]
+     ('bunshinkan', 97700, 1, 4), ('edokan', 42000, 1, 4), ('hinokinoma', 64300, 1, 2)]
 EVE = 1.10      # 休前日の上乗せ
 FIRE, TOUR = 5000, 10000
+EDO_EX = 21000   # 江戸館の3〜4名: 1名追加ごと(2026-12-17決定)
+CHILD = 8800     # 小学生 1名1泊、棟の料金に足す(2026-12-17決定)
 MEALS = [('kaiseki', 19250), ('sushi', 35750), ('bf', 2750), ('none', 0)]
 
 T = {}
@@ -34,25 +36,25 @@ T['ja'] = dict(
       ('7:30', 2, '朝食', '料亭で和朝食（7:30〜9:00）。', 0),
       ('9:00', 0, '鳴鳳堂ツアーと体験', '弓道場・武道場・茶室を歩き、和太鼓・弓道・茶道のうち一つを60〜90分。参加しない方は棟でゆっくりお過ごしください。', 1),
       ('11:00', 0, 'チェックアウト', '延泊もご相談ください。', 0)],
- h_villa='お泊まりの棟', villa_note='棟の割り当ては自由です。1棟を定員いっぱいにする必要はありません。料金は人数ではなく、1棟ごとです。',
+ h_villa='お泊まりの棟', villa_note='棟の割り当ては自由です。1棟を定員いっぱいにする必要はありません。料金は1棟ごとです（江戸館の3〜4名と小学生のお子様は追加あり）。',
  th_b='棟', th_p='人数', th_w='平日', th_e='休前日', th_pp='定員いっぱいの1名あたり', more='棟のくわしい案内',
- edo_note='江戸館は2名まで。3〜4名でのご利用はご相談ください。', min_note='迎賓館・鴻臚館は4名様から。',
+ edo_note='江戸館の料金は2名までのもので、3名から1名ごとに21,000円（休前日23,100円）を足します。', min_note='迎賓館・鴻臚館は4名様から。',
  h_price='料金', tax='1泊・素泊まり・税込',
  formula='宿泊（1棟ごと） ＋ お食事 ＋ 焚き火 ＋ 鳴鳳堂ツアー',
  h_meal='お食事（1名1泊）', meals={'kaiseki': '懐石コース＋和朝食', 'sushi': '鮨 割烹コース＋和朝食', 'bf': '和朝食のみ', 'none': 'お食事なし'},
  meal_note='夕食は料亭で、懐石16,500円・鮨 割烹33,000円。和朝食2,750円。棟ごと・人ごとに違うコースも選べます。お飲み物は別です。お子様のお食事は大人と同じ料金です。',
- h_extra='夜と朝（1名）', fire='焚き火', tour='鳴鳳堂ツアー＋体験1つ', child_rule='小学生は半額、未就学のお子様は無料です。',
+ h_extra='夜と朝（1名）', fire='焚き火', tour='鳴鳳堂ツアー＋体験1つ', child_rule='焚き火・ツアーは小学生が半額、未就学のお子様は無料です。',
  h_dojo='武道場', dojo='雨の日の集まりや、研修・懇親の場として使えます。2時間まで15,000円、延長1時間ごと5,000円、暖房（11月〜3月）1回5,000円。座る形で約50名様。',
  h_calc='見積もり', calc_note='棟ごとに泊まる人数を入れてください（0＝使わない）。',
  c_nights='泊数', c_eve='そのうち休前日', c_child='そのうち小学生', c_infant='そのうち未就学', c_meal='お食事', c_fire='焚き火', c_tour='鳴鳳堂ツアー＋体験',
- c_lodge='宿泊', c_meals='お食事', c_total='合計', c_pp='大人1名あたり', c_guests='名', c_nightsu='泊', c_send='この内容で問い合わせる',
+ c_lodge='宿泊', c_ch='小学生の宿泊', c_meals='お食事', c_total='合計', c_pp='大人1名あたり', c_guests='名', c_nightsu='泊', c_send='この内容で問い合わせる',
  w_min='迎賓館・鴻臚館は4名以上でご利用ください。', w_max='定員を超えています。', w_none='棟の人数を入れてください。',
  h_terms='条件とご予約',
  flow=[('お問い合わせ', '人数・日程・目的・棟の割り当てのご希望をお知らせください。'), ('見積もりと仮押さえ', '見積書をお送りし、14日間、棟をお取りします。'), ('確定', '人数は14日前まで、お食事の内容・人数・アレルギーは3日前まで。お支払いは請求書で、7日前までにお願いします。')],
  rows=[('チェックイン／アウト', '15:00／11:00'), ('人数の変更', '14日前まで無料。それ以降も、確定人数の10%までの減少は無料です。'),
        ('キャンセル料', '20〜10日前 10%／9〜2日前 20%／前日 80%／当日 100%'), ('お天気', '雨の日は焚き火を行いません（料金はいただきません）。'),
        ('送迎', 'JR市ノ川駅・JR阿蘇駅まで無料で送迎します（事前にご連絡ください）。空港の送迎は行っていません。'),
-       ('お子様', '宿泊は1棟ごとの料金です。焚き火・ツアーは小学生が半額、未就学のお子様は無料。お食事は大人と同じ料金です。'),
+       ('お子様', '小学生は1名1泊8,800円を棟の料金に足します。未就学のお子様の宿泊は無料です。焚き火・ツアーは小学生が半額、未就学は無料。お食事は大人と同じ料金です。'),
        ('休前日', '休前日の宿泊は、1棟ごとの料金に10%を上乗せします。'), ('販売しない時期', '年末年始・ゴールデンウィーク・お盆')],
  h_form='お問い合わせ', form_lead='見積もりの内容は、下の欄に入ります。ご希望の日程などを書き足して送ってください。',
  note='料金は2026年12月時点のものです。お見積書の金額を優先します。',
@@ -73,25 +75,25 @@ T['en'] = dict(
       ('7:30', 2, 'Breakfast', 'Japanese breakfast at the ryotei (7:30–9:00).', 0),
       ('9:00', 0, 'Meihodo Tour and one experience', 'Walk the kyudo hall, dojo and tea room, then 60–90 minutes of taiko, kyudo or tea. Others rest in their houses.', 1),
       ('11:00', 0, 'Check-out', 'Ask us about extra nights.', 0)],
- h_villa='The houses', villa_note='Allocate the houses as you like; a house does not need to be full. The rate is per house, not per person.',
+ h_villa='The houses', villa_note='Allocate the houses as you like; a house does not need to be full. The rate is per house (extra for Edokan\'s 3rd–4th guests and for primary-school children).',
  th_b='House', th_p='Guests', th_w='Weekday', th_e='Before holiday', th_pp='Per person when full', more='About the house',
- edo_note='Edokan takes up to 2 guests; ask us about 3–4.', min_note='Geihinkan and Korokan from 4 guests.',
+ edo_note='Edokan rates are for up to 2 guests; add ¥21,000 (¥23,100 before a holiday) for each 3rd and 4th guest.', min_note='Geihinkan and Korokan from 4 guests.',
  h_price='Rates', tax='per night · room only · tax incl.',
  formula='Lodging (per house) + Meals + Campfire + Meihodo Tour',
  h_meal='Meals (per person per night)', meals={'kaiseki': 'Kaiseki course + breakfast', 'sushi': 'Sushi kappo course + breakfast', 'bf': 'Breakfast only', 'none': 'No meals'},
  meal_note='Dinner at the ryotei: kaiseki ¥16,500, sushi kappo ¥33,000. Japanese breakfast ¥2,750. Different courses per house or per guest are possible. Drinks not included. Children\'s meals are the same price as adults\'.',
- h_extra='Evening and morning (per person)', fire='Campfire', tour='Meihodo Tour + one experience', child_rule='Primary-school children half price; pre-school children free.',
+ h_extra='Evening and morning (per person)', fire='Campfire', tour='Meihodo Tour + one experience', child_rule='Campfire and tour: primary-school children half price, pre-school children free.',
  h_dojo='Dojo', dojo='For a gathering on a rainy day, or for training and receptions. Up to 2 hours ¥15,000, each extra hour ¥5,000, heating (Nov–Mar) ¥5,000. About 50 seated.',
  h_calc='Quote', calc_note='Enter the number of guests in each house (0 = not used).',
  c_nights='Nights', c_eve='of which before a holiday', c_child='of which primary-school children', c_infant='of which pre-school children', c_meal='Meals', c_fire='Campfire', c_tour='Meihodo Tour + experience',
- c_lodge='Lodging', c_meals='Meals', c_total='Total', c_pp='Per adult', c_guests=' guests', c_nightsu=' nights', c_send='Send this quote with an enquiry',
+ c_lodge='Lodging', c_ch='Children\'s lodging', c_meals='Meals', c_total='Total', c_pp='Per adult', c_guests=' guests', c_nightsu=' nights', c_send='Send this quote with an enquiry',
  w_min='Geihinkan and Korokan need at least 4 guests.', w_max='Over the house capacity.', w_none='Enter the number of guests.',
  h_terms='Terms and booking',
  flow=[('Enquiry', 'Tell us the group size, dates, purpose and preferred allocation of houses.'), ('Quote and hold', 'We send a quotation and hold the houses for 14 days.'), ('Confirmation', 'Numbers by 14 days before; meals, numbers for meals and allergies by 3 days before. Payment by invoice, 7 days before arrival.')],
  rows=[('Check-in / out', '15:00 / 11:00'), ('Changes', 'Free up to 14 days before; after that, reductions of up to 10% of the confirmed number are free.'),
        ('Cancellation', '20–10 days 10% / 9–2 days 20% / day before 80% / same day 100%'), ('Weather', 'No campfire in rain (no charge).'),
        ('Transfers', 'Free transfers to and from JR Ichinokawa and JR Aso stations (please tell us in advance). No airport transfers.'),
-       ('Children', 'Lodging is per house. Campfire and tour: primary-school children half price, pre-school free. Meals are the same price as adults\'.'),
+       ('Children', 'Primary-school children add ¥8,800 per child per night to the house rate; pre-school children stay free. Campfire and tour: primary-school half price, pre-school free. Meals are the same price as adults\'.'),
        ('Before holidays', 'Nights before a public holiday add 10% to the house rate.'), ('Not available', 'New Year, Golden Week and Obon')],
  h_form='Enquiry', form_lead='Your quote is copied into the box below. Add your dates and anything else, then send.',
  note='Rates as of December 2026. The quotation prevails.',
@@ -110,25 +112,25 @@ T['zh-cn'] = dict(
       ('7:30', 2, '早餐', '在料亭享用日式早餐（7:30〜9:00）。', 0),
       ('9:00', 0, '鸣凤堂导览与体验', '参观弓道场、武道场、茶室，并体验和太鼓、弓道、茶道中的一项（60〜90分钟）。不参加的客人可在栋内休息。', 1),
       ('11:00', 0, '退房', '如需续住请与我们联系。', 0)],
- h_villa='住宿的各栋', villa_note='分栋方式自由，不必住满。费用按栋计算，而非按人数。',
+ h_villa='住宿的各栋', villa_note='分栋方式自由，不必住满。费用按栋计算（江户馆第3〜4位及小学生另加）。',
  th_b='栋', th_p='人数', th_w='平日', th_e='节假日前一天', th_pp='住满时每人', more='查看详情',
- edo_note='江户馆最多2位，3〜4位请与我们商量。', min_note='迎宾馆、鸿胪馆4位起。',
+ edo_note='江户馆的费用为2位以内，第3位起每人加收21,000日元（节假日前一天23,100日元）。', min_note='迎宾馆、鸿胪馆4位起。',
  h_price='费用', tax='每晚 · 不含餐 · 含税',
  formula='住宿（按栋）＋ 餐食 ＋ 篝火 ＋ 鸣凤堂导览',
  h_meal='餐食（每人每晚）', meals={'kaiseki': '怀石套餐＋日式早餐', 'sushi': '寿司割烹套餐＋日式早餐', 'bf': '仅日式早餐', 'none': '不含餐'},
  meal_note='晚餐在料亭：怀石16,500日元，寿司割烹33,000日元。日式早餐2,750日元。各栋、各人可选择不同套餐。饮品另计。儿童餐费与成人相同。',
- h_extra='夜晚与早晨（每人）', fire='篝火', tour='鸣凤堂导览＋一项体验', child_rule='小学生半价，学龄前儿童免费。',
+ h_extra='夜晚与早晨（每人）', fire='篝火', tour='鸣凤堂导览＋一项体验', child_rule='篝火与导览：小学生半价，学龄前儿童免费。',
  h_dojo='武道场', dojo='可用于雨天聚会或研修、交流。2小时以内15,000日元，每延长1小时5,000日元，暖气（11月〜3月）每次5,000日元。坐着约可容纳50位。',
  h_calc='估价', calc_note='请输入每栋入住的人数（0＝不使用）。',
  c_nights='住宿晚数', c_eve='其中节假日前一天', c_child='其中小学生', c_infant='其中学龄前儿童', c_meal='餐食', c_fire='篝火', c_tour='鸣凤堂导览＋体验',
- c_lodge='住宿', c_meals='餐食', c_total='合计', c_pp='每位成人', c_guests='位', c_nightsu='晚', c_send='以此内容咨询',
+ c_lodge='住宿', c_ch='小学生住宿', c_meals='餐食', c_total='合计', c_pp='每位成人', c_guests='位', c_nightsu='晚', c_send='以此内容咨询',
  w_min='迎宾馆、鸿胪馆需4位以上。', w_max='超过定员。', w_none='请输入各栋的人数。',
  h_terms='条件与预订',
  flow=[('咨询', '请告知人数、日期、目的及分栋的希望。'), ('报价与暂时保留', '我们会寄送报价单，并为您保留14天。'), ('确定', '人数请于14天前确定，餐食内容、人数及过敏情况请于3天前告知。费用以请款单支付，请于7天前付款。')],
  rows=[('入住 / 退房', '15:00 / 11:00'), ('人数变更', '14天前免费。之后，减少确定人数的10%以内也免费。'),
        ('取消费', '20〜10天前 10% / 9〜2天前 20% / 前一天 80% / 当天 100%'), ('天气', '雨天不举行篝火（不收费）。'),
        ('接送', 'JR市之川站、JR阿苏站免费接送（请提前联系）。不提供机场接送。'),
-       ('儿童', '住宿按栋计费。篝火与导览小学生半价、学龄前儿童免费。餐费与成人相同。'),
+       ('儿童', '小学生每人每晚8,800日元，加在按栋费用上；学龄前儿童住宿免费。篝火与导览小学生半价、学龄前儿童免费。餐费与成人相同。'),
        ('节假日前一天', '节假日前一天的住宿，按栋费用加收10%。'), ('不接受预订的时期', '年末年初、黄金周、盂兰盆节')],
  h_form='咨询', form_lead='估价内容会填入下方栏位。请补充希望的日期等后发送。',
  note='费用为2026年12月的价格。以报价单金额为准。',
@@ -147,25 +149,25 @@ T['zh-tw'] = dict(
       ('7:30', 2, '早餐', '在料亭享用日式早餐（7:30〜9:00）。', 0),
       ('9:00', 0, '鳴鳳堂導覽與體驗', '參觀弓道場、武道場、茶室，並體驗和太鼓、弓道、茶道中的一項（60〜90分鐘）。不參加的客人可在棟內休息。', 1),
       ('11:00', 0, '退房', '如需續住請與我們聯絡。', 0)],
- h_villa='住宿的各棟', villa_note='分棟方式自由，不必住滿。費用按棟計算，而非按人數。',
+ h_villa='住宿的各棟', villa_note='分棟方式自由，不必住滿。費用按棟計算（江戶館第3〜4位及小學生另加）。',
  th_b='棟', th_p='人數', th_w='平日', th_e='假日前一天', th_pp='住滿時每人', more='查看詳情',
- edo_note='江戶館最多2位，3〜4位請與我們商量。', min_note='迎賓館、鴻臚館4位起。',
+ edo_note='江戶館的費用為2位以內，第3位起每人加收21,000日圓（假日前一天23,100日圓）。', min_note='迎賓館、鴻臚館4位起。',
  h_price='費用', tax='每晚 · 不含餐 · 含稅',
  formula='住宿（按棟）＋ 餐食 ＋ 篝火 ＋ 鳴鳳堂導覽',
  h_meal='餐食（每人每晚）', meals={'kaiseki': '懷石套餐＋日式早餐', 'sushi': '壽司割烹套餐＋日式早餐', 'bf': '僅日式早餐', 'none': '不含餐'},
  meal_note='晚餐在料亭：懷石16,500日圓，壽司割烹33,000日圓。日式早餐2,750日圓。各棟、各人可選擇不同套餐。飲品另計。兒童餐費與成人相同。',
- h_extra='夜晚與早晨（每人）', fire='篝火', tour='鳴鳳堂導覽＋一項體驗', child_rule='小學生半價，學齡前兒童免費。',
+ h_extra='夜晚與早晨（每人）', fire='篝火', tour='鳴鳳堂導覽＋一項體驗', child_rule='篝火與導覽：小學生半價，學齡前兒童免費。',
  h_dojo='武道場', dojo='可用於雨天聚會或研修、交流。2小時以內15,000日圓，每延長1小時5,000日圓，暖氣（11月〜3月）每次5,000日圓。坐著約可容納50位。',
  h_calc='估價', calc_note='請輸入每棟入住的人數（0＝不使用）。',
  c_nights='住宿晚數', c_eve='其中假日前一天', c_child='其中小學生', c_infant='其中學齡前兒童', c_meal='餐食', c_fire='篝火', c_tour='鳴鳳堂導覽＋體驗',
- c_lodge='住宿', c_meals='餐食', c_total='合計', c_pp='每位成人', c_guests='位', c_nightsu='晚', c_send='以此內容詢問',
+ c_lodge='住宿', c_ch='小學生住宿', c_meals='餐食', c_total='合計', c_pp='每位成人', c_guests='位', c_nightsu='晚', c_send='以此內容詢問',
  w_min='迎賓館、鴻臚館需4位以上。', w_max='超過定員。', w_none='請輸入各棟的人數。',
  h_terms='條件與預訂',
  flow=[('詢問', '請告知人數、日期、目的及分棟的希望。'), ('報價與暫時保留', '我們會寄送報價單，並為您保留14天。'), ('確定', '人數請於14天前確定，餐食內容、人數及過敏情況請於3天前告知。費用以請款單支付，請於7天前付款。')],
  rows=[('入住 / 退房', '15:00 / 11:00'), ('人數變更', '14天前免費。之後，減少確定人數的10%以內也免費。'),
        ('取消費', '20〜10天前 10% / 9〜2天前 20% / 前一天 80% / 當天 100%'), ('天氣', '雨天不舉行篝火（不收費）。'),
        ('接送', 'JR市之川站、JR阿蘇站免費接送（請提前聯絡）。不提供機場接送。'),
-       ('兒童', '住宿按棟計費。篝火與導覽小學生半價、學齡前兒童免費。餐費與成人相同。'),
+       ('兒童', '小學生每人每晚8,800日圓，加在按棟費用上；學齡前兒童住宿免費。篝火與導覽小學生半價、學齡前兒童免費。餐費與成人相同。'),
        ('假日前一天', '假日前一天的住宿，按棟費用加收10%。'), ('不接受預訂的時期', '年末年初、黃金週、盂蘭盆節')],
  h_form='詢問', form_lead='估價內容會填入下方欄位。請補充希望的日期等後送出。',
  note='費用為2026年12月的價格。以報價單金額為準。',
@@ -184,25 +186,25 @@ T['ko'] = dict(
       ('7:30', 2, '아침 식사', '요정에서 일본식 아침 식사(7:30〜9:00).', 0),
       ('9:00', 0, '메이호도 투어와 체험', '궁도장·무도장·다실을 둘러보고 와다이코·궁도·다도 중 하나를 60〜90분 체험합니다. 참여하지 않는 분은 동에서 쉬세요.', 1),
       ('11:00', 0, '체크아웃', '연박도 상담해 주세요.', 0)],
- h_villa='숙박하는 동', villa_note='동 배정은 자유입니다. 정원을 채울 필요는 없습니다. 요금은 인원이 아니라 동별입니다.',
+ h_villa='숙박하는 동', villa_note='동 배정은 자유입니다. 정원을 채울 필요는 없습니다. 요금은 동별입니다(에도칸 3〜4명째와 초등학생은 추가).',
  th_b='동', th_p='인원', th_w='평일', th_e='공휴일 전날', th_pp='정원 기준 1인당', more='자세히 보기',
- edo_note='에도칸은 2명까지입니다. 3〜4명은 상담해 주세요.', min_note='게이힌칸·고로칸은 4명부터.',
+ edo_note='에도칸 요금은 2명까지 기준이며, 3명부터 1명마다 21,000엔(공휴일 전날 23,100엔)을 더합니다.', min_note='게이힌칸·고로칸은 4명부터.',
  h_price='요금', tax='1박 · 식사 없음 · 세금 포함',
  formula='숙박(동별) ＋ 식사 ＋ 모닥불 ＋ 메이호도 투어',
  h_meal='식사(1인 1박)', meals={'kaiseki': '가이세키 코스＋일본식 아침', 'sushi': '스시 갓포 코스＋일본식 아침', 'bf': '일본식 아침만', 'none': '식사 없음'},
  meal_note='저녁은 요정에서: 가이세키 16,500엔, 스시 갓포 33,000엔. 일본식 아침 2,750엔. 동별·인원별로 다른 코스도 선택할 수 있습니다. 음료는 별도입니다. 어린이 식사는 성인과 같은 요금입니다.',
- h_extra='밤과 아침(1인)', fire='모닥불', tour='메이호도 투어＋체험 1가지', child_rule='초등학생은 반값, 미취학 어린이는 무료입니다.',
+ h_extra='밤과 아침(1인)', fire='모닥불', tour='메이호도 투어＋체험 1가지', child_rule='모닥불·투어는 초등학생 반값, 미취학 어린이는 무료입니다.',
  h_dojo='무도장', dojo='비 오는 날의 모임이나 연수·교류 장소로 사용할 수 있습니다. 2시간까지 15,000엔, 연장 1시간마다 5,000엔, 난방(11월〜3월) 1회 5,000엔. 앉는 형태로 약 50명.',
  h_calc='견적', calc_note='동별로 숙박할 인원을 입력해 주세요(0＝사용 안 함).',
  c_nights='숙박 수', c_eve='그중 공휴일 전날', c_child='그중 초등학생', c_infant='그중 미취학 어린이', c_meal='식사', c_fire='모닥불', c_tour='메이호도 투어＋체험',
- c_lodge='숙박', c_meals='식사', c_total='합계', c_pp='성인 1인당', c_guests='명', c_nightsu='박', c_send='이 내용으로 문의하기',
+ c_lodge='숙박', c_ch='초등학생 숙박', c_meals='식사', c_total='합계', c_pp='성인 1인당', c_guests='명', c_nightsu='박', c_send='이 내용으로 문의하기',
  w_min='게이힌칸·고로칸은 4명 이상이 필요합니다.', w_max='정원을 넘었습니다.', w_none='동별 인원을 입력해 주세요.',
  h_terms='조건과 예약',
  flow=[('문의', '인원, 일정, 목적, 동 배정 희망을 알려 주세요.'), ('견적과 가예약', '견적서를 보내 드리고 14일간 동을 잡아 둡니다.'), ('확정', '인원은 14일 전까지, 식사 내용·인원·알레르기는 3일 전까지. 결제는 청구서로 7일 전까지 부탁드립니다.')],
  rows=[('체크인 / 체크아웃', '15:00 / 11:00'), ('인원 변경', '14일 전까지 무료. 그 이후에도 확정 인원의 10%까지 감소는 무료입니다.'),
        ('취소료', '20〜10일 전 10% / 9〜2일 전 20% / 전날 80% / 당일 100%'), ('날씨', '비 오는 날에는 모닥불을 하지 않습니다(요금 없음).'),
        ('송영', 'JR 이치노카와역·JR 아소역까지 무료로 송영합니다(사전에 연락해 주세요). 공항 송영은 하지 않습니다.'),
-       ('어린이', '숙박은 동별 요금입니다. 모닥불·투어는 초등학생 반값, 미취학 무료. 식사는 성인과 같은 요금입니다.'),
+       ('어린이', '초등학생은 1인 1박 8,800엔을 동별 요금에 더합니다. 미취학 어린이 숙박은 무료입니다. 모닥불·투어는 초등학생 반값, 미취학 무료. 식사는 성인과 같은 요금입니다.'),
        ('공휴일 전날', '공휴일 전날 숙박은 동별 요금에 10%를 더합니다.'), ('판매하지 않는 기간', '연말연시, 골든위크, 오본')],
  h_form='문의', form_lead='견적 내용이 아래 칸에 들어갑니다. 희망 일정 등을 덧붙여 보내 주세요.',
  note='요금은 2026년 12월 기준입니다. 견적서 금액이 우선합니다.',
@@ -270,7 +272,7 @@ def build(lang):
     for k, w, mn, mx in B:
         cap = f'{mn}〜{mx}' if lang in ('ja', 'zh-cn', 'zh-tw') else f'{mn}–{mx}'
         rows += (f'<tr><td><div class="bn"><img src="/images/yado/{k}-0.webp" alt="" loading="lazy"><div>{E(names[k])}<br><a href="{base}yado-{k}.html">{E(t["more"])}</a></div></div></td>'
-                 f'<td class="r" data-l="{E(t["th_p"])}">{cap}</td><td class="r" data-l="{E(t["th_w"])}">{yen(w)}</td><td class="r" data-l="{E(t["th_e"])}">{yen(round(w * EVE))}</td><td class="r" data-l="{E(t["th_pp"])}">{yen(round(w / mx / 100) * 100)}</td></tr>')
+                 f'<td class="r" data-l="{E(t["th_p"])}">{cap}</td><td class="r" data-l="{E(t["th_w"])}">{yen(w)}</td><td class="r" data-l="{E(t["th_e"])}">{yen(round(w * EVE))}</td><td class="r" data-l="{E(t["th_pp"])}">{yen(round((w + (EDO_EX * (mx - 2) if k == 'edokan' else 0)) / mx / 100) * 100)}</td></tr>')
     par = ('（', '）') if lang in ('ja', 'zh-cn', 'zh-tw') else ('(', ') ')
     P.append(f'<h2>{E(t["h_villa"])}</h2><p>{E(t["villa_note"])}</p><table class="vt"><tr><th>{E(t["th_b"])}</th><th class="r">{E(t["th_p"])}</th><th class="r">{E(t["th_w"])}</th><th class="r">{E(t["th_e"])}</th><th class="r">{E(t["th_pp"])}</th></tr>{rows}</table>'
              f'<p class="nt">{par[0]}{E(t["tax"])}{par[1]}{E(t["min_note"])} {E(t["edo_note"])}</p>')
@@ -279,7 +281,7 @@ def build(lang):
              f'<div><h3 class="s">{E(t["h_meal"])}</h3><table>{mrows}</table><p class="nt">{E(t["meal_note"])}</p></div>'
              f'<div><h3 class="s">{E(t["h_extra"])}</h3><table><tr><td>{E(t["fire"])}</td><td class="r">{yen(FIRE)}</td></tr><tr><td>{E(t["tour"])}</td><td class="r">{yen(TOUR)}</td></tr></table><p class="nt">{E(t["child_rule"])}</p>'
              f'<h3 class="s" style="margin-top:22px">{E(t["h_dojo"])}</h3><p class="nt">{E(t["dojo"])}</p></div></div>')
-    cb = ''.join(f'<label>{E(names[k])}<input type="number" min="0" max="{mx}" value="{6 if k == "geihinkan" else 0}" data-k="{k}" data-w="{w}" data-mn="{mn}" data-mx="{mx}" data-n="{E(names[k])}"></label>' for k, w, mn, mx in B)
+    cb = ''.join(f'<label>{E(names[k])}<input type="number" min="0" max="{mx}" value="{6 if k == "geihinkan" else 0}" data-k="{k}" data-w="{w}" data-mn="{mn}" data-mx="{mx}" data-ex="{EDO_EX if k == 'edokan' else 0}" data-n="{E(names[k])}"></label>' for k, w, mn, mx in B)
     mopt = ''.join(f'<option value="{v}">{E(t["meals"][k])}{" (+" + yen(v) + ")" if v else ""}</option>' for k, v in MEALS)
     P.append(f'<h2 id="calc">{E(t["h_calc"])}</h2><div class="calc"><p class="nt" style="margin-top:0">{E(t["calc_note"])}</p><div class="cb">{cb}</div><div class="cr">'
              f'<label>{E(t["c_nights"])}<input type="number" id="tn" min="1" max="7" value="1"></label><label>{E(t["c_eve"])}<input type="number" id="te" min="0" max="7" value="0"></label>'
@@ -294,17 +296,17 @@ def build(lang):
     fm = re.search(r'<form id="cf".*?</form>', tpl, re.S).group(0)
     P.append(f'<h2 id="form">{E(t["h_form"])}</h2><p>{E(t["form_lead"])}</p>{fm}<p class="nt">{E(t["note"])}</p>')
     body = ''.join(P)
-    L = dict(lodge=t['c_lodge'], meals=t['c_meals'], fire=t['fire'], tour=t['tour'], total=t['c_total'], pp=t['c_pp'], g=t['c_guests'], nu=t['c_nightsu'],
+    L = dict(lodge=t['c_lodge'], chl=t['c_ch'], meals=t['c_meals'], fire=t['fire'], tour=t['tour'], total=t['c_total'], pp=t['c_pp'], g=t['c_guests'], nu=t['c_nightsu'],
              wmin=t['w_min'], wmax=t['w_max'], wnone=t['w_none'], h=t['h1'], eve=t['c_eve'], child=t['c_child'], infant=t['c_infant'], meal=t['c_meal'])
-    js = ("<script>(function(){const L=" + json.dumps(L, ensure_ascii=False) + ",EVE=" + str(EVE) + ",FIRE=" + str(FIRE) + ",TOUR=" + str(TOUR) + ";"
+    js = ("<script>(function(){const L=" + json.dumps(L, ensure_ascii=False) + ",EVE=" + str(EVE) + ",FIRE=" + str(FIRE) + ",TOUR=" + str(TOUR) + ",CH=" + str(CHILD) + ";"
           "const y=n=>'¥'+Math.round(n).toLocaleString('ja-JP'),$=i=>document.getElementById(i),ins=[...document.querySelectorAll('.cb input')];let txt='';"
           "function c(){let g=0,w=0,ok=true,msg='',lines=[];const n=Math.max(1,+$('tn').value||1),e=Math.min(n,Math.max(0,+$('te').value||0));"
           "ins.forEach(i=>{let v=Math.max(0,Math.min(+i.dataset.mx,+i.value||0));i.value=v;if(!v)return;if(v<+i.dataset.mn){ok=false;msg=L.wmin}"
-          "g+=v;const p=+i.dataset.w*(n-e)+Math.round(+i.dataset.w*EVE)*e;w+=p;lines.push(i.dataset.n+' '+v+L.g+' : '+y(p))});"
+          "g+=v;const b=+i.dataset.w+Math.max(0,v-2)*(+i.dataset.ex),p=b*(n-e)+Math.round(b*EVE)*e;w+=p;lines.push(i.dataset.n+' '+v+L.g+' : '+y(p))});"
           "if(!g){$('to').innerHTML='<span class=warn>'+L.wnone+'</span>';txt='';return}"
           "const ch=Math.min(g,Math.max(0,+$('tc').value||0)),inf=Math.min(g-ch,Math.max(0,+$('ti').value||0)),ad=g-ch-inf;"
-          "const m=+$('tm').value,meal=m*(ad+ch)*n,unit=(ad+ch*.5),fi=$('tf').checked?FIRE*unit:0,to=$('tt').checked?TOUR*unit:0,tot=w+meal+fi+to;"
-          "lines.push(L.lodge+' ('+n+L.nu+(e?', '+L.eve+' '+e:'')+') : '+y(w));if(meal)lines.push(L.meals+' : '+y(meal));if(fi)lines.push(L.fire+' : '+y(fi));if(to)lines.push(L.tour+' : '+y(to));"
+          "const m=+$('tm').value,cl=CH*ch*n,meal=m*(ad+ch)*n,unit=(ad+ch*.5),fi=$('tf').checked?FIRE*unit:0,to=$('tt').checked?TOUR*unit:0,tot=w+cl+meal+fi+to;"
+          "lines.push(L.lodge+' ('+n+L.nu+(e?', '+L.eve+' '+e:'')+') : '+y(w));if(cl)lines.push(L.chl+' : '+y(cl));if(meal)lines.push(L.meals+' : '+y(meal));if(fi)lines.push(L.fire+' : '+y(fi));if(to)lines.push(L.tour+' : '+y(to));"
           "$('to').innerHTML=lines.join('<br>')+'<div class=big>'+L.total+' '+y(tot)+'</div>'+(ad?L.pp+' '+y(tot/ad)+' / ':'')+g+L.g+(ch?' ('+L.child+' '+ch+')':'')+(inf?' ('+L.infant+' '+inf+')':'')+(msg?'<div class=warn>'+msg+'</div>':'');"
           "txt='【'+L.h+'】\\n'+lines.join('\\n')+'\\n'+L.total+' '+y(tot)+' / '+g+L.g+(ch?' ('+L.child+' '+ch+')':'')+(inf?' ('+L.infant+' '+inf+')':'')+'\\n'+L.meal+' : '+$('tm').selectedOptions[0].text+'\\n\\n'}"
           "document.querySelectorAll('.calc input,.calc select').forEach(x=>{x.addEventListener('input',c);x.addEventListener('change',c)});c();"
