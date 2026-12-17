@@ -14,12 +14,12 @@ for lang in LANGS:
     for f in glob.glob(src + '/*.html'):
         q = dst + '/' + os.path.basename(f)
         if os.path.exists(q): os.remove(q)
-BTN6 = """<style>@media (min-width:901px){.access .acc6{gap:28px 28px;background:none}
-.access .acc6 a{width:300px;height:118px;justify-content:center;gap:12px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:20px;letter-spacing:.3em;transition:background .4s,border-color .4s}
-.access .acc6 a:hover{background:rgba(194,161,101,.22);border-color:#d8b97a}
-.access .acc6 span{padding-bottom:0;background:none;text-shadow:none}
-html[lang="en"] .access .acc6 a{font-size:16px;letter-spacing:.15em}}
-@media (min-width:901px) and (max-width:1240px){.access .acc6 a{width:250px;font-size:17px}}</style>"""
+BTN6 = """<style>@media (min-width:901px){.access nav.acc6{gap:28px;background:none;margin-top:calc(-.5 * clamp(520px,84vh,900px) - 428px)}
+.access nav.acc6 a{width:300px;height:118px;justify-content:center;gap:12px;border:1px solid rgba(194,161,101,.7);background:rgba(11,14,23,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:20px;letter-spacing:.3em;transition:background .4s,border-color .4s}
+.access nav.acc6 a:hover{background:rgba(194,161,101,.22);border-color:#d8b97a}
+.access nav.acc6 span{padding-bottom:0;background:none}
+html[lang="en"] .access nav.acc6 a{font-size:16px;letter-spacing:.15em}}
+@media (min-width:901px) and (max-width:1240px){.access nav.acc6 a{width:250px;font-size:17px}}</style>"""
 n = 0
 for lang in LANGS:
     src = TMP if lang == 'ja' else f'{TMP}/{lang}'; dst = OUT if lang == 'ja' else f'{OUT}/{lang}'; base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
