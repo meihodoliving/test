@@ -245,7 +245,7 @@ CSS = """<style>
 .ts ol.fl{list-style:none;padding:0;margin:0 0 24px}.ts ol.fl li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .ts ol.fl .n{font-size:24px;color:var(--kin);font-family:"Cormorant Garamond",serif}.ts ol.fl b{font-weight:400;display:block}.ts ol.fl span{font-size:14px;color:var(--kami2)}
 .ts dl.rw div{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.ts dl.rw dt{color:var(--kin)}.ts dl.rw dd{margin:0}
-@media (max-width:760px){.ts .pl,.ts .two,.ts .cr{grid-template-columns:1fr}.ts .cb{grid-template-columns:repeat(2,1fr)}.ts .dy>div{grid-template-columns:1fr}.ts dl.rw div{grid-template-columns:1fr}.ts .st b{font-size:16px}.ts .bn img{width:64px;height:46px}.ts table.vt tr:first-child{display:none}.ts table.vt tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}.ts table.vt td{border:0;padding:4px 2px;text-align:left}.ts table.vt td:first-child{grid-column:1/-1}.ts table.vt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--kin);letter-spacing:.08em}}
+@media (max-width:760px){.ts .hero{height:auto;aspect-ratio:4/3}.ts .pl,.ts .two,.ts .cr{grid-template-columns:1fr}.ts .cb{grid-template-columns:repeat(2,1fr)}.ts .dy>div{grid-template-columns:1fr}.ts dl.rw div{grid-template-columns:1fr}.ts .st b{font-size:16px}.ts .bn img{width:64px;height:46px}.ts table.vt tr:first-child{display:none}.ts table.vt tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}.ts table.vt td{border:0;padding:4px 2px;text-align:left}.ts table.vt td:first-child{grid-column:1/-1}.ts table.vt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--kin);letter-spacing:.08em}}
 </style>"""
 
 def yen(n): return '¥{:,}'.format(n)
@@ -261,7 +261,7 @@ def build(lang):
         names[k] = m.group(1) if m else k
     base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
     P = []
-    P.append(f'<div class="hero"><img src="/images/top/odaiko2.w1200.webp" alt="" loading="eager"></div><p class="ld">{E(t["lead"])}</p>')
+    P.append(f'<div class="hero"><img src="/images/hp/tsudoi-group.w1200.webp" srcset="/images/hp/tsudoi-group.w1200.webp 1200w, /images/hp/tsudoi-group.webp 1707w" sizes="(max-width:960px) 100vw, 960px" alt="" loading="eager" style="object-position:50% 62%"></div><p class="ld">{E(t["lead"])}</p>')
     P.append('<div class="st">' + ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in t['stats']) + '</div>')
     P.append(f'<h2>{E(t["h_about"])}</h2><p>{E(t["about"])}</p><div class="pl">' + ''.join(f'<div><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in t['pillars']) + '</div>')
     d = ''
