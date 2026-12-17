@@ -130,7 +130,10 @@ html[lang="en"] .h{letter-spacing:.24em;padding-left:.24em;text-align:center;lin
 @media (max-width:760px){.tk-nums{grid-template-columns:1fr 1fr}.tk-nums li:nth-child(3){border-left:0}.tk-nums li:nth-child(n+3){border-top:1px solid rgba(194,161,101,.25)}}
 .tk-org{display:block;margin:6px 0 0;font-size:13px;letter-spacing:.18em;color:#c2a165}
 .hwrap{position:relative}
-@media (max-width:700px){.hwrap .ttl{bottom:-64px}.hwrap{margin-bottom:64px}.hwrap+.wrap>.sen:first-child{margin-top:26px}}
+.hwrap .hero{height:auto!important;min-height:0!important;aspect-ratio:2576/1096}
+.hwrap .hero img{transform:none!important;animation:none!important;object-position:50% 50%!important}
+@media (min-width:701px){.hwrap .ttl{bottom:clamp(20px,4vw,56px)}}
+@media (max-width:700px){.hwrap .hero{aspect-ratio:3/2}.hwrap .hero img{object-position:36% 50%!important}.hwrap .hero::after{background:linear-gradient(180deg,rgba(11,14,23,.35),rgba(11,14,23,0) 22%,rgba(11,14,23,0) 72%,var(--yami) 100%)}.hwrap{padding-top:64px}.hwrap .ttl{position:relative;bottom:auto;margin-top:26px}.hwrap+.wrap>.sen:first-child{margin-top:20px}}
 .tk-one{text-align:center;margin:10px auto 14px;padding:30px 10px;max-width:560px;border-top:1px solid rgba(194,161,101,.45);border-bottom:1px solid rgba(194,161,101,.45)}.tk-one small{display:block;font-size:13px;letter-spacing:.24em;color:#c2a165}.tk-one b{display:block;margin-top:8px;font-size:clamp(46px,8vw,64px);font-weight:500;color:#f1e7d0;letter-spacing:.04em;line-height:1.2}.tk-one b i{font-style:normal;font-size:17px;color:#c2a165;margin:0 6px}
 .tk-wk{margin:0 0 26px;font-size:clamp(17px,2.4vw,21px);line-height:1.9;letter-spacing:.12em;color:#f1e7d0}
 </style>
