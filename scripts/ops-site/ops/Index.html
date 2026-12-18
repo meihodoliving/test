@@ -1684,7 +1684,7 @@ function renderNotes(){
   var el=$("home-notes");if(!el||S.view!=="home"||!S.loaded)return;
   var ta=$("note-text"),tv=ta?ta.value:"",tf=ta&&document.activeElement===ta,se=$("note-staff"),sv=se?se.value:(S.staff||""),sf=se&&document.activeElement===se;
   if(sf)return;var af0=document.activeElement;if(af0&&af0.classList&&af0.classList.contains("iss-fix"))return;
-  var ee=$("note-edit"),ev=ee?ee.value:null,ef=ee&&document.activeElement===ee;window.__issFix=window.__issFix||{};var ID=(S.issDone||[]).filter(function(x){return Date.now()-Number(x.fixAt||0)<43200000;});var IL=S.issues||[],list=(S.notes||[]).filter(function(x){return !nkGone(x)&&ncatOf(x)!=="犬";}),h='<section class="notes"><div class="hs-h"><b>'+esc(t("noteT"))+"</b>"+(list.length+IL.length+sqN()?'<span class="hs-n">'+esc(t("mealN").replace("{n}",list.length+IL.length+sqN()))+"</span>":"")+"</div>";
+  var ee=$("note-edit"),ev=ee?ee.value:null,ef=ee&&document.activeElement===ee;window.__issFix=window.__issFix||{};var ID=(S.issDone||[]).filter(function(x){return Date.now()-Number(x.fixAt||0)<43200000;});var IL=S.issues||[],list=(S.notes||[]).filter(function(x){return !nkGone(x)&&ncatOf(x)!=="犬"&&!(window.rvIs&&window.rvIs(x));}),h='<section class="notes"><div class="hs-h"><b>'+esc(t("noteT"))+"</b>"+(list.length+IL.length+sqN()?'<span class="hs-n">'+esc(t("mealN").replace("{n}",list.length+IL.length+sqN()))+"</span>":"")+"</div>";
    
   IL.forEach(function(x){var bb=find(x.b);h+='<div class="note iss-note"><button type="button" class="iss-go" data-act="open" data-id="'+esc(x.b)+'"><span class="iss-tag">'+esc(OL("不具合・修繕","Repair","故障・维修"))+'</span><b>'+esc(bb?L(bb):"")+'</b> '+esc(TRX(x.text)||x.text)+'<small>'+esc(who({name:x.by,at:x.at}))+'</small></button>'+noteAtt(x)+issFixH(x)+'</div>';});
   ID.forEach(function(x){var bb=find(x.b);h+='<div class="note iss-note iss-fixed"><button type="button" class="iss-go" data-act="open" data-id="'+esc(x.b)+'"><span class="iss-tag" style="background:#2f6b3a">'+esc(OL("対応済み","Fixed","已处理"))+'</span><b>'+esc(bb?L(bb):"")+'</b> '+esc(TRX(x.text)||x.text)+(x.note?'<span style="display:block;margin-top:3px;color:#2f6b3a">→ '+esc(x.note)+'</span>':"")+'<small>'+esc(who({name:x.fixBy,at:x.fixAt}))+'</small></button></div>';});
@@ -2009,11 +2009,13 @@ function revClick(ev){var t=ev.target.closest&&ev.target.closest("[data-rev]");i
   r.withSuccessHandler(function(st){REVC.busy="";try{apply(st);}catch(e){}revDraw(1);toast("返信済みにしました");}).withFailureHandler(function(e){REVC.busy="";revDraw(1);toast((e&&e.message)||"うまくいきませんでした");}).revDone({id:id,who:S.staff||""});}
 setInterval(function(){try{if(S.loaded)revDraw();}catch(e){}},1200);
 /* 2026-12-17 施設長「開いた時のカクカクをなくす」: ホームを描き直すと、あとから差し込む「今日の状況」(#td-bar)と「お問い合わせ」(#xc-home)が一度消えて、0.5〜1秒後に戻るため画面が上下に動いていた。描き直しの前に取り外し、描き直した直後(画面に出る前)に同じ場所へ戻す */
-function renderHome(){var mn=$("home-main"),kp=[];if(mn){[].forEach.call(mn.children,function(c){if(c.id==="pk-band"||c.id==="td-bar"||c.id==="xc-home")kp.push(c);});}
+function renderHome(){var mn=$("home-main"),kp=[];if(mn){[].forEach.call(mn.children,function(c){if(c.id==="pk-band"||c.id==="td-bar"||c.id==="rv-home"||c.id==="xc-home")kp.push(c);});}
   var r=renderHome0.apply(this,arguments);
   try{mn=$("home-main");if(mn&&S.view==="home"){var at=null;kp.forEach(function(c){if(c.isConnected)return;if(!at)mn.insertBefore(c,mn.firstChild);else at.insertAdjacentElement("afterend",c);at=c;});}}catch(e){}
   try{if(window.__pkBand)window.__pkBand();}catch(e){}
-  try{if(window.__tdDraw)window.__tdDraw();var xh=$("xc-home");if(xh&&typeof xcBarH==="function"){var nh=xcBarH();if(xh.__h!==nh){xh.innerHTML=nh;xh.__h=nh;}}}catch(e){}
+  try{if(window.__tdDraw)window.__tdDraw();}catch(e){}
+  try{if(window.__rvDraw)window.__rvDraw();}catch(e){}
+  try{var xh=$("xc-home");if(xh&&typeof xcBarH==="function"){var nh=xcBarH();if(xh.__h!==nh){xh.innerHTML=nh;xh.__h=nh;}}}catch(e){}
   return r;}
 function renderHome0(){
   var on=S.view==="home",el=$("home");
@@ -2242,7 +2244,7 @@ function xcBarL(){var D=XCS.data;if(!D||!D.list)return "";var o=D.list.filter(fu
 window.xcBarH=xcBarH;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xcbar]");if(b)xcOpen();});
 function xcSetN(n){window.__xcN=Number(n)||0;window.__xcK=1;var b=document.querySelector("[data-xcbar]");if(b)b.outerHTML=xcBarH();xcHome();}
  /* 2026-12-16 施設長「常にメインに」: ホームの「今日の状況」(#td-bar)のすぐ下に、お問い合わせの枠を常に置く。0件でも白い枠で出す。ホームを描き直しても毎秒確かめて戻す */
- function xcHome(){var td=document.getElementById("td-bar");if(!td)return;var h=document.getElementById("xc-home");if(!h||h.previousElementSibling!==td){if(h)h.remove();h=document.createElement("div");h.id="xc-home";td.insertAdjacentElement("afterend",h);h.innerHTML=xcBarH();return;}if(!h.querySelector("[data-xcbar]"))h.innerHTML=xcBarH();}
+ function xcHome(){var td=document.getElementById("td-bar");if(!td)return;var rv0=document.getElementById("rv-home");if(rv0&&rv0.previousElementSibling===td)td=rv0;var h=document.getElementById("xc-home");if(!h||h.previousElementSibling!==td){if(h)h.remove();h=document.createElement("div");h.id="xc-home";td.insertAdjacentElement("afterend",h);h.innerHTML=xcBarH();return;}if(!h.querySelector("[data-xcbar]"))h.innerHTML=xcBarH();}
  setInterval(function(){try{xcHome();}catch(e){}},1000);
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-xcref]");if(!b)return;e.preventDefault();e.stopPropagation();b.textContent=OL("読み込み中…","Loading…","加载中…");b.disabled=true;try{xcLoad(true);xcCount();}catch(x){}},true);
 function xcCount(){var r=gs();if(!r)return;r.withSuccessHandler(function(x){if(x)xcSetN(x.n);}).withFailureHandler(function(){}).getXcCount();}
@@ -4810,6 +4812,47 @@ window.pkOpen=function(sec){if(!window.__PKON)return;var o=document.getElementBy
   document.body.appendChild(o);document.body.classList.add("pk-open");}
  V.sec=sec?String(sec):"";draw();if(!V.d)load("");else if(V.sec)draw();};
 if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catch(e){}},0);}
+})();</script>
+<style id="rv-css">
+#rv-home{margin:0 0 14px;background:#fffdf8;border:1px solid #e6dcc6;border-left:5px solid #b08d3c;border-radius:12px;padding:10px 14px 4px;box-sizing:border-box}
+#rv-home .rv-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#5a4a1e;padding-bottom:2px}
+#rv-home .rv-n{background:#b08d3c;color:#fff;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800}
+#rv-home .rv-i{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed #e6dcc6;margin-top:6px}
+#rv-home .rv-t{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.6;color:#211d18;overflow-wrap:anywhere;font-weight:600}
+#rv-home .rv-t small{display:block;color:#6a6156;font-size:12px;font-weight:400;margin-top:2px}
+#rv-home .rv-i.rv-w .rv-t{color:#b3261e}
+#rv-home .rv-b{flex:0 0 auto;border:1.5px solid #b08d3c;background:#fff;color:#5a4a1e;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+@media(max-width:640px){#rv-home .rv-i{flex-wrap:wrap}#rv-home .rv-b{margin-left:auto}}
+</style>
+<script id="rv-js">
+/* 2026-12-18 施設長(18:54)「連絡事項というかトップに出していいです」: 予約メールを台帳に自動で追加した知らせ(連絡事項の【予約の自動追加】)を、
+   連絡事項の一覧には出さず、ホームの上(「今日の状況」のすぐ下)に「予約のお知らせ」としてまとめて出す。「確認した」で消える(連絡事項の完了と同じ保存)。 */
+(function(){
+  var PFX="【予約の自動追加】";
+  window.rvIs=function(x){return String(x&&x.text||"").indexOf(PFX)===0;};
+  function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function O(a,b,c){try{return OL(a,b,c);}catch(e){return a;}}
+  function tm(t){var d=new Date(Number(t));if(!t||isNaN(d))return"";return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);}
+  function list(){try{return (S.notes||[]).filter(window.rvIs);}catch(e){return [];}}
+  function html(L){var h='<div class="rv-h"><span>'+E(O("予約のお知らせ","Booking notices","预订通知"))+'</span><span class="rv-n" data-notr>'+L.length+"</span></div>";
+    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けません|書いていません/.test(tx),body;try{body=(typeof TH==="function")?TH(tx):E(tx);}catch(e){body=E(tx);}
+      h+='<div class="rv-i'+(bad?" rv-w":"")+'"><div class="rv-t">'+body+(x.at?'<small data-notr>'+E(tm(x.at))+"</small>":"")+'</div><button type="button" class="rv-b" data-rvok="'+E(x.id)+'">'+E(O("確認した","Seen","已确认"))+"</button></div>";});
+    return h;}
+  function draw(){var mn=document.getElementById("home-main"),box=document.getElementById("rv-home");
+    var L=(mn&&window.S&&S.loaded&&S.view==="home")?list():[];
+    if(!L.length){if(box)box.remove();return;}
+    if(!box){box=document.createElement("div");box.id="rv-home";}
+    var td=document.getElementById("td-bar");
+    if(td&&td.parentNode===mn){if(td.nextElementSibling!==box)td.insertAdjacentElement("afterend",box);}
+    else if(box.parentNode!==mn){mn.insertBefore(box,mn.firstChild);}
+    var h=html(L);if(box.__h!==h){box.innerHTML=h;box.__h=h;}}
+  window.__rvDraw=draw;
+  setInterval(function(){try{draw();}catch(e){}},1000);
+  document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-rvok]"):null;if(!b)return;e.preventDefault();e.stopPropagation();
+    try{if(typeof okStaff==="function"&&!okStaff())return;}catch(x0){}
+    var id=b.getAttribute("data-rvok");S.notes=(S.notes||[]).filter(function(x){return String(x.id)!==String(id);});draw();
+    try{if(typeof renderNotes==="function")renderNotes();}catch(x1){}
+    try{run("closeNote",{id:id,who:S.staff||""});}catch(x2){}},true);
 })();</script>
 </body>
 </html>
