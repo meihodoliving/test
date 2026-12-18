@@ -2053,6 +2053,7 @@ function revClick(ev){var t=ev.target.closest&&ev.target.closest("[data-rev]");i
   r.withSuccessHandler(function(st){REVC.busy="";try{apply(st);}catch(e){}revDraw(1);toast("返信済みにしました");}).withFailureHandler(function(e){REVC.busy="";revDraw(1);toast((e&&e.message)||"うまくいきませんでした");}).revDone({id:id,who:S.staff||""});}
 setInterval(function(){try{if(S.loaded)revDraw();}catch(e){}},1200);
 /* 2026-12-17 施設長「開いた時のカクカクをなくす」: ホームを描き直すと、あとから差し込む「今日の状況」(#td-bar)と「お問い合わせ」(#xc-home)が一度消えて、0.5〜1秒後に戻るため画面が上下に動いていた。描き直しの前に取り外し、描き直した直後(画面に出る前)に同じ場所へ戻す */
+try{window.__rvApi={ok:function(){return okStaff();},th:function(x){return TH(x);},close:function(id){S.notes=(S.notes||[]).filter(function(x){return String(x.id)!==String(id);});try{renderNotes();}catch(e){}run("closeNote",{id:id,who:S.staff||""});}};}catch(e){}
 function renderHome(){var mn=$("home-main"),kp=[];if(mn){[].forEach.call(mn.children,function(c){if(c.id==="pk-band"||c.id==="td-bar"||c.id==="rv-home"||c.id==="xc-home")kp.push(c);});}
   var r=renderHome0.apply(this,arguments);
   try{mn=$("home-main");if(mn&&S.view==="home"){var at=null;kp.forEach(function(c){if(c.isConnected)return;if(!at)mn.insertBefore(c,mn.firstChild);else at.insertAdjacentElement("afterend",c);at=c;});}}catch(e){}
@@ -4879,7 +4880,7 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
   function tm(t){var d=new Date(Number(t));if(!t||isNaN(d))return"";return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);}
   function list(){try{return (S.notes||[]).filter(window.rvIs);}catch(e){return [];}}
   function html(L){var h='<div class="rv-h"><span>'+E(O("予約のお知らせ","Booking notices","预订通知"))+'</span><span class="rv-n" data-notr>'+L.length+"</span></div>";
-    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けません|書いていません/.test(tx),body;try{body=(typeof TH==="function")?TH(tx):E(tx);}catch(e){body=E(tx);}
+    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けません|書いていません/.test(tx),body;try{body=(window.__rvApi&&window.__rvApi.th)?window.__rvApi.th(tx):E(tx);}catch(e){body=E(tx);}
       h+='<div class="rv-i'+(bad?" rv-w":"")+'"><div class="rv-t">'+body+(x.at?'<small data-notr>'+E(tm(x.at))+"</small>":"")+'</div><button type="button" class="rv-b" data-rvok="'+E(x.id)+'">'+E(O("確認した","Seen","已确认"))+"</button></div>";});
     return h;}
   function draw(){var mn=document.getElementById("home-main"),box=document.getElementById("rv-home");
@@ -4893,10 +4894,9 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
   window.__rvDraw=draw;
   setInterval(function(){try{draw();}catch(e){}},1000);
   document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-rvok]"):null;if(!b)return;e.preventDefault();e.stopPropagation();
-    try{if(typeof okStaff==="function"&&!okStaff())return;}catch(x0){}
-    var id=b.getAttribute("data-rvok");S.notes=(S.notes||[]).filter(function(x){return String(x.id)!==String(id);});draw();
-    try{if(typeof renderNotes==="function")renderNotes();}catch(x1){}
-    try{run("closeNote",{id:id,who:S.staff||""});}catch(x2){}},true);
+    var A=window.__rvApi;if(!A)return;
+    try{if(!A.ok())return;}catch(x0){return;}
+    var id=b.getAttribute("data-rvok");try{A.close(id);}catch(x2){}draw();},true);
 })();</script>
 </body>
 </html>
