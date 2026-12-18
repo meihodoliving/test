@@ -18,7 +18,9 @@ for lang in LANGS:
 GN2 = """<style>@media (max-width:760px){html body .gn{flex-wrap:wrap;row-gap:0;padding-bottom:6px}
 html body .gn::before{content:"";order:4;flex:0 0 100%;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.35) 18%,rgba(194,161,101,.35) 82%,transparent)}
 html body .gn>a:not(.lg):not(.tp2){display:block!important;order:5;flex:1 1 0;text-align:center;font-size:12.5px!important;letter-spacing:.24em!important;padding:9px 0 7px 0.24em}
-html:not([lang="ja"]) body .gn>a:not(.lg):not(.tp2){letter-spacing:.08em!important;padding-left:0;font-size:12px!important}}</style>"""
+html:not([lang="ja"]) body .gn>a:not(.lg):not(.tp2){letter-spacing:.08em!important;padding-left:0;font-size:12px!important}}
+/* 言語のボタン: 押せる範囲を広げる(見た目の大きさは同じ)。押してすぐ反応するように */
+@media (max-width:1024px){html body .gn button.glb{padding:14px 12px!important;margin:-6px -10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}html body .gn button.rsv,html body .gn a{touch-action:manipulation}}</style>"""
 n = 0
 for lang in LANGS:
     src = TMP if lang == 'ja' else f'{TMP}/{lang}'; dst = OUT if lang == 'ja' else f'{OUT}/{lang}'; base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
