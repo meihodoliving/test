@@ -4512,7 +4512,7 @@ try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=tru
   var m=document.createElement("div");m.id="sl-stm";m.innerHTML='<div class="sl-stm-h">'+E(r.co)+'</div>'+ST.map(function(s){var dis=blk&&s==="送信済み"&&cur!=="送信済み";return '<button type="button" data-slm="'+E(s)+'" data-slid="'+E(id)+'" style="--c:'+STC[s]+'" class="'+(s===cur?"on":"")+'"'+(dis?" disabled":"")+'><i></i>'+E(stL(s))+(dis?'<small>'+E(L("あて先未確認","no address yet","收件人未确认"))+'</small>':"")+'</button>';}).join("");
   var box=document.getElementById("sl-box")||document.body;box.appendChild(m);var br=sp.getBoundingClientRect(),bb=box.getBoundingClientRect();m.style.left=Math.max(0,Math.min(br.left-bb.left,bb.width-m.offsetWidth))+"px";m.style.top=(br.bottom-bb.top+4)+"px";}
  function stPick(id,s){stClose();var r=row(id),g=gs();if(!r||!g||(r.st||"未送信")===s)return;var f={st:s},t=today();
-  if(s==="送信済み"){f.sent=r.sent||t;f.last=t;f.nextAt=plus(t,7);f.next="フォローのメール";}
+  if(s==="送信済み"){f.sent=r.sent||t;f.last=t;/* 2026-12-18 施設長: 次にやる日は自動で入れない(担当者が決める) */}
   var old=r.st;r.st=s;r.__busy=1;draw();
   g.withSuccessHandler(function(v){if(!v||v.err){r.st=old;r.__busy=0;draw();alertMsg((v&&v.err)||L("保存できませんでした","Could not save","无法保存"));return;}var i=-1;V.rows.forEach(function(x,j){if(x.id===id)i=j;});if(i>=0)V.rows[i]=v.row;setDue();draw();})
    .withFailureHandler(function(e){r.st=old;r.__busy=0;draw();alertMsg(String(e&&e.message||e));}).salesSave({id:id,f:f,by:me()});}
@@ -4557,7 +4557,7 @@ try{google.script.run.withSuccessHandler(function(u){if(!u||done)return;done=tru
   return h+'</div>';}
  function vals(){var o={};[].forEach.call(document.querySelectorAll("#sl-ov [data-slk]"),function(el){o[el.getAttribute("data-slk")]=el.value;});return o;}
  function ovChange(e){var el=e.target;if(el.getAttribute("data-slk")!=="st"||el.value!=="送信済み")return;var r=V.id?row(V.id):null;if(r&&r.st==="送信済み")return;var t=today();
-  var set=function(k,v){var x=document.querySelector('#sl-ov [data-slk="'+k+'"]');if(x)x.value=v;};set("sent",t);set("nextAt",plus(t,7));set("next","フォローのメール");}
+  var set=function(k,v){var x=document.querySelector('#sl-ov [data-slk="'+k+'"]');if(x)x.value=v;};set("sent",t);/* 2026-12-18 施設長: 次にやる日は自動で入れない */}
  function done(v){V.saving=0;if(!v||v.err){V.msg=(v&&v.err)||L("保存できませんでした","Could not save","无法保存");drawOv();return;}
   var r=v.row,i=-1;(V.rows||[]).forEach(function(x,j){if(x.id===r.id)i=j;});if(i>=0)V.rows[i]=r;else V.rows.push(r);V.id=r.id;V.msg=L("保存しました","Saved","已保存");setDue();draw();drawOv();}
  function fail(e){V.saving=0;V.msg=String(e&&e.message||e)||L("保存できませんでした","Could not save","无法保存");drawOv();}
