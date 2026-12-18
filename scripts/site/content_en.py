@@ -315,8 +315,8 @@ ABOUT = dict(
  ],
  h_next='At Meihodo', n_michi='Experiences', n_yado='Villas', n_shoku='Restaurant', n_access='Access',
  # 2026-12-18 施設長の決定: 見出しは「鳴鳳堂」をやめ「現代の桃源郷を目指して。」(名前がロゴ・見出し・ボタンで重なるため)。農業は来年からなので書かない
- top_h='<span>Towards a modern-day</span><span>Tōgenkyō</span>', top_note='<p class="tgn rv">Tōgenkyō: the hidden, peaceful village of an old tale.</p>',
- top_txt='<p><span class="nw">A single estate, </span><span class="nw">held by the mountains of Aso.</span></p>\n      <p><span class="nw">Martial and cultural arts are practised here, </span><span class="nw">and there are villas to stay in and a restaurant.</span></p>\n      <p><span class="nw">Towards a place where Japanese culture lives </span><span class="nw">in clothing, food and home.</span></p>',
+ top_h='<span>Towards a modern-day</span><span>Togenkyo</span>', top_note='<p class="tgn rv"><span class="nw">Togenkyo: the hidden, peaceful village</span> <span class="nw">of an old tale.</span></p>',
+ top_txt='<p><span class="nw">One estate, </span><span class="nw">in the mountains of Aso.</span></p>\n      <p><span class="nw">Martial arts and culture are practised here, </span><span class="nw">with villas and a restaurant.</span></p>\n      <p><span class="nw">Japanese culture, </span><span class="nw">in dress, food and home.</span></p>',
  go='About Meihodo',
 )
 
