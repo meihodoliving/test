@@ -109,7 +109,12 @@ def to_repo(t, lang, fname):
         old = old.replace('阿蘇の心で迎える本格的な会席料理', '割烹料理と鮨｜熊本県阿蘇市')
         t = re.sub(r'<title>.*?</title>', '<title>' + old + '</title>', t, count=1, flags=re.S)
     return t, dest
-HDURL = 'https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?screenId=HWW3601&taxType=0&otherPlanInRoomListCount=3&roomCount=1&dateUndecided=1&adultNum=2&planCd=L2979886&roomTypeCd={}&roomCrack=200000&yadNo=309467&rootCd=g&recommendType=E&stayCount=1'
+# 2026-12-18 増元: 棟のページの予約ボタンは、選んだタブのプランを開く(それまでは常に割烹の2食付き L2979886 を開いていた)。
+# 行き先の形は「宿泊のご予約」(plans.py の BOOK)と同じ。部屋数は必ず1(1棟=1部屋の在庫。2にすると全日「満」になる)。
+HD_PLANS = ['L2979881', 'L2978694', 'L2979885', 'L2979886']   # タブの順: 素泊まり / 朝食付き / 夕食付き / 2食付
+HDBASE = 'https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear=&stayMonth=&stayDay=&roomCount=1&dateUndecided=1&adultNum=2&roomCrack=200000&yadNo=309467&screenId=HWW3101'
+HDURL = HDBASE + '&planCd=' + HD_PLANS[0] + '&roomTypeCd={}'   # & はそのまま(以前と同じ。JSON-LD がこの href を読むため)
+OPL_T = {'ja': 'ほかのプランを見る', 'en': 'See other plans', 'zh-cn': '查看其他方案', 'zh-tw': '查看其他方案', 'ko': '다른 플랜 보기'}
 LANGS = [('ja','JP'),('en','EN'),('zh-cn','简'),('zh-tw','繁'),('ko','한')]
 BU = ['kyudo','iaido','kendo','karate']; GEI = ['bonseki','chado','kado','taiko','takigyo']
 LISTPOS = {'kyudo':'50% 40%','iaido':'50% 50%','kendo':'50% 45%','karate':'50% 35%','bonseki':'50% 50%','chado':'50% 50%','kado':'50% 50%','taiko':'50% 50%','takigyo':'50% 60%'}
@@ -860,7 +865,7 @@ def build(lang):
         info = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in [(L['l_kashi'], L['v_kashi']), (L['l_max'], o['max'])] + o['info'] + [(L['l_time'], L['v_time'])])
         palt = PALT.alts(o['k'], o['n'], C['LANGKEY'], len(o['photos'])) or [L["a_room_photo"].format(n=o["n"], i=i+1) for i in range(len(o['photos']))]
         gal = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(L["a_room_photo"].format(n=o["n"], i=i+1))}"><img src="{P}images/{o["d"]}/{p}" alt="{E(palt[i])}" loading="lazy"></button>' for i, p in enumerate(o['photos']))
-        plans = ''.join(f'<button type="button" role="tab" data-i="{i}" aria-selected="{str(i==3).lower()}">{E(C["PLAN_SHORT"][i] if "PLAN_SHORT" in C else a.replace("（朝・夕）",""))}</button>' for i, (a, b) in enumerate(o['prices']))
+        plans = ''.join(f'<button type="button" role="tab" data-i="{i}" aria-selected="{str(i==0).lower()}">{E(C["PLAN_SHORT"][i] if "PLAN_SHORT" in C else a.replace("（朝・夕）",""))}</button>' for i, (a, b) in enumerate(o['prices']))
         names = C.get('PLAN_NAMES', [a for a, b in o['prices']])
         pdata = json.dumps([{'l': names[i], 'p': b, 'd': C['PLAN_DESC'][a]} for i, (a, b) in enumerate(o['prices'])], ensure_ascii=False)
         photos = json.dumps([f'{P}images/{o["d"]}/{p}' for p in o['photos']])
@@ -895,7 +900,8 @@ def build(lang):
   <ul class="notes f"><li>{E(L['basis'].format(basis=o['basis']))}</li><li>{L['taxsvc']}</li><li>{L['season']}</li>{('<li>' + E(L['child_note']) + '</li>') if L.get('child_note') else ''}</ul>
   <section class="book f">
     <p>{L['book_room_p']}</p>
-    <a class="bk bka" href="{HDURL.format(o['rt'])}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
+    <a class="bk bka" id="bkroom" data-rt="{o['rt']}" href="{HDURL.format(o['rt'])}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
+    <a class="opl" href="plans.html" style="display:inline-block;margin:14px 0 4px;padding:8px 4px;font-size:13.5px;letter-spacing:.12em;color:#c2a165;border-bottom:1px solid rgba(194,161,101,.45)">{E(OPL_T[C['LANGKEY']])}</a><br>
     <small>{L['book_hd']}</small>
     <div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p>{QA_T[C['LANGKEY']]['p']}</p>{qa_row(C['LANGKEY'], 'contact.html#stay=' + urllib.parse.quote(o['n']), QA_T)}</div>
   </section>{SMP.I18.tr(SMP.also_room(), lang, 'pages') if SAMPLE else ''}
@@ -906,8 +912,9 @@ def build(lang):
 """
         extra = ("const P=" + pdata + ",PH=" + photos + ",PA=" + palts + ",PER=" + json.dumps(L['per'], ensure_ascii=False) + """;
   const pv=document.getElementById('pv'),tabs=[...document.querySelectorAll('.plans button')];
-  const show=i=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));pv.innerHTML='';const b=document.createElement('b');b.textContent=P[i].p;const sp=document.createElement('span');sp.textContent=P[i].l+'　'+PER;const p=document.createElement('p');p.textContent=P[i].d;pv.append(b,sp,p)};
-  tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(3);
+  const BKA=document.getElementById('bkroom'),BKP=""" + json.dumps(HD_PLANS) + """,BKB=""" + json.dumps(HDBASE) + """;
+  const show=i=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));pv.innerHTML='';const b=document.createElement('b');b.textContent=P[i].p;const sp=document.createElement('span');sp.textContent=P[i].l+'　'+PER;const p=document.createElement('p');p.textContent=P[i].d;pv.append(b,sp,p);if(BKA)BKA.href=BKB+'&planCd='+BKP[i]+'&roomTypeCd='+BKA.dataset.rt};
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(0);
   const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=0;
   const open=i=>{cur=(i+PH.length)%PH.length;lbi.src=PH[cur];lbi.alt=PA[cur]||'';lb.classList.add('on')};
   document.querySelectorAll('#gal button').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
