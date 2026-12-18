@@ -1,7 +1,7 @@
 <!DOCTYPE html> 
 <html lang="ja" data-theme="light" style="color-scheme:light">
 <head>
-<script>/* 2026-12-16 営業資料: 施設長「本番にしていい」(07:26)で本番に出した */window.__SDON=true;/* 2026-12-16 営業先と後追い: 施設長「これで本番に」(08:15)で本番に出した */window.__SLON=true;/* 2026-12-18 営業方針・KPI 2027 と「今月の心がけ」: 施設長が画面を見て了承するまで出さない */window.__PKON=false;</script><link rel="preconnect" href="https://drive.google.com" crossorigin><link rel="preconnect" href="https://drive.usercontent.google.com" crossorigin>
+<script>/* 2026-12-16 営業資料: 施設長「本番にしていい」(07:26)で本番に出した */window.__SDON=true;/* 2026-12-16 営業先と後追い: 施設長「これで本番に」(08:15)で本番に出した */window.__SLON=true;/* 2026-12-18 営業方針・KPI 2027 と「今月の心がけ」: 施設長が画面を見て了承するまで出さない */window.__PKON=false;/* 12:22 施設長「今月の心がけは、とりあえず表示しない。方針が固まれば出す」: ホームの帯と③の「今月」の印は別の切り替えにして、出さない */window.__PKBON=false;</script><link rel="preconnect" href="https://drive.google.com" crossorigin><link rel="preconnect" href="https://drive.usercontent.google.com" crossorigin>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <script>try{document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
@@ -4716,6 +4716,26 @@ body.pk-open{overflow:hidden}
 #pk-ov .pk-kr .g,#pk-ov .pk-kr .w{margin-top:0}
 #pk-ov .pk-a2{grid-template-columns:1fr 1fr}
 }
+
+/* つながりの図（11:06 施設長「図もあっていい」）: ゴール → 力を入れる2つ → 毎日の場面 → 毎月の数字。画面の部品で作る（言語を切り替えると文字も変わる）。金額は入れない */
+#pk-ov .pk-tr{margin:6px 0 16px;padding:16px 12px;border-radius:16px;background:#fbf8f0;border:1px solid #e6dcc4;text-align:center}
+#pk-ov .pk-tr button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;width:100%;margin:0}
+#pk-ov .pk-tg{display:block;max-width:340px;margin:0 auto!important;padding:12px 14px;border:0;border-radius:12px;background:#5b3a8c;color:#fff;font-size:19px;font-weight:700;letter-spacing:.06em;line-height:1.4}
+#pk-ov .pk-tg small,#pk-ov .pk-tf small{display:block;font-size:11.5px;font-weight:400;letter-spacing:.08em;opacity:.9}
+#pk-ov .pk-ln{width:2px;height:16px;margin:0 auto;background:#b9ad92}
+#pk-ov .pk-tr2{display:grid;grid-template-columns:1fr;gap:0}
+#pk-ov .pk-tf{display:block;padding:11px 12px;border:0;border-radius:12px;background:#27508a;color:#fff;font-size:16px;font-weight:700;line-height:1.4}
+#pk-ov .pk-cap{display:block;margin:0 0 6px;font-size:11.5px;letter-spacing:.1em;color:#8a6d2c;font-weight:700}
+#pk-ov .pk-row{display:grid;grid-template-columns:1fr;gap:6px}
+#pk-ov .pk-tb{display:block;padding:9px 10px;border:1px solid #cfc4a8;border-radius:10px;background:#fff;color:#1d2440;font-size:13.5px;line-height:1.45}
+#pk-ov .pk-tb.k{border-style:dashed;background:#f7f9fc;border-color:#9fb3cf;color:#27508a;font-weight:700}
+@media(min-width:900px){
+#pk-ov .pk-tr{padding:20px 20px 22px}
+#pk-ov .pk-tr2{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px;position:relative}
+#pk-ov .pk-tr2::before{content:"";position:absolute;top:0;left:calc((100% - 28px)*.2);right:calc((100% - 28px)*.3);border-top:2px solid #b9ad92}
+#pk-ov .pk-row{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+#pk-ov .pk-row .pk-tb{display:flex;align-items:center;justify-content:center;min-height:58px}
+}
 </style>
 <script id="pk-js">(function(){
 function api(){var r=google.script.run;return (typeof mhApi==="function")?mhApi(r):r;}
@@ -4729,13 +4749,13 @@ var V={d:null,busy:0,err:"",pin:"",pinOpen:0,pinBusy:0,pinErr:"",tm:0,sec:""};
 var F=null;try{var c0=JSON.parse(localStorage.getItem("mh_pkf")||"null");if(c0&&c0.m===jm()&&c0.key)F=c0;}catch(e){}
 /* ---- ホームの帯「今月の心がけ」: 高さを最初から取っておき、文言があとから届いても下の枠が動かないようにする ---- */
 function bandH(){var f=F&&F[lang()];return '<span class="pb-k">'+E(L("今月の心がけ","This month's focus","本月的心得"))+'</span>'+(f&&f[0]?'<span class="pb-t">'+E(f[0])+'</span><span class="pb-x">'+E(f[1]||"")+'</span>':'');}
-function band(){var b=document.getElementById("pk-band");if(!window.__PKON){if(b)b.remove();return;}var mn=document.getElementById("home-main"),home=false;try{home=S.view==="home";}catch(e){}
+function band(){var b=document.getElementById("pk-band");if(!window.__PKON||!window.__PKBON){if(b)b.remove();return;}var mn=document.getElementById("home-main"),home=false;try{home=S.view==="home";}catch(e){}
  if(!mn||!home){if(b)b.remove();return;}
  if(!b){b=document.createElement("button");b.type="button";b.id="pk-band";b.addEventListener("click",function(){window.pkOpen("3");});}
  if(b.parentNode!==mn||mn.firstChild!==b)mn.insertBefore(b,mn.firstChild);
  var l=lang(),h=bandH();if(b.getAttribute("data-l")!==l)b.setAttribute("data-l",l);if(b.__h!==h){b.innerHTML=h;b.__h=h;}}
 window.__pkBand=band;
-function loadF(){if(!window.__PKON)return;try{api().withSuccessHandler(function(v){if(v&&v.m){F=v.key?v:null;try{localStorage.setItem("mh_pkf",JSON.stringify(v));}catch(e){}band();}}).withFailureHandler(function(){}).pkFocus();}catch(e){}}
+function loadF(){if(!window.__PKON||!window.__PKBON)return;try{api().withSuccessHandler(function(v){if(v&&v.m){F=v.key?v:null;try{localStorage.setItem("mh_pkf",JSON.stringify(v));}catch(e){}band();}}).withFailureHandler(function(){}).pkFocus();}catch(e){}}
 /* ---- ページ ---- */
 function rs(sec,kind){return ((V.d&&V.d.rows)||[]).filter(function(r){return r.sec===sec&&(!kind||r.kind===kind);});}
 function T(r,i){var a=(r&&(r[lang()]||r.ja))||[];return a[i]||((r&&r.ja&&r.ja[i])||"");}
@@ -4745,14 +4765,20 @@ function H2(sec){var h=rs(sec,"h")[0];return h?'<h2 id="pk-s'+sec+'">'+E(T(h,0))
 function admH(){var d=V.d||{};if(d.adm)return '<div class="pk-adm"><span class="ok">'+E(L("金額を表示しています（総務）","Amounts are shown (admin)","正在显示金额（总务）"))+'</span><button type="button" data-pk="hide">'+E(L("金額を隠す","Hide amounts","隐藏金额"))+'</button></div>';
  if(!V.pinOpen)return '<div class="pk-adm"><span>'+E(L("売上などの金額は、総務の暗証番号を入れた方だけに表示します。","Sales amounts are shown only after entering the admin passcode.","销售额等金额，仅在输入总务密码后显示。"))+'</span><button type="button" data-pk="pin">'+E(L("金額を見る（総務）","Show amounts (admin)","查看金额（总务）"))+'</button></div>';
  return '<div class="pk-adm"><input id="pk-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="'+E(L("暗証番号","Passcode","密码"))+'"><button type="button" class="on" data-pk="go">'+E(V.pinBusy?L("確認中…","Checking…","确认中…"):L("開く","Open","打开"))+'</button><button type="button" data-pk="cancel">'+E(L("やめる","Cancel","取消"))+'</button>'+(V.pinErr?'<span class="er">'+E(V.pinErr)+'</span>':'')+'</div>';}
+var TREE=[["f1",["s3","s5"],["k1","k2"]],["f2",["s1","s2","s4"],["k4","k5"]]];
+function treeH(){var d=V.d,by={};(d.rows||[]).forEach(function(r){by[r.key]=r;});var g=by.g;if(!g)return "";
+ var bx=function(k,sec,cls){var r=by[k];return r?'<button type="button" class="pk-tb'+(cls||'')+'" data-pk="jump" data-s="'+sec+'">'+E(T(r,0))+'</button>':'';};
+ var h='<div class="pk-tr"><button type="button" class="pk-tg" data-pk="jump" data-s="1"><small>'+E(L("1年のゴール（KGI）","Goal for the year (KGI)","一年的目标（KGI）"))+'</small>'+E(T(g,0))+'</button><div class="pk-ln"></div><div class="pk-tr2">';
+ TREE.forEach(function(t){var f=by[t[0]];if(!f)return;h+='<div class="pk-br"><div class="pk-ln"></div><button type="button" class="pk-tf" data-pk="jump" data-s="2"><small>'+E(L("力を入れること","Focus","重点"))+'</small>'+E(T(f,0))+'</button><div class="pk-ln"></div><span class="pk-cap">'+E(L("毎日の仕事で意識する場面","Situations in daily work","每天工作中要注意的场合"))+'</span><div class="pk-row" style="--n:'+t[1].length+'">'+t[1].map(function(k){return bx(k,"3");}).join("")+'</div><div class="pk-ln"></div><span class="pk-cap">'+E(L("毎月確かめる数字","Numbers checked monthly","每月确认的数字"))+'</span><div class="pk-row" style="--n:'+t[2].length+'">'+t[2].map(function(k){return bx(k,"4"," k");}).join("")+'</div></div>';});
+ return h+'</div></div>';}
 function bodyH(){var d=V.d;if(!d)return '<div class="pk-note">'+E(V.err||L("読み込んでいます…","Loading…","加载中…"))+'</div>';
  var h='',t=rs("0","title")[0],ld=rs("0","lead")[0];
- h+='<h1>'+E(T(t,0))+'</h1><p class="pk-lead">'+B(T(ld,0))+'</p>'+admH();
+ h+='<h1>'+E(T(t,0))+'</h1><p class="pk-lead">'+B(T(ld,0))+'</p>'+treeH()+admH();
  var g=rs("1","goal")[0],gs=Sx(g);
  h+='<div class="pk-g12"><div>'+H2("1")+'<div class="pkz-c pk-goal"><b class="t">'+E(T(g,0))+'</b>'+(gs?'<div class="m">'+E(gs)+'</div>':'')+'</div></div><div>'+H2("2")+'<div class="pk-f2">';
  rs("2","focus").forEach(function(r){var s=Sx(r);h+='<div class="pkz-c pk-foc"><b class="t">'+E(T(r,0))+'</b><small>'+E(T(r,1))+'</small><p>'+E(T(r,2))+'</p>'+(s?'<div class="m">'+E(s)+'</div>':'')+'</div>';});
  h+='</div>';rs("2","keep").forEach(function(r){h+='<div class="pkz-c pk-keep">'+E(T(r,0))+'</div>';});h+='</div></div>';
- h+=H2("3")+'<div class="pk-sc">';rs("3","scene").forEach(function(r){var now=d.now&&d.now===r.key;h+='<div class="pkz-c'+(now?' now':'')+'">'+(now?'<i>'+E(L("今月の心がけ","This month","本月"))+'</i>':'')+'<b class="t">'+E(T(r,0))+'</b><p>'+E(T(r,1))+'</p></div>';});h+='</div>';
+ h+=H2("3")+'<div class="pk-sc">';rs("3","scene").forEach(function(r){var now=window.__PKBON&&d.now&&d.now===r.key;h+='<div class="pkz-c'+(now?' now':'')+'">'+(now?'<i>'+E(L("今月の心がけ","This month","本月"))+'</i>':'')+'<b class="t">'+E(T(r,0))+'</b><p>'+E(T(r,1))+'</p></div>';});h+='</div>';
  var kh=rs("4","kh")[0];h+=H2("4")+'<div class="pk-kp">'+(kh?'<div class="pk-kr hd"><div>'+E(T(kh,0))+'</div><div>'+E(T(kh,1))+'</div><div>'+E(T(kh,2))+'</div></div>':'');
  rs("4","kpi").forEach(function(r){h+='<div class="pk-kr'+(r.adm?' ad':'')+'"><div class="n">'+E(T(r,0))+(r.adm?'<span class="pk-tag">'+E(L("総務のみ","Admin only","仅总务"))+'</span>':'')+'</div><div class="g">'+E(T(r,1))+'</div><div class="w">'+E(T(r,2))+'</div></div>';});h+='</div>';
  h+=H2("5")+'<div class="pk-a2">';var open=0;rs("5").forEach(function(r){if(r.kind==="grp"){if(open)h+='</ul></div>';h+='<div class="pkz-c"><b class="t">'+E(T(r,0))+'</b><ul>';open=1;}else if(r.kind==="act"&&open){var o=Ow(r);h+='<li><em>'+E(r.key)+'.</em><span>'+E(T(r,0))+'<small class="'+(o?'':'un')+'">'+E(L("担当：","Owner: ","负责人：")+(o||L("未定","not decided","未定")))+'</small></span></li>';}});if(open)h+='</ul></div>';h+='</div>';
@@ -4773,12 +4799,12 @@ function hide(){clearTimeout(V.tm);V.pin="";V.pinOpen=0;V.pinErr="";if(V.d&&V.d.
 function close(){var o=document.getElementById("pk-ov");if(o)o.remove();document.body.classList.remove("pk-open");clearTimeout(V.tm);V.pin="";V.pinOpen=0;V.pinErr="";V.pinBusy=0;if(V.d&&V.d.adm)V.d=null;}
 window.pkOpen=function(sec){if(!window.__PKON)return;var o=document.getElementById("pk-ov");if(!o){o=document.createElement("div");o.id="pk-ov";
   o.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pk]");if(!b)return;var a=b.getAttribute("data-pk");
-   if(a==="close")close();else if(a==="pin"){V.pinOpen=1;V.pinErr="";V.__f=1;draw();}else if(a==="cancel"){V.pinOpen=0;V.pinErr="";draw();}else if(a==="hide")hide();
+   if(a==="close")close();else if(a==="jump"){var js=document.getElementById("pk-s"+b.getAttribute("data-s"));if(js)try{js.scrollIntoView({behavior:"smooth"});}catch(x){js.scrollIntoView();}}else if(a==="pin"){V.pinOpen=1;V.pinErr="";V.__f=1;draw();}else if(a==="cancel"){V.pinOpen=0;V.pinErr="";draw();}else if(a==="hide")hide();
    else if(a==="go"){if(V.pinBusy)return;var el=document.getElementById("pk-pin"),p=String((el&&el.value)||"").trim();if(!p){V.pinErr=L("暗証番号を入れてください。","Please enter the passcode.","请输入密码。");V.__f=1;draw();return;}V.pinBusy=1;V.pinErr="";draw();load(p);}});
   o.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="pk-pin"){var g=o.querySelector('[data-pk="go"]');if(g)g.click();}});
   document.body.appendChild(o);document.body.classList.add("pk-open");}
  V.sec=sec?String(sec):"";draw();if(!V.d)load("");else if(V.sec)draw();};
-if(window.__PKON){setTimeout(function(){try{band();loadF();}catch(e){}},0);}
+if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catch(e){}},0);}
 })();</script>
 </body>
 </html>
