@@ -239,11 +239,11 @@ html[lang="en"] .h{{letter-spacing:.24em;padding-left:.24em;text-align:center;li
 '''
 
 # 2026-12-18 施設長の指示: お宿の各ページに「ご宿泊の方は滝行に無料で参加できます」を入れ、滝行のページへつなぐ(時間は書かない。滝行のページで案内する)
-TKN_T = {'ja': ('ご宿泊のお客様は、敷地内のお滝場で行う滝行に、無料でご参加いただけます（前日までにお知らせください）。', '滝行について見る'),
-         'en': ('Guests staying at Meihodo can join takigyo (waterfall practice) at the waterfall on the grounds free of charge. Please let us know by the day before.', 'About takigyo'),
-         'zh-cn': ('住宿的客人可免费参加在园内瀑布场进行的瀑布修行（请于前一天告知）。', '查看瀑布修行'),
-         'zh-tw': ('住宿的客人可免費參加在園內瀑布場進行的瀑布修行（請於前一天告知）。', '查看瀑布修行'),
-         'ko': ('숙박 고객은 부지 안 폭포장에서 진행하는 폭포 수행에 무료로 참여하실 수 있습니다(전날까지 알려 주세요).', '폭포 수행 보기')}
+TKN_T = {'ja': ('ご宿泊のお客様は、毎週金曜日の朝6時半から敷地内のお滝場で行う滝行に、無料でご参加いただけます（前日までにお知らせください）。', '滝行について見る'),
+         'en': ('Guests staying at Meihodo can join the Friday morning takigyo (waterfall practice, from 6:30 a.m.) at the waterfall on the grounds free of charge. Please let us know by the day before.', 'About takigyo'),
+         'zh-cn': ('住宿的客人可免费参加每周五早上6点半开始、在园内瀑布场进行的瀑布修行（请于前一天告知）。', '查看瀑布修行'),
+         'zh-tw': ('住宿的客人可免費參加每週五早上6點半開始、在園內瀑布場進行的瀑布修行（請於前一天告知）。', '查看瀑布修行'),
+         'ko': ('숙박 고객은 매주 금요일 아침 6시 30분부터 부지 안 폭포장에서 진행하는 폭포 수행에 무료로 참여하실 수 있습니다(전날까지 알려 주세요).', '폭포 수행 보기')}
 YADO_CSS = '''<style>
 .tkn{margin:34px 0 0;padding:18px 20px;border:1px solid rgba(194,161,101,.28);font-size:14px;line-height:2;letter-spacing:.05em;color:#cfc6b4;text-align:center}
 .tkn a{display:inline-block;margin-top:6px;padding:2px 2px 6px;letter-spacing:.2em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}
