@@ -361,6 +361,35 @@ NEW['ko'] = dict(
 )
 for _k in T: T[_k].update(NEW[_k])
 
+# 2026-12-18 施設長の指示: 土台は集いのまま、入口を3つ(研修・旅行・教育旅行)に分ける。研修には時間割の例を付ける。30名を超える団体の受け方は確認中(今は「ご相談ください」)
+USE = {}
+USE['ja'] = dict(h_use='目的に合わせて', tt='時間割の例（1泊2日）', over=('30名を超える団体', '約30名を超える場合は、ご相談ください。'), items=[
+ ('kenshu', '研修', '研修・社員研修', ['武道場を研修の会場に使えます（座る形で約50名・23時まで・有料）。', '弓道・居合道・茶道・和太鼓などの体験を、研修の中身に組み込めます。', 'お支払いは請求書で承ります。平日のご利用もご相談ください。'],
+  [('15:00', 'チェックイン、大太鼓のお迎え'), ('16:00', '武道場で研修（2時間）'), ('18:30', '料亭で夕食'), ('20:00', '焚き火、または武道場で懇親'), ('6:30', '朝の滝行（希望の方）'), ('7:30', '朝食'), ('9:00', '体験（弓道・茶道など 60〜90分）'), ('11:00', 'チェックアウト')]),
+ ('ryoko', '旅行', '社員旅行・グループ旅行', ['下の見積もりで、1名あたりの目安がその場で分かります。', '棟の分け方は自由です。部署ごと、家族ごとに分かれて泊まれます。', '夕食は料亭で懐石または鮨。夜は焚き火を囲めます。'], []),
+ ('kyoiku', '教育旅行', '学校・旅行会社の方へ', ['先生と生徒で棟を分けて泊まれます。', '敷地内に中型バスが入れます（2台まで）。', '体験は指導者のもとで行い、稽古着と道具は鳴鳳堂で用意します。侍体験などの内容と進め方は、人数に合わせてご相談します。'], [])])
+USE['en'] = dict(h_use='By purpose', tt='Sample timetable (2 days, 1 night)', over=('Groups of more than 30', 'Please ask us about groups of more than about 30.'), items=[
+ ('kenshu', 'Training', 'Corporate training and retreats', ['The dojo can be used as your training venue (about 50 seated, until 23:00, charged).', 'Experiences such as kyudo, iaido, tea ceremony and taiko can be built into the programme.', 'Payment by invoice. Ask us about weekday stays.'],
+  [('15:00', 'Check-in and the great drum'), ('16:00', 'Training session in the dojo (2 hours)'), ('18:30', 'Dinner at the ryotei'), ('20:00', 'Campfire, or a reception in the dojo'), ('6:30', 'Morning takigyo (optional)'), ('7:30', 'Breakfast'), ('9:00', 'Experience (kyudo, tea and others, 60–90 min)'), ('11:00', 'Check-out')]),
+ ('ryoko', 'Trips', 'Company trips and group travel', ['The quote below gives a per-person guide on the spot.', 'Allocate the houses as you like: by team or by family.', 'Dinner is kaiseki or sushi at the ryotei, with a campfire in the evening.'], []),
+ ('kyoiku', 'School trips', 'For schools and travel agents', ['Teachers and students can stay in separate houses.', 'Mid-size coaches can enter the estate (up to 2).', 'Experiences are led by instructors, and we provide the practice wear and equipment. We plan the samurai experience and others to suit your numbers.'], [])])
+USE['zh-cn'] = dict(h_use='按目的选择', tt='日程示例（两天一晚）', over=('超过30位的团体', '超过约30位时，请与我们商量。'), items=[
+ ('kenshu', '研修', '企业研修、员工培训', ['武道场可作为研修会场（坐着约50位，至23点，另收费）。', '弓道、居合道、茶道、和太鼓等体验，可纳入研修内容。', '可凭请款单付款。平日使用也欢迎咨询。'],
+  [('15:00', '入住，大太鼓迎接'), ('16:00', '在武道场研修（2小时）'), ('18:30', '在料亭晚餐'), ('20:00', '篝火，或在武道场交流'), ('6:30', '清晨的瀑布修行（自愿）'), ('7:30', '早餐'), ('9:00', '体验（弓道、茶道等 60〜90分钟）'), ('11:00', '退房')]),
+ ('ryoko', '旅行', '员工旅行、团体旅行', ['用下方的估价，可当场了解每位的参考费用。', '分栋方式自由，可按部门或家庭分开入住。', '晚餐在料亭享用怀石或寿司，夜晚可围着篝火。'], []),
+ ('kyoiku', '教育旅行', '致学校与旅行社', ['老师与学生可分栋入住。', '中型巴士可驶入园内（最多2辆）。', '体验由指导者带领，练习服与用具由鸣凤堂准备。侍体验等的内容与进行方式，将按人数商量。'], [])])
+USE['zh-tw'] = dict(h_use='依目的選擇', tt='行程範例（兩天一夜）', over=('超過30位的團體', '超過約30位時，請與我們商量。'), items=[
+ ('kenshu', '研修', '企業研修、員工訓練', ['武道場可作為研修會場（坐著約50位，至23點，另收費）。', '弓道、居合道、茶道、和太鼓等體驗，可納入研修內容。', '可憑請款單付款。平日使用也歡迎詢問。'],
+  [('15:00', '入住，大太鼓迎接'), ('16:00', '在武道場研修（2小時）'), ('18:30', '在料亭晚餐'), ('20:00', '篝火，或在武道場交流'), ('6:30', '清晨的瀑布修行（自由參加）'), ('7:30', '早餐'), ('9:00', '體驗（弓道、茶道等 60〜90分鐘）'), ('11:00', '退房')]),
+ ('ryoko', '旅行', '員工旅遊、團體旅行', ['用下方的估價，可當場了解每位的參考費用。', '分棟方式自由，可依部門或家庭分開入住。', '晚餐在料亭享用懷石或壽司，夜晚可圍著篝火。'], []),
+ ('kyoiku', '教育旅行', '致學校與旅行社', ['老師與學生可分棟入住。', '中型巴士可駛入園內（最多2輛）。', '體驗由指導者帶領，練習服與用具由鳴鳳堂準備。侍體驗等的內容與進行方式，將依人數商量。'], [])])
+USE['ko'] = dict(h_use='목적에 맞게', tt='시간표 예시(1박 2일)', over=('30명을 넘는 단체', '약 30명을 넘는 경우에는 상담해 주세요.'), items=[
+ ('kenshu', '연수', '기업 연수·사원 연수', ['무도장을 연수 장소로 쓸 수 있습니다(앉는 형태로 약 50명, 23시까지, 유료).', '궁도·이아이도·다도·와다이코 등의 체험을 연수 내용에 넣을 수 있습니다.', '결제는 청구서로 받습니다. 평일 이용도 상담해 주세요.'],
+  [('15:00', '체크인, 큰 북의 맞이'), ('16:00', '무도장에서 연수(2시간)'), ('18:30', '요정에서 저녁 식사'), ('20:00', '모닥불 또는 무도장에서 교류'), ('6:30', '아침 폭포 수행(희망자)'), ('7:30', '아침 식사'), ('9:00', '체험(궁도·다도 등 60〜90분)'), ('11:00', '체크아웃')]),
+ ('ryoko', '여행', '사원 여행·단체 여행', ['아래 견적에서 1인당 기준 금액을 바로 알 수 있습니다.', '동 배정은 자유입니다. 부서별, 가족별로 나누어 묵을 수 있습니다.', '저녁은 요정에서 가이세키 또는 스시. 밤에는 모닥불을 둘러쌉니다.'], []),
+ ('kyoiku', '교육여행', '학교·여행사 담당자께', ['선생님과 학생이 동을 나누어 묵을 수 있습니다.', '부지 안에 중형 버스가 들어올 수 있습니다(2대까지).', '체험은 지도자가 이끌며, 수련복과 도구는 메이호도가 준비합니다. 사무라이 체험 등의 내용과 진행은 인원에 맞춰 상담합니다.'], [])])
+for _k in T: T[_k]['use'] = USE[_k]; T[_k]['rows'] = T[_k]['rows'][:1] + [USE[_k]['over']] + T[_k]['rows'][1:]
+
 # 2026-12-18 施設長の指示: 集いのページのデザインをほかのページ(体験・お宿の詳細ページ)と同じにする。
 # 体験の詳細ページ(sample/<lang>/taiken-samurai.html)を型に使い、同じ部品(写真の見出し・流れ・料金の行・注意書き)で組む。問い合わせフォームの仕組みは contact.html から持ってくる
 CSS = """<style>
@@ -371,6 +400,7 @@ CSS = """<style>
 .ts .flow2.tx b{font:300 15px/1.6 "Noto Serif JP",serif;letter-spacing:.12em;text-align:left}
 .ts .flow2 em{font-style:normal;font-size:11.5px;letter-spacing:.1em;border:1px solid rgba(194,161,101,.7);color:var(--kin);padding:1px 7px;margin-left:10px;vertical-align:2px;white-space:nowrap}
 .ts .flow2 img{display:block;width:100%;max-width:460px;aspect-ratio:16/9;object-fit:cover;margin-top:14px;filter:saturate(.92) brightness(.9)}
+.ts .jump{margin:26px auto 0}.ts .use{margin:0 0 46px}.ts .use h3{margin:0;font-weight:300;font-size:24px;letter-spacing:.3em;padding-left:.3em;text-align:center}.ts .use .who{margin:8px 0 6px;text-align:center;font-size:14px;letter-spacing:.14em;color:var(--kin)}.ts .use{scroll-margin-top:90px}.ts .use h4{margin:26px 0 8px;font-weight:300;font-size:14.5px;letter-spacing:.18em;color:var(--kami2);text-align:center}.ts .flow2.tt li{grid-template-columns:66px 1fr;padding:12px 4px}.ts .flow2.tt b{font-size:20px;text-align:left}.ts .flow2.tt strong{margin:0;font-weight:300;font-size:15.5px;letter-spacing:.08em}
 .ts h3.d2{margin:44px 0 12px;font-weight:300;font-size:16.5px;letter-spacing:.2em;color:var(--kami2);text-align:center}
 .ts .place.multi{grid-template-columns:repeat(3,1fr)}.ts .place a{color:inherit;text-decoration:none}
 .ts .price dt small{display:block;margin-top:4px;font-size:13px;color:var(--kami2);letter-spacing:.06em}.ts .price dd small{display:block;margin:4px 0 0;text-align:right}
@@ -409,7 +439,15 @@ def build(lang):
     P.append('<section class="lead f">' + ''.join(f'<p>{E(x.strip())}</p>' for x in sents) + '</section><i class="sen" aria-hidden="true"></i>')
     P.append(f'<div class="cta f"><b>{E(t["cta_from"])}</b><small>{E(t["cta_basis"])}</small><a class="go" href="#calc">{E(t["cta_btn"])}</a></div>')
     P.append('<dl class="facts f">' + ''.join(f'<div><dt>{E(b)}</dt><dd>{E(a)}</dd></div>' for a, b in t['stats']) + '</dl>')
+    u = t['use']
+    P.append('<nav class="others jump f" aria-label="' + E(u['h_use']) + '">' + ''.join(f'<a href="#{k}">{E(n)}</a>' for k, n, *_ in u['items']) + '</nav>')
     P.append(f'<h2 class="h f">{E(t["h_about"])}</h2><section class="body f"><p>{E(t["about"])}</p></section><div class="learn f">' + ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in t['pillars']) + '</div>')
+    us = ''
+    for k, n, who, pts, tt in u['items']:
+        us += f'<section class="use f" id="{k}"><h3>{E(n)}</h3><p class="who">{E(who)}</p><ul class="notes">' + ''.join(f'<li>{E(x)}</li>' for x in pts) + '</ul>'
+        if tt: us += f'<h4>{E(u["tt"])}</h4><ol class="flow2 tt">' + ''.join(f'<li><b>{a}</b><div><strong>{E(x)}</strong></div></li>' for a, x in tt) + '</ol>'
+        us += '</section>'
+    P.append(f'<h2 class="h f">{E(u["h_use"])}</h2>{us}')
     d = ''
     for tm, dd, h, p, opt, im in t['day']:
         sm = f'<small>{E(t["day1"] if dd == 1 else t["day2"])}</small>' if dd else ''
