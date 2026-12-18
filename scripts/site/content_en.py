@@ -314,7 +314,9 @@ ABOUT = dict(
   ('koro', 'KORO', 'Drum Tower', 'A tower on high ground looking over the grounds. A drum is kept here.'),
  ],
  h_next='At Meihodo', n_michi='Experiences', n_yado='Villas', n_shoku='Restaurant', n_access='Access',
- top_txt='<p>A quiet place,<br>held by the mountains of Aso.</p>\n      <p>Martial arts, tea ceremony, taiko, takigyo.<br>And places to stay, and a restaurant.</p>\n      <p>All of it stands within a single estate.</p>\n      <p>Many forms of Japanese culture,<br>in one place.</p>',
+ # 2026-12-18 施設長の決定: 見出しは「鳴鳳堂」をやめ「現代の桃源郷を目指して。」(名前がロゴ・見出し・ボタンで重なるため)。農業は来年からなので書かない
+ top_h='<span>Towards a modern-day</span><span>Tōgenkyō</span>', top_note='<p class="tgn rv">Tōgenkyō: the hidden, peaceful village of an old tale.</p>',
+ top_txt='<p><span class="nw">A single estate, </span><span class="nw">held by the mountains of Aso.</span></p>\n      <p><span class="nw">Martial and cultural arts are practised here, </span><span class="nw">and there are villas to stay in and a restaurant.</span></p>\n      <p><span class="nw">Towards a place where Japanese culture lives </span><span class="nw">in clothing, food and home.</span></p>',
  go='About Meihodo',
 )
 

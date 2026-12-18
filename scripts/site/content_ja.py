@@ -323,7 +323,9 @@ ABOUT = dict(
   ('koro', 'KORO', '鼓楼', '敷地を見渡せる高台にある楼です。太鼓を据えています。'),
  ],
  h_next='鳴鳳堂で過ごす', n_michi='体験', n_yado='お宿', n_shoku='料亭', n_access='アクセス',
- top_txt='<p><span class="nw">阿蘇の山々に抱かれた、</span><span class="nw">静かな地。</span></p>\n      <p><span class="nw">武道、茶道、和太鼓、滝行。</span><span class="nw">そして、宿と料亭。</span></p>\n      <p><span class="nw">そのすべてが、</span><span class="nw">ひとつの敷地の中にあります。</span></p>\n      <p><span class="nw">さまざまな日本文化を、</span><span class="nw">一か所で体験していただけます。</span></p>',
+ # 2026-12-18 施設長の決定: 見出しは「鳴鳳堂」をやめ「現代の桃源郷を目指して。」(名前がロゴ・見出し・ボタンで重なるため)。農業は来年からなので書かない
+ top_h='<span>現代の桃源郷を</span><span>目指して。</span>', top_note='',
+ top_txt='<p><span class="nw">阿蘇の山々に抱かれた、</span><span class="nw">ひとつの敷地。</span></p>\n      <p><span class="nw">武道や文化の稽古があり、</span><span class="nw">宿と料亭があります。</span></p>\n      <p><span class="nw">衣食住のすべてに、</span><span class="nw">日本文化が生きる場所へ。</span></p>',
  go='鳴鳳堂について',
 )
 

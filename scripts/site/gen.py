@@ -409,7 +409,7 @@ def page_parts(C, P):
         s = s.replace('{{acc_foot}}', C['ACCESS']['foot'])
         s = s.replace('{{privacy_foot}}', LEGAL.PRIVACY[C['LANGKEY']]['foot']).replace('{{cancel_block}}', cancel_block(C))
         s = s.replace('{{contact_foot}}', EXTRAM.T[C['LANGKEY']]['c_foot']).replace('{{company_foot}}', EXTRAM.T[C['LANGKEY']]['co_foot']).replace('{{youtube}}', EXTRAM.YOUTUBE).replace('{{around_foot}}', NEARM.T[C['LANGKEY']]['foot'])
-        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
+        s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt']).replace('{{about_h}}', C['ABOUT']['top_h']).replace('{{about_note}}', C['ABOUT']['top_note'])
         s = s.replace('{{takigyo_guide}}', {'ja': '滝行部の活動', 'en': 'Takigyo group', 'zh-cn': '瀑布修行部的活动', 'zh-tw': '瀑布修行部的活動', 'ko': '폭포 수행부 활동'}[C['LANGKEY']])   # 2026-12-18 施設長の指示: ご案内に滝行部の活動・Instagram・YouTube
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())

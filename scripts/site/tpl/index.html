@@ -113,7 +113,7 @@ a{color:inherit;text-decoration:none}
 <section class="ma meiho" id="meiho">
   <div class="bg" role="img" aria-label="{{about_alt}}"></div>
   <div class="box">
-    <small class="rv">ABOUT</small><span class="en rv" lang="en">MEIHODO</span><h2>鳴鳳堂</h2>
+    <small class="rv">ABOUT</small><h2 class="tg">{{about_h}}</h2>{{about_note}}
     <div class="txt rv">
       {{about_txt}}
     </div>
@@ -147,6 +147,10 @@ a{color:inherit;text-decoration:none}
 .shoku .bg{background-image:url("{{P}}images/zz/shoku.webp");--p:50% 50%}
 .meiho{--side:0deg}.meiho .box{align-items:center;text-align:center;justify-content:flex-end;padding-bottom:clamp(70px,12vh,130px);background:linear-gradient(0deg,rgba(11,14,23,.86),rgba(11,14,23,0) 58%)}
 .meiho .bg{background-image:url("{{P}}images/zz/shikichi2.webp");--p:50% 50%}
+.meiho h2.tg{font-size:30px!important;letter-spacing:.16em;padding-left:.16em;line-height:1.6;margin-bottom:26px}
+.meiho .tgn{font-size:13px;letter-spacing:.06em;color:var(--kami2);margin:-14px 0 22px;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+@media (max-width:900px){.meiho h2.tg{letter-spacing:.2em;padding-left:.2em}.meiho h2.tg span{display:block}}
+html[lang="en"] .meiho h2.tg{font-size:26px!important;letter-spacing:.08em;padding-left:0}html[lang="ko"] .meiho h2.tg{font-size:27px!important;letter-spacing:.06em;padding-left:0}
 @media (min-width:601px){.meiho .box>small{display:none}}@media (max-width:600px){.ma .en2{display:none}}.ma .en{font:500 13px/1 "Cormorant Garamond",serif;letter-spacing:.6em;padding-left:.6em;color:var(--kin);text-shadow:0 1px 12px rgba(0,0,0,.8);margin-bottom:-2px}.meiho h2{font-size:clamp(42px,4.8vw,72px);letter-spacing:.2em;padding-left:.2em;line-height:1.2}
 .ma::before{content:"";position:absolute;inset:0;z-index:-3;background:var(--yami)}
 @media (max-width:600px){
