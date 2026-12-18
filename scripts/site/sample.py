@@ -143,7 +143,7 @@ DAYS = [
    ('13:30', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai2.webp', 'taiken-samurai.html', '侍体験を見る'),
    ('16:30', 'チェックイン', '一棟貸しの宿泊棟へ。お風呂は、阿蘇の水を沸かしたお湯です（温泉ではありません）。', 'images/yado/korokan-0.webp', 'yado.html', 'お宿を見る'),
    ('18:30', '夕食', '料亭 鳴鳳堂で、阿蘇と熊本の食材を使った夕食を。目の前で職人が握る鮨割烹コースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
-  [('7:00', '滝行', '朝7時からの滝行です。参加は自由で、ご参加の場合は前日までにお知らせください。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
+  [('6:30', '滝行', '毎週金曜日の朝6時半からの滝行です。参加は自由で、ご参加の場合は前日までにお知らせください。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、無料でご参加いただけます。金曜日以外の日は、時間をご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
    ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
    ('9:30', 'お好きな体験', '10種類の体験から、お好きなものをひとつお選びください。たとえば、黒い盆の上に白い砂と石で景色を描く盆石（60分）など。', 'images/experience/bonseki.webp', 'michi.html', '体験の一覧を見る'),
    ('11:00', 'チェックアウト', 'フロントで鍵をお返しします。事前にご連絡いただければ、JR市ノ川駅・阿蘇駅まで無料でお送りします。', None, 'access.html', 'アクセスを見る')]]),
@@ -152,7 +152,7 @@ DAYS = [
    ('15:30', '大太鼓の紹介', 'スタッフの案内で、世界最大級の大太鼓をご紹介します。', 'images/experience/odaiko.webp', 'about.html', '鳴鳳堂について'),
    ('16:30', 'お好きな体験', '10種類の体験から、お好きなものをひとつお選びください。たとえば、黒い盆の上に白い砂と石で景色を描く盆石（60分）など。', 'images/experience/bonseki.webp', 'michi.html', '体験の一覧を見る'),
    ('18:30', '夕食', '料亭 鳴鳳堂で、阿蘇と熊本の食材を使った夕食を。目の前で職人が握る鮨割烹コースもお選びいただけます。', 'images/restaurant/kaiseki.jpg', 'shoku.html', '料亭を見る')],
-  [('7:00', '滝行', '朝7時からの滝行です。参加は自由で、ご参加の場合は前日までにお知らせください。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、この朝の滝行に無料でご参加いただけます。ほかの時間をご希望の場合は、ご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
+  [('6:30', '滝行', '毎週金曜日の朝6時半からの滝行です。参加は自由で、ご参加の場合は前日までにお知らせください。滝行の服に着替えてお滝場へ。講師の手本のあと、ご自身で滝に入り、呼吸と心を整えます（60分）。ご宿泊のお客様は、無料でご参加いただけます。金曜日以外の日は、時間をご相談ください。', 'images/experience/takigyo.webp', 'taiken-takigyo.html', '滝行の体験を見る'),
    ('8:00', '朝食', '料亭で、和朝食をご用意します。', 'images/restaurant/breakfast.webp', None, None),
    ('9:30', '侍体験', '武道着に着替え、居合道・茶の湯・弓道・大太鼓を順に体験します（約3時間）。', 'images/experience/samurai2.webp', 'taiken-samurai.html', '侍体験を見る'),
    ('12:30', 'ご出発', 'チェックアウトは、侍体験の前に済ませていただくか、次のご予約の状況によりレイトチェックアウトでご案内します。', None, 'access.html', 'アクセスを見る')]])]}),
@@ -163,8 +163,8 @@ DAY = [x for _, _, _, ds in DAYS[1:2] for d in (ds if isinstance(ds, list) else 
 # 旅の始まりに入れる内容: 体験名・日(0=1日目)・時刻(分)、気になる場所、お食事のプラン(2=朝夕2食付き)
 PLANP = {'yukkuri': {'t': '阿蘇を巡る', 'x': [], 's': ['阿蘇神社', '草千里ヶ浜', '大観峰', '押戸石の丘'], 'plan': 2},
          'sukoshi': {'t': '道に触れる', 'x': [['kyudo', 1, 570]], 's': [], 'plan': 2},
-         'jikkuri-0': {'t': '道に浸る（侍体験から始める）', 'x': [['samurai', 0, 810], ['takigyo', 1, 420]], 's': [], 'plan': 2, 'free': 1, 'opt': 1, 'ci': 16.5},
-         'jikkuri-1': {'t': '道に浸る（侍体験を二日目にする）', 'x': [['takigyo', 1, 420], ['samurai', 1, 570]], 's': [], 'plan': 2, 'free': 1, 'opt': 1}}
+         'jikkuri-0': {'t': '道に浸る（侍体験から始める）', 'x': [['samurai', 0, 810], ['takigyo', 1, 390]], 's': [], 'plan': 2, 'free': 1, 'opt': 1, 'ci': 16.5},
+         'jikkuri-1': {'t': '道に浸る（侍体験を二日目にする）', 'x': [['takigyo', 1, 390], ['samurai', 1, 570]], 's': [], 'plan': 2, 'free': 1, 'opt': 1}}
 
 def plan_page(P, k, exps=None, lang='ja'):
     import content_ja as _cj
@@ -178,7 +178,7 @@ def plan_page(P, k, exps=None, lang='ja'):
         xs = PLANP[key]['x']
         if not xs:
             return 'このプランに、体験の料金はかかりません。宿泊の料金は、日にちと棟を選ぶと表示します。'
-        t = '・'.join(NAME[n] + ('（ご宿泊の方は朝7時の回が無料）' if n == 'takigyo' else f' ¥{PRICE[n]:,}') for n, _, _ in xs)
+        t = '・'.join(NAME[n] + ('（ご宿泊の方は無料。毎週金曜日は朝6時半から）' if n == 'takigyo' else f' ¥{PRICE[n]:,}') for n, _, _ in xs)
         return f'体験の料金（大人1名・税込）：{t}。宿泊の料金は、日にちと棟を選ぶと表示します。'
     def cta(key, top=False):
         if top:
@@ -684,8 +684,8 @@ const exNote=(e,a,c)=>[a?WHO(a,0)+" "+Y(exAd(e,a)*a):"",c?(e.c?WHO(0,c)+" "+Y(e.
 const PLN=(sh)=>S.ml?"お食事はあとで決める":PL[S.plan]+(DN()?"（"+(S.dc==="sushi"?(sh?"鮨割烹":"鮨割烹コース"):(sh?"割烹":"割烹コース"))+"）":""),BF=()=>S.plan===1||S.plan===2,DN=()=>S.plan===2||S.plan===3,PL=["素泊まり","朝食付き","朝夕2食付き","夕食付き"];
 const BFT=()=>S.bft!=null?S.bft:480,DNT=()=>S.dnt!=null?S.dnt:1110,HS=(a,b)=>{const r=[];for(let x=a;x<=b;x+=.5)r.push(x);return r},A=()=>S.arr==null?13:S.arr,CI=()=>Math.min(Math.max(S.ci!=null?Math.min(S.ci,20):15,S.arr!=null?S.arr:0),Math.max(20,S.arr!=null?S.arr:0));
 const tfree=(e,d)=>e.k==="takigyo"&&S.days>0&&d>0;
-function info(k,d,it){if(k[0]==="x"){const e=D.ex[+k.slice(1)],f=tfree(e,d),a=it?PA(it):S.ppl,c=it?PC(it):S.kid;return{n:e.n,th:e.i,dur:e.m,ex:e,tf:f,a:a,c:c,
-  note:t=>f&&t===420?who(a,c)+"・ご宿泊の方は朝7時の回が無料（前日までにお知らせください）":(f?"朝7時以外の時間はご相談ください・":"")+dur(e.m)+"・"+who(a,c)+(c&&!e.c?"（子どもの料金はお問い合わせください）":""),yen:t=>f&&t===420?0:exCost(e,a,c)}}
+function info(k,d,it){if(k[0]==="x"){const e=D.ex[+k.slice(1)],f=tfree(e,d),fri=!S.date||new Date(dAdd(S.date,d)+"T00:00:00").getDay()===5,a=it?PA(it):S.ppl,c=it?PC(it):S.kid;return{n:e.n,th:e.i,dur:e.m,ex:e,tf:f,a:a,c:c,
+  note:t=>f&&t===390?who(a,c)+(fri?"・ご宿泊の方は無料。毎週金曜日の朝6時半から（前日までにお知らせください）":"・ご宿泊の方は無料。金曜日以外は時間をご相談ください（前日までにお知らせください）"):(f?"朝6時半以外の時間はご相談ください・":"")+dur(e.m)+"・"+who(a,c)+(c&&!e.c?"（子どもの料金はお問い合わせください）":""),yen:t=>f&&t===390?0:exCost(e,a,c)}}
  const s=D.sp[+k.slice(1)],st=it&&it.st?it.st:(s.c==="f"?120:60);return{n:s.n,mk:MK[s.c],dur:s.m*2+st,sp:s,note:t=>"行き約"+s.m+"分・現地で約"+st+"分・帰り約"+s.m+"分（鳴鳳堂に戻るのは"+hm(t+s.m*2+st)+"ごろ）"}}
 function base(d){const n=N(),stay=S.days>0,first=d===0,last=d===n-1,fx=[];
  if(first&&stay)fx.push({s:A()*60-(S.arr==null?1:0),e:A()*60-(S.arr==null?1:0),n:"ご到着",note:"フロントで受付をします",mk:"着",arrv:1});
@@ -716,8 +716,8 @@ function stayCalc(){const src=AV||AV0;if(!src||!S.room||!S.days)return null;cons
  for(let i=0;i<S.days;i++){const rk=S.date&&AV?(AV.rank[dAdd(S.date,i)]||1):1,pp=arr[(rk-1)*6+Math.min(S.ppl,6)-1];if(!pp)ng=1;amt+=pp*S.ppl}return ng?{ng:1}:{amt:amt}}
 const PAIRS=/*NT*/[["阿蘇山 中岳火口","草千里ヶ浜",10],["大観峰","押戸石の丘",25]]/*TN*/,PAIRM=(a,b)=>{const p=PAIRS.find(p=>(p[0]===a&&p[1]===b)||(p[1]===a&&p[0]===b));return p?p[2]:0},PAIRK=k=>{if(k[0]!=="s")return null;const n=D.sp[+k.slice(1)].nj,p=PAIRS.find(p=>p[0]===n||p[1]===n);if(!p)return null;const o=p[0]===n?p[1]:p[0],i=D.sp.findIndex(x=>x.nj===o);return i<0?null:"s"+i};
 function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[],bl=fx.filter(f=>f.e>f.s||f.civ||f.n==="チェックアウト"||f.dep).map(f=>({s:f.s,e:f.civ?f.s+15:f.dep?1440:f.e}));
- const add=(I,it,ix,t)=>{const o={s:t,e:t+I.dur,n:I.n,th:I.th,mk:I.mk,note:I.note(t),ix:ix,free:I.tf&&t===420,auto:it.at==null&&!I.tf,yen:I.yen?I.yen(t):0,ex:!!I.ex,pn:I.ex?I.a+I.c:PT(),part:I.ex&&I.a+I.c<PT()};o.sp=I.sp;o.k=it.k;if(I.ex&&expBusy(d,t,t+I.dur))o.ys=1;const b={s:t,e:t+I.dur,it:1};o._b=b;out.push(o);bl.push(b);return o};
- items.forEach((it,ix)=>{const I=info(it.k,d,it),at=it.at!=null?it.at:(I.tf?420:null);if(at!=null)add(I,it,ix,at)});
+ const add=(I,it,ix,t)=>{const o={s:t,e:t+I.dur,n:I.n,th:I.th,mk:I.mk,note:I.note(t),ix:ix,free:I.tf&&t===390,auto:it.at==null&&!I.tf,yen:I.yen?I.yen(t):0,ex:!!I.ex,pn:I.ex?I.a+I.c:PT(),part:I.ex&&I.a+I.c<PT()};o.sp=I.sp;o.k=it.k;if(I.ex&&expBusy(d,t,t+I.dur))o.ys=1;const b={s:t,e:t+I.dur,it:1};o._b=b;out.push(o);bl.push(b);return o};
+ items.forEach((it,ix)=>{const I=info(it.k,d,it),at=I.tf&&it.at===420?390:it.at!=null?it.at:(I.tf?390:null);if(at!=null)add(I,it,ix,at)});
  let cur=S.days===0?600:d===0?Math.max(A()*60,CI()*60+15)+B:(BF()?BFT()+60:480);
  let ord=items.map((it,ix)=>({it,ix}));if(S.days>0&&d===n-1&&!(S.mo&&S.mo[d]))ord=ord.filter(o=>o.it.k[0]==="x").concat(ord.filter(o=>o.it.k[0]!=="x"));
  let pv=null;
@@ -745,7 +745,7 @@ function lay(d){const n=N(),fx=base(d),items=S.rest[d]?[]:(S.items[d]||[]),out=[
  if(d===n-1&&out.length&&Math.max(...out.map(o=>o.e))>1020)tig.push("お帰りの日です。予定が夕方まで続くので、帰りの移動時間もお考えください。");
  return{all,out,sev,tig,lv:sev.length?2:tig.length?1:(out.length||S.rest[d]?0:-1)}}
 function slots(k,d){const sh=S.sheet||{},I=info(k,d,{k:k,a:sh.a,c:sh.c}),pn=I.ex?I.a+I.c:PT(),P=PT(),L=lay(d),bl=L.all.filter(a=>a.e>a.s&&!a.rest&&!(sh.edit!=null&&d===S.day&&!a.fx&&a.ix===sh.edit)),r=[];
- const TS=I.ex?(I.tf?[420]:[]).concat(I.ex.ts):null;for(let t=S.days===0?540:420;t<=(S.days===0?1020:1200);t+=30){if(TS&&!TS.includes(t))continue;let st="";if(S.days>0&&d===0&&S.arr!=null&&t<S.arr*60)continue;
+ const TS=I.ex?(I.tf?[390]:[]).concat(I.ex.ts):null;for(let t=S.days===0?540:(I.tf?390:420);t<=(S.days===0?1020:1200);t+=30){if(TS&&!TS.includes(t))continue;let st="";if(S.days>0&&d===0&&S.arr!=null&&t<S.arr*60)continue;
   for(const b of bl){const ok=I.ex&&b.ex&&!b.fx&&(b.pn||P)+pn<=P;if(t<b.e&&t+I.dur>b.s){if(ok){st=st||"par";continue}st="ng";break}if(!ok&&t<b.e+B&&t+I.dur>b.s-B&&st!=="par")st="tg"}if(!st&&I.ex&&expBusy(d,t,t+I.dur))st="ys";r.push([t,st])}return r}
 // 2026-12-14 施設長の指示: 体験の時刻はお客様が自由に選ぶ(決まった回に限らない)。できるかどうかはスタッフがリクエストを見て判断する
 function stOne(k,d,t){const sh=S.sheet||{},I=info(k,d,{k:k,a:sh.a,c:sh.c}),pn=I.ex?I.a+I.c:PT(),P=PT(),L=lay(d),bl=L.all.filter(a=>a.e>a.s&&!a.rest&&!(sh.edit!=null&&d===S.day&&!a.fx&&a.ix===sh.edit));let st="";if(S.days>0&&d===0&&S.arr!=null&&t<S.arr*60)return"pre";
@@ -757,8 +757,8 @@ function sheet(){const sh=S.sheet,d=sh.md!=null?sh.md:S.day,I=info(sh.k,d,{k:sh.
  const pv=at==="auto"?"空いている時間に自動で入れます":hm(at)+"〜"+hm(at+I.dur)+(I.sp?"（鳴鳳堂に戻るのは"+hm(at+I.dur)+"ごろ）":"");
  const cur=I.ex?(at==null||at==="auto"?null:[at,stOne(sh.k,d,at)]):sl.find(x=>x[0]===at),wn=cur&&cur[1]==="par"?"同じ時間に、別の方がほかの体験をする形になります。":cur&&cur[1]==="ng"?"この時刻は、ほかの予定と重なります。":cur&&cur[1]==="tg"?"前後の予定との間がほとんどなく、タイトになります。":cur&&cur[1]==="pre"?"ご到着より前の時刻です。":cur&&cur[1]==="ys"?"この時間は、ほかのご予約が入っています。ご希望の場合はご相談ください。":"";
  return'<div class="sbg" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+E(I.n)+'の時刻を選ぶ"><div class="shd">'+(I.th?'<i class="th" style="background-image:url('+I.th+')"></i>':'<i class="mk">'+I.mk+'</i>')+'<div><b>'+E(I.n)+'</b><small>'+(I.sp?"往復と現地で約"+dur(I.dur,1):dur(I.dur))+'</small></div><button type="button" class="x" data-close aria-label="閉じる">×</button></div>'+
-  (I.ex?'<p class="sq">どなたが参加しますか？</p><div class="ppl sppl">'+[["a","大人",S.ppl],["c","子ども（小学生）",S.kid]].filter(x=>x[2]>0).map(([id,l,mx])=>{const v=id==="a"?I.a:I.c,tot=I.a+I.c;return'<div class="stp"><span>'+l+'</span><div><button type="button" data-sp="'+id+'" data-v="-1" aria-label="'+l+'を減らす"'+(v<=0||tot<=1?" disabled":"")+'>−</button><output>'+v+'</output><button type="button" data-sp="'+id+'" data-v="1" aria-label="'+l+'を増やす"'+(v>=mx?" disabled":"")+'>＋</button></div></div>'}).join("")+'<p class="sppn">'+(I.tf&&at===420?"朝7時の滝行は無料です":"料金の目安："+(Y(exCost(I.ex,I.a,I.c))))+'</p></div>':'')+(N()>1?'<p class="sq">どの日に入れますか？</p><div class="seg smd">'+Array.from({length:N()},(_,x)=>'<button type="button" data-md="'+x+'" aria-pressed="'+((sh.md!=null?sh.md:d)===x)+'">'+DAYN(x)+'</button>').join("")+'</div>':'')+'<p class="sq">'+(dname(d)?dname(d)+"の、":"")+'何時から？</p>'+(I.ex?'<div class="slots"><button type="button" class="auto" data-slot="auto" aria-pressed="'+(at==="auto")+'">おまかせ<small>空いている時間に入れます</small></button>'+(I.tf?'<button type="button" data-slot="420" aria-pressed="'+(at===420)+'">7:00<small>無料</small></button>':'')+'</div><p class="sxn">お好きな時刻を選べます。ご希望の時刻でご用意できるかは、スタッフが確かめてご連絡します。</p>'+wheel("ex",0):'<div class="slots"><button type="button" class="auto" data-slot="auto" aria-pressed="'+(at==="auto")+'">おまかせ<small>空いている時間に入れます</small></button>'+
-  sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="par"?"別の方と同時":st==="ng"?"重なる":st==="tg"?"タイト":st==="pre"?"到着前":st==="ys"?"要相談":(I.tf&&t===420?"無料":"&nbsp;"))+'</small></button>').join("")+'</div>')+
+  (I.ex?'<p class="sq">どなたが参加しますか？</p><div class="ppl sppl">'+[["a","大人",S.ppl],["c","子ども（小学生）",S.kid]].filter(x=>x[2]>0).map(([id,l,mx])=>{const v=id==="a"?I.a:I.c,tot=I.a+I.c;return'<div class="stp"><span>'+l+'</span><div><button type="button" data-sp="'+id+'" data-v="-1" aria-label="'+l+'を減らす"'+(v<=0||tot<=1?" disabled":"")+'>−</button><output>'+v+'</output><button type="button" data-sp="'+id+'" data-v="1" aria-label="'+l+'を増やす"'+(v>=mx?" disabled":"")+'>＋</button></div></div>'}).join("")+'<p class="sppn">'+(I.tf&&at===390?"朝6時半の滝行は無料です":"料金の目安："+(Y(exCost(I.ex,I.a,I.c))))+'</p></div>':'')+(N()>1?'<p class="sq">どの日に入れますか？</p><div class="seg smd">'+Array.from({length:N()},(_,x)=>'<button type="button" data-md="'+x+'" aria-pressed="'+((sh.md!=null?sh.md:d)===x)+'">'+DAYN(x)+'</button>').join("")+'</div>':'')+'<p class="sq">'+(dname(d)?dname(d)+"の、":"")+'何時から？</p>'+(I.ex?'<div class="slots"><button type="button" class="auto" data-slot="auto" aria-pressed="'+(at==="auto")+'">おまかせ<small>空いている時間に入れます</small></button>'+(I.tf?'<button type="button" data-slot="420" aria-pressed="'+(at===420)+'">7:00<small>無料</small></button>':'')+'</div><p class="sxn">お好きな時刻を選べます。ご希望の時刻でご用意できるかは、スタッフが確かめてご連絡します。</p>'+wheel("ex",0):'<div class="slots"><button type="button" class="auto" data-slot="auto" aria-pressed="'+(at==="auto")+'">おまかせ<small>空いている時間に入れます</small></button>'+
+  sl.map(([t,st])=>'<button type="button" class="'+st+'" data-slot="'+t+'" aria-pressed="'+(at===t)+'">'+hm(t)+'<small>'+(st==="par"?"別の方と同時":st==="ng"?"重なる":st==="tg"?"タイト":st==="pre"?"到着前":st==="ys"?"要相談":(I.tf&&t===390?"無料":"&nbsp;"))+'</small></button>').join("")+'</div>')+
   '<p class="spv">'+pv+'</p>'+(wn?'<p class="swn">'+wn+'</p>':'')+'<button type="button" class="sok" data-ok>'+(sh.edit!=null?"この時刻に変える":(dname(d)?dname(d)+"に":"")+"加える")+'</button></div>'}
 function bookUrl(){const rm=D.rooms.find(r=>r.k===S.room),cd=S.plan===0?"L2979881":S.plan===1?"L2978694":S.plan===3?"L2979885":(S.dc==="sushi"?"L3186367":"L2979886");let y="",m="",dd="";if(S.date){[y,m,dd]=S.date.split("-");m=+m;dd=+dd}
  return"https://www.hpdsp.net/meihodo/hw/hwp3200/hww3201init.do?stayYear="+y+"&stayMonth="+m+"&stayDay="+dd+"&roomCount=1&dateUndecided="+(S.date?0:1)+"&stayCount="+S.days+"&adultNum="+S.ppl+"&roomCrack=200000&yadNo=309467&screenId=HWW3101&planCd="+cd+"&roomTypeCd="+rm.rt}
@@ -784,11 +784,11 @@ function book(nx){const rm=S.room?D.rooms.find(r=>r.k===S.room):null,xm={};Objec
  return h+'</div></details></div>'}
 function priceLines(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null,L=[];
  if(S.days){const sc=stayCalc();L.push("・宿泊　"+(rm?rm.n:"棟は未定")+"・"+PLN()+"・"+WHO(S.ppl,S.kid)+"×"+NN(S.days)+(S.date?"（"+dlabel(0)+"から）":"")+"　"+(sc&&sc.amt?"¥"+sc.amt.toLocaleString():"要相談"))}
- for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]!=="x")return;const e=D.ex[+it.k.slice(1)];if(tfree(e,d)&&(it.at==null||it.at===420))return;const c=exCost(e,PA(it),PC(it));L.push("・体験　"+e.n+"（"+who(PA(it),PC(it))+(dlabel(d)?"・"+dlabel(d):"")+"）　"+(c?"¥"+c.toLocaleString():"要相談"))});
+ for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]!=="x")return;const e=D.ex[+it.k.slice(1)];if(tfree(e,d)&&(it.at==null||it.at===390||it.at===420))return;const c=exCost(e,PA(it),PC(it));L.push("・体験　"+e.n+"（"+who(PA(it),PC(it))+(dlabel(d)?"・"+dlabel(d):"")+"）　"+(c?"¥"+c.toLocaleString():"要相談"))});
  return L.length?"【料金の目安（税込）】\n"+L.join("\n")+"\n\n":""}
 function payItems(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null,L=[];
  if(S.days){const sc=stayCalc();L.push({name:"宿泊 "+(rm?rm.n:"棟は未定")+"・"+PLN()+"・"+WHO(S.ppl,S.kid)+"×"+NN(S.days)+(S.date?"（"+dlabel(0)+"から）":""),amount:sc&&sc.amt?sc.amt:0})}
- for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]!=="x")return;const e=D.ex[+it.k.slice(1)];if(tfree(e,d)&&(it.at==null||it.at===420))return;const L0=lay(d).all.find(a=>a.ix===(S.items[d]||[]).indexOf(it)&&!a.fx);L.push({name:"体験 "+e.n+"（"+who(PA(it),PC(it))+(dlabel(d)?"・"+dlabel(d):"")+(L0?" "+hm(L0.s):"")+"）",amount:exCost(e,PA(it),PC(it))||0})});
+ for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]!=="x")return;const e=D.ex[+it.k.slice(1)];if(tfree(e,d)&&(it.at==null||it.at===390||it.at===420))return;const L0=lay(d).all.find(a=>a.ix===(S.items[d]||[]).indexOf(it)&&!a.fx);L.push({name:"体験 "+e.n+"（"+who(PA(it),PC(it))+(dlabel(d)?"・"+dlabel(d):"")+(L0?" "+hm(L0.s):"")+"）",amount:exCost(e,PA(it),PC(it))||0})});
  return L}
 // 2026-12-14 施設長の指示: スタッフへの知らせを旅のしおりの形にするため、日ごとの予定と料金も送る
 function shioriData(){const n=N(),rm=S.room?D.rooms.find(r=>r.k===S.room):null,v=liveNums(),days=[];
@@ -799,7 +799,7 @@ function miniShiori(Ls){const n=Ls.length,rm=S.room?D.rooms.find(r=>r.k===S.room
  return'<div class="msh"><div class="msh1"><p class="mshl">鳴鳳堂　MEIHODO</p><p class="msht">旅のしおり</p><p class="mshw">'+top+'</p></div><div class="mshd'+(n>1?' two':'')+'">'+Ls.map((L,d)=>'<section><h5>'+(n>1?DAYN(d):"当日")+(dlabel(d)?'<small>'+dlabel(d)+'</small>':'')+'</h5><ul>'+L.all.map(a=>{const un=a.arrv&&S.arr==null;return'<li><time>'+(un?"—":hm(a.s))+'</time><span>'+E(a.n)+'</span></li>'}).join("")+'</ul></section>').join("")+'</div><p class="mshn">細かい時刻の変更は、下の予定表でできます。画像やPDFでの保存は、いちばん下からどうぞ。</p></div>'}
 function shioriHTML(){const n=N();let h='<div class="pp"><p class="pl">鳴鳳堂　MEIHODO</p><h1>旅のしおり</h1><p class="pw">'+E(planText().split("\n").slice(1,6).filter(Boolean).join("　/　"))+'</p>';
  for(let d=0;d<n;d++){const L=lay(d);h+='<h2>'+(n>1?DAYN(d):"当日")+(dlabel(d)?"　"+dlabel(d):"")+'</h2><table>'+L.all.map(a=>{const un=a.arrv&&S.arr==null;return'<tr><td class="t">'+(un?"—":hm(a.s)+(a.e>a.s?"〜"+hm(a.e):""))+'</td><td><b>'+E(a.n)+(a.ys?'（要相談）':'')+'</b><br><small>'+E(un?"到着の時刻は未定です":a.note)+'</small></td></tr>'}).join("")+'</table>'+(L.lv>0?'<p class="pt">'+LV[L.lv]+'：'+L.sev.concat(L.tig).map(E).join(" ")+'</p>':'')}
-  let ex=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))ex+=exCost(e,PA(it),PC(it))}});const sc=S.days?stayCalc():null,sy=sc&&sc.amt?sc.amt:0;
+  let ex=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===390||it.at===420)))ex+=exCost(e,PA(it),PC(it))}});const sc=S.days?stayCalc():null,sy=sc&&sc.amt?sc.amt:0;
  h+='<table class="pm">'+(S.days?'<tr><td class="t">宿泊の目安</td><td>'+(sy?"¥"+sy.toLocaleString():sc&&sc.ng?"要相談":"—")+'</td></tr>':'')+'<tr><td class="t">体験の料金</td><td>'+(ex?"¥"+ex.toLocaleString():"—")+'</td></tr>'+(S.days&&sy?'<tr><td class="t">合計の目安</td><td><b>¥'+(sy+ex).toLocaleString()+'</b></td></tr>':'')+'</table>';
  if(S.days&&S.sel.s.length)h+='<h2>気になる場所</h2><p class="pw">'+S.sel.s.map(k=>{const p=D.sp[+k.slice(1)];return E(p.n)+"（車で片道約"+p.m+"分）"}).join("　/　")+'</p>';
  return h+'<p class="pn">時刻・料金は税込の目安です。ご予約の状況により、ご希望に添えない場合があります。</p><p class="pc">鳴鳳堂　熊本県阿蘇市永草1943-28　TEL 0967-24-5090<br>meihodoliving@gmail.com　https://www.meihodo.com/</p></div>'}
@@ -877,7 +877,7 @@ function whInit(){box.querySelectorAll(".whw").forEach(w=>{const k=w.dataset.wk,
 function mark(c,i){c.querySelectorAll("span").forEach((s,j)=>s.classList.toggle("on",j===i))}
 function whSet(w){const cf=WC[w.dataset.wk],g=c=>{const e=w.querySelector('.whc[data-wh="'+c+'"]');return e?Math.max(0,Math.round(e.scrollTop/WI)):0};const h=cf.h[Math.min(g("h"),cf.h.length-1)],MM=cf.m||WM,m=MM[Math.min(g("m"),MM.length-1)];cf.set(h+m/60);SV();if(w.dataset.wk==="sp"){const b=box.querySelector("[data-spok]");if(b)b.disabled=false}if(/^(ex|bf|dn)$/.test(w.dataset.wk)&&!whSet.b){whSet.b=1;setTimeout(()=>{whSet.b=0;keep(()=>{})},250)}const ok=box.querySelector("[data-arrok]");if(ok&&w.dataset.wk==="arr")ok.disabled=false;const v=w.querySelector(".whv");if(v)v.innerHTML='<b>'+hm(cf.get()*60)+'</b> '+cf.lab+(w.dataset.wk==="dep"&&DLV()!=null?'<br><small>鳴鳳堂を '+hm(DLV())+' までに出発</small>':'')+(w.dataset.wk==="ci"&&S.arr!=null&&h+m/60<S.arr?'<br><small>ご到着（'+hm(S.arr*60)+'）より前は選べません</small>':(w.dataset.wk==="ci"&&h+m/60>20?'<br><small>チェックインは20:00までです</small>':(w.dataset.wk==="sp"&&S.spO!=null?'<br><small>'+spBack()+'</small>':'')))}
 // 2026-12-14 施設長の指示: 組み立てている途中から料金(宿泊・体験・合計)を見せる。パソコンでは横に予定表のイメージを出す
-function liveNums(){const n=N();let ex=0,has=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){has=1;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))ex+=exCost(e,PA(it),PC(it))}});
+function liveNums(){const n=N();let ex=0,has=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){has=1;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===390||it.at===420)))ex+=exCost(e,PA(it),PC(it))}});
  if(!has)ex=S.sel.x.reduce((a,k)=>a+exCost(D.ex[+k.slice(1)],PAK(k),PCK(k)),0);const sc=S.days?stayCalc():null,st=sc&&sc.amt?sc.amt:0;return{ex:ex,st:st,ng:sc&&sc.ng,tot:ex+st}}
 function livePrice(c){const v=liveNums(),f=x=>x?"¥"+x.toLocaleString():"—";return(c==='lpm'&&!S.quick?'<button type="button" class="sdt" data-sidet aria-expanded="'+!!S.sideO+'">'+(S.sideO?'予定表のイメージを閉じる':'予定表のイメージを見る')+'</button>':'')+'<div class="lp '+c+'">'+(S.days?'<div><span>宿泊の目安</span><b>'+(v.st?f(v.st):v.ng?"要相談":"—")+'</b></div>':'')+'<div><span>体験の合計</span><b>'+f(v.ex)+'</b></div><div class="t"><span>合計の目安</span><b>'+(S.days&&!v.st?(v.ng?"要相談":"—"):f(v.tot))+'</b></div></div>'}
 function side(){if(!S.quick)autoAssign();const n=N();let h='<aside class="side'+(S.sideO?' open':'')+'"><p class="sdh">予定表のイメージ</p><p class="sdn2">選んだ内容から、自動で組んだ目安です。</p>';
@@ -913,7 +913,7 @@ function render(){SV();avLoad();const n=N(),st=STEPS();if(S.step>=st.length)S.st
   if(L0ys)h+='<p class="tight l1">「要相談」の体験は、その時間にほかのご予約が入っています。ご予約の前にご相談ください。</p>';
   if(!S.quick&&S.days&&S.sel.s.length)h+='<div class="kini"><b>気になる場所</b><small>行ってみたい場所は「予定に入れる」から、日にちと出発の時刻を選んで予定表に入れられます。行き帰りの車の時間も入ります。</small><ul>'+S.sel.s.map(k=>{const p=D.sp[+k.slice(1)],q=spIn(k);return'<li><span>'+E(p.n)+'</span><em>車で片道約'+p.m+'分</em>'+(q?'<em class="spdn">'+(N()>1?DAYN(q.d)+"　":"")+hm(q.it.at)+'に出発で入れました</em>':'<button type="button" class="spad" data-spadd="'+k+'" aria-expanded="'+(S.spO===k)+'">予定に入れる</button>')+(S.spO===k?spPanel(k):'')+'</li>'}).join("")+'</ul><button type="button" class="wzsk" data-goto="'+ix("spot")+'">気になる場所を選び直す</button></div>';
   h+=(S.quick?'<button type="button" class="wznx" data-toplan>細かい予定も組んでみる</button>':'')+'<button type="button" class="wzsk" data-goto="'+ix("exp")+'">体験を選び直す</button></div>';
-  let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===420)))price+=exCost(e,PA(it),PC(it))}else drive+=D.sp[+it.k.slice(1)].m*2});
+  let price=0,drive=0,nx=0;for(let d=0;d<n;d++)(S.items[d]||[]).forEach(it=>{if(it.k[0]==="x"){nx++;const e=D.ex[+it.k.slice(1)];if(!(tfree(e,d)&&(it.at==null||it.at===390||it.at===420)))price+=exCost(e,PA(it),PC(it))}else drive+=D.sp[+it.k.slice(1)].m*2});
   const rm=rm0,worst=Math.max(...Ls.map(x=>x.lv)),sc=stayCalc(),stayY=sc&&sc.amt?sc.amt:0,totY=price+stayY;
   // 2026-12-14 施設長の指示: 最後の画面は、お客様が必ず知りたいこと(内容・料金)を先に。あとは必要事項として短く
   const PR='<div class="sum sumt"><div class="nums"><div><b>'+nx+'<small>つ</small></b><span>体験</span></div><div>'+(S.days===0?(()=>{const iv=lay(0).out.filter(o=>o.ex).map(o=>[o.s,o.e]).sort((x,y)=>x[0]-y[0]);let m=0,ce=-1;iv.forEach(([a,b])=>{if(a>=ce){m+=b-a;ce=b}else if(b>ce){m+=b-ce;ce=b}});return'<b>'+(m>=60?Math.floor(m/60)+'<small>時間</small>'+(m%60?m%60+'<small>分</small>':''):m+'<small>分</small>')+'</b><span>体験の時間</span></div>'})():!drive?'<b>'+S.days+'<small>'+NUN(S.days)+'</small></b><span>ご宿泊</span></div>':'<b>'+(drive>=60?Math.floor(drive/60)+'<small>時間</small>'+(drive%60?drive%60+'<small>分</small>':''):drive+'<small>分</small>')+'</b><span>車での移動</span></div>')+'<div><b>'+(price?"¥"+price.toLocaleString():"—")+'</b><span>体験の料金</span></div></div>'+
@@ -997,7 +997,7 @@ box.addEventListener("click",ev=>{const b=ev.target.closest("button,[data-close]
  else if(ds.room)keep(()=>{S.room=S.room===ds.room?"":ds.room});
  else if(ds.day)keep(()=>{S.day=+ds.day});
  else if(ds.cat)keep(()=>{S.cat=ds.cat});
- else if(ds.add)keep(()=>{const I=info(ds.add,S.day);S.sheet={k:ds.add,at:I.tf?420:"auto",a:S.ppl,c:S.kid}});
+ else if(ds.add)keep(()=>{const I=info(ds.add,S.day);S.sheet={k:ds.add,at:I.tf?390:"auto",a:S.ppl,c:S.kid}});
  else if(ds.sp)keep(()=>{const sh=S.sheet,k=ds.sp,mx=k==="a"?S.ppl:S.kid;sh[k]=Math.max(0,Math.min(mx,(sh[k]??mx)+ +ds.v));if(sh.a+sh.c<1)sh[k]=1});
  else if(ds.ed)keep(()=>{if(ds.dd!=null)S.day=+ds.dd;const it=S.items[S.day][+ds.ed],o=lay(S.day).out.find(o=>o.ix===+ds.ed);S.sheet={k:it.k,at:it.at!=null?it.at:(o&&!o.auto?o.s:"auto"),edit:+ds.ed,a:PA(it),c:PC(it)}});
  else if(ds.mvi!=null)keep(()=>mvItem(+ds.dd,+ds.mvi,+ds.dir));
