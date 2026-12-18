@@ -15,7 +15,7 @@ B = [('geihinkan', 213336, 4, 8), ('korokan', 213336, 4, 8), ('seiseisya', 10850
      ('bunshinkan', 108500, 1, 4), ('edokan', 46750, 1, 4), ('hinokinoma', 71500, 1, 2)]
 # 2026-12-18 施設長の決定: ページの宿泊料金は公式料金(定員いっぱい・平日)の目安だけ。割引は見積書の中だけで示す(12/16の決まり)。休前日の上乗せは公式の料金が日で違うので出さない
 EVE = 1.0
-FIRE_T = [(30, 30000), (20, 20000), (10, 10000)]   # 焚き火: 1回・人数ごと(10〜19名1万/20〜29名2万/30名〜3万)。10名の段の金額は確認中
+FIRE = 1000   # 焚き火: 1名1,000円(2026-12-18 施設長の案)。未就学は無料
 GRP_MIN = 10   # 集いは10名から
 TOUR = 10000
 EDO_EX = 23375   # 江戸館の3〜4名: 1名追加ごと(2026-12-17決定)
@@ -219,8 +219,8 @@ NEW['ja'] = dict(
  cta_from='宿泊 1名 ¥26,667から', cta_basis='迎賓館・鴻臚館を8名でご利用の場合（1泊・素泊まり・税込）', cta_btn='見積もりをつくる',
  day=[('15:00', 1, '到着、大太鼓のお迎え', 'フロントで受付をして、各棟へご案内します。荷物を解いて、敷地を歩くのも、棟で過ごすのも自由です。', 0, 'top/odaiko2.w800.webp'),
       ('18:30', 0, '夕食', '料亭で懐石、または鮨のコース。素泊まりもできます。', 0, 'top/ryotei.w800.webp'),
-      ('20:00', 0, '焚き火', '薪と火の番はこちらで用意します。雨の日は行いません。', 1, ''),
-      ('6:30', 2, '朝の滝行', '毎週金曜の朝は、ご宿泊の方が無料で参加できます（前日までにお知らせください）。ほかの日はご相談ください。', 1, 'top/taki.webp'),
+      ('20:00', 0, '焚き火', '薪と火の番はこちらで用意します。雨の日は行いません。', 1, 'hp/gal/04.webp'),
+      ('6:30', 2, '朝の滝行', '集いの団体は、朝の滝行に無料で参加できます（希望する方・前日までにお知らせください）。', 1, 'top/taki.webp'),
       ('7:30', 0, '朝食', '料亭で和朝食（7:30〜9:00）。', 0, ''),
       ('9:00', 0, '鳴鳳堂ツアーと体験', '弓道場・武道場・茶室を歩き、和太鼓・弓道・茶道のうち一つを60〜90分。参加しない方は棟でゆっくりお過ごしください。', 1, 'top/kyudojo2.w800.webp'),
       ('11:00', 0, 'チェックアウト', '延泊もご相談ください。', 0, '')],
@@ -231,8 +231,8 @@ NEW['ja'] = dict(
  th_w='1泊（定員いっぱい）', th_pp='1名あたり',
  edo_note='江戸館の料金は2名の場合です。3〜4名は1名ごとに23,375円を足した目安です。', min_note='迎賓館・鴻臚館は4名様から。',
  grp_note='金曜・土曜・祝前日などは料金が変わります。人数・泊数・時期に応じた団体の料金は、お見積もりでご案内します。',
- h_extra='夜と朝', fire='焚き火（1回）', fire_t=['10〜19名', '20〜29名', '30名〜'], taki='朝の滝行（毎週金曜 6:30）', free='無料', tour='鳴鳳堂ツアー＋体験1つ（1名）',
- child_rule='ツアーは小学生が半額、未就学のお子様は無料です。',
+ h_extra='夜と朝', fire='焚き火（1名）', taki='朝の滝行（6:30）', free='無料', tour='鳴鳳堂ツアー＋体験1つ（1名）',
+ child_rule='焚き火は未就学のお子様が無料。ツアーは小学生が半額、未就学のお子様は無料です。',
  calc_note='棟ごとに泊まる人数を入れてください（0＝使わない）。集いは10名様からのご案内です。',
  calc_dis='公式料金（平日・定員いっぱいの場合）をもとにした目安です。人数が少ない棟や、金曜・土曜・祝前日は金額が変わります。正式な金額は見積書でご案内します。',
  c_fire='焚き火', c_tour='鳴鳳堂ツアー＋体験', c_total='合計（目安）', w_grp='集いは10名様からのご案内です。',
@@ -240,7 +240,7 @@ NEW['ja'] = dict(
        ('人数の変更', '14日前まで無料。それ以降も、確定人数の10%までの減少は無料です。'),
        ('団体（集い）のキャンセル料', '20〜10日前 10%／9〜2日前 20%／前日 80%／当日 100%'), ('お天気', '雨の日は焚き火を行いません（料金はいただきません）。'),
        ('送迎', 'JR市ノ川駅・JR阿蘇駅まで無料で送迎します（事前にご連絡ください）。空港の送迎は行っていません。'),
-       ('お子様', '小学生は1名1泊8,800円を棟の料金に足します。未就学のお子様の宿泊は無料です。ツアーは小学生が半額、未就学は無料。お食事は大人と同じ料金です。'),
+       ('お子様', '小学生は1名1泊8,800円を棟の料金に足します。未就学のお子様の宿泊は無料です。焚き火は1名1,000円（未就学は無料）。ツアーは小学生が半額、未就学は無料。お食事は大人と同じ料金です。'),
        ('販売しない時期', '年末年始・ゴールデンウィーク・お盆')],
 )
 NEW['en'] = dict(
@@ -248,8 +248,8 @@ NEW['en'] = dict(
  cta_from='Lodging from ¥26,667 per person', cta_basis='When 8 guests share Geihinkan or Korokan (per night, room only, tax incl.)', cta_btn='Make a quote',
  day=[('15:00', 1, 'Arrival and the great drum', 'Check in at the front desk; we take you to your houses. Then unpack, walk the estate or stay in.', 0, 'top/odaiko2.w800.webp'),
       ('18:30', 0, 'Dinner', 'Kaiseki or sushi course at the ryotei. Room only is also possible.', 0, 'top/ryotei.w800.webp'),
-      ('20:00', 0, 'Campfire', 'We bring the wood and keep the fire. Not held in rain.', 1, ''),
-      ('6:30', 2, 'Morning takigyo', 'On Friday mornings, staying guests can join the waterfall practice free of charge (tell us by the day before). Ask us about other days.', 1, 'top/taki.webp'),
+      ('20:00', 0, 'Campfire', 'We bring the wood and keep the fire. Not held in rain.', 1, 'hp/gal/04.webp'),
+      ('6:30', 2, 'Morning takigyo', 'Tsudoi groups can join the morning waterfall practice free of charge (for those who wish; tell us by the day before).', 1, 'top/taki.webp'),
       ('7:30', 0, 'Breakfast', 'Japanese breakfast at the ryotei (7:30–9:00).', 0, ''),
       ('9:00', 0, 'Meihodo Tour and one experience', 'Walk the kyudo hall, dojo and tea room, then 60–90 minutes of taiko, kyudo or tea. Others rest in their houses.', 1, 'top/kyudojo2.w800.webp'),
       ('11:00', 0, 'Check-out', 'Ask us about extra nights.', 0, '')],
@@ -260,8 +260,8 @@ NEW['en'] = dict(
  th_w='Per night (full house)', th_pp='Per person',
  edo_note='The Edokan rate is for 2 guests; for 3–4 the guide adds ¥23,375 per guest.', min_note='Geihinkan and Korokan from 4 guests.',
  grp_note='Rates change on Fridays, Saturdays and nights before holidays. Group rates by size, nights and season are given in your quotation.',
- h_extra='Evening and morning', fire='Campfire (per evening)', fire_t=['10–19 guests', '20–29 guests', '30 guests or more'], taki='Morning takigyo (Fridays 6:30)', free='Free', tour='Meihodo Tour + one experience (per person)',
- child_rule='Tour: primary-school children half price, pre-school children free.',
+ h_extra='Evening and morning', fire='Campfire (per person)', taki='Morning takigyo (6:30)', free='Free', tour='Meihodo Tour + one experience (per person)',
+ child_rule='Campfire: pre-school children free. Tour: primary-school children half price, pre-school children free.',
  calc_note='Enter the number of guests in each house (0 = not used). Tsudoi is for groups of 10 or more.',
  calc_dis='A guide based on our public rates (weekday, house at full capacity). The amount changes for houses with fewer guests and on Fridays, Saturdays and nights before holidays. The quotation gives the final amount.',
  c_fire='Campfire', c_tour='Meihodo Tour + experience', c_total='Total (guide)', w_grp='Tsudoi is for groups of 10 or more.',
@@ -269,7 +269,7 @@ NEW['en'] = dict(
        ('Changes', 'Free up to 14 days before; after that, reductions of up to 10% of the confirmed number are free.'),
        ('Group (Tsudoi) cancellation', '20–10 days 10% / 9–2 days 20% / day before 80% / same day 100%'), ('Weather', 'No campfire in rain (no charge).'),
        ('Transfers', 'Free transfers to and from JR Ichinokawa and JR Aso stations (please tell us in advance). No airport transfers.'),
-       ('Children', "Primary-school children add ¥8,800 per child per night to the house rate; pre-school children stay free. Tour: primary-school half price, pre-school free. Meals are the same price as adults'."),
+       ('Children', "Primary-school children add ¥8,800 per child per night to the house rate; pre-school children stay free. Campfire ¥1,000 per person (pre-school free). Tour: primary-school half price, pre-school free. Meals are the same price as adults'."),
        ('Not available', 'New Year, Golden Week and Obon')],
 )
 NEW['zh-cn'] = dict(
@@ -277,8 +277,8 @@ NEW['zh-cn'] = dict(
  cta_from='住宿 每位 ¥26,667起', cta_basis='迎宾馆、鸿胪馆8位入住时（每晚 · 不含餐 · 含税）', cta_btn='制作估价',
  day=[('15:00', 1, '抵达，大太鼓迎接', '在前台办理入住后，带您前往各栋。之后可在园内散步，或在栋内休息。', 0, 'top/odaiko2.w800.webp'),
       ('18:30', 0, '晚餐', '料亭的怀石或寿司套餐。也可只住宿不含餐。', 0, 'top/ryotei.w800.webp'),
-      ('20:00', 0, '篝火', '木柴和看火由我们准备。雨天不举行。', 1, ''),
-      ('6:30', 2, '清晨的瀑布修行', '每周五早晨，住宿客人可免费参加（请于前一天告知）。其他日期请与我们商量。', 1, 'top/taki.webp'),
+      ('20:00', 0, '篝火', '木柴和看火由我们准备。雨天不举行。', 1, 'hp/gal/04.webp'),
+      ('6:30', 2, '清晨的瀑布修行', '“集”的团体可免费参加清晨的瀑布修行（自愿参加，请于前一天告知）。', 1, 'top/taki.webp'),
       ('7:30', 0, '早餐', '在料亭享用日式早餐（7:30〜9:00）。', 0, ''),
       ('9:00', 0, '鸣凤堂导览与体验', '参观弓道场、武道场、茶室，并体验和太鼓、弓道、茶道中的一项（60〜90分钟）。不参加的客人可在栋内休息。', 1, 'top/kyudojo2.w800.webp'),
       ('11:00', 0, '退房', '如需续住请与我们联系。', 0, '')],
@@ -289,8 +289,8 @@ NEW['zh-cn'] = dict(
  th_w='每晚（住满）', th_pp='每位',
  edo_note='江户馆的费用为2位入住时；3〜4位按每增加1位加23,375日元估算。', min_note='迎宾馆、鸿胪馆4位起。',
  grp_note='周五、周六及节假日前一天等，费用会有变动。按人数、晚数、时期的团体价格，将在报价单中说明。',
- h_extra='夜晚与早晨', fire='篝火（每次）', fire_t=['10〜19位', '20〜29位', '30位以上'], taki='清晨的瀑布修行（每周五 6:30）', free='免费', tour='鸣凤堂导览＋一项体验（每位）',
- child_rule='导览：小学生半价，学龄前儿童免费。',
+ h_extra='夜晚与早晨', fire='篝火（每位）', taki='清晨的瀑布修行（6:30）', free='免费', tour='鸣凤堂导览＋一项体验（每位）',
+ child_rule='篝火：学龄前儿童免费。导览：小学生半价，学龄前儿童免费。',
  calc_note='请输入每栋入住的人数（0＝不使用）。“集”适用于10位以上的团体。',
  calc_dis='此为根据公开价格（平日 · 住满时）计算的参考。人数较少的栋，以及周五、周六、节假日前一天，金额会有变动。正式金额以报价单为准。',
  c_fire='篝火', c_tour='鸣凤堂导览＋体验', c_total='合计（参考）', w_grp='“集”适用于10位以上的团体。',
@@ -298,7 +298,7 @@ NEW['zh-cn'] = dict(
        ('人数变更', '14天前免费。之后，减少确定人数的10%以内也免费。'),
        ('团体（集）的取消费', '20〜10天前 10% / 9〜2天前 20% / 前一天 80% / 当天 100%'), ('天气', '雨天不举行篝火（不收费）。'),
        ('接送', 'JR市之川站、JR阿苏站免费接送（请提前联系）。不提供机场接送。'),
-       ('儿童', '小学生每人每晚8,800日元，加在按栋费用上；学龄前儿童住宿免费。导览小学生半价、学龄前儿童免费。餐费与成人相同。'),
+       ('儿童', '小学生每人每晚8,800日元，加在按栋费用上；学龄前儿童住宿免费。篝火每位1,000日元（学龄前儿童免费）。导览小学生半价、学龄前儿童免费。餐费与成人相同。'),
        ('不接受预订的时期', '年末年初、黄金周、盂兰盆节')],
 )
 NEW['zh-tw'] = dict(
@@ -306,8 +306,8 @@ NEW['zh-tw'] = dict(
  cta_from='住宿 每位 ¥26,667起', cta_basis='迎賓館、鴻臚館8位入住時（每晚 · 不含餐 · 含稅）', cta_btn='製作估價',
  day=[('15:00', 1, '抵達，大太鼓迎接', '在櫃台辦理入住後，帶您前往各棟。之後可在園內散步，或在棟內休息。', 0, 'top/odaiko2.w800.webp'),
       ('18:30', 0, '晚餐', '料亭的懷石或壽司套餐。也可只住宿不含餐。', 0, 'top/ryotei.w800.webp'),
-      ('20:00', 0, '篝火', '木柴和看火由我們準備。雨天不舉行。', 1, ''),
-      ('6:30', 2, '清晨的瀑布修行', '每週五早晨，住宿客人可免費參加（請於前一天告知）。其他日期請與我們商量。', 1, 'top/taki.webp'),
+      ('20:00', 0, '篝火', '木柴和看火由我們準備。雨天不舉行。', 1, 'hp/gal/04.webp'),
+      ('6:30', 2, '清晨的瀑布修行', '「集」的團體可免費參加清晨的瀑布修行（自由參加，請於前一天告知）。', 1, 'top/taki.webp'),
       ('7:30', 0, '早餐', '在料亭享用日式早餐（7:30〜9:00）。', 0, ''),
       ('9:00', 0, '鳴鳳堂導覽與體驗', '參觀弓道場、武道場、茶室，並體驗和太鼓、弓道、茶道中的一項（60〜90分鐘）。不參加的客人可在棟內休息。', 1, 'top/kyudojo2.w800.webp'),
       ('11:00', 0, '退房', '如需續住請與我們聯絡。', 0, '')],
@@ -318,8 +318,8 @@ NEW['zh-tw'] = dict(
  th_w='每晚（住滿）', th_pp='每位',
  edo_note='江戶館的費用為2位入住時；3〜4位按每增加1位加23,375日圓估算。', min_note='迎賓館、鴻臚館4位起。',
  grp_note='週五、週六及假日前一天等，費用會有變動。按人數、晚數、時期的團體價格，將在報價單中說明。',
- h_extra='夜晚與早晨', fire='篝火（每次）', fire_t=['10〜19位', '20〜29位', '30位以上'], taki='清晨的瀑布修行（每週五 6:30）', free='免費', tour='鳴鳳堂導覽＋一項體驗（每位）',
- child_rule='導覽：小學生半價，學齡前兒童免費。',
+ h_extra='夜晚與早晨', fire='篝火（每位）', taki='清晨的瀑布修行（6:30）', free='免費', tour='鳴鳳堂導覽＋一項體驗（每位）',
+ child_rule='篝火：學齡前兒童免費。導覽：小學生半價，學齡前兒童免費。',
  calc_note='請輸入每棟入住的人數（0＝不使用）。「集」適用於10位以上的團體。',
  calc_dis='此為根據公開價格（平日 · 住滿時）計算的參考。人數較少的棟，以及週五、週六、假日前一天，金額會有變動。正式金額以報價單為準。',
  c_fire='篝火', c_tour='鳴鳳堂導覽＋體驗', c_total='合計（參考）', w_grp='「集」適用於10位以上的團體。',
@@ -327,7 +327,7 @@ NEW['zh-tw'] = dict(
        ('人數變更', '14天前免費。之後，減少確定人數的10%以內也免費。'),
        ('團體（集）的取消費', '20〜10天前 10% / 9〜2天前 20% / 前一天 80% / 當天 100%'), ('天氣', '雨天不舉行篝火（不收費）。'),
        ('接送', 'JR市之川站、JR阿蘇站免費接送（請提前聯絡）。不提供機場接送。'),
-       ('兒童', '小學生每人每晚8,800日圓，加在按棟費用上；學齡前兒童住宿免費。導覽小學生半價、學齡前兒童免費。餐費與成人相同。'),
+       ('兒童', '小學生每人每晚8,800日圓，加在按棟費用上；學齡前兒童住宿免費。篝火每位1,000日圓（學齡前兒童免費）。導覽小學生半價、學齡前兒童免費。餐費與成人相同。'),
        ('不接受預訂的時期', '年末年初、黃金週、盂蘭盆節')],
 )
 NEW['ko'] = dict(
@@ -335,8 +335,8 @@ NEW['ko'] = dict(
  cta_from='숙박 1인 ¥26,667부터', cta_basis='게이힌칸·고로칸을 8명이 이용할 경우(1박 · 식사 없음 · 세금 포함)', cta_btn='견적 만들기',
  day=[('15:00', 1, '도착, 큰 북의 맞이', '프런트에서 접수 후 각 동으로 안내합니다. 짐을 풀고 부지를 산책하거나 동에서 쉬셔도 됩니다.', 0, 'top/odaiko2.w800.webp'),
       ('18:30', 0, '저녁 식사', '요정에서 가이세키 또는 스시 코스. 식사 없는 숙박도 가능합니다.', 0, 'top/ryotei.w800.webp'),
-      ('20:00', 0, '모닥불', '장작과 불 관리는 저희가 준비합니다. 비 오는 날에는 하지 않습니다.', 1, ''),
-      ('6:30', 2, '아침 폭포 수행', '매주 금요일 아침에는 숙박하시는 분이 무료로 참여할 수 있습니다(전날까지 알려 주세요). 다른 날은 상담해 주세요.', 1, 'top/taki.webp'),
+      ('20:00', 0, '모닥불', '장작과 불 관리는 저희가 준비합니다. 비 오는 날에는 하지 않습니다.', 1, 'hp/gal/04.webp'),
+      ('6:30', 2, '아침 폭포 수행', '츠도이 단체는 아침 폭포 수행에 무료로 참여할 수 있습니다(희망자, 전날까지 알려 주세요).', 1, 'top/taki.webp'),
       ('7:30', 0, '아침 식사', '요정에서 일본식 아침 식사(7:30〜9:00).', 0, ''),
       ('9:00', 0, '메이호도 투어와 체험', '궁도장·무도장·다실을 둘러보고 와다이코·궁도·다도 중 하나를 60〜90분 체험합니다. 참여하지 않는 분은 동에서 쉬세요.', 1, 'top/kyudojo2.w800.webp'),
       ('11:00', 0, '체크아웃', '연박도 상담해 주세요.', 0, '')],
@@ -347,8 +347,8 @@ NEW['ko'] = dict(
  th_w='1박(정원 기준)', th_pp='1인당',
  edo_note='에도칸 요금은 2명 기준이며, 3〜4명은 1명마다 23,375엔을 더한 기준 금액입니다.', min_note='게이힌칸·고로칸은 4명부터.',
  grp_note='금요일·토요일·공휴일 전날 등은 요금이 달라집니다. 인원·숙박 수·시기에 따른 단체 요금은 견적서로 안내해 드립니다.',
- h_extra='밤과 아침', fire='모닥불(1회)', fire_t=['10〜19명', '20〜29명', '30명 이상'], taki='아침 폭포 수행(매주 금요일 6:30)', free='무료', tour='메이호도 투어＋체험 1가지(1인)',
- child_rule='투어는 초등학생 반값, 미취학 어린이는 무료입니다.',
+ h_extra='밤과 아침', fire='모닥불(1인)', taki='아침 폭포 수행(6:30)', free='무료', tour='메이호도 투어＋체험 1가지(1인)',
+ child_rule='모닥불은 미취학 어린이 무료. 투어는 초등학생 반값, 미취학 어린이는 무료입니다.',
  calc_note='동별로 숙박할 인원을 입력해 주세요(0＝사용 안 함). 츠도이는 10명 이상 단체를 위한 안내입니다.',
  calc_dis='공식 요금(평일 · 정원 기준)을 바탕으로 한 기준 금액입니다. 인원이 적은 동이나 금요일·토요일·공휴일 전날은 금액이 달라집니다. 정식 금액은 견적서로 안내해 드립니다.',
  c_fire='모닥불', c_tour='메이호도 투어＋체험', c_total='합계(기준)', w_grp='츠도이는 10명 이상 단체를 위한 안내입니다.',
@@ -356,7 +356,7 @@ NEW['ko'] = dict(
        ('인원 변경', '14일 전까지 무료. 그 이후에도 확정 인원의 10%까지 감소는 무료입니다.'),
        ('단체(츠도이) 취소료', '20〜10일 전 10% / 9〜2일 전 20% / 전날 80% / 당일 100%'), ('날씨', '비 오는 날에는 모닥불을 하지 않습니다(요금 없음).'),
        ('송영', 'JR 이치노카와역·JR 아소역까지 무료로 송영합니다(사전에 연락해 주세요). 공항 송영은 하지 않습니다.'),
-       ('어린이', '초등학생은 1인 1박 8,800엔을 동별 요금에 더합니다. 미취학 어린이 숙박은 무료입니다. 투어는 초등학생 반값, 미취학 무료. 식사는 성인과 같은 요금입니다.'),
+       ('어린이', '초등학생은 1인 1박 8,800엔을 동별 요금에 더합니다. 미취학 어린이 숙박은 무료입니다. 모닥불은 1인 1,000엔(미취학 무료). 투어는 초등학생 반값, 미취학 무료. 식사는 성인과 같은 요금입니다.'),
        ('판매하지 않는 기간', '연말연시, 골든위크, 오본')],
 )
 for _k in T: T[_k].update(NEW[_k])
@@ -435,7 +435,7 @@ def build(lang):
     mrows = ''.join(f'<tr><td>{E(t["meals"][k])}</td><td class="r">{yen(v) if v else "—"}</td></tr>' for k, v in MEALS)
     P.append(f'<h2>{E(t["h_price"])}</h2><p class="fm">{E(t["formula"])}</p><div class="two">'
              f'<div><h3 class="s">{E(t["h_meal"])}</h3><table>{mrows}</table><p class="nt">{E(t["meal_note"])}</p></div>'
-             f'<div><h3 class="s">{E(t["h_extra"])}</h3><table>' + ''.join(f'<tr><td>{E(t["fire"])} {E(lb)}</td><td class="r">{yen(v)}</td></tr>' for lb, (_, v) in zip(t['fire_t'], reversed(FIRE_T))) + f'<tr><td>{E(t["tour"])}</td><td class="r">{yen(TOUR)}</td></tr><tr><td>{E(t["taki"])}</td><td class="r">{E(t["free"])}</td></tr></table><p class="nt">{E(t["child_rule"])}</p>'
+             f'<div><h3 class="s">{E(t["h_extra"])}</h3><table><tr><td>{E(t["fire"])}</td><td class="r">{yen(FIRE)}</td></tr><tr><td>{E(t["tour"])}</td><td class="r">{yen(TOUR)}</td></tr><tr><td>{E(t["taki"])}</td><td class="r">{E(t["free"])}</td></tr></table><p class="nt">{E(t["child_rule"])}</p>'
              f'<h3 class="s" style="margin-top:22px">{E(t["h_dojo"])}</h3><p class="nt">{E(t["dojo"])}</p></div></div>')
     cb = ''.join(f'<label>{E(names[k])}<input type="number" min="0" max="{mx}" value="{8 if k == "geihinkan" else 4 if k == "seiseisya" else 0}" data-k="{k}" data-w="{w}" data-mn="{mn}" data-mx="{mx}" data-ex="{EDO_EX if k == 'edokan' else 0}" data-n="{E(names[k])}"></label>' for k, w, mn, mx in B)
     mopt = ''.join(f'<option value="{v}">{E(t["meals"][k])}{" (+" + yen(v) + ")" if v else ""}</option>' for k, v in MEALS)
@@ -454,14 +454,14 @@ def build(lang):
     body = ''.join(P)
     L = dict(lodge=t['c_lodge'], chl=t['c_ch'], meals=t['c_meals'], fire=t['fire'], tour=t['tour'], total=t['c_total'], pp=t['c_pp'], g=t['c_guests'], nu=t['c_nightsu'],
              wgrp=t['w_grp'], wmin=t['w_min'], wmax=t['w_max'], wnone=t['w_none'], h=t['h1'], eve=t['c_eve'], child=t['c_child'], infant=t['c_infant'], meal=t['c_meal'])
-    js = ("<script>(function(){const L=" + json.dumps(L, ensure_ascii=False) + ",EVE=" + str(EVE) + ",FT=" + json.dumps(FIRE_T) + ",GMIN=" + str(GRP_MIN) + ",TOUR=" + str(TOUR) + ",CH=" + str(CHILD) + ";"
+    js = ("<script>(function(){const L=" + json.dumps(L, ensure_ascii=False) + ",EVE=" + str(EVE) + ",FIRE=" + str(FIRE) + ",GMIN=" + str(GRP_MIN) + ",TOUR=" + str(TOUR) + ",CH=" + str(CHILD) + ";"
           "const y=n=>'¥'+Math.round(n).toLocaleString('ja-JP'),$=i=>document.getElementById(i),ins=[...document.querySelectorAll('.cb input')];let txt='';"
           "function c(){let g=0,w=0,ok=true,msg='',lines=[];const n=Math.max(1,+$('tn').value||1),e=0;"
           "ins.forEach(i=>{let v=Math.max(0,Math.min(+i.dataset.mx,+i.value||0));i.value=v;if(!v)return;if(v<+i.dataset.mn){ok=false;msg=L.wmin}"
           "g+=v;const b=+i.dataset.w+Math.max(0,v-2)*(+i.dataset.ex),p=b*(n-e)+Math.round(b*EVE)*e;w+=p;lines.push(i.dataset.n+' '+v+L.g+' : '+y(p))});"
           "if(!g){$('to').innerHTML='<span class=warn>'+L.wnone+'</span>';txt='';return}"
           "if(g<GMIN)msg=msg||L.wgrp;const ch=Math.min(g,Math.max(0,+$('tc').value||0)),inf=Math.min(g-ch,Math.max(0,+$('ti').value||0)),ad=g-ch-inf;"
-          "const m=+$('tm').value,cl=CH*ch*n,meal=m*(ad+ch)*n,unit=(ad+ch*.5),fi=$('tf').checked?(FT.find(x=>g>=x[0])||FT[FT.length-1])[1]:0,to=$('tt').checked?TOUR*unit:0,tot=w+cl+meal+fi+to;"
+          "const m=+$('tm').value,cl=CH*ch*n,meal=m*(ad+ch)*n,unit=(ad+ch*.5),fi=$('tf').checked?FIRE*(ad+ch):0,to=$('tt').checked?TOUR*unit:0,tot=w+cl+meal+fi+to;"
           "lines.push(L.lodge+' ('+n+L.nu+(e?', '+L.eve+' '+e:'')+') : '+y(w));if(cl)lines.push(L.chl+' : '+y(cl));if(meal)lines.push(L.meals+' : '+y(meal));if(fi)lines.push(L.fire+' : '+y(fi));if(to)lines.push(L.tour+' : '+y(to));"
           "$('to').innerHTML=lines.join('<br>')+'<div class=big>'+L.total+' '+y(tot)+'</div>'+(ad?L.pp+' '+y(tot/ad)+' / ':'')+g+L.g+(ch?' ('+L.child+' '+ch+')':'')+(inf?' ('+L.infant+' '+inf+')':'')+(msg?'<div class=warn>'+msg+'</div>':'');"
           "txt='【'+L.h+'】\\n'+lines.join('\\n')+'\\n'+L.total+' '+y(tot)+' / '+g+L.g+(ch?' ('+L.child+' '+ch+')':'')+(inf?' ('+L.infant+' '+inf+')':'')+'\\n'+L.meal+' : '+$('tm').selectedOptions[0].text+'\\n\\n'}"
