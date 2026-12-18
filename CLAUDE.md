@@ -88,6 +88,7 @@ python3 scripts/build_seo.py                              # ALWAYS run after gen
 - Korean (`/ko/`) is a full fifth tree. 道・宿・食 headings stay in Japanese in every language (owner decision).
 - Retired in the redesign (owner decision, 2026-12): `location/` (+`terms`), `things-to-do/`, `campaign/aso-fukkou/`, the restaurant sub-pages and `stay/geihinkan.html`. vercel.json 301s them; do not recreate them.
 - Without `--repo`, `gen.py --out <dir>` writes a relative-path preview copy for review.
+- **滝行 (`/<lang>/takigyo/`, owner decision 2026-12-18):** written by `scripts/site/takigyo_page.py`, which `gen.py --repo` calls. Its source is `sample/takigyo-bu.html` (ja) and `sample/<lang>/takigyo-bu.html`; edit the ja sample, run `python3 scripts/site/tk_sync.py` to rebuild the four translations, then `gen.py --repo` + `build_seo.py`. Do not hand-edit `/<lang>/takigyo/index.html`. The page title is 滝行 only (心武道 is introduced inside the page); the participant count is read from 業務管理 (`?tkc=1`).
 
 The site is published at five language roots that share an identical directory tree:
 

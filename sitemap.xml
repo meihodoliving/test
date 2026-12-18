@@ -242,6 +242,15 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/en/takigyo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/takigyo"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/ja/about</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
@@ -430,6 +439,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/ja/takigyo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/takigyo"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/ko/about</loc>
@@ -622,6 +640,15 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/ko/takigyo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/takigyo"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/zh-cn/about</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
@@ -812,6 +839,15 @@
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
+    <loc>https://www.meihodo.com/zh-cn/takigyo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/takigyo"/>
+  </url>
+  <url>
     <loc>https://www.meihodo.com/zh-tw/about</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/about"/>
@@ -1000,6 +1036,15 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/seiseisya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/seiseisya"/>
     <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://www.meihodo.com/zh-tw/takigyo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.meihodo.com/ja/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.meihodo.com/en/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.meihodo.com/zh-cn/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.meihodo.com/zh-tw/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.meihodo.com/ko/takigyo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.meihodo.com/ja/takigyo"/>
   </url>
   <url>
     <loc>https://www.meihodo.com/en/experiences/bonseki</loc>

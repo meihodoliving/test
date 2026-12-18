@@ -364,6 +364,7 @@ CRUMB = {
     "contact": {"ja": "お問い合わせ", "en": "Contact", "zh-cn": "联系我们", "zh-tw": "聯絡我們"},
     "company": {"ja": "会社概要", "en": "Company", "zh-cn": "公司概要", "zh-tw": "公司概要"},
     "around": {"ja": "周辺情報", "en": "Around Meihodo", "zh-cn": "周边信息", "zh-tw": "周邊資訊"},
+    "takigyo": {"ja": "滝行", "en": "Takigyo", "zh-cn": "瀑布修行", "zh-tw": "瀑布修行"},
     "ichinichi": {"ja": "鳴鳳堂での一日", "en": "A Day at Meihodo", "zh-cn": "在鸣凤堂的一天", "zh-tw": "在鳴鳳堂的一天"},
     "things-to-do": {
         "ja": "鳴鳳堂での過ごし方", "en": "Things to Do",
@@ -960,6 +961,11 @@ def build_registry() -> list[Page]:
             pages.append(Page(path, lang, sec, sec, canonical_for(path), True,
                               _crumb(lang, (CRUMB[sec][lang], canonical_for(path)))))
 
+        # 2026-12-18 施設長の指示: 滝行(滝行部の活動)のページを本番へ。元は sample/takigyo-bu.html (scripts/site/takigyo_page.py)
+        tk_path = f"{lang}/takigyo/index.html"
+        pages.append(Page(tk_path, lang, "takigyo", "takigyo", canonical_for(tk_path), True,
+                          _crumb(lang, (CRUMB["takigyo"][lang], canonical_for(tk_path)))))
+
         # 2026-12-14 施設長の指示: 「鳴鳳堂での一日」(旅のしおり)と過ごし方の3つのプランを本番へ
         day_path = f"{lang}/ichinichi/index.html"
         pages.append(Page(day_path, lang, "ichinichi", "ichinichi", canonical_for(day_path), True,
@@ -1078,7 +1084,7 @@ _KO = {
                        "seiseisya": "세이세이샤", "hinokinoma": "히노키노마"},
     "INDOOR_VENUES": {"budojo": "무도장", "seirensha": "다실 세이렌샤", "daikodo": "주주쓰당"},
     "CRUMB": {"home": "홈", "about": "소개", "access": "오시는 길", "accommodations": "숙소", "experiences": "체험",
-              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "contact": "문의", "company": "회사 개요", "ichinichi": "메이호도에서의 하루", "around": "주변 정보", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
+              "location": "촬영", "faq": "자주 묻는 질문", "privacy": "개인정보 처리방침", "plans": "숙박 플랜", "contact": "문의", "company": "회사 개요", "ichinichi": "메이호도에서의 하루", "takigyo": "폭포 수행", "around": "주변 정보", "things-to-do": "즐기는 법", "restaurant": "요정 메이호도",
               "campaign-aso-fukkou": "아소 부흥 할인", "information": "공지사항",
               "news-aso-nakadake-alert-level-2": "아소산 나카다케 분화 경계 레벨 하향에 대하여",
               "news-kyushu-fukkowari-reservations": "규슈 부흥 할인 접수에 대하여"},
@@ -1165,6 +1171,9 @@ _ICHI_DESC = {
     'ko': ('메이호도(구마모토현 아소시)에서 1박 2일을 보내는 방법의 예와 여행 일정표 만들기. 날짜와 인원, 묵을 동, 식사, 체험을 고르면 일정표와 예상 요금이 나오고, 그대로 예약 요청을 보낼 수 있습니다.',
            {'yukkuri': '아소 둘러보기 1박 2일. 메이호도에 묵으며 아소의 풍경을 둘러보는 방법의 예입니다.', 'sukoshi': '도(道)를 접하다 1박 2일. 숙소와 식사에 체험을 하나 더하는 방법의 예입니다.', 'jikkuri': '도(道)에 잠기다 1박 2일. 도착한 날부터 체험을 이어가는 방법의 예입니다.'}),
 }
+# 2026-12-18 滝行のページ
+for _l, _d in {'ja': '鳴鳳堂の敷地の中のお滝場で、毎週金曜日の朝6時半から行っている滝行。指導は滝行歴45年の仲村竜一先生。ご宿泊のお客様は無料でご参加いただけます。', 'en': 'Takigyo at the waterfall on the Meihodo grounds in Aso, every Friday from 6:30 a.m. Led by Nakamura Ryuichi-sensei, who has practised takigyo for 45 years. Free for guests staying with us.', 'zh-cn': '在阿苏鸣凤堂园区内的瀑布场，每周五早上6点半起进行瀑布修行。由瀑布修行45年的仲村竜一老师指导。住宿的客人可免费参加。', 'zh-tw': '在阿蘇鳴鳳堂園區內的瀑布場，每週五早上6點半起進行瀑布修行。由瀑布修行45年的仲村竜一老師指導。住宿的客人可免費參加。', 'ko': '아소 메이호도 부지 안의 폭포 수행장에서 매주 금요일 아침 6시 30분부터 폭포 수행을 하고 있습니다. 지도는 폭포 수행 45년의 나카무라 류이치 선생님. 숙박하시는 분은 무료로 참가하실 수 있습니다.'}.items():
+    PAGE_DESCRIPTIONS[_l + "/takigyo/index.html"] = _d
 for _l, (_d, _ps) in _ICHI_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/ichinichi/index.html"] = _d
     for _k, _v in _ps.items():

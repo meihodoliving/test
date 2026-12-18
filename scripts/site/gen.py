@@ -70,7 +70,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(G))
 import posixpath, re
 TITLES = {}
 SEC = {'index': '', 'michi': 'experiences/', 'yado': 'accommodations/', 'shoku': 'restaurant/', 'access': 'access/', 'faq': 'faq/', 'about': 'about/', 'privacy': 'privacy/', 'plans': 'plans/', 'contact': 'contact/', 'company': 'company/', 'around': 'around/',
-       'oshirase': 'information/', 'ichinichi': 'ichinichi/', 'plan-yukkuri': 'ichinichi/yukkuri/', 'plan-sukoshi': 'ichinichi/sukoshi/', 'plan-jikkuri': 'ichinichi/jikkuri/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
+       'oshirase': 'information/', 'takigyo-bu': 'takigyo/', 'ichinichi': 'ichinichi/', 'plan-yukkuri': 'ichinichi/yukkuri/', 'plan-sukoshi': 'ichinichi/sukoshi/', 'plan-jikkuri': 'ichinichi/jikkuri/', 'oshirase-fukkowari': 'information/kyushu-fukkowari-reservations/',
        'oshirase-aso-level2': 'information/aso-nakadake-alert-level-2/'}
 # 2026-12-12 施設長の指示: 当日の流れの下に、内容が変わる場合があることを書く
 FLOW_NOTE = {'ja': '※ 状況により、体験の内容や順番が一部変わる場合があります。', 'en': '* Depending on circumstances, parts of the content or order may change.', 'zh-cn': '※ 视情况，体验的内容或顺序可能会有部分调整。', 'zh-tw': '※ 視情況，體驗的內容或順序可能會有部分調整。', 'ko': '※ 상황에 따라 체험 내용이나 순서가 일부 바뀔 수 있습니다.'}
@@ -402,6 +402,7 @@ def page_parts(C, P):
         s = s.replace('{{privacy_foot}}', LEGAL.PRIVACY[C['LANGKEY']]['foot']).replace('{{cancel_block}}', cancel_block(C))
         s = s.replace('{{contact_foot}}', EXTRAM.T[C['LANGKEY']]['c_foot']).replace('{{company_foot}}', EXTRAM.T[C['LANGKEY']]['co_foot']).replace('{{youtube}}', EXTRAM.YOUTUBE).replace('{{around_foot}}', NEARM.T[C['LANGKEY']]['foot'])
         s = s.replace('{{about_go}}', C['ABOUT']['go']).replace('{{about_alt}}', C['ABOUT']['alt']).replace('{{about_txt}}', C['ABOUT']['top_txt'])
+        s = s.replace('{{takigyo_guide}}', {'ja': '滝行部の活動', 'en': 'Takigyo group', 'zh-cn': '瀑布修行部的活动', 'zh-tw': '瀑布修行部的活動', 'ko': '폭포 수행부 활동'}[C['LANGKEY']])   # 2026-12-18 施設長の指示: ご案内に滝行部の活動・Instagram・YouTube
         return s.replace('{{aso}}', C['ASO']).replace('{{P}}', P).replace('{{livelang}}', C['LIVELANG'])
     foot = fill(open(f'{G}/tpl/foot.html').read())
     bb = fill(open(f'{G}/tpl/bookbar.html').read())
@@ -1235,6 +1236,9 @@ if __name__ == '__main__':
     args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--out']
     for lang in (args or ['ja']):
         build(lang)
+        if '--repo' in sys.argv:   # 2026-12-18 施設長の指示: 心武道 滝行のページ(/<lang>/takigyo/)を本番へ。元は sample/takigyo-bu.html
+            import takigyo_page
+            takigyo_page.build(lang, REPO_ROOT, rurl)
 if SAMPLE:   # 2026-12-14 旅のしおりの5言語化: 対訳がまだ無い文字列を書き出す(確認用)
     import json as _json
     _json.dump(SMP.I18.MISSING, open('/tmp/i18n_missing.json', 'w'), ensure_ascii=False, indent=0)
