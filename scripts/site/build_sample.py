@@ -14,13 +14,14 @@ for lang in LANGS:
     for f in glob.glob(src + '/*.html'):
         q = dst + '/' + os.path.basename(f)
         if os.path.exists(q): os.remove(q)
-# 2026-12-18 試作(サンプルだけ): 携帯の上の帯を2段に。上=ロゴ・言語・ご予約、下=体験・宿泊・料亭・周辺(小さめ・等間隔)。了承されたら gen.py の帯のCSSに移してここは消す
-GN2 = """<style>@media (max-width:760px){html body .gn{flex-wrap:wrap;row-gap:0;padding-bottom:6px}
-html body .gn::before{content:"";order:4;flex:0 0 100%;height:1px;margin-top:7px;background:linear-gradient(90deg,transparent,rgba(194,161,101,.35) 18%,rgba(194,161,101,.35) 82%,transparent)}
-html body .gn>a:not(.lg):not(.tp2){display:block!important;order:5;flex:1 1 0;text-align:center;font-size:12.5px!important;letter-spacing:.24em!important;padding:9px 0 7px 0.24em}
-html:not([lang="ja"]) body .gn>a:not(.lg):not(.tp2){letter-spacing:.08em!important;padding-left:0;font-size:12px!important}}
-/* 言語のボタン: 押せる範囲を広げる(見た目の大きさは同じ)。押してすぐ反応するように */
-@media (max-width:1024px){html body .gn button.glb{padding:14px 12px!important;margin:-6px -10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}html body .gn button.rsv,html body .gn a{touch-action:manipulation}}</style>"""
+# 2026-12-18 試作(サンプルだけ): 携帯の上の帯は1段のまま、体験・宿泊・料亭・周辺を戻す(文字とロゴを少し小さく、7つを等間隔に)。2段は不可。了承されたら gen.py の帯のCSSに移してここは消す
+GN2 = """<style>@media (max-width:760px){html body .gn{gap:0!important;padding-left:12px;padding-right:12px;justify-content:space-between}
+html body .gn .lg{margin-right:0}html body .gn .lg img{height:32px!important}
+html body .gn>a:not(.lg):not(.tp2){display:block!important;font-size:12.5px!important;letter-spacing:.1em!important;padding:12px 0}
+html body .gn .glc{display:none}html body .gn button.glb svg{width:15px;height:15px}
+html body .gn .rsvw button.rsv{font-size:12.5px!important;padding:6px 9px!important;letter-spacing:.1em!important}
+html:not([lang="ja"]) body .gn>a:not(.lg):not(.tp2){font-size:11.5px!important;letter-spacing:.02em!important}html:not([lang="ja"]) body .gn .lg img{height:28px!important}html:not([lang="ja"]) body .gn .rsvw button.rsv{font-size:11.5px!important;padding:6px 7px!important}}
+@media (max-width:1024px){html body .gn button.glb{padding:14px 10px!important;margin:-6px -8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}html body .gn button.rsv,html body .gn a{touch-action:manipulation}}</style>"""
 n = 0
 for lang in LANGS:
     src = TMP if lang == 'ja' else f'{TMP}/{lang}'; dst = OUT if lang == 'ja' else f'{OUT}/{lang}'; base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
