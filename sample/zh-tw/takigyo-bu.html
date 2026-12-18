@@ -485,7 +485,13 @@ a.tk-free{text-decoration:none;cursor:pointer}@media (max-width:760px){.hwrap .t
 .tkp-five small{font-size:9.5px}
 @media (min-width:761px){.hero.hvw{height:100vh;height:100svh;min-height:600px}.hero.hvw video.hv{left:auto;right:0;width:50%;object-fit:cover;object-position:50% 40%}.hero.hvw::after{background:linear-gradient(90deg,rgba(11,14,23,.9) 0,rgba(11,14,23,.85) 44%,rgba(11,14,23,.35) 52%,rgba(11,14,23,0) 62%),linear-gradient(180deg,rgba(11,14,23,0) 78%,var(--yami) 100%)}.hwrap .ttl{left:7%;width:40%}.hwrap .ttl h1{font-size:clamp(56px,6.4vw,96px)}.hwrap .ttl .tk-lead{font-size:17px}.hwrap .ttl .tk-free{font-size:15px;padding:9px 20px;margin-top:20px}.hwrap .ttl small{font-size:13px}}
 html[lang="en"] .hwrap .ttl h1{letter-spacing:.12em;padding-left:0}html[lang="en"] .hwrap .ttl .tk-h1s{letter-spacing:.2em}html[lang="en"] .hwrap .ttl .tk-lead{letter-spacing:.06em}
-@media (max-width:760px){.gn>a:not(.lg){display:none}.gn{gap:18px}.gn .lg img{height:40px}.gn .glw button.glb{font-size:14px}.gn .rsvw button.rsv{font-size:14px}}
+@media (max-width:760px){html body .gn{gap:0!important;padding-left:12px;padding-right:12px;justify-content:space-between}
+html body .gn .lg{margin-right:0}html body .gn .lg img{height:32px!important}
+html body .gn>a:not(.lg):not(.tp2){display:block!important;font-size:12.5px!important;letter-spacing:.1em!important;padding:12px 0}
+html body .gn .glc{display:none}html body .gn button.glb svg{width:15px;height:15px}
+html body .gn .rsvw button.rsv{font-size:12.5px!important;padding:6px 9px!important;letter-spacing:.1em!important}
+html:not([lang="ja"]) body .gn>a:not(.lg):not(.tp2){font-size:11.5px!important;letter-spacing:.02em!important}html:not([lang="ja"]) body .gn .lg img{height:28px!important}html:not([lang="ja"]) body .gn .rsvw button.rsv{font-size:11.5px!important;padding:6px 7px!important}}
+@media (max-width:1024px){html body .gn button.glb{padding:14px 10px!important;margin:-6px -8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}html body .gn button.rsv,html body .gn a{touch-action:manipulation}}
 </style><div id="tkg-lb" aria-hidden="true"><button type="button" class="x" aria-label="關閉">×</button><button type="button" class="pv" aria-label="上一張">‹</button><img alt=""><button type="button" class="nx" aria-label="下一張">›</button><div class="ct"></div></div>
 <script>(function(){var L=[].slice.call(document.querySelectorAll('[data-tkg]')),lb=document.getElementById('tkg-lb');if(!lb||!L.length)return;var im=lb.querySelector('img'),ct=lb.querySelector('.ct'),i=0,sx=null;
 function show(k){i=(k+L.length)%L.length;im.src=L[i].getAttribute('href');im.alt=L[i].querySelector('img').alt;ct.textContent=(i+1)+' / '+L.length;lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
