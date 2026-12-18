@@ -361,49 +361,40 @@ NEW['ko'] = dict(
 )
 for _k in T: T[_k].update(NEW[_k])
 
+# 2026-12-18 施設長の指示: 集いのページのデザインをほかのページ(体験・お宿の詳細ページ)と同じにする。
+# 体験の詳細ページ(sample/<lang>/taiken-samurai.html)を型に使い、同じ部品(写真の見出し・流れ・料金の行・注意書き)で組む。問い合わせフォームの仕組みは contact.html から持ってくる
 CSS = """<style>
-.ts{max-width:960px}.ts p{line-height:2.05;letter-spacing:.04em}
-.ts h2{margin:64px 0 20px;font-weight:300;font-size:22px;letter-spacing:.2em;color:var(--kin)}
-.ts .ld{font-size:17px;margin:24px 0 0}.ts .cta{margin:26px 0 0;text-align:center}.ts .cta b{display:block;font-weight:300;font-size:26px;color:#fff;letter-spacing:.06em}.ts .cta small{display:block;font-size:12.5px;color:var(--kami2);margin:4px 0 16px;line-height:1.7}.ts .cta a{display:inline-block;border:1px solid var(--kin);color:var(--kami);padding:13px 30px;letter-spacing:.2em;text-decoration:none;font-size:15px}.ts .dy figure{margin:12px 0 0}.ts .dy figure img{display:block;width:100%;max-width:420px;aspect-ratio:16/9;object-fit:cover}.ts .dy2{margin-top:10px}.ts h3.d2{font-weight:300;font-size:17px;letter-spacing:.14em;color:var(--kami2);margin:38px 0 6px}.ts .dy .t.w{font-size:16px;font-family:inherit;letter-spacing:.1em}.ts .dis{font-size:12.5px;color:var(--kami2);line-height:1.8;margin:10px 0 0}.ts .hero::after,.ts .hero::before{content:none!important}.ts .hero img{filter:none!important}.ts .hero{position:relative;width:min(100vw,1280px);margin:0 0 0 50%;transform:translateX(-50%);height:auto;aspect-ratio:1707/1280;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 10%,#000 86%,transparent);mask-composite:intersect;display:flex;align-items:flex-end;overflow:hidden}
-.ts .hero img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover}
-.ts .hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,23,.1),rgba(11,14,23,.85))}
-.ts .hero p{position:relative;padding:28px 24px;font-size:16px;margin:0}
-.ts .st{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:28px 0}
-.ts .st div{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}.ts .st div:last-child{border:0}
-.ts .st b{display:block;font-weight:400;font-size:20px;color:#fff}.ts .st span{font-size:12px;color:var(--kami2);letter-spacing:.1em}
-.ts .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
-.ts .pl div{background:var(--yami);padding:22px 18px}.ts .pl b{display:block;font-size:24px;font-weight:300;color:var(--kin);margin-bottom:6px}.ts .pl p{font-size:14px;line-height:1.9;margin:0}
-.ts .dy{border-top:1px solid var(--line)}.ts .dy>div{display:grid;grid-template-columns:110px 1fr;gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
-.ts .dy .t{font-size:24px;color:#fff;font-family:"Cormorant Garamond",serif}.ts .dy .t small{display:block;font-size:12px;color:var(--kami2);font-family:inherit;letter-spacing:.15em}
-.ts .dy h3{margin:0 0 4px;font-weight:400;font-size:18px}.ts .dy p{margin:0;font-size:14px;color:var(--kami2);line-height:1.9}
-.ts .op{font-size:11px;border:1px solid var(--kin);color:var(--kin);padding:0 6px;margin-left:8px;vertical-align:2px;letter-spacing:.1em}
-.ts table{width:100%;border-collapse:collapse;font-size:14px}.ts th{font-weight:400;font-size:12px;letter-spacing:.12em;color:var(--kin);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-.ts td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.ts td.r,.ts th.r{text-align:right;white-space:nowrap}
-.ts .bn{display:flex;align-items:center;gap:12px}.ts .bn img{width:72px;height:52px;object-fit:cover;display:block}.ts .bn a{font-size:12px;color:var(--kami2);text-decoration:underline}
-.ts .nt{font-size:13px;color:var(--kami2);line-height:1.9;margin-top:10px}
-.ts .fm{font-size:17px;text-align:center;border-top:1px solid var(--kin);border-bottom:1px solid var(--line);padding:18px 8px;margin:0 0 28px}
-.ts .two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.ts h3.s{font-weight:400;font-size:16px;margin:0 0 10px}
-.ts .calc{border:1px solid var(--line);padding:22px}.ts .cb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ts .cb label{border:1px solid var(--line);padding:10px;font-size:13px;display:block}.ts .cb input{width:100%;margin-top:4px}
-.ts .cr{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:18px 0}.ts .cr label{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ts input[type=number],.ts select{background:transparent;color:var(--kami);border:1px solid var(--line);padding:6px 8px;font:inherit;font-size:15px}.ts input[type=number]{width:80px;text-align:right}
-.ts .cb input[type=number]{width:100%}
-.ts .cr input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto;width:22px;height:22px;min-height:0;padding:0;margin:0;border:0;background:none;accent-color:#c2a165;flex:none}
-.ts .cr label{white-space:nowrap}.ts .cr select{max-width:70%}
-.ts .out{border-top:1px solid var(--kin);padding-top:14px;font-size:14px;line-height:1.9}.ts .out .big{font-size:30px;color:#fff;font-family:"Cormorant Garamond",serif}
-.ts .warn{color:#e0a072;font-size:14px}.ts .send{margin-top:14px;background:none;border:1px solid var(--kin);color:var(--kami);padding:12px 20px;cursor:pointer;letter-spacing:.1em}
-.ts ol.fl{list-style:none;padding:0;margin:0 0 24px}.ts ol.fl li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.ts ol.fl .n{font-size:24px;color:var(--kin);font-family:"Cormorant Garamond",serif}.ts ol.fl b{font-weight:400;display:block}.ts ol.fl span{font-size:14px;color:var(--kami2)}
-.ts dl.rw div{display:grid;grid-template-columns:170px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.ts dl.rw dt{color:var(--kin)}.ts dl.rw dd{margin:0}
-@media (max-width:760px){.ts .pl,.ts .two,.ts .cr{grid-template-columns:1fr}.ts .cb{grid-template-columns:repeat(2,1fr)}.ts .dy>div{grid-template-columns:1fr}.ts dl.rw div{grid-template-columns:1fr}.ts .st b{font-size:16px}.ts .bn img{width:64px;height:46px}.ts table.vt tr:first-child{display:none}.ts table.vt tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:10px 0}.ts table.vt td{border:0;padding:4px 2px;text-align:left}.ts table.vt td:first-child{grid-column:1/-1}.ts table.vt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--kin);letter-spacing:.08em}}
+.ts .cta{text-align:center;margin:8px 0 46px}.ts .cta b{display:block;font-weight:300;font-size:26px;letter-spacing:.08em;color:var(--kami)}.ts .cta small{display:block;font-size:13.5px;line-height:1.8;color:var(--kami2);margin:6px 0 22px}
+.ts .facts{grid-template-columns:repeat(3,minmax(0,1fr))}.ts .facts dd{font-size:17px}
+.ts h2.h{scroll-margin-top:90px}
+.ts .flow2.tm li{grid-template-columns:82px 1fr}.ts .flow2.tm b{font-size:24px;text-align:left}.ts .flow2.tm b small{display:block;margin-top:8px;font:300 12.5px/1 "Noto Serif JP",serif;letter-spacing:.14em;color:var(--kami2)}
+.ts .flow2.tx b{font:300 15px/1.6 "Noto Serif JP",serif;letter-spacing:.12em;text-align:left}
+.ts .flow2 em{font-style:normal;font-size:11.5px;letter-spacing:.1em;border:1px solid rgba(194,161,101,.7);color:var(--kin);padding:1px 7px;margin-left:10px;vertical-align:2px;white-space:nowrap}
+.ts .flow2 img{display:block;width:100%;max-width:460px;aspect-ratio:16/9;object-fit:cover;margin-top:14px;filter:saturate(.92) brightness(.9)}
+.ts h3.d2{margin:44px 0 12px;font-weight:300;font-size:16.5px;letter-spacing:.2em;color:var(--kami2);text-align:center}
+.ts .place.multi{grid-template-columns:repeat(3,1fr)}.ts .place a{color:inherit;text-decoration:none}
+.ts .price dt small{display:block;margin-top:4px;font-size:13px;color:var(--kami2);letter-spacing:.06em}.ts .price dd small{display:block;margin:4px 0 0;text-align:right}
+.ts h3.hs{margin:38px 0 10px;font:500 13px/1 "Cormorant Garamond","Noto Serif JP",serif;letter-spacing:.3em;color:var(--kin)}
+.ts .calc input[type=number],.ts .calc select{background:rgba(5,7,12,.55);color:var(--kami);border:1px solid rgba(194,161,101,.35);border-radius:0;padding:9px 10px;font:300 18px/1.4 inherit;font-family:inherit}
+.ts .calc input[type=number]{width:92px;text-align:right}.ts .calc select{max-width:100%;font-size:16px}
+.ts .calc input[type=checkbox]{width:24px;height:24px;accent-color:#c2a165;margin:0}
+.ts .calc .price dd{font-size:16px}
+.ts .out{margin:26px 0 0;padding:20px 4px 0;border-top:1px solid var(--kin);font-size:15.5px;line-height:2;color:#d9d0be}.ts .out .big{margin:8px 0 2px;font:500 32px/1.3 "Cormorant Garamond","Noto Serif JP",serif;color:var(--kami);letter-spacing:.04em}
+.ts .warn{color:#e0a072;font-size:15px}.ts .dis{margin:12px 0 0;font-size:13.5px;line-height:1.9;color:var(--kami2)}
+.ts .snd{text-align:center;margin:30px 0 0}.ts button.go{background:rgba(11,14,23,.45);color:var(--kami);cursor:pointer;font-family:inherit}
+.ts dl.rw{margin:26px 0 0;border-top:1px solid var(--line)}.ts dl.rw div{display:grid;grid-template-columns:200px 1fr;gap:4px 22px;padding:16px 4px;border-bottom:1px solid var(--line)}.ts dl.rw dt{font-size:14.5px;letter-spacing:.1em;color:var(--kin)}.ts dl.rw dd{margin:0;font-size:15.5px;line-height:1.95;color:#d9d0be}
+.ts .ct{margin-top:10px}.ts .fl{text-align:center;margin:0 0 30px;font-size:16px;line-height:2;color:#d6cdbb}
+@media (max-width:900px){.hero.tsu{height:auto;min-height:0;padding-top:76px}.hero.tsu img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1707/1280;transform:none;animation:none}.hero.tsu::after{background:linear-gradient(180deg,rgba(11,14,23,.5),rgba(11,14,23,0) 18%,rgba(11,14,23,0) 62%,var(--yami) 86%)}.hero.tsu .ttl{position:relative;bottom:auto;margin-top:-34px;padding-bottom:6px}}
+@media (max-width:600px){.ts .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ts .facts div:last-child{grid-column:1/-1}.ts .place.multi{grid-template-columns:repeat(2,1fr)}.ts dl.rw div{grid-template-columns:1fr}.ts .flow2.tm li{grid-template-columns:66px 1fr}.ts .flow2.tm b{font-size:21px}.ts .cta b{font-size:22px}}
 </style>"""
 
 def yen(n): return '¥{:,}'.format(n)
 
 def build(lang):
     t = T[lang]; pre = '' if lang == 'ja' else lang + '/'
-    tpl = open(f'{ROOT}/sample/{pre}contact.html', encoding='utf-8').read()
+    tpl = open(f'{ROOT}/sample/{pre}taiken-samurai.html', encoding='utf-8').read()
+    con = open(f'{ROOT}/sample/{pre}contact.html', encoding='utf-8').read()
+    ydo = open(f'{ROOT}/sample/{pre}yado-geihinkan.html', encoding='utf-8').read()
     mod = {'ja': 'content_ja', 'en': 'content_en', 'zh-cn': 'content_zhcn', 'zh-tw': 'content_zhtw', 'ko': 'content_ko'}[lang]
     src = open(f'{G}/{mod}.py', encoding='utf-8').read()
     names = {}
@@ -411,46 +402,50 @@ def build(lang):
         m = re.search(r"(?:k|d)?['\"]?%s['\"]?[^\n]{0,40}?n='([^']+)'" % k, src)
         names[k] = m.group(1) if m else k
     base = '/sample/' if lang == 'ja' else f'/sample/{lang}/'
+    cjk = lang in ('ja', 'zh-cn', 'zh-tw')
+    back = re.search(r'<a class="back"[^>]*>[^<]*</a>', ydo).group(0)
+    sents = [x for x in re.split(r'(?<=。)|(?<=\. )', t['lead']) if x.strip()]
     P = []
-    P.append(f'<div class="hero"><img src="/images/hp/tsudoi-group.w1200.webp" srcset="/images/hp/tsudoi-group.w1200.webp 1200w, /images/hp/tsudoi-group.webp 1707w" sizes="(max-width:960px) 100vw, 960px" alt="" loading="eager" style="object-position:50% 62%"></div><p class="ld">{E(t["lead"])}</p>'
-             f'<div class="cta"><b>{E(t["cta_from"])}</b><small>{E(t["cta_basis"])}</small><a href="#calc">{E(t["cta_btn"])}</a></div>')
-    P.append('<div class="st">' + ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in t['stats']) + '</div>')
-    P.append(f'<h2>{E(t["h_about"])}</h2><p>{E(t["about"])}</p><div class="pl">' + ''.join(f'<div><b>{E(a)}</b><p>{E(b)}</p></div>' for a, b in t['pillars']) + '</div>')
+    P.append('<section class="lead f">' + ''.join(f'<p>{E(x.strip())}</p>' for x in sents) + '</section><i class="sen" aria-hidden="true"></i>')
+    P.append(f'<div class="cta f"><b>{E(t["cta_from"])}</b><small>{E(t["cta_basis"])}</small><a class="go" href="#calc">{E(t["cta_btn"])}</a></div>')
+    P.append('<dl class="facts f">' + ''.join(f'<div><dt>{E(b)}</dt><dd>{E(a)}</dd></div>' for a, b in t['stats']) + '</dl>')
+    P.append(f'<h2 class="h f">{E(t["h_about"])}</h2><section class="body f"><p>{E(t["about"])}</p></section><div class="learn f">' + ''.join(f'<div><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in t['pillars']) + '</div>')
     d = ''
     for tm, dd, h, p, opt, im in t['day']:
         sm = f'<small>{E(t["day1"] if dd == 1 else t["day2"])}</small>' if dd else ''
-        op = f'<span class="op">{E(t["opt"])}</span>' if opt else ''
-        fg = f'<figure><img src="/images/{im}" alt="" loading="lazy"></figure>' if im else ''
-        d += f'<div><div class="t">{tm}{sm}</div><div><h3>{E(h)}{op}</h3><p>{E(p)}</p>{fg}</div></div>'
-    d2 = ''.join(f'<div><div class="t w">{E(a)}</div><div><h3>{E(h)}</h3>' + (f'<p>{E(p)}</p>' if p else '') + '</div></div>' for a, h, p in t['day2n'])
-    P.append(f'<h2>{E(t["h_day"])}</h2><div class="dy">{d}</div><h3 class="d2">{E(t["h_day2"])}</h3><div class="dy dy2">{d2}</div>')
+        op = f'<em>{E(t["opt"])}</em>' if opt else ''
+        fg = f'<img src="/images/{im}" alt="" loading="lazy">' if im else ''
+        d += f'<li><b>{tm}{sm}</b><div><strong>{E(h)}{op}</strong><span>{E(p)}</span>{fg}</div></li>'
+    d2 = ''.join(f'<li><b>{E(a)}</b><div><strong>{E(h)}</strong>' + (f'<span>{E(p)}</span>' if p else '') + '</div></li>' for a, h, p in t['day2n'])
+    P.append(f'<h2 class="h f">{E(t["h_day"])}</h2><ol class="flow2 tm f">{d}</ol><h3 class="d2 f">{E(t["h_day2"])}</h3><ol class="flow2 tx f">{d2}</ol>')
+    figs = ''.join(f'<a href="{base}yado-{k}.html"><figure><img src="/images/yado/{k}-0.webp" alt="{E(names[k])}" loading="lazy"><figcaption><b>{E(names[k])}</b></figcaption></figure></a>' for k, *_ in B)
     rows = ''
     for k, w, mn, mx in B:
-        cap = f'{mn}〜{mx}' if lang in ('ja', 'zh-cn', 'zh-tw') else f'{mn}–{mx}'
-        rows += (f'<tr><td><div class="bn"><img src="/images/yado/{k}-0.webp" alt="" loading="lazy"><div>{E(names[k])}<br><a href="{base}yado-{k}.html">{E(t["more"])}</a></div></div></td>'
-                 f'<td class="r" data-l="{E(t["th_p"])}">{cap}</td><td class="r" data-l="{E(t["th_w"])}">{yen(w)}</td><td class="r" data-l="{E(t["th_pp"])}">{yen(round(w / (2 if k == 'edokan' else mx)))}</td></tr>')
-    par = ('（', '）') if lang in ('ja', 'zh-cn', 'zh-tw') else ('(', ') ')
-    P.append(f'<h2>{E(t["h_villa"])}</h2><p>{E(t["villa_note"])}</p><table class="vt"><tr><th>{E(t["th_b"])}</th><th class="r">{E(t["th_p"])}</th><th class="r">{E(t["th_w"])}</th><th class="r">{E(t["th_pp"])}</th></tr>{rows}</table>'
-             f'<p class="nt">{par[0]}{E(t["tax"])}{par[1]}{E(t["min_note"])} {E(t["edo_note"])} {E(t["grp_note"])}</p>')
-    mrows = ''.join(f'<tr><td>{E(t["meals"][k])}</td><td class="r">{yen(v) if v else "—"}</td></tr>' for k, v in MEALS)
-    P.append(f'<h2>{E(t["h_price"])}</h2><p class="fm">{E(t["formula"])}</p><div class="two">'
-             f'<div><h3 class="s">{E(t["h_meal"])}</h3><table>{mrows}</table><p class="nt">{E(t["meal_note"])}</p></div>'
-             f'<div><h3 class="s">{E(t["h_extra"])}</h3><table><tr><td>{E(t["fire"])}</td><td class="r">{yen(FIRE)}</td></tr><tr><td>{E(t["tour"])}</td><td class="r">{yen(TOUR)}</td></tr><tr><td>{E(t["taki"])}</td><td class="r">{E(t["free"])}</td></tr></table><p class="nt">{E(t["child_rule"])}</p>'
-             f'<h3 class="s" style="margin-top:22px">{E(t["h_dojo"])}</h3><p class="nt">{E(t["dojo"])}</p></div></div>')
-    cb = ''.join(f'<label>{E(names[k])}<input type="number" min="0" max="{mx}" value="{8 if k == "geihinkan" else 4 if k == "seiseisya" else 0}" data-k="{k}" data-w="{w}" data-mn="{mn}" data-mx="{mx}" data-ex="{EDO_EX if k == 'edokan' else 0}" data-n="{E(names[k])}"></label>' for k, w, mn, mx in B)
+        cap = (f'{mn}〜{mx}' if cjk else f'{mn}–{mx}') + t['c_guests']
+        rows += f'<div><dt>{E(names[k])}<small>{E(cap)}</small></dt><dd>{yen(w)}<small>{E(t["th_pp"])} {yen(round(w / (2 if k == "edokan" else mx)))}</small></dd></div>'
+    P.append(f'<h2 class="h f">{E(t["h_villa"])}</h2><section class="body f"><p>{E(t["villa_note"])}</p></section><div class="place multi f">{figs}</div>'
+             f'<h3 class="hs f">{E(t["th_w"])} · {E(t["tax"])}</h3><dl class="price f">{rows}</dl>'
+             f'<ul class="notes f"><li>{E(t["min_note"])}</li><li>{E(t["edo_note"])}</li><li>{E(t["grp_note"])}</li></ul>')
+    mrows = ''.join(f'<div><dt>{E(t["meals"][k])}</dt><dd>{yen(v) if v else "—"}</dd></div>' for k, v in MEALS)
+    P.append(f'<h2 class="h f">{E(t["h_price"])}</h2><p class="scene f">{E(t["formula"])}</p>'
+             f'<h3 class="hs f">{E(t["h_meal"])}</h3><dl class="price f">{mrows}</dl>'
+             f'<h3 class="hs f">{E(t["h_extra"])}</h3><dl class="price f"><div><dt>{E(t["fire"])}</dt><dd>{yen(FIRE)}</dd></div><div><dt>{E(t["tour"])}</dt><dd>{yen(TOUR)}</dd></div><div><dt>{E(t["taki"])}</dt><dd>{E(t["free"])}</dd></div></dl>'
+             f'<ul class="notes f"><li>{E(t["meal_note"])}</li><li>{E(t["child_rule"])}</li><li>{E(t["h_dojo"])}: {E(t["dojo"])}</li></ul>')
+    cb = ''.join(f'<div><dt><label for="tb-{k}">{E(names[k])}</label></dt><dd><input id="tb-{k}" type="number" inputmode="numeric" min="0" max="{mx}" value="{8 if k == "geihinkan" else 4 if k == "seiseisya" else 0}" data-k="{k}" data-w="{w}" data-mn="{mn}" data-mx="{mx}" data-ex="{EDO_EX if k == "edokan" else 0}" data-n="{E(names[k])}"></dd></div>' for k, w, mn, mx in B)
     mopt = ''.join(f'<option value="{v}">{E(t["meals"][k])}{" (+" + yen(v) + ")" if v else ""}</option>' for k, v in MEALS)
-    P.append(f'<h2 id="calc">{E(t["h_calc"])}</h2><div class="calc"><p class="nt" style="margin-top:0">{E(t["calc_note"])}</p><div class="cb">{cb}</div><div class="cr">'
-             f'<label>{E(t["c_nights"])}<input type="number" id="tn" min="1" max="7" value="1"></label><span></span>'
-             f'<label>{E(t["c_child"])}<input type="number" id="tc" min="0" value="0"></label><label>{E(t["c_infant"])}<input type="number" id="ti" min="0" value="0"></label>'
-             f'<label>{E(t["c_meal"])}<select id="tm">{mopt}</select></label><span></span>'
-             f'<label>{E(t["c_fire"])}<input type="checkbox" id="tf" checked></label><label>{E(t["c_tour"])} ({yen(TOUR)})<input type="checkbox" id="tt" checked></label>'
-             f'</div><div class="out" id="to"></div><p class="dis">{E(t["calc_dis"])}</p><button type="button" class="send" id="ts">{E(t["c_send"])}</button></div>')
-    fl = ''.join(f'<li><span class="n">{i}</span><div><b>{E(a)}</b><span>{E(b)}</span></div></li>' for i, (a, b) in enumerate(t['flow'], 1))
+    P.append(f'<h2 class="h f" id="calc">{E(t["h_calc"])}</h2><div class="calc f"><section class="body"><p>{E(t["calc_note"])}</p></section><dl class="price cb">{cb}</dl>'
+             f'<dl class="price cr"><div><dt><label for="tn">{E(t["c_nights"])}</label></dt><dd><input type="number" inputmode="numeric" id="tn" min="1" max="7" value="1"></dd></div>'
+             f'<div><dt><label for="tc">{E(t["c_child"])}</label></dt><dd><input type="number" inputmode="numeric" id="tc" min="0" value="0"></dd></div>'
+             f'<div><dt><label for="ti">{E(t["c_infant"])}</label></dt><dd><input type="number" inputmode="numeric" id="ti" min="0" value="0"></dd></div>'
+             f'<div><dt><label for="tm">{E(t["c_meal"])}</label></dt><dd><select id="tm">{mopt}</select></dd></div>'
+             f'<div><dt><label for="tf">{E(t["c_fire"])}</label></dt><dd><input type="checkbox" id="tf" checked></dd></div>'
+             f'<div><dt><label for="tt">{E(t["c_tour"])}</label></dt><dd><input type="checkbox" id="tt" checked></dd></div></dl>'
+             f'<div class="out" id="to"></div><p class="dis">{E(t["calc_dis"])}</p><div class="snd"><button type="button" class="go" id="ts">{E(t["c_send"])}</button></div></div>')
+    fl = ''.join(f'<li><b>{i}</b><div><strong>{E(a)}</strong><span>{E(b)}</span></div></li>' for i, (a, b) in enumerate(t['flow'], 1))
     rw = ''.join(f'<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>' for a, b in t['rows'])
-    P.append(f'<h2>{E(t["h_terms"])}</h2><ol class="fl">{fl}</ol><dl class="rw">{rw}</dl>')
-    # フォーム: contact.html のものをそのまま使い、ご用件を団体にする
-    fm = re.search(r'<form id="cf".*?</form>', tpl, re.S).group(0)
-    P.append(f'<h2 id="form">{E(t["h_form"])}</h2><p>{E(t["form_lead"])}</p>{fm}<p class="nt">{E(t["note"])}</p>')
+    P.append(f'<h2 class="h f">{E(t["h_terms"])}</h2><ol class="flow2 f">{fl}</ol><dl class="rw f">{rw}</dl>')
+    fm = re.search(r'<form id="cf".*?</form>', con, re.S).group(0)
+    P.append(f'<h2 class="h f" id="form">{E(t["h_form"])}</h2><p class="fl f">{E(t["form_lead"])}</p><div class="ct">{fm}</div><ul class="notes f"><li>{E(t["note"])}</li></ul>')
     body = ''.join(P)
     L = dict(lodge=t['c_lodge'], chl=t['c_ch'], meals=t['c_meals'], fire=t['fire'], tour=t['tour'], total=t['c_total'], pp=t['c_pp'], g=t['c_guests'], nu=t['c_nightsu'],
              wgrp=t['w_grp'], wmin=t['w_min'], wmax=t['w_max'], wnone=t['w_none'], h=t['h1'], eve=t['c_eve'], child=t['c_child'], infant=t['c_infant'], meal=t['c_meal'])
@@ -468,13 +463,18 @@ def build(lang):
           "document.querySelectorAll('.calc input,.calc select').forEach(x=>{x.addEventListener('input',c);x.addEventListener('change',c)});c();"
           "$('ts').addEventListener('click',()=>{const k=$('c-kind'),m=$('c-msg');if(k){const o=[...k.options].findIndex(x=>/団体|Group|团体|團體|단체/.test(x.text));if(o>=0)k.selectedIndex=o}if(m)m.value=txt+(m.value.replace(/^【[\\s\\S]*?\\n\\n/,''));$('form').scrollIntoView({behavior:'smooth'});setTimeout(()=>m&&m.focus(),500)});"
           "})()</script>")
-    out = re.sub(r'<title>[^<]*', '<title>' + E(t['title']), tpl, 1)
-    out = re.sub(r'<section class="ph2">.*?</section><main class="wrap ct">.*?</main>',
-                 lambda _: f'<section class="ph2"><small>{t["small"]}</small><h1>{E(t["h1"])}</h1><p class="sub" style="letter-spacing:.2em;color:var(--kami2)">{E(t["sub"])}</p></section><main class="wrap ct ts">{body}</main>', out, 1, flags=re.S)
-    out = out.replace('</head>', CSS + '</head>', 1)
-    out = out.replace('</body>', js + '</body>', 1)
+    hero = (f'{back}</header>\n<section class="hero tsu" style="--p:50% 60%"><img fetchpriority="high" src="/images/hp/tsudoi-group.webp" srcset="/images/hp/tsudoi-group.w1200.webp 1200w, /images/hp/tsudoi-group.webp 1707w" sizes="100vw" alt="">'
+            f'<div class="ttl"><small>{t["small"]}</small><h1>{E(t["h1"])}</h1><p>{E(t["sub"])}</p></div></section>\n<main class="wrap ts">{body}</main>')
+    out = re.sub(r'<title>[^<]*', lambda _: '<title>' + E(t['title']), tpl, count=1)
+    out, n = re.subn(r'<a class="back".*?</main>', lambda _: hero, out, count=1, flags=re.S)
+    assert n == 1, lang
+    # 問い合わせフォームの見た目と仕組み(contact.html から)
+    cst = ''.join(f'<style>{c}</style>' for c in re.findall(r'<style[^>]*>(.*?)</style>', con, flags=re.S) if '.ct ' in c)
+    csc = ''.join(f'<script>{c}</script>' for c in re.findall(r'<script[^>]*>(.*?)</script>', con, flags=re.S)[:2])
+    out = out.replace('</head>', cst + CSS + '</head>', 1)
+    out = out.replace('</body>', csc + js + '</body>', 1)
     # 言語の切り替えは各言語の tsudoi.html へ
-    out = re.sub(r'(href="/sample/(?:(?:en|zh-cn|zh-tw|ko)/)?)contact\.html"', r'\1tsudoi.html"', out)
+    out = re.sub(r'(href="/sample/(?:(?:en|zh-cn|zh-tw|ko)/)?)taiken-samurai\.html"', r'\1tsudoi.html"', out)
     dst = f'{ROOT}/sample/{pre}tsudoi.html'
     open(dst, 'w', encoding='utf-8').write(out)
     return dst
