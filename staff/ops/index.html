@@ -1650,6 +1650,30 @@ function expWho(){var want=["増元大志","マリックマシュー","仲村龍
 function whoPick(names,title,cb){var old=$("who-pick");if(old)old.remove();var w=document.createElement("div");w.id="who-pick";w.className="wp";var h='<div class="wp-sheet"><div class="wp-t">'+esc(title)+'</div><div class="wp-list">';names.forEach(function(n,i){h+='<button type="button" class="wp-b" data-i="'+i+'">'+esc(nmL(n))+"</button>";});h+='</div><button type="button" class="wp-x">'+esc(t("noteCancel"))+"</button></div>";w.innerHTML=h;w.addEventListener("click",function(e){e.stopPropagation();var bt=e.target.closest(".wp-b");if(bt){w.remove();cb(names[+bt.getAttribute("data-i")]);return;}if(e.target===w||e.target.closest(".wp-x"))w.remove();});document.body.appendChild(w);}
 function okStaff(){if(!S.loaded)return false;if(S.staffList.length&&!S.staff){var le=S.lastEl,pe=(le&&Date.now()-le.at<400)?le.el:null,pa=pe?pe.getAttribute("data-act"):"",pk=pe?pe.getAttribute("data-key"):"",pi=pe?pe.getAttribute("data-id"):"";S.lastEl=null;whoPick(S.view==="exp"?expWho():S.staffList,t("tPickStaff"),function(nm){S.staff=nm;try{localStorage.setItem("seisou-staff",nm);}catch(e){}fillStaff();var p2=pe&&document.contains(pe)?pe:reFind(pa,pk,pi);if(p2)p2.click();});return false;}return true;}
 function reFind(a,k,i){if(!a)return null;try{return document.querySelector('[data-act="'+a+'"]'+(k?'[data-key="'+k+'"]':"")+(i?'[data-id="'+i+'"]':""));}catch(e){return null;}}
+/* 2026-12-19 施設長「メイン画面で記入すると自分ではない人物での書き込みになる。返信やリアクション系は、都度だれが返信するかを選べた方がいい」:
+   連絡事項(書き込み・編集の保存・コメント・チェック・完了)／備品の発注の記録(発注した・購入した・取り消し)／お客様への対応済み・お問い合わせの返信と対応済み・口コミの返信済み／
+   不具合・修繕(報告・コメント・対応済み)・今日の写真のコメントとリアクション／予約のお知らせの「確認した」は、押すたびに名前の一覧を出す(前回の人を一番上)。
+   清掃・体験のチェックなど続けて押す操作は今までどおり(端末の名前)。お客様メッセージの返信は前から毎回選ぶ形。 */
+var WHO_SEL='[data-act="note-add"],[data-act="note-del"],[data-act="note-save"],[data-act="nc-add"],[data-nk],[data-sq="ord"],[data-sq="buy"],[data-sq="clear"],[data-gmdn],[data-xc="send"],[data-xc="done"],[data-rev],[data-act="iss-add"],[data-act="iss-cmt"],[data-act="iss-done"],[data-rp="fix"],[data-act="dp-rx"],[data-act="dp-cmt"],[data-rvok]';
+var WHO_EL=null,WHO_AT=0;
+function whoRefind(at){try{var q=at.map(function(x){return "["+x[0]+'="'+String(x[1]).replace(/["\\]/g,"\\$&")+'"]';}).join("");return q?document.querySelector(q):null;}catch(e){return null;}}
+window.addEventListener("click",function(e){try{
+  var el=e.target&&e.target.closest?e.target.closest(WHO_SEL):null;if(!el)return;
+  if(typeof S==="undefined"||!S.loaded||!(S.staffList||[]).length)return;
+  if(el.closest("#who-pick"))return;
+  if(WHO_EL===el&&Date.now()-WHO_AT<1500){WHO_EL=null;return;}
+  if(el.disabled||el.getAttribute("aria-disabled")==="true")return;
+  if(el.getAttribute("data-act")==="note-add"){var nt0=$("note-text");if(nt0&&!nt0.value.trim()&&!S.noteFile)return;}
+  if(el.getAttribute("data-act")==="iss-add"){var ie0=$("iss-text");if(ie0&&!ie0.value.trim()&&!S.issFile)return;}
+  if(el.getAttribute("data-xc")==="send"){var xt0=document.getElementById("xc-tx");if(xt0&&!xt0.value.trim())return;}
+  e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+  var at=[];[].forEach.call(el.attributes,function(x){if(/^data-/.test(x.name)&&x.value.length<80)at.push([x.name,x.value]);});
+  var L=(S.staffList||[]).slice(),cur=S.staff||"",i0=L.indexOf(cur);if(i0>0){L.splice(i0,1);L.unshift(cur);}
+  whoPick(L,OL("記入する人（自分の名前）を選んでください","Choose your name for this entry","请选择记录人（自己的名字）"),function(nm){
+    S.staff=nm;try{localStorage.setItem("seisou-staff",nm);}catch(e1){}try{fillStaff();}catch(e2){}var n2=$("note-staff");if(n2){try{n2.value=nm;}catch(e3){}}
+    var tg=document.contains(el)?el:whoRefind(at);if(!tg){toast(OL("画面が変わりました。もう一度押してください","The screen changed. Please press again","画面已更新，请再按一次"));return;}
+    WHO_EL=tg;WHO_AT=Date.now();tg.click();});
+}catch(x){}},true);
 function needWho(el,act){var id=el.getAttribute("data-id");whoPick(S.staffList||[],OL("記入者（自分の名前）を選んでください","Choose your name","请选择自己的名字"),function(nm){S.staff=nm;try{localStorage.setItem("seisou-staff",nm);}catch(e){}fillStaff();var n2=$("note-staff");if(n2){try{n2.value=nm;}catch(e){}}var tg=document.contains(el)?el:reFind(act,"",id);if(tg)tg.click();});}
 function applyStatic(){
   document.documentElement.lang=S.lang==="zh"?"zh-CN":S.lang;
