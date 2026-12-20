@@ -2039,7 +2039,7 @@ function revClick(ev){var t=ev.target.closest&&ev.target.closest("[data-rev]");i
   r.withSuccessHandler(function(st){REVC.busy="";try{apply(st);}catch(e){}revDraw(1);toast("返信済みにしました");}).withFailureHandler(function(e){REVC.busy="";revDraw(1);toast((e&&e.message)||"うまくいきませんでした");}).revDone({id:id,who:S.staff||""});}
 setInterval(function(){try{if(S.loaded)revDraw();}catch(e){}},1200);
 /* 2026-12-17 施設長「開いた時のカクカクをなくす」: ホームを描き直すと、あとから差し込む「今日の状況」(#td-bar)と「お問い合わせ」(#xc-home)が一度消えて、0.5〜1秒後に戻るため画面が上下に動いていた。描き直しの前に取り外し、描き直した直後(画面に出る前)に同じ場所へ戻す */
-try{window.__rvApi={ok:function(){return okStaff();},th:function(x){return TH(x);},close:function(id){S.notes=(S.notes||[]).filter(function(x){return String(x.id)!==String(id);});try{renderNotes();}catch(e){}run("closeNote",{id:id,who:S.staff||""});}};}catch(e){}
+try{window.__rvApi={tx:function(v){return rcTx(v);},ok:function(){return okStaff();},th:function(x){return TH(x);},close:function(id){S.notes=(S.notes||[]).filter(function(x){return String(x.id)!==String(id);});try{renderNotes();}catch(e){}run("closeNote",{id:id,who:S.staff||""});}};}catch(e){}
 function renderHome(){var mn=$("home-main"),kp=[];if(mn){[].forEach.call(mn.children,function(c){if(c.id==="pk-band"||c.id==="td-bar"||c.id==="rv-home"||c.id==="xc-home")kp.push(c);});}
   var r=renderHome0.apply(this,arguments);
   try{mn=$("home-main");if(mn&&S.view==="home"){var at=null;kp.forEach(function(c){if(c.isConnected)return;if(!at)mn.insertBefore(c,mn.firstChild);else at.insertAdjacentElement("afterend",c);at=c;});}}catch(e){}
@@ -4863,11 +4863,32 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
   window.rvIs=function(x){return String(x&&x.text||"").indexOf(PFX)===0;};
   function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function O(a,b,c){try{return OL(a,b,c);}catch(e){return a;}}
+  /* 2026-12-21 施設長「英語のページは英語、中国語には中国語に」: 知らせの文は決まった形なので、画面の言語に組み直す(お名前はそのまま)。形が合わないときは今までどおり */
+  function rvLang(){try{return S.lang==="en"?1:S.lang==="zh"?2:0;}catch(e){return 0;}}
+  function rvN(v){try{return (window.__rvApi&&window.__rvApi.tx)?window.__rvApi.tx(v):v;}catch(e){return v;}}
+  var RVW={"夕食(鮨)":["dinner (sushi)","晚餐（寿司）"],"夕食":["dinner","晚餐"],"朝食":["breakfast","早餐"],"料亭が休み":["the ryotei is closed","料亭休息"],"空いている段がない":["no free row in the ledger","台账没有空行"],"記入済み":["already entered","已填写"],"食事の行が読めない":["could not read the meal line of the email","无法读取邮件中的餐食一行"],"台帳のシートがない":["no ledger sheet for that month","没有该月的台账表"],"日付の列がない":["no column for that date","没有该日期的列"]};
+  function rvSpan(sp,l){var m=/^(\S*) ?(\d+\/\d+)?〜(\d+\/\d+)?(?:\((\d+)泊\))? (?:(\d+)名 )?(.*)様$/.exec(sp);if(!m)return null;var b=rvN(m[1]||""),d=(m[2]||"")+(l===1?"–":"〜")+(m[3]||""),n=m[4],g=m[5],nm=m[6];
+    return l===1?(b+" "+d+(n?" ("+n+(n==="1"?" night":" nights")+")":"")+(g?", "+g+(g==="1"?" guest":" guests"):"")+", "+nm):(b+" "+d+(n?"（"+n+"晚）":"")+(g?" "+g+"人":"")+" "+nm);}
+  function rvMeal(t,l){var o="",m;if(!t)return "";
+    m=/食事も料亭の欄に記入しました\(([^)]*)\)。/.exec(t);if(m){var ps=m[1].split("・").map(function(x){var q=/^(夕食|朝食)(\d+)回$/.exec(x);if(!q)return x;return l===1?(q[1]==="夕食"?"dinner":"breakfast")+" ×"+q[2]:(q[1]==="夕食"?"晚餐":"早餐")+q[2]+"次";});o+=l===1?" Meals were also entered in the ryotei rows ("+ps.join(", ")+").":"餐食也已填入料亭栏（"+ps.join("、")+"）。";t=t.replace(m[0],"");}
+    m=/食事で書けなかったもの：(.*?)。(?=食事の欄は|$)/.exec(t);if(m){var w=m[1];Object.keys(RVW).forEach(function(k){w=w.split(k).join(RVW[k][l-1]);});w=w.replace(/：/g,l===1?": ":"：").replace(/、/g,l===1?"; ":"；");o+=l===1?" Meals that could not be entered: "+w+".":"未能填写的餐食："+w+"。";t=t.replace(m[0],"");}
+    if(t.indexOf("食事の欄は自動で書いていません(食事付きの予約なら手で記入してください)。")>=0){o+=l===1?" Meals were not entered automatically (if the booking includes meals, please enter them by hand).":"餐食栏没有自动填写（如预订含餐，请手动填写）。";t=t.replace("食事の欄は自動で書いていません(食事付きの予約なら手で記入してください)。","");}
+    return t.trim()?null:o;}
+  function rvTr(tx){var l=rvLang();if(!l)return null;var m,sp,ml;
+    m=/^(.+?)の予約を台帳に自動で追加しました：(.+?様)。(.*)$/.exec(tx);
+    if(m){sp=rvSpan(m[2],l);ml=rvMeal(m[3],l);if(sp==null||ml==null)return null;return l===1?rvN(m[1])+" booking added to the ledger automatically: "+sp+"."+ml:"已将"+rvN(m[1])+"的预订自动加入台账："+sp+"。"+ml;}
+    m=/^(.+?)の予約\((.+?様)\)：宿泊は台帳に記入済みです。(.*)$/.exec(tx);
+    if(m){sp=rvSpan(m[2],l);ml=rvMeal(m[3],l);if(sp==null||ml==null)return null;return l===1?rvN(m[1])+" booking ("+sp+"): the stay is already in the ledger."+ml:rvN(m[1])+"的预订（"+sp+"）：住宿已在台账中。"+ml;}
+    m=/^(.+?)の予約\((.+?様)\)は、台帳の同じ日に別の名前が入っているため書いていません。二重予約でないか確認してください。$/.exec(tx);
+    if(m){sp=rvSpan(m[2],l);if(sp==null)return null;return l===1?rvN(m[1])+" booking ("+sp+") was NOT entered because another name is already in the ledger on the same dates. Please check for a double booking.":rvN(m[1])+"的预订（"+sp+"）没有填写，因为台账同一天已有其他名字。请确认是否重复预订。";}
+    m=/^(.+?)の予約\((.+?様)\)を台帳に書けませんでした：(.*) 台帳を確認してください。$/.exec(tx);
+    if(m){sp=rvSpan(m[2],l);if(sp==null)return null;return l===1?rvN(m[1])+" booking ("+sp+") could not be entered in the ledger. Please check the ledger. ("+m[3]+")":rvN(m[1])+"的预订（"+sp+"）未能写入台账，请确认台账。（"+m[3]+"）";}
+    return null;}
   function tm(t){var d=new Date(Number(t));if(!t||isNaN(d))return"";return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);}
   function list(){try{return (S.notes||[]).filter(window.rvIs);}catch(e){return [];}}
   function html(L){var h='<div class="rv-h"><span>'+E(O("予約のお知らせ","Booking notices","预订通知"))+'</span><span class="rv-n" data-notr>'+L.length+"</span></div>";
-    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けません|書いていません/.test(tx),body;try{body=(window.__rvApi&&window.__rvApi.th)?window.__rvApi.th(tx):E(tx);}catch(e){body=E(tx);}
-      h+='<div class="rv-i'+(bad?" rv-w":"")+'"><div class="rv-t">'+body+(x.at?'<small data-notr>'+E(tm(x.at))+"</small>":"")+'</div><button type="button" class="rv-b" data-rvok="'+E(x.id)+'">'+E(O("確認した","Seen","已确认"))+"</button></div>";});
+    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けませんでした|別の名前が入っている|食事で書けなかった/.test(tx),body=null,nt="";try{var tr=rvTr(tx);if(tr!=null){body=E(tr);nt=" data-notr";}}catch(e){body=null;}if(body==null){try{body=(window.__rvApi&&window.__rvApi.th)?window.__rvApi.th(tx):E(tx);}catch(e){body=E(tx);}}
+      h+='<div class="rv-i'+(bad?" rv-w":"")+'"><div class="rv-t"'+nt+'>'+body+(x.at?'<small data-notr>'+E(tm(x.at))+"</small>":"")+'</div><button type="button" class="rv-b" data-rvok="'+E(x.id)+'">'+E(O("確認した","Seen","已确认"))+"</button></div>";});
     return h;}
   function draw(){var mn=document.getElementById("home-main"),box=document.getElementById("rv-home");
     var L=(mn&&window.S&&S.loaded&&S.view==="home")?list():[];
