@@ -107,8 +107,16 @@ def to_repo(t, lang, fname):
         old = m0.group(1).strip() if m0 else None
     if old:
         old = old.replace('阿蘇の心で迎える本格的な会席料理', '割烹料理と鮨｜熊本県阿蘇市')
+        for a_, b_ in TITLE_FIX: old = old.replace(a_, b_)   # 2026-12-21 増元: 宿の題名にも「武道と日本文化を体験して泊まる」を入れる
         t = re.sub(r'<title>.*?</title>', '<title>' + old + '</title>', t, count=1, flags=re.S)
     return t, dest
+TITLE_FIX = [('｜阿蘇の一棟貸しの宿 - 鳴鳳堂', '｜武道と日本文化を体験して泊まる阿蘇の一棟貸し - 鳴鳳堂'),
+             ('宿泊 - 阿蘇の一棟貸し宿泊棟｜', '宿泊 - 武道と日本文化を体験して泊まる阿蘇の一棟貸し｜'),
+             (' – Private Villa in Aso, Kumamoto | Meihodo', ' – Private Villa with Martial Arts and Culture Experiences, Aso | Meihodo'),
+             ('Stay - Whole-Building Lodging in Aso, Kumamoto | Meihodo', 'Stay - Private Villas with Martial Arts and Culture Experiences, Aso | Meihodo'),
+             ('｜阿苏的独栋包租住宿 - ', '｜体验武道与日本文化的阿苏独栋住宿 - '), ('住宿 - 阿苏整栋包租住宿｜', '住宿 - 体验武道与日本文化的阿苏整栋住宿｜'),
+             ('｜阿蘇的獨棟包租住宿 - ', '｜體驗武道與日本文化的阿蘇獨棟住宿 - '), ('住宿 - 阿蘇一棟包棟住宿｜', '住宿 - 體驗武道與日本文化的阿蘇整棟住宿｜'),
+             ('｜아소의 독채 숙소｜메이호도', '｜무도와 일본 문화를 체험하며 묵는 아소의 독채 숙소｜메이호도')]
 # 2026-12-18 増元: 棟のページの予約ボタンは、選んだタブのプランを開く(それまでは常に割烹の2食付き L2979886 を開いていた)。
 # 行き先の形は「宿泊のご予約」(plans.py の BOOK)と同じ。部屋数は必ず1(1棟=1部屋の在庫。2にすると全日「満」になる)。
 HD_PLANS = ['L2979881', 'L2978694', 'L2979885', 'L2979886']   # タブの順: 素泊まり / 朝食付き / 夕食付き / 2食付
