@@ -110,6 +110,18 @@ def to_repo(t, lang, fname):
         for a_, b_ in TITLE_FIX: old = old.replace(a_, b_)   # 2026-12-21 増元: 宿の題名にも「武道と日本文化を体験して泊まる」を入れる
         t = re.sub(r'<title>.*?</title>', '<title>' + old + '</title>', t, count=1, flags=re.S)
     return t, dest
+# 2026-12-21 増元: よくある質問に足す2問(泊まって体験できるか / 希望の日時に必ず体験できるか)
+FAQ_ADD = {
+ 'ja': (('宿泊して、体験に参加できますか？', '敷地の中に一棟貸しの宿泊棟が6棟あり、ご宿泊とあわせて体験にご参加いただけます。体験は事前のご予約が必要ですので、ご宿泊のご予約とあわせて、お早めにご相談ください。'),
+        ('希望した日時に、必ず体験できますか？', '体験は講師が指導いたします。講師やご予約の状況に応じて、日時をご相談させていただく場合や、お受けできない場合があります。ご希望の日程が決まりましたら、お早めにご相談ください。')),
+ 'en': (('Can I stay overnight and take part in the experiences?', 'Yes. There are six private villas on the grounds, and you can join the experiences during your stay. Experiences need to be booked in advance, so please contact us early, together with your room booking.'),
+        ('Can I always take an experience on the date and time I ask for?', 'Each experience is taught by an instructor. Depending on our instructors\' schedules and other bookings, we may suggest another date or time, or may not be able to accept a request. Please contact us early once your dates are decided.')),
+ 'zh-cn': (('可以住宿并参加体验吗？', '可以。园内有6栋整栋包租的住宿，住宿期间可以参加体验。体验需要提前预约，请在预约住宿时尽早与我们联系。'),
+           ('一定能在希望的日期和时间体验吗？', '体验由讲师指导。视讲师及预约情况，我们可能与您商量调整日期或时间，也可能无法受理。日程确定后，请尽早与我们联系。')),
+ 'zh-tw': (('可以住宿並參加體驗嗎？', '可以。園內有6棟整棟包租的住宿，住宿期間可以參加體驗。體驗需要提前預約，請在預約住宿時儘早與我們聯繫。'),
+           ('一定能在希望的日期和時間體驗嗎？', '體驗由講師指導。視講師及預約情況，我們可能與您商量調整日期或時間，也可能無法受理。日程確定後，請儘早與我們聯繫。')),
+ 'ko': (('숙박하면서 체험에 참가할 수 있나요?', '네. 부지 안에 독채 숙소가 6동 있어, 숙박과 함께 체험에 참가하실 수 있습니다. 체험은 사전 예약이 필요하므로, 숙박 예약과 함께 일찍 문의해 주세요.'),
+        ('원하는 날짜와 시간에 반드시 체험할 수 있나요?', '체험은 강사가 지도합니다. 강사와 예약 상황에 따라 일시를 조정해 드리거나, 접수가 어려운 경우가 있습니다. 일정이 정해지면 일찍 문의해 주세요.'))}
 TITLE_FIX = [('｜阿蘇の一棟貸しの宿 - 鳴鳳堂', '｜武道と日本文化を体験して泊まる阿蘇の一棟貸し - 鳴鳳堂'),
              ('宿泊 - 阿蘇の一棟貸し宿泊棟｜', '宿泊 - 武道と日本文化を体験して泊まる阿蘇の一棟貸し｜'),
              (' – Private Villa in Aso, Kumamoto | Meihodo', ' – Private Villa with Martial Arts and Culture Experiences, Aso | Meihodo'),
@@ -728,6 +740,8 @@ def pc_big(t):
 def build(lang):
     C = load(lang); L = C['L']; P = '' if lang == 'ja' else '../'
     _kq = C['FAQ'][2][1]; _kq[4] = (_kq[4][0], EXTRAM.T[lang]['kids'])  # 子どもの体験: 小学生以上（owner, 2026-12-08）
+    if PREVIEW:   # 2026-12-21 増元: まず見本だけ。本番に出す時は、この条件を外す
+        C['FAQ'][0][1].append(FAQ_ADD[lang][0]); C['FAQ'][2][1].append(FAQ_ADD[lang][1])
     out = ROOT if lang == 'ja' else f'{ROOT}/{lang}'
     if REPO: out = '/tmp/repo_stage/' + lang
     os.makedirs(out, exist_ok=True)
