@@ -391,6 +391,306 @@
       "source": "/:lang(ja|en|zh-cn|zh-tw)/stay/",
       "destination": "/:lang/accommodations",
       "statusCode": 301
+    },
+    {
+      "source": "/accommodations",
+      "destination": "/en/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/accommodations/",
+      "destination": "/en/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/accommodations/index.html",
+      "destination": "/en/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/access",
+      "destination": "/en/access",
+      "statusCode": 301
+    },
+    {
+      "source": "/access/",
+      "destination": "/en/access",
+      "statusCode": 301
+    },
+    {
+      "source": "/access/index.html",
+      "destination": "/en/access",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq",
+      "destination": "/en/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq/",
+      "destination": "/en/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq/index.html",
+      "destination": "/en/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/en/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/en/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/en/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/plans",
+      "destination": "/en/plans",
+      "statusCode": 301
+    },
+    {
+      "source": "/plans/",
+      "destination": "/en/plans",
+      "statusCode": 301
+    },
+    {
+      "source": "/plans/index.html",
+      "destination": "/en/plans",
+      "statusCode": 301
+    },
+    {
+      "source": "/information",
+      "destination": "/en/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/information/",
+      "destination": "/en/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/information/index.html",
+      "destination": "/en/information",
+      "statusCode": 301
+    },
+    {
+      "source": "/takigyo",
+      "destination": "/en/takigyo",
+      "statusCode": 301
+    },
+    {
+      "source": "/takigyo/",
+      "destination": "/en/takigyo",
+      "statusCode": 301
+    },
+    {
+      "source": "/takigyo/index.html",
+      "destination": "/en/takigyo",
+      "statusCode": 301
+    },
+    {
+      "source": "/geihinkan",
+      "destination": "/en/geihinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/geihinkan/",
+      "destination": "/en/geihinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/geihinkan/index.html",
+      "destination": "/en/geihinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/korokan",
+      "destination": "/en/korokan",
+      "statusCode": 301
+    },
+    {
+      "source": "/korokan/",
+      "destination": "/en/korokan",
+      "statusCode": 301
+    },
+    {
+      "source": "/korokan/index.html",
+      "destination": "/en/korokan",
+      "statusCode": 301
+    },
+    {
+      "source": "/seiseisya",
+      "destination": "/en/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/seiseisya/",
+      "destination": "/en/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/seiseisya/index.html",
+      "destination": "/en/seiseisya",
+      "statusCode": 301
+    },
+    {
+      "source": "/bunshinkan",
+      "destination": "/en/bunshinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/bunshinkan/",
+      "destination": "/en/bunshinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/bunshinkan/index.html",
+      "destination": "/en/bunshinkan",
+      "statusCode": 301
+    },
+    {
+      "source": "/edokan",
+      "destination": "/en/edokan",
+      "statusCode": 301
+    },
+    {
+      "source": "/edokan/",
+      "destination": "/en/edokan",
+      "statusCode": 301
+    },
+    {
+      "source": "/edokan/index.html",
+      "destination": "/en/edokan",
+      "statusCode": 301
+    },
+    {
+      "source": "/hinokinoma",
+      "destination": "/en/hinokinoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/hinokinoma/",
+      "destination": "/en/hinokinoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/hinokinoma/index.html",
+      "destination": "/en/hinokinoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/around",
+      "destination": "/en/around",
+      "statusCode": 301
+    },
+    {
+      "source": "/around/",
+      "destination": "/en/around",
+      "statusCode": 301
+    },
+    {
+      "source": "/around/index.html",
+      "destination": "/en/around",
+      "statusCode": 301
+    },
+    {
+      "source": "/ichinichi",
+      "destination": "/en/ichinichi",
+      "statusCode": 301
+    },
+    {
+      "source": "/ichinichi/",
+      "destination": "/en/ichinichi",
+      "statusCode": 301
+    },
+    {
+      "source": "/ichinichi/index.html",
+      "destination": "/en/ichinichi",
+      "statusCode": 301
+    },
+    {
+      "source": "/company",
+      "destination": "/en/company",
+      "statusCode": 301
+    },
+    {
+      "source": "/company/",
+      "destination": "/en/company",
+      "statusCode": 301
+    },
+    {
+      "source": "/company/index.html",
+      "destination": "/en/company",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "/en/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/en/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy/index.html",
+      "destination": "/en/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/stay",
+      "destination": "/en/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/stay/",
+      "destination": "/en/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/stay/index.html",
+      "destination": "/en/accommodations",
+      "statusCode": 301
+    },
+    {
+      "source": "/location",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/location/",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/location/index.html",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/things-to-do",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/things-to-do/",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/things-to-do/index.html",
+      "destination": "/en",
+      "statusCode": 301
     }
   ]
 }
