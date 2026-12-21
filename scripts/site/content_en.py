@@ -7,6 +7,7 @@ FONT = None
 
 COMMON_NOTES = ['Children cannot take part on their own. A parent or guardian must come with them.',
                 'You can book an experience without staying overnight.',
+                'Depending on our instructors\' schedules and other bookings, we may suggest another date or time, or may not be able to accept a request.',
                 'All experiences take place at Meihodo, 1943-28 Nagakusa, Aso City, Kumamoto.']
 
 EXP_T = {
