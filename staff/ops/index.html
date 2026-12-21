@@ -4927,11 +4927,16 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
     if(m){sp=rvSpan(m[2],l);if(sp==null)return null;return l===1?rvN(m[1])+" booking ("+sp+") was NOT entered because another name is already in the ledger on the same dates. Please check for a double booking.":rvN(m[1])+"的预订（"+sp+"）没有填写，因为台账同一天已有其他名字。请确认是否重复预订。";}
     m=/^(.+?)の予約\((.+?様)\)を台帳に書けませんでした：(.*) 台帳を確認してください。$/.exec(tx);
     if(m){sp=rvSpan(m[2],l);if(sp==null)return null;return l===1?rvN(m[1])+" booking ("+sp+") could not be entered in the ledger. Please check the ledger. ("+m[3]+")":rvN(m[1])+"的预订（"+sp+"）未能写入台账，请确认台账。（"+m[3]+"）";}
+    /* 2026-12-21 施設長「予約が入ったたびに確認」: 台帳に予約サイトを通らない予約が入ったとき、ねっぱんの売止めを促す知らせ */
+    m=/^(.*?)の予約が台帳に入りました：(.+?様)。予約サイトを通らない予約のため、ねっぱんで売止めにしてください。売止めにしたら「確認した」を押してください。$/.exec(tx);
+    if(m){sp=rvSpan(m[2],l);if(sp==null)return null;return l===1?rvN(m[1])+" booking entered in the ledger: "+sp+". It did not come through a booking site, so please stop sales for these dates in Neppan. Press “Seen” after stopping.":"台账中新增了"+rvN(m[1])+"的预订："+sp+"。该预订未经过预订网站，请在Neppan（ねっぱん）中停止销售。停止后请按“已确认”。";}
+    m=/^台帳に、予約サイトを通らない予約が(\d+)件まとめて入りました。ねっぱんの売止めを台帳と見比べて確認してください。売止めにしたら「確認した」を押してください。$/.exec(tx);
+    if(m){return l===1?m[1]+" bookings that did not come through a booking site were entered in the ledger. Please compare the ledger with Neppan and stop sales where needed. Press “Seen” after stopping.":"台账中新增了"+m[1]+"条未经过预订网站的预订。请对照台账确认Neppan（ねっぱん）的停止销售。停止后请按“已确认”。";}
     return null;}
   function tm(t){var d=new Date(Number(t));if(!t||isNaN(d))return"";return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);}
   function list(){try{return (S.notes||[]).filter(window.rvIs);}catch(e){return [];}}
   function html(L){var h='<div class="rv-h"><span>'+E(O("予約のお知らせ","Booking notices","预订通知"))+'</span><span class="rv-n" data-notr>'+L.length+"</span></div>";
-    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けませんでした|別の名前が入っている|食事で書けなかった/.test(tx),body=null,nt="";try{var tr=rvTr(tx);if(tr!=null){body=E(tr);nt=" data-notr";}}catch(e){body=null;}if(body==null){try{body=(window.__rvApi&&window.__rvApi.th)?window.__rvApi.th(tx):E(tx);}catch(e){body=E(tx);}}
+    L.forEach(function(x){var tx=String(x.text).slice(PFX.length),bad=/書けませんでした|別の名前が入っている|食事で書けなかった|ねっぱん/.test(tx),body=null,nt="";try{var tr=rvTr(tx);if(tr!=null){body=E(tr);nt=" data-notr";}}catch(e){body=null;}if(body==null){try{body=(window.__rvApi&&window.__rvApi.th)?window.__rvApi.th(tx):E(tx);}catch(e){body=E(tx);}}
       h+='<div class="rv-i'+(bad?" rv-w":"")+'"><div class="rv-t"'+nt+'>'+body+(x.at?'<small data-notr>'+E(tm(x.at))+"</small>":"")+'</div><button type="button" class="rv-b" data-rvok="'+E(x.id)+'">'+E(O("確認した","Seen","已确认"))+"</button></div>";});
     return h;}
   function draw(){var mn=document.getElementById("home-main"),box=document.getElementById("rv-home");
