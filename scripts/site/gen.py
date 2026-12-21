@@ -251,7 +251,8 @@ YCTX_T = {'ja': '鳴鳳堂は、武道と日本文化を体験できる施設で
           'zh-tw': '鳴鳳堂是可以體驗武道與日本文化的設施。這是建在園內的整棟包租住宿。',
           'ko': '메이호도는 무도와 일본 문화를 체험할 수 있는 시설입니다. 그 부지 안에 있는 독채 숙소입니다.'}
 YADO_CSS = '''<style>
-.yctx{margin:0 auto 26px;max-width:30em;text-align:center;font-size:14px;line-height:2.1;letter-spacing:.08em;color:#c2a165}
+.yctx span{display:inline-block}
+.yctx{margin:0 auto 26px;max-width:34em;text-align:center;font-size:14px;line-height:2.1;letter-spacing:.08em;color:#c2a165}
 .tkn{margin:34px 0 0;padding:18px 20px;border:1px solid rgba(194,161,101,.28);font-size:14px;line-height:2;letter-spacing:.05em;color:#cfc6b4;text-align:center}
 .tkn a{display:inline-block;margin-top:6px;padding:2px 2px 6px;letter-spacing:.2em;color:var(--kami);background:linear-gradient(#c2a165,#c2a165) 50% 100%/100% 1px no-repeat}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -885,7 +886,7 @@ def build(lang):
         s += f"""<section class="hero"><img src="{P}images/{o['d']}/{o['photos'][0]}" alt="{E(o['n'])}">
   <div class="ttl"><small>{o['r']}</small><h1>{E(o['n'])}</h1><p>{E(L['r_hero'].format(max=o['max']))}</p></div></section>
 <main class="wrap">
-  <p class="yctx f">{E(YCTX_T[C['LANGKEY']])}</p>
+  <p class="yctx f">{''.join('<span>' + E(x) + '</span>' for x in re.findall(r'[^。.]+[。.]\s*', YCTX_T[C['LANGKEY']]))}</p>
   <section class="lead f">{''.join(f'<p>{ph(x, cjk)}</p>' for x in o['lead'])}</section>
   <i class="sen" aria-hidden="true"></i>
   <section class="body f">{''.join(f'<p>{E(x)}</p>' for x in o['body'])}<p>{L['bath_note']}</p></section>
