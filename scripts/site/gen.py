@@ -740,8 +740,7 @@ def pc_big(t):
 def build(lang):
     C = load(lang); L = C['L']; P = '' if lang == 'ja' else '../'
     _kq = C['FAQ'][2][1]; _kq[4] = (_kq[4][0], EXTRAM.T[lang]['kids'])  # 子どもの体験: 小学生以上（owner, 2026-12-08）
-    if PREVIEW:   # 2026-12-21 増元: まず見本だけ。本番に出す時は、この条件を外す
-        C['FAQ'][0][1].append(FAQ_ADD[lang][0]); C['FAQ'][2][1].append(FAQ_ADD[lang][1])
+    C['FAQ'][0][1].append(FAQ_ADD[lang][0]); C['FAQ'][2][1].append(FAQ_ADD[lang][1])   # 2026-12-21 増元: 本番へ
     out = ROOT if lang == 'ja' else f'{ROOT}/{lang}'
     if REPO: out = '/tmp/repo_stage/' + lang
     os.makedirs(out, exist_ok=True)
