@@ -1172,7 +1172,7 @@ _ICHI_DESC = {
            {'yukkuri': '아소 둘러보기 1박 2일. 메이호도에 묵으며 아소의 풍경을 둘러보는 방법의 예입니다.', 'sukoshi': '도(道)를 접하다 1박 2일. 숙소와 식사에 체험을 하나 더하는 방법의 예입니다.', 'jikkuri': '도(道)에 잠기다 1박 2일. 도착한 날부터 체험을 이어가는 방법의 예입니다.'}),
 }
 # 2026-12-18 滝行のページ
-for _l, _d in {'ja': '鳴鳳堂の敷地の中のお滝場で、毎週金曜日の朝6時半から行っている滝行。指導は滝行歴45年の仲村竜一先生。ご宿泊のお客様は、金曜日の朝の滝行に無料でご参加いただけます。', 'en': 'Takigyo at the waterfall on the Meihodo grounds in Aso, every Friday from 6:30 a.m. Led by Nakamura Ryuichi-sensei, who has practised takigyo for 45 years. Guests staying with us can join the Friday morning session free of charge.', 'zh-cn': '在阿苏鸣凤堂园区内的瀑布场，每周五早上6点半起进行瀑布修行。由瀑布修行45年的仲村竜一老师指导。住宿的客人可免费参加周五早上的场次。', 'zh-tw': '在阿蘇鳴鳳堂園區內的瀑布場，每週五早上6點半起進行瀑布修行。由瀑布修行45年的仲村竜一老師指導。住宿的客人可免費參加週五早上的場次。', 'ko': '아소 메이호도 부지 안의 폭포 수행장에서 매주 금요일 아침 6시 30분부터 폭포 수행을 하고 있습니다. 지도는 폭포 수행 45년의 나카무라 류이치 선생님. 숙박하시는 분은 금요일 아침 회차에 무료로 참가하실 수 있습니다.'}.items():
+for _l, _d in {'ja': '鳴鳳堂の敷地の中のお滝場で、毎週金曜日の朝6時半から行っている滝行。ご宿泊のお客様は、金曜日の朝の滝行に無料でご参加いただけます。', 'en': 'Takigyo at the waterfall on the Meihodo grounds in Aso, every Friday from 6:30 a.m. Guests staying with us can join the Friday morning session free of charge.', 'zh-cn': '在阿苏鸣凤堂园区内的瀑布场，每周五早上6点半起进行瀑布修行。住宿的客人可免费参加周五早上的场次。', 'zh-tw': '在阿蘇鳴鳳堂園區內的瀑布場，每週五早上6點半起進行瀑布修行。住宿的客人可免費參加週五早上的場次。', 'ko': '아소 메이호도 부지 안의 폭포 수행장에서 매주 금요일 아침 6시 30분부터 폭포 수행을 하고 있습니다. 숙박하시는 분은 금요일 아침 회차에 무료로 참가하실 수 있습니다.'}.items():
     PAGE_DESCRIPTIONS[_l + "/takigyo/index.html"] = _d
 for _l, (_d, _ps) in _ICHI_DESC.items():
     PAGE_DESCRIPTIONS[_l + "/ichinichi/index.html"] = _d
