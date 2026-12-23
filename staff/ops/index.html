@@ -1360,7 +1360,15 @@ if(document.body)wpGo();else document.addEventListener("DOMContentLoaded",wpGo);
     return '<div class="cv-car"><div class="cv-top"><span class="cv-ic">'+carSvg(k,true)+'</span><div><b>'+esc(k.n)+'</b><small>'+esc([r.year?r.year+"年式":"",r.plate||""].filter(Boolean).join("　")||"年式・ナンバー未記入")+'</small></div></div>'
       +'<dl class="cv-dl"><dt>車検の満了日</dt><dd>'+sh+'</dd><dt>前回のオイル交換</dt><dd>'+oil+'</dd><dt>次のオイル交換</dt><dd>'+nx+'</dd><dt>最新のメーター</dt><dd>'+(last?esc(cvKm(last.km))+' <small>'+esc(cvYmd(last.at)+" "+(last.who||""))+'</small>':'<span class="cv-no">記録なし</span>')+'</dd>'+(r.note?'<dt>メモ</dt><dd>'+esc(r.note)+'</dd>':'')+'</dl>'
       +cvExH(k,r)+'<div class="cv-btns"><button type="button" data-cv="km" data-id="'+k.id+'">メーターを記録</button><button type="button" data-cv="edit" data-id="'+k.id+'">記録を直す</button><button type="button" data-cv="doc" data-id="'+k.id+'">写真・書類'+(ft?"（"+ft+"）":"")+'</button></div>'
-      +(L.length>1?'<div class="cv-log">'+L.slice(-4).reverse().map(function(x){return '<span>'+esc(cvYmd(x.at))+'　'+esc(cvKm(x.km))+(x.to?'　'+esc(x.to):'')+(x.who?'　'+esc(x.who):'')+'</span>';}).join("")+'</div>':'')+'</div>';}
+      +(L.length>1?'<div class="cv-log">'+L.slice(-4).reverse().map(function(x){return '<span>'+esc(cvYmd(x.at))+'　'+esc(cvKm(x.km))+(x.to?'　'+esc(x.to):'')+(x.who?'　'+esc(x.who):'')+'</span>';}).join("")+'</div>':'')+cvUse(k.id)+'</div>';}
+  /* 2026-12-24 施設長: 社用車を誰が・何時から何時まで使ったかを記録として残し、車両管理記録で見られるように */
+  function cvUse(id){var U=((CVS.d&&CVS.d.use)||[]).filter(function(x){return x.id===id;}).reverse(),W=OL("日月火水木金土","SunMonTueWedThuFriSat","日一二三四五六"),en=(window.S&&S.lang)==="en";
+    var hm=function(d){return d.getHours()+":"+("0"+d.getMinutes()).slice(-2);},md=function(d){return (d.getMonth()+1)+"/"+d.getDate()+(en?" "+W.substr(d.getDay()*3,3):"("+W.charAt(d.getDay())+")");};
+    var row=function(x){var a=new Date(x.s),b=new Date(x.e),ok=x.s>0,same=ok&&a.toDateString()===b.toDateString(),mn=ok?Math.max(0,Math.round((x.e-x.s)/60000)):0,du=mn>=60?OL(Math.floor(mn/60)+"時間"+(mn%60?(mn%60)+"分":""),Math.floor(mn/60)+"h"+(mn%60?" "+(mn%60)+"m":""),Math.floor(mn/60)+"小时"+(mn%60?(mn%60)+"分":"")):OL(mn+"分",mn+" min",mn+"分钟");
+      return '<div class="cv-u"><b>'+esc(ok?md(a)+" "+hm(a)+"〜"+(same?"":md(b)+" ")+hm(b):md(b)+" 〜"+hm(b))+'</b>'+(ok?'<em>'+esc(du)+'</em>':'')+'<span>'+esc(x.who||OL("名前なし","No name","未填姓名"))+'</span>'+(x.to?'<i>'+esc(x.to)+'</i>':'')+'</div>';};
+    var h='<div class="cv-use" data-notr="1"><div class="cv-uh">'+esc(OL("使った記録（だれが・何時から何時まで）","Usage log (who, from, to)","使用记录（谁・几点到几点）"))+(U.length?'<span>'+esc(OL(U.length+"件",U.length+"",U.length+"条"))+'</span>':'')+'</div>';
+    if(!U.length)return h+'<div class="cv-u0">'+esc(OL("まだ記録がありません。ホームの「車の使用状況」で出発と戻りを押すと、ここに残ります。","No records yet. They are saved when you tap depart/return in Car usage on Home.","还没有记录。在主页的“车辆使用情况”点出发和返回后，会保存在这里。"))+'</div></div>';
+    return h+U.slice(0,5).map(row).join("")+(U.length>5?'<details><summary>'+esc(OL("前の記録も見る","Show older","查看更早的记录"))+'</summary>'+U.slice(5,100).map(row).join("")+'</details>':'')+'</div>';}
   function cvH(){var h='<button type="button" class="kc-hd" onclick="cvToggle()"><b>車両管理記録</b><span>スタッフ用</span><i>'+(CVS.open?"閉じる":"開く")+'</i></button>';if(!CVS.open)return h;
     if(CVS.err)return h+'<div class="kc-nt">'+esc(CVS.err)+'</div>';if(!CVS.d)return h+'<div class="kc-nt">読み込んでいます…</div>';
     return h+'<div class="cv-list">'+cvList().map(cvCarH).join("")+'</div><div class="kc-nt">車検証・保険などの写真は、Google ドライブの「鳴鳳堂_車両管理」フォルダに保存されます。車検の満了日の2か月前と、オイル交換の時期（目安の距離の500km手前か、前回から6か月）になると、ホームの連絡事項に自動でお知らせが出ます。車を「戻りました」にするときにメーターを入れると、ここに記録されます。</div>';}
@@ -2830,7 +2838,7 @@ function noteRead(file,done0,fail0){var nm0=file.name||"file";function done(name
 document.addEventListener("change",function(e){var tg=e.target;if(tg&&tg.id==="note-file"){notePick(tg.files);}});
 /* 2026-12-22 施設長(9:28)「購入したのに、まだ表示される」: 画面だけを直した公開のとき、開いたままの端末が古い画面のままだった。
    5分ごとと、画面に戻ったときに ver.json を見て、版が変わっていたら「新しい版」の札を出す(勝手には読み直さない) */
-(function(){var B="bd86011b7161",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
+(function(){var B="073e0708d836",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
   setInterval(ck,300000);setTimeout(ck,20000);document.addEventListener("visibilitychange",ck);window.addEventListener("pageshow",ck);})();
 function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");location.reload();});document.body.appendChild(a0);return;}var a=document.createElement("a");a.id="newver";a.className="newver";var inSites=true;try{var ao=window.location.ancestorOrigins;if(ao&&ao.length){inSites=false;for(var i=0;i<ao.length;i++){if(/sites\.google\.com$/.test(String(ao[i])))inSites=true;}}}catch(e){}a.textContent=t("newVer");
 if(!inSites){a.href="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec?r="+Date.now();a.target="_top";a.addEventListener("click",function(){a.textContent=t("ptrBusy");setTimeout(function(){a.textContent=t("newVer");},8000);});}
@@ -4063,6 +4071,16 @@ document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.
 .cv-car{border:1px solid #eadfc6;border-radius:12px;padding:10px 12px;background:#fff}.cv-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cv-ic{width:64px;height:26px;flex:none;display:block}.cv-top b{display:block;font-size:15px}.cv-top small{font-size:11px;color:#7a7466}
 .cv-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0 0 8px;font-size:13px}.cv-dl dt{color:#7a7466}.cv-dl dd{margin:0;font-weight:600}.cv-dl em{font-style:normal;font-weight:400;font-size:11px;color:#6b6250}.cv-dl em.cv-warn{color:#c8281e;font-weight:700}.cv-no{color:#b0a690;font-weight:400}
 .cv-btns{display:flex;gap:6px;flex-wrap:wrap}.cv-btns button{flex:1;min-width:0;padding:8px 4px;border:1px solid #d9c48a;background:#fbf7ec;border-radius:9px;font:inherit;font-size:12px;font-weight:700;color:#1d2433;cursor:pointer}
+.cv-use{margin-top:10px;border-top:1px dashed #e3d9c2;padding-top:8px}
+.cv-uh{font-size:12px;font-weight:800;color:#7a5200;display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.cv-uh span{margin-left:auto;font-weight:700;background:#fde9b8;border-radius:999px;padding:1px 9px;font-size:11px}
+.cv-u{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:6px 0;border-top:1px solid #f0e8d6;font-size:13px;color:#222}
+.cv-u b{font-weight:800}
+.cv-u em{font-style:normal;font-size:11px;color:#7a6c48;background:#f3efe4;border-radius:6px;padding:1px 6px}
+.cv-u span{font-weight:700;color:#1c2a52}
+.cv-u i{font-style:normal;color:#555;flex-basis:100%;font-size:12px}
+.cv-u0{font-size:12px;color:#8a8270;padding:4px 0}
+.cv-use details summary{font-size:12px;color:#7a5200;font-weight:700;padding:8px 0;cursor:pointer}
 .cv-log{margin-top:8px;border-top:1px dashed #e3d9c2;padding-top:6px;display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6b6250}
 .cv-form label{display:block;font-size:12px;color:#5a5345;margin:8px 0 4px}.cv-form input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1.5px solid #c9bfa6;border-radius:9px;background:#fff;color:#1d2433}
 .cv-docs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:46vh;overflow:auto}.cv-docs figure{margin:0}.cv-docs img{width:100%;border-radius:8px;border:1px solid #e3d9c2;display:block}.cv-docs .cv-ph{height:90px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a8070;border:1px dashed #d9c48a;border-radius:8px}.cv-docs figcaption{font-size:11px;color:#6b6250;margin-top:2px}
