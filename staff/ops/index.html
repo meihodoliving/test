@@ -1842,7 +1842,7 @@ function homeDay(d,idx){
   if(idx===0){
     c.push(ln("",esc(t("homeReady").replace("{a}",ready).replace("{b}",act)),"none"));
     var ni=(S.issues||[]).length;if(ni)c.push(ln("",esc(t("homeIss").replace("{n}",ni)),"warn"));
-    var need=(S.supplies||[]).filter(function(x){return x.st==="out"||x.st==="low";});
+    var need=(S.supplies||[]).filter(function(x){return x.st==="out"||x.st==="low";}).concat(supDogNeed());
     if(need.length)c.push(ln(t("vSup"),esc(t("homeNeed").replace("{n}",need.length)+": "+need.map(function(x){return supL(x);}).join(sep)),"warn"));
   }
   var none=[ln("",esc(t("homeNone")),"none")];
@@ -2305,6 +2305,8 @@ document.addEventListener("change",function(e){var el=e.target;if(!el||el.classN
 var SUPG=[["clean","清掃","Cleaning","清扫","#27508a"],["exp","体験","Experiences","体验","#7350a0"],["camp","キャンプ","Camp","篝火晚会","#b4532a"],["all","全体","General","整体","#55657a"],["fuel","燃料","Fuel","燃料","#a9741f"]];
 function supGrp(x){if(x.camp)return"camp";var n=String(x.name||""),c=String(x.cat||"");if(/灯油|ガソリン|軽油|燃料|ガスボンベ|薪|炭/.test(n)||c==="燃料")return"fuel";if(c==="体験用品")return"exp";if(["リネン","アメニティ","消耗品","飲み物","清掃用品"].indexOf(c)>=0)return"clean";return"all";}
 function supCampNeed(){var R=S.campRec||{},o=[];CAMP_STK.forEach(function(a){var r=R["stock|"+a[0]];if(r&&(r.v==="low"||r.v==="out"))o.push({camp:1,id:"c_"+a[0],name:a[1],en:a[2],zh:a[3],st:r.v});});return o;}
+/* 2026-12-24 施設長「直して」: 犬の備品(うんち袋・匂わない袋・ドッグフード)の不足も「備品」の件数とホームの行に入れる。直すのは犬のページ。 */
+function supDogNeed(){var R=S.dogRec||{},o=[];try{SQDOG.forEach(function(g){var r=R["stock|"+g[0]];if(r&&(r.v==="low"||r.v==="out"))o.push({dog:1,id:"d_"+g[0],name:"犬の備品："+g[1],en:"Dogs: "+g[2],zh:"狗狗用品："+g[3],st:r.v});});}catch(e){}return o;}
 function supChips(list){var nd={};list.concat(supCampNeed()).forEach(function(x){if(x.st==="out"||x.st==="low"){var g=supGrp(x);nd[g]=(nd[g]||0)+1;}});var G=S.supG||"clean",h='<div class="supg-bar" role="group">';SUPG.forEach(function(g){h+='<button class="supg" style="--gc:'+g[4]+'" data-act="supg" data-g="'+g[0]+'" aria-pressed="'+(G===g[0])+'">'+esc(OL(g[1],g[2],g[3]))+(nd[g[0]]?"<b>"+nd[g[0]]+"</b>":"")+"</button>";});return h+"</div>";}
 function supCampH(){var R=S.campRec||{},h='<section class="summary"><div class="sup-h"><b>'+esc(OL("キャンプファイヤーの備品","Campfire supplies","篝火晚会用品"))+"</b></div>";if(!S.campOk)h+='<p class="hint">'+esc(OL("記録を読み込んでいます…","Loading records…","正在读取记录…"))+"</p>";CAMP_STK.forEach(function(a){var r=R["stock|"+a[0]];h+='<div class="sup-row"><div class="sup-name">'+esc(OL(a[1],a[2],a[3]))+(r?"<small>"+esc(r.by||"")+" · "+esc(supT(r.at))+"</small>":"")+'</div><div class="sseg" role="group">';[["ok","ある","OK","充足"],["low","少ない","Low","偏少"],["out","なし","Out","没有"]].forEach(function(s){h+='<button class="s-'+s[0]+'" data-act="supc" data-k="'+a[0]+'" data-st="'+s[0]+'" aria-pressed="'+(!!r&&r.v===s[0])+'">'+esc(OL(s[1],s[2],s[3]))+"</button>";});h+="</div></div>";});return h+"</section>";}
 function uniTot(x){return(x.sizes||[]).reduce(function(a,s){return a+(Number(s[1])||0);},0);}
@@ -2440,10 +2442,14 @@ function uniSave(){
   if(!S.staff){whoPick(S.staffList||[],t("tPickStaff"),function(nm){S.staff=nm;try{localStorage.setItem("seisou-staff",nm);}catch(x){}fillStaff();uniSave();});return;}
   var sizes=e.sizes.filter(function(s){return String(s[0])!==""||Number(s[1])>0||Number(s[2])>0;}).map(function(s){return[s[0],Number(s[1])||0,Math.max(Number(s[1])||0,Number(s[2])||0)];});
   var p={id:e.id,name:e.name,unit:e.unit,sizes:sizes,who:S.staff};var now=Date.now();
+  /* 2026-12-24 施設長「直して」: 「保存しました」は届いてから出す。届かなかったら、表を元に戻し、入れた内容のまま開き直す(入れ直さなくてよい)。 */
+  var bak=JSON.stringify(S.uni||[]);
   if(e.id)(S.uni||[]).forEach(function(u){if(u.id===e.id){u.sizes=sizes;u.by=S.staff;u.at=now;}});else(S.uni=S.uni||[]).push({id:"tmp"+now,name:e.name,unit:e.unit,sizes:sizes,by:S.staff,at:now});
   S.uniEd=null;if(ov)ov.remove();renderSup();
-  var gr=gs();if(gr)gr.withSuccessHandler(function(r){if(r)S.uni=r;renderSup();}).withFailureHandler(function(){toast(OL("保存できませんでした。もう一度お試しください","Could not save","保存失败"));}).saveUniform(p);
-  toast(OL("保存しました","Saved","已保存"));
+  var back=function(){try{S.uni=JSON.parse(bak);}catch(x){}if(!S.uniEd&&!document.getElementById("uni-ov")){S.uniEd=e;try{var o2=document.createElement("div");o2.id="uni-ov";o2.className="occ";document.body.appendChild(o2);uniDraw();}catch(x){}}renderSup();toast(OL("保存できませんでした。電波を確かめて、もう一度「保存する」を押してください","Could not save. Check the connection and press Save again","保存失败。请确认网络后再按一次「保存」"));};
+  var gr=gs();if(!gr){back();return;}
+  toast(OL("保存しています…","Saving…","正在保存…"));
+  gr.withSuccessHandler(function(r){if(r)S.uni=r;renderSup();toast(OL("保存しました","Saved","已保存"));}).withFailureHandler(back).saveUniform(p);
 }
 document.addEventListener("click",function(ev){
   var c=ev.target.closest&&ev.target.closest("[data-uni]");if(c){ev.preventDefault();var id=c.getAttribute("data-uni");uniOpen(id==="new"?"":id);return;}
@@ -2463,7 +2469,7 @@ function renderSup(){
   if(!S.view){S.view="home";}
   var sup=S.view==="sup",el=$("sup"),list=S.supplies||[];
   if(sup&&!S.campOk&&!S.campLd){var gr=gs();if(gr){S.campLd=1;gr.withSuccessHandler(function(x){S.campLd=0;campApply(x);renderSup();}).withFailureHandler(function(){S.campLd=0;}).getCamp({});}}
-  var need=list.filter(function(x){return x.st==="out"||x.st==="low";}).concat(supCampNeed());
+  var need=list.filter(function(x){return x.st==="out"||x.st==="low";}).concat(supCampNeed()).concat(supDogNeed());
   var cl=isClean();$("v-clean").textContent=t("vClean");$("v-clean").setAttribute("aria-pressed",String(cl));$("subnav").hidden=true;$("sv-clean").textContent=t("svClean");$("sv-clean").setAttribute("aria-pressed",String(cl));
   $("v-sup").innerHTML=esc(t("vSup"))+(need.length?'<span class="vn">'+need.length+"</span>":"");$("v-sup").setAttribute("aria-pressed",String(sup));
   $("summary").hidden=!cl;$("grid").hidden=!cl;if(!cl)$("sched").hidden=true;el.hidden=!sup;
@@ -2473,7 +2479,7 @@ function renderSup(){
   var h='<section class="summary"><div class="sup-h"><b>'+esc(t("supTitle"))+"</b>"+(unset?'<span class="sc-up">'+esc(t("supUnset").replace("{n}",unset))+"</span>":"")+"</div>";
   if(!list.length)h+='<p class="hint">'+esc(t("supEmpty"))+"</p>";
   else if(!need.length)h+='<p class="hint">'+esc(t("supNone"))+"</p>";
-  else{h+="<div><b>"+esc(t("supNeed"))+'</b><div class="sup-need">';need.sort(function(a,b){return(a.st==="out"?0:1)-(b.st==="out"?0:1);}).forEach(function(x){h+='<span class="sup-tag t-'+x.st+'">'+esc(supL(x))+" · "+esc(t(x.st==="out"?"supOut":"supLow"))+"</span>";});h+="</div></div>";}
+  else{h+="<div><b>"+esc(t("supNeed"))+'</b><div class="sup-need">';need.sort(function(a,b){return(a.st==="out"?0:1)-(b.st==="out"?0:1);}).forEach(function(x){h+='<span class="sup-tag t-'+x.st+'"'+(x.dog?' data-act="supdog" role="button" style="cursor:pointer;text-decoration:underline"':"")+'>'+esc(supL(x))+" · "+esc(t(x.st==="out"?"supOut":"supLow"))+"</span>";});h+="</div></div>";}
   h+='<p class="hint">'+esc(t("supHelp"))+"</p></section>";
   var G=S.supG||"clean";h=supChips(list)+h;if(G==="camp")h+=supCampH();if(G==="exp")h+=uniH();
   var cats=[],by={};list.filter(function(x){return supGrp(x)===G;}).forEach(function(x){if(!by[x.cat]){by[x.cat]=[];cats.push(x.cat);}by[x.cat].push(x);});
@@ -2638,6 +2644,7 @@ document.addEventListener("click",function(ev){
   if(act==="view"){S.view=el.getAttribute("data-v");try{localStorage.setItem("seisou-view",S.view);}catch(e){}renderAll();window.scrollTo(0,0);return;}
   if(act==="sup-can"){if(!okStaff())return;var cid=el.getAttribute("data-id"),cn0=+el.getAttribute("data-n"),cn=null;(S.supplies||[]).forEach(function(x){if(x.id===cid){cn=(x.n===cn0)?cn0-1:cn0;x.n=cn;x.st=cn===0?"out":cn<=(x.lo||0)?"low":"ok";x.by=S.staff;x.at=Date.now();}});if(cn===null)return;renderAll();run("setSupply",{id:cid,n:cn,who:S.staff});return;}
   if(act==="supg"){S.supG=el.getAttribute("data-g");renderSup();return;}
+  if(act==="supdog"){try{dogOpen();}catch(e){}return;}
   if(act==="supc"){if(!S.campOk||!okStaff())return;var ck=el.getAttribute("data-k"),cv=el.getAttribute("data-st"),cr=(S.campRec||{})["stock|"+ck];if(cr&&cr.v===cv)cv="";campSend("stock",ck,cv);renderSup();return;}
   if(act==="sup"){if(!okStaff())return;var sid=el.getAttribute("data-id"),sst=el.getAttribute("data-st");(S.supplies||[]).forEach(function(x){if(x.id===sid){x.st=sst;x.by=S.staff;x.at=Date.now();}});renderAll();run("setSupply",{id:sid,st:sst,who:S.staff});return;}
   if(!b)return;
@@ -2811,7 +2818,7 @@ function noteRead(file,done0,fail0){var nm0=file.name||"file";function done(name
 document.addEventListener("change",function(e){var tg=e.target;if(tg&&tg.id==="note-file"){notePick(tg.files);}});
 /* 2026-12-22 施設長(9:28)「購入したのに、まだ表示される」: 画面だけを直した公開のとき、開いたままの端末が古い画面のままだった。
    5分ごとと、画面に戻ったときに ver.json を見て、版が変わっていたら「新しい版」の札を出す(勝手には読み直さない) */
-(function(){var B="4f69c77a686b",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
+(function(){var B="09a5dd6050a7",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
   setInterval(ck,300000);setTimeout(ck,20000);document.addEventListener("visibilitychange",ck);window.addEventListener("pageshow",ck);})();
 function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");location.reload();});document.body.appendChild(a0);return;}var a=document.createElement("a");a.id="newver";a.className="newver";var inSites=true;try{var ao=window.location.ancestorOrigins;if(ao&&ao.length){inSites=false;for(var i=0;i<ao.length;i++){if(/sites\.google\.com$/.test(String(ao[i])))inSites=true;}}}catch(e){}a.textContent=t("newVer");
 if(!inSites){a.href="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec?r="+Date.now();a.target="_top";a.addEventListener("click",function(){a.textContent=t("ptrBusy");setTimeout(function(){a.textContent=t("newVer");},8000);});}
@@ -3717,6 +3724,7 @@ function kcArg_(b){var x=(CI&&CI.x)||{},nm="";try{(S.buildings||[]).forEach(func
 window.kcArg_=kcArg_;
 function kcPre(){try{/* 2026-12-15 施設長: まとめ印刷用に先に読んだ鍵の番号があれば、それをそのまま使う（同じ条件で読んだ同じ番号） */if(CI&&CI.k&&CI.kc===undefined&&!isT(CI.bid)&&window.__kc&&typeof window.__kc[CI.k]==="string"&&window.__kc[CI.k])CI.kc=window.__kc[CI.k];if(!CI||!CI.k||CI.kc!==undefined||CI.kl)return;var kbid=CI.bid;if(isT(CI.bid)){var tn=(TP[CI.bid]||TP.zztest).bn;(S.buildings||[]).forEach(function(bb){if(String(bb.name).replace(/\s/g,"")===tn)kbid=bb.id;});}var r=api();if(!r)return;CI.kl=1;(function(k,b){r.withSuccessHandler(function(res){CI.kl=0;try{if(res&&res.code&&String(k).indexOf("zztest")<0&&window.__kc)window.__kc[k]=res.code;}catch(_){}if(CI.k!==k)return;CI.kc=(res&&res.code)||"";if(CI.ts===2&&document.querySelector("#ci-ov .ci-ts"))thDraw();}).withFailureHandler(function(){CI.kl=0;}).ciKeyGet(kcArg_(b));})(CI.k,kbid);}catch(e){try{CI.kl=0;}catch(_){}}}
   function fDraw(){
+    try{var w0=document.getElementById("ci-warn");if(w0)w0.remove();}catch(e){}
     kcPre();
     var i=F.i,T=gx(),st="";for(var j=1;j<=CI.n;j++)st+="<i"+(j<=i?' class="on"':"")+"></i>";
     var h=ghead()+'<div class="ci-bd ci-f gx"><div class="gx-who">'+(i===1?T.rep:T.comp)+" ・ "+i+" / "+CI.n+'</div><div class="gx-steps">'+st+"</div>";
@@ -3780,11 +3788,25 @@ function kcPre(){try{/* 2026-12-15 施設長: まとめ印刷用に先に読ん�
 window.ciPhConfirm=function(){var o=document.getElementById("ci-phc");if(o)o.remove();o=document.createElement("div");o.id="ci-phc";o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(10,14,24,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px";o.innerHTML='<div style="color:#fff;font-size:20px;text-align:center;line-height:1.6">この写真でよろしいですか？<br><small style="font-size:14px;opacity:.8">Is this photo OK? / 这张照片可以吗？</small></div><img src="'+F.prev+'" style="max-width:92vw;max-height:58vh;border-radius:10px;background:#fff">'+'<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center"><button type="button" id="ci-phc-re" style="font-size:19px;padding:16px 26px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff">↺ 撮り直す / Retake</button><button type="button" id="ci-phc-ok" style="font-size:19px;padding:16px 26px;border-radius:12px;border:0;background:#c9a24a;color:#1a1a1a;font-weight:700">✓ これでOK・保存 / OK</button></div>';document.body.appendChild(o);
 document.getElementById("ci-phc-re").onclick=function(){o.remove();F.photo=null;F.prev=null;fDraw();window.ciCam();};
 document.getElementById("ci-phc-ok").onclick=function(){o.remove();if((F.i>1&&F.same)||(F.addr&&F.tel)){try{window.ciSave();}catch(e){}}else{try{toast("ご住所・ご連絡先を入れて「保存」を押してください");}catch(e){}}};};
+  /* 2026-12-24 施設長「直して」: お客様が見る名簿の画面では、ブラウザの小窓(alert)を出さない。画面の中に、選んだ言語で案内を出し、足りない欄を赤く囲んでそこへ移る。場所は固定なので、出ても画面はずれない。 */
+  var CIW={pp:{ja:"パスポートを撮影してください",en:"Please take a photo of your passport.",zh:"请拍摄护照。"},name:{ja:"お名前をご記入ください",en:"Please enter your name.",zh:"请填写姓名。"},addr:{ja:"ご住所とご連絡先をご記入ください",en:"Please enter your address and phone or email.",zh:"请填写住址和联系方式。"}};
+  function ciWarn(k,sel){
+    var m=CIW[k]||{},lg=LG(),main=m[lg]||m.ja,sub=lg==="en"?"":m.en;
+    var o=document.getElementById("ci-warn");if(o)o.remove();
+    o=document.createElement("div");o.id="ci-warn";o.setAttribute("role","alert");
+    o.style.cssText="position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:99998;width:min(92vw,520px);box-sizing:border-box;background:#7a1f16;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:19px;line-height:1.5;text-align:center;font-weight:700";
+    var b=document.createElement("div");b.textContent=main;o.appendChild(b);
+    if(sub){var sm=document.createElement("div");sm.textContent=sub;sm.style.cssText="font-size:14px;font-weight:400;opacity:.9;margin-top:2px";o.appendChild(sm);}
+    o.onclick=function(){o.remove();};document.body.appendChild(o);
+    clearTimeout(ciWarn.t);ciWarn.t=setTimeout(function(){if(o.parentNode)o.remove();},6000);
+    try{var el=sel&&document.querySelector("#ci-ov "+sel);if(el){el.style.outline="3px solid #c0392b";el.style.outlineOffset="2px";try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(x){}if(/^(INPUT|TEXTAREA)$/.test(el.tagName)){try{el.focus({preventScroll:true});}catch(x){}}var cl=function(){el.style.outline="";el.removeEventListener("input",cl);el.removeEventListener("click",cl);};el.addEventListener("input",cl);el.addEventListener("click",cl);}}catch(x){}
+  }
+  window.ciWarn=ciWarn;
   window.ciSave=function(){
     keep();var i=F.i,same=i>1&&F.same;
-    if(F.jp===false&&!F.photo&&!F.had){alert("パスポートを撮影してください / Please take a photo of your passport.");return;}
-    if(F.jp===true&&!fv("cf-name")){alert("お名前を入れてください / Please enter your name.");return;}
-    if(!same&&(!F.addr||!F.tel)){alert("住所と連絡先を入れてください / Please enter your address and phone or email.");return;}
+    if(F.jp===false&&!F.photo&&!F.had){ciWarn("pp",".gx-cam");return;}
+    if(F.jp===true&&!fv("cf-name")){ciWarn("name","#cf-name");return;}
+    if(!same&&(!F.addr||!F.tel)){ciWarn("addr",!F.addr?"#cf-addr":"#cf-tel");return;}
     var r=api();if(!r)return;
     var x=CI.x,k=CI.k,jp=!!F.jp,Fs=F;
     var pay={key:k,b:CI.bid,bn:bOf(CI.bid).name,ci:x.ci||"",co:x.co||"",rep:x.g||"",src:x.r||"",n:CI.n,i:i,name:F.jp?F.name:(i===1&&!mhGU(x.g)?(x.g||""):""),addr:same?"":F.addr,tel:same?"":F.tel,nat:F.nat||"",jp:jp,same:same,who:S.staff||"",keepPhoto:F.had&&!F.photo,photo:F.photo?{data:F.photo,type:"image/jpeg"}:null};
