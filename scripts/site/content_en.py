@@ -259,7 +259,7 @@ FAQ = [
   ('Can I take photos and videos?', 'Yes. For simple photos, our staff can also take a group photo on your phone after the experience.')]),
  ('Meals', [
   ('Are there plans with meals?', 'You can choose room only, with breakfast, with dinner, or with breakfast and dinner.'),
-  ('Can you cater for vegetarians?', 'Yes. However, we use fish stock, so a fully vegan meal may be difficult.'),
+  ('Can you cater for vegetarians and vegans?', 'Yes. Please let us know at least 3 days before your stay.'),
   ('What are the meal times, and where are meals served?', 'Breakfast is from 7:30 to 9:00 and dinner from 18:30 to 20:00. Meals are generally served at the ryotei (our restaurant). Please book meal plans at least 3 days before your stay.'),
   ('Can you cater for allergies?', 'We do our best. Please let us know at least 3 days before your stay.'),
   ('Are there restaurants nearby?', 'Yes, there are restaurants in the area. We can book one for you on request.'),
