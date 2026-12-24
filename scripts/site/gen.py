@@ -769,7 +769,7 @@ def build(lang):
         t = hover_only(t)  # 後から足したCSSも含めて、:hover をマウスの端末だけにする
         if REPO:
             t, dest = to_repo(t, lang, os.path.basename(path))
-            t = IMGSET.fonts_async(IMGSET.add(t))   # 2026-12-15 表示の速さ(同日 本番へ): 携帯には小さい版の写真・文字の読み込みで表示を止めない
+            t = IMGSET.dims(IMGSET.fonts_async(IMGSET.add(t)))   # 2026-12-15 表示の速さ(同日 本番へ): 携帯には小さい版の写真・文字の読み込みで表示を止めない
             path = f'{REPO_ROOT}/{dest}'
             os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, 'w').write(t)
@@ -803,6 +803,9 @@ def build(lang):
         return '<nav class="lang" aria-label="Language">' + ''.join(a) + '</nav>'
     aso = f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses?language_type={C["ASO"]}'
     EXP = C['EXP']; ROOMS = C['ROOMS']; byS = {o['s']: o for o in EXP}
+    # 2026-12-24 施設長の了承: 体験ページの予約ボタンは、アソビューの体験一覧ではなく、その体験の予約カレンダーへ直接飛ばす(番号は sample.py の 'av' と同じ)
+    ASO_AV = {'samurai': 24260, 'kyudo': 24261, 'iaido': 24304, 'karate': 24303, 'kendo': 24305, 'taiko': 24330, 'bonseki': 24328, 'chado': 24329, 'kado': 24378, 'takigyo': 24272}
+    def aso_of(s): return (f'https://www.asoview.com/channel/activities/ja/meihodo/offices/4369/courses/{ASO_AV[s]}/calendars?language_type={C["ASO"]}' if s in ASO_AV else aso)
     # ---- 入口・一覧（テンプレート）
     def lpr(s):
         o = byS[s]; pr = [v for _, v in o['price']]; a, b = LPR_T[C['LANGKEY']]
@@ -879,7 +882,7 @@ def build(lang):
   <ul class="notes f">{notes}</ul>
   <section class="book f">
     <p>{L['book_p']}</p>
-    <a class="bk bka" href="{aso}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
+    <a class="bk bka" href="{aso_of(o['s'])}"><span class="m">{E(L['book_btn'].format(n=o['n']))}</span><span class="s">{E(AV_T[C['LANGKEY']])}</span></a>
     <small>{L['book_aso']}</small>
     <div class="qa"><div class="qd" aria-hidden="true"><i></i><b></b><i></i></div><p>{QA_T[C['LANGKEY']]['p']}</p>{qa_row(C['LANGKEY'], 'contact.html#exp=' + urllib.parse.quote(o['n']), QA_T)}</div>
   </section>{SMP.I18.tr(SMP.also_exp(), lang, 'pages') if SAMPLE else ''}

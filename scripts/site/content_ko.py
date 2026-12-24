@@ -168,7 +168,7 @@ L = dict(
  site='메이호도', back_list_exp='체험 목록', back_list_room='숙소 목록', back_top='처음으로', back_news='공지사항 목록',
  hero_fact='소요 시간 {dur}　1〜8명', dur_def='60분', learn='배우는 것', flow='당일 일정', price='요금', tax='세금 포함',
  f_dur='소요 시간', f_ppl='참가 인원', ppl='1〜8명', book_p='원하시는 날짜와 시간을 골라 바로 예약하실 수 있습니다.',
- book_btn='{n} 예약하기', book_aso='예약은 체험 예약 사이트 「asoview!」에서 받고 있습니다.', others_exp='다른 체험', a_exp_photo='{n}',
+ book_btn='{n} 예약하기', book_aso='예약은 체험 예약 사이트 「asoview!」에서 받고 있습니다. 예약 화면은 영어로 표시됩니다.', others_exp='다른 체험', a_exp_photo='{n}',
  r_hero='독채 전용　최대 {max}', bath_note='욕실 물은 아소의 물을 데운 것입니다(온천이 아닙니다).', photos='사진', room='객실',
  eq='객실 설비', amen='어메니티', amen_req='요청 시 제공', l_kashi='이용', v_kashi='독채 전용', l_max='최대', l_time='시간',
  v_time='체크인 15:00　체크아웃 11:00', a_plans='요금 플랜', per='1인당', basis='요금은 {basis}', taxsvc='세금・서비스료가 포함되어 있습니다.',

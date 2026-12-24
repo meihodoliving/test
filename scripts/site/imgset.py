@@ -33,3 +33,26 @@ def fonts_async(t):
         return (f'<link rel="preload" as="style" href="{u}" onload="this.onload=null;this.rel=\'stylesheet\'">'
                 f'<noscript><link href="{u}" rel="stylesheet"></noscript>')
     return re.sub(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">', fix, t)
+
+_S = {}
+def _size(p):
+    if p not in _S:
+        try:
+            from PIL import Image
+            _S[p] = Image.open(p).size
+        except Exception:
+            _S[p] = None
+    return _S[p]
+def dims(t):
+    """2026-12-24 施設長の了承: 写真に元の幅・高さを書いておき、読み込みの途中で下の文章が動かないようにする。
+    見た目は変えない: いちばん先頭に img{height:auto} を置くので、高さはこれまでどおり CSS が決める(属性は縦横の比だけに使われる)。"""
+    def fix(m):
+        tag = m.group(0)
+        if re.search(r'\s(width|height)=', tag): return tag
+        sz = _size(ROOT + m.group(1))
+        if not sz: return tag
+        return tag[:-1].rstrip('/').rstrip() + f' width="{sz[0]}" height="{sz[1]}">'
+    t2 = re.sub(r'<img\b[^>]*?\ssrc="(/images/[^"?#]+)"[^>]*>', fix, t)
+    if t2 != t and '<style id="imgdim">' not in t2:
+        t2 = re.sub(r'(<head[^>]*>)', r'\1<style id="imgdim">img{height:auto}</style>', t2, count=1)
+    return t2

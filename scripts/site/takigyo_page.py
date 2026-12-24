@@ -37,5 +37,6 @@ def build(lang, repo_root, rurl):
     t = t.replace('</head>', '\n</head>', 1)
     dest = os.path.join(repo_root, lang, 'takigyo', 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    import imgset as _IM; t = _IM.dims(t)   # 2026-12-24 写真に幅・高さを書く(読み込み中に文章が動かないように)
     open(dest, 'w', encoding='utf-8').write(t)
     return dest
