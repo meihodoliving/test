@@ -661,6 +661,7 @@ b.addEventListener('click',e=>{e.stopPropagation();b.setAttribute('aria-expanded
 document.addEventListener('click',e=>{if(!w.contains(e.target))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 lg.addEventListener('click',e=>{try{if(new URL(lg.href).pathname.replace(/index\\.html$/,'')===location.pathname.replace(/index\\.html$/,'')){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}catch(x){}})}</script>"""
 N_GAL = {'ja': 'ギャラリー', 'en': 'Gallery', 'zh-cn': '图集', 'zh-tw': '圖集', 'ko': '갤러리'}
+N_TAKI = {'ja': '滝行部の活動', 'en': 'Takigyo group', 'zh-cn': '瀑布修行部的活动', 'zh-tw': '瀑布修行部的活動', 'ko': '폭포 수행부 활동'}
 def side_menu(t, C, fname='index.html'):
     if 'id="hm"' in t: return t
     k = C['LANGKEY']; T = SIDE_T[k]; X = EXTRAM.T[k]; top = 'id="rinen"' in t
@@ -668,7 +669,8 @@ def side_menu(t, C, fname='index.html'):
     a = lambda href, label, tag='', ext=False: f'<a href="{href}"' + (' target="_blank" rel="noopener"' if ext else '') + f'>{E(label)}' + (f'<small>{tag}</small>' if tag else '') + '</a>'
     h = (SIDE_CSS + f'<button class="hm" id="hm" type="button" aria-label="{E(T["menu"])}" aria-expanded="false" aria-controls="hmd"><i></i><i></i><i></i></button>'
          f'<nav class="hmd" id="hmd" aria-label="{E(T["menu"])}"><b>MEIHODO</b>'
-         + a('index.html', T['home']) + a('about.html', T['about']) + (a('ichinichi.html', SMP.I18.t1('鳴鳳堂での一日', k)) if SAMPLE else '') + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('index.html#gallery', N_GAL[k])   # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
+         + a('index.html', T['home']) + a('about.html', T['about']) + (a('ichinichi.html', SMP.I18.t1('鳴鳳堂での一日', k)) if SAMPLE else '') + a('michi.html', T['exp']) + a('yado.html', T['stay']) + a('shoku.html', T['dine']) + a('takigyo-bu.html', N_TAKI[k]) + a('index.html#gallery', N_GAL[k])   # 2026-12-25 施設長の指示: メニューに滝行部の活動も入れる
+           # 2026-12-12 施設長の指示: ギャラリーも入れる。2026-12-12 施設長の指示: 右の小さい文字(TOP・ABOUT・道・宿・食)は出さない
         
          + '<div class="gap"></div><b>GUIDE</b>'
          + a('access.html', T['acc']) + a(gm, T['gmap'], ext=True) + a('around.html', NEARM.T[k]['foot']) + a('oshirase.html', C['S']['news']) + a('faq.html', C['S']['faq']) + a('contact.html', X['c_foot'])
