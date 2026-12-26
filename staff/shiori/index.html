@@ -20,7 +20,7 @@ button.s{background:#fff;color:#8a6d3b}.tot{font-weight:600;text-align:right;mar
 .me{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3d6bd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 html{-webkit-text-size-adjust:100%}a,button,select,summary,label,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:rgba(184,151,90,.25)}button:active{opacity:.6}.lgw{float:right;display:inline-flex;gap:6px}.lgb{margin:0;padding:6px 12px;font-size:14px;background:#fff;color:#8a6d3b}.lgb.on{background:#b8975a;color:#fff}.me select{width:auto;min-width:10em;font-size:16px;padding:6px}.me input{font-size:16px;padding:6px;width:10em}.me button{margin:0}.me.need{background:#fff4e5}.me .n{font-size:13px;color:#a33;width:100%}
 </style></head><body><header><b>鳴鳳堂</b>　<span id="ht">しおりの申し込み</span><span class="lgw"><button class="lgb" data-l="ja" onclick="setLang('ja')">日本語</button><button class="lgb" data-l="en" onclick="setLang('en')">English</button></span></header><div class="me" id="mebar"><span id="mel">担当：</span><select id="me" onchange="setMe(this.value)"></select><span id="meadd" style="display:none"><input id="mename" placeholder="名前"><button id="maddb" onclick="addMe()">足す</button></span><span class="n" id="men" style="display:none">ボタンを押す前に、ここで自分の名前を選んでください。</span></div><main>
-<p class="m" id="trial" style="display:none"></p><p class="m" id="howto">① 台帳とアソビューで空きを確かめる → ② 難しいものがあれば内容を直して「お客様に連絡する」でご相談 → ③ 内容が決まったら「確保して支払いリンクを送る」（期限3日）。お客様の返信は meihodoliving@gmail.com に届きます。</p>
+<p class="m" id="trial" style="display:none"></p><p class="m" id="howto">① 台帳とアソビューで空きを確かめる → ② 難しいものがあれば内容を直して「お客様に連絡する」でご相談 → ③ 内容が決まったら「確保して支払いリンクを送る」（期限14日）。お客様の返信は meihodoliving@gmail.com に届きます。</p>
 <div id="L">読み込み中…</div></main>
 <script>
 /* 2026-12-14 施設長: スタッフ用ページ（旅のしおりの申し込み）の試作。画面はここ、記録と処理はGoogle（支払いの仕組み）。鍵はURLの # の後ろで受け取り、この端末に覚えさせる */
@@ -40,7 +40,7 @@ function $(id){return document.getElementById(id)}
 // 2026-12-14 施設長: スタッフ用ページを日本語と英語で切り替えられるように（お客様のしおりとお客様へのメールは、お客様の言語のまま）
 var LG="ja";try{LG=localStorage.getItem("mh-pay-lang")||"ja"}catch(e){}
 var EN={"しおりの申し込み":"Itinerary requests","担当：":"Staff: ","名前":"Name","足す":"Add","ボタンを押す前に、ここで自分の名前を選んでください。":"Choose your name here before pressing a button.",
-"HOWTO":"1. Check availability in the booking ledger and Asoview → 2. If something is not possible, edit the items and use 「Contact the guest」 → 3. When the details are settled, press 「Hold and send payment link」 (3-day limit). Guest replies arrive at meihodoliving@gmail.com.",
+"HOWTO":"1. Check availability in the booking ledger and Asoview → 2. If something is not possible, edit the items and use 「Contact the guest」 → 3. When the details are settled, press 「Hold and send payment link」 (14-day limit). Guest replies arrive at meihodoliving@gmail.com.",
 "読み込み中…":"Loading…","読み込めませんでした：":"Could not load: ","申し込みはまだありません。":"No requests yet."," 様":"",
 "新規":"New","調整中":"Adjusting","確保・支払い待ち":"Held, awaiting payment","未払い":"Unpaid","支払い済み":"Paid","見送り":"Declined","期限切れ":"Expired","取り消し":"Cancelled","送信":"Sent",
 "お客様のしおり（申し込み時の内容）":"Guest's itinerary (as submitted)","支払いリンク：合計 ":"Payment link: total ","　期限 ":"  due ","開く":"Open",
