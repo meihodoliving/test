@@ -2079,21 +2079,57 @@ setInterval(function(){try{if(S.loaded)urkDraw();}catch(e){}},1200);
  
 function hprDt(x){if(!x.date)return OL("日にち未定","Dates TBD","日期未定");var d=new Date(x.date+"T12:00:00+09:00");if(isNaN(d))return x.date;var w=S.lang==="en"?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:S.lang==="zh"?["日","一","二","三","四","五","六"]:["日","月","火","水","木","金","土"];return (d.getMonth()+1)+"/"+d.getDate()+" ("+w[d.getDay()]+")";}
 /* 2026-12-14 施設長: 旅のしおりのスタッフ用ページは meihodo.com/staff/shiori/ をメインに */window.shU=function(u){var mk=/[?&]k=([^&#]+)/.exec(String(u||""));return mk?"https://www.meihodo.com/staff/shiori/#k="+mk[1]:u;};
-function hprH(){var o=S.hpr||{},L=o.list||[];if(!L.length)return "";
- var n=L.filter(function(x){return x.st!=="確保・支払い待ち";}).length;
- var h='<div class="urk-hd"><b>'+esc(OL("旅のしおりからのリクエスト","Trip planner requests","行程手册的预约请求"))+'</b>'+(n?'<span class="urk-n">'+n+esc(OL("件","",""))+'</span>':"")+"</div>";
- L.forEach(function(x){var wait=x.st==="確保・支払い待ち";
+/* 2026-12-27 施設長「ずっと一番上にあるのは邪魔」「やり取り中・対応済みで消せるように」「押すとねっぱんとウラカタはブロックしましたかと聞く」:
+   旅のしおりの札に「やり取り中にする」「対応済みにする」を付ける。押すと止め忘れの確認(台帳・ねっぱん・ウラカタ・返信)と記入者を聞き、全員の画面で一番上から外す。
+   外した札は下の1行(やり取り中○件・対応済み○件)から見られ、元に戻せる。記録は業務管理に残る(端末は消さない)。支払いが済むと今までどおり一覧から外れる。 */
+var HPM={},HPM_V=null,HPM_OPEN=false,HPM_ASK=null,HPM_BUSY=false;
+try{var _hm=JSON.parse(localStorage.getItem("mh_hpm")||"null");if(_hm&&typeof _hm==="object")HPM=_hm;}catch(e){}
+var HPM_Q=[["led",["予約台帳に書きましたか","Entered in the booking ledger?","已写入预订台账吗"]],["nep",["ねっぱんで売止めにしましたか","Sales stopped in Neppan?","已在Neppan（ねっぱん）停止销售吗"]],["urk",["ウラカタの枠を止めましたか","Urakata slots closed?","已停止Urakata（ウラカタ）的名额吗"]],["rep",["お客様に返信しましたか","Replied to the guest?","已回复客人吗"]]];
+var HPM_S={led:["予約台帳","ledger","台账"],nep:["ねっぱんの売止め","Neppan stop-sell","Neppan停售"],urk:["ウラカタの枠","Urakata slots","Urakata名额"],rep:["お客様への返信","reply to guest","回复客人"]};
+function hpmSet(o){if(!o||!o.m||typeof o.m!=="object")return;HPM=o.m;try{localStorage.setItem("mh_hpm",JSON.stringify(HPM));}catch(e){}try{hprDraw();}catch(e){}}
+var HPM_T=0;function hpmNeed(){try{if(!S.ver||HPM_V===S.ver||HPM_BUSY||Date.now()-HPM_T<60000)return;HPM_V=S.ver;google.script.run.withSuccessHandler(hpmSet).withFailureHandler(function(){HPM_V=null;HPM_T=Date.now();}).hprMarks();}catch(e){}}
+function hpmSt(no){var m=HPM[no];return m&&(m.st==="やり取り中"||m.st==="対応済み")?m.st:"";}
+function hpmLb(st){return st==="やり取り中"?OL("やり取り中","In progress","沟通中"):OL("対応済み","Handled","已处理");}
+function hpmTm(t){var d=new Date(Number(t));if(!t||isNaN(d))return"";return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);}
+function hpmSend(no,st,who,chk){HPM_BUSY=true;var old=HPM[no];if(st)HPM[no]={st:st,who:who,at:Date.now(),chk:chk||[]};else delete HPM[no];HPM_ASK=null;try{hprDraw();}catch(e){}
+ google.script.run.withSuccessHandler(function(o){HPM_BUSY=false;hpmSet(o);toast(st?OL("「"+st+"」にしました","Marked: "+hpmLb(st),"已标记为“"+hpmLb(st)+"”"):OL("元に戻しました","Put back","已恢复"));}).withFailureHandler(function(er){HPM_BUSY=false;if(old)HPM[no]=old;else delete HPM[no];try{hprDraw();}catch(e){}toast(OL("保存できませんでした。もう一度押してください","Could not save. Please try again","未能保存，请再试一次"));}).hprMark({no:no,st:st,who:who,chk:chk||[]});}
+document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-hpm]"):null;if(!el)return;var a=el.getAttribute("data-hpm"),no=el.getAttribute("data-no")||"";
+ if(a==="ask"){e.preventDefault();HPM_ASK={no:no,st:el.getAttribute("data-st"),chk:{}};hprDraw();return;}
+ if(a==="chk"){e.preventDefault();if(HPM_ASK){var k=el.getAttribute("data-k");HPM_ASK.chk[k]=!HPM_ASK.chk[k];hprDraw();}return;}
+ if(a==="no"){e.preventDefault();HPM_ASK=null;hprDraw();return;}
+ if(a==="ok"){e.preventDefault();if(!HPM_ASK)return;var A=HPM_ASK,ck=HPM_Q.map(function(q){return q[0];}).filter(function(k){return A.chk[k];});whoPick(S.staffList||[],OL("記入者を選んでください","Who is recording this?","请选择记录人"),function(nm){hpmSend(A.no,A.st,nm,ck);});return;}
+ if(a==="open"){e.preventDefault();HPM_OPEN=!HPM_OPEN;hprDraw();return;}
+ if(a==="back"){e.preventDefault();whoPick(S.staffList||[],OL("記入者を選んでください","Who is recording this?","请选择记录人"),function(nm){hpmSend(no,"",nm,[]);});return;}
+},false);
+function hprCard(x,mk){var wait=x.st==="確保・支払い待ち";
   var pp=OL("大人","Adults ","成人")+x.ad+OL("名","","名")+(x.kid?" ・ "+OL("子ども","Children ","儿童")+x.kid+OL("名","","名"):"")+(x.inf?" ・ "+OL("7歳未満","Under 7: ","7岁以下")+x.inf+OL("名","","名"):"");
   var dt=hprDt(x)+" "+(x.nights?x.nights+OL("泊"," night(s)","晚"):OL("日帰り","day trip","当日往返"));
   var stt=x.st==="新規"?OL("新規","New","新请求"):x.st==="調整中"?OL("調整中","Adjusting","调整中"):OL("支払い待ち","Awaiting payment","等待付款");
-  h+='<div class="urk-c'+(wait?" done":"")+'"><div class="urk-t"><span class="urk-src">'+esc(OL("旅のしおり","Trip planner","行程手册"))+'</span><b>'+esc(dt)+'</b>　'+esc(x.room||"")+'</div><div class="urk-nm">'+esc(x.name)+" "+esc(OL("様","",""))+"<span>"+esc(pp)+"</span></div>";
+  var h='<div class="urk-c'+(wait||mk?" done":"")+'"><div class="urk-t"><span class="urk-src">'+esc(OL("旅のしおり","Trip planner","行程手册"))+'</span><b>'+esc(dt)+'</b>　'+esc(x.room||"")+'</div><div class="urk-nm">'+esc(x.name)+" "+esc(OL("様","",""))+"<span>"+esc(pp)+"</span></div>";
   var mt=[esc(OL("受付番号 ","No. ","受理编号 ")+x.no),esc(stt),x.total?"¥"+Number(x.total).toLocaleString():"",x.lang&&x.lang!=="ja"?esc(OL("言語 ","Language ","语言 ")+x.lang):""].filter(function(s){return s;}).join(" ・ ");
   h+='<div class="urk-meta">'+mt+"</div>";
-  if(x.items&&x.items.length)h+='<div class="urk-note">'+x.items.map(esc).join("<br>")+"</div>";
-  h+="</div>";});
- if(o.url)h+='<div class="urk-bs"><a class="urk-go" style="display:block;text-align:center;text-decoration:none;background:#b8862b;color:#fff;border-radius:10px;padding:14px 18px" href="'+esc(shU(o.url))+'" target="_blank" rel="noopener">'+esc(OL("スタッフ用ページで確認・確保する","Open the staff page","在员工页面确认和确保"))+"</a></div>";
- h+='<div class="urk-sub">'+esc(OL("確保・見送り・お客様への連絡は、スタッフ用ページで行ってください。支払いが済むと、ここから消えます。","Confirm, decline or contact the guest on the staff page. It disappears from here once paid.","确保、婉拒和联系客人请在员工页面进行。付款完成后会从这里消失。"))+"</div>";
+  if(!mk&&x.items&&x.items.length)h+='<div class="urk-note">'+x.items.map(esc).join("<br>")+"</div>";
+  if(mk){var m=HPM[x.no]||{},miss=HPM_Q.filter(function(q){return (m.chk||[]).indexOf(q[0])<0;}).map(function(q){var t=HPM_S[q[0]];return OL(t[0],t[1],t[2]);});
+   h+='<div class="hpm-by">'+esc(hpmLb(mk))+(m.who?" ・ "+esc(m.who):"")+(m.at?" ・ "+esc(hpmTm(m.at)):"")+(miss.length?'<br><span class="hpm-miss">'+esc(OL("未確認：","Not confirmed: ","未确认："))+miss.map(esc).join(OL("、",", ","、"))+"</span>":"")+'</div><div class="hpm-bs"><button type="button" class="hpm-b" data-hpm="back" data-no="'+esc(x.no)+'">'+esc(OL("一番上に戻す","Put back on top","恢复到最上方"))+"</button></div>";}
+  else if(HPM_ASK&&HPM_ASK.no===x.no){
+   h+='<div class="hpm-ask"><b>'+esc(OL("「"+HPM_ASK.st+"」にする前に確認してください","Please check before marking “"+hpmLb(HPM_ASK.st)+"”","标记为“"+hpmLb(HPM_ASK.st)+"”之前请确认"))+"</b>";
+   HPM_Q.forEach(function(q){var on=!!HPM_ASK.chk[q[0]];h+='<button type="button" class="hpm-ck'+(on?" on":"")+'" data-hpm="chk" data-k="'+q[0]+'"><i>'+(on?"✓":"")+"</i>"+esc(OL(q[1][0],q[1][1],q[1][2]))+"</button>";});
+   h+='<div class="hpm-n">'+esc(OL("済んでいない項目があっても進められます(未確認として記録に残ります)。","You can continue with items unchecked (they are recorded as not confirmed).","有未完成的项目也可以继续（会作为未确认记录下来）。"))+'</div><div class="hpm-bs"><button type="button" class="hpm-b" data-hpm="no">'+esc(OL("やめる","Cancel","取消"))+'</button><button type="button" class="hpm-b go" data-hpm="ok">'+esc(OL("確認して一番上から外す","Confirm and remove from top","确认并从最上方移除"))+"</button></div></div>";}
+  else h+='<div class="hpm-bs"><button type="button" class="hpm-b" data-hpm="ask" data-st="やり取り中" data-no="'+esc(x.no)+'">'+esc(OL("やり取り中にする","Mark in progress","标记为沟通中"))+'</button><button type="button" class="hpm-b go" data-hpm="ask" data-st="対応済み" data-no="'+esc(x.no)+'">'+esc(OL("対応済みにする","Mark handled","标记为已处理"))+"</button></div>";
+  return h+"</div>";}
+function hprH(){var o=S.hpr||{},L=o.list||[];if(!L.length)return "";hpmNeed();
+ var A=L.filter(function(x){return !hpmSt(x.no);}),M=L.filter(function(x){return hpmSt(x.no);});
+ var n=A.filter(function(x){return x.st!=="確保・支払い待ち";}).length,h="";
+ if(A.length){h+='<div class="urk-hd"><b>'+esc(OL("旅のしおりからのリクエスト","Trip planner requests","行程手册的预约请求"))+'</b>'+(n?'<span class="urk-n">'+n+esc(OL("件","",""))+'</span>':"")+"</div>";
+  A.forEach(function(x){h+=hprCard(x,"");});
+  if(o.url)h+='<div class="urk-bs"><a class="urk-go" style="display:block;text-align:center;text-decoration:none;background:#b8862b;color:#fff;border-radius:10px;padding:14px 18px" href="'+esc(shU(o.url))+'" target="_blank" rel="noopener">'+esc(OL("スタッフ用ページで確認・確保する","Open the staff page","在员工页面确认和确保"))+"</a></div>";
+  h+='<div class="urk-sub">'+esc(OL("確保・見送り・お客様への連絡は、スタッフ用ページで行ってください。支払いが済むと、ここから消えます。","Confirm, decline or contact the guest on the staff page. It disappears from here once paid.","确保、婉拒和联系客人请在员工页面进行。付款完成后会从这里消失。"))+"</div>";}
+ if(M.length){var c1=M.filter(function(x){return hpmSt(x.no)==="やり取り中";}).length,c2=M.length-c1;
+  h+='<button type="button" class="hpm-ft" data-hpm="open"><span>'+esc(OL("旅のしおり","Trip planner","行程手册"))+"　"+esc(OL("やり取り中 "+c1+"件 ・ 対応済み "+c2+"件","In progress "+c1+" · Handled "+c2,"沟通中 "+c1+"件 ・ 已处理 "+c2+"件"))+"</span><b>"+esc(HPM_OPEN?OL("閉じる","Close","收起"):OL("見る ›","View ›","查看 ›"))+"</b></button>";
+  if(HPM_OPEN){M.forEach(function(x){h+=hprCard(x,hpmSt(x.no));});
+   if(!A.length&&o.url)h+='<div class="urk-bs"><a class="urk-go" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#7a5a17;border:1px solid #b8862b;border-radius:10px;padding:12px 18px" href="'+esc(shU(o.url))+'" target="_blank" rel="noopener">'+esc(OL("スタッフ用ページを開く","Open the staff page","打开员工页面"))+"</a></div>";}}
  return h;}
+(function(){try{var s=document.createElement("style");s.textContent=".hpm-bs{display:flex;gap:8px;margin-top:10px}.hpm-b{flex:1;font:700 15px/1.3 inherit;padding:12px 6px;border-radius:10px;border:1.5px solid #b8862b;background:#fff;color:#7a5a17;cursor:pointer}.hpm-b.go{background:#b8862b;color:#fff}.hpm-ask{margin-top:10px;padding:12px;border:1.5px solid #b8862b;border-radius:10px;background:#fffaf0}.hpm-ask>b{display:block;margin-bottom:6px;font-size:15px}.hpm-ck{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:16px/1.4 inherit;padding:9px 2px;border:0;background:none;color:inherit;cursor:pointer}.hpm-ck i{flex:none;width:24px;height:24px;border:2px solid #7a5a17;border-radius:6px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}.hpm-ck.on i{background:#7a5a17}.hpm-n{font-size:12.5px;color:#6b6458;margin-top:4px}.hpm-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font:14px/1.4 inherit;padding:11px 14px;margin:0 0 8px;border:1px dashed #cdbf9f;border-radius:10px;background:#fff;color:#6b6458;cursor:pointer;text-align:left}.hpm-ft b{color:#7a5a17;white-space:nowrap}.hpm-by{font-size:13px;color:#6b6458;margin-top:6px}.hpm-miss{color:#b3261e}";document.head.appendChild(s);}catch(e){}})();
 function hprDraw(){var mn=$("home-main");if(!mn||!mn.parentNode)return;var b=$("hpr-box"),h=hprH();
  if(!h){if(b&&b.parentNode)b.parentNode.removeChild(b);return;}
  if(!b){b=document.createElement("div");b.id="hpr-box";b.className="urk-box hpr-box";}
@@ -2851,7 +2887,7 @@ function noteRead(file,done0,fail0){var nm0=file.name||"file";function done(name
 document.addEventListener("change",function(e){var tg=e.target;if(tg&&tg.id==="note-file"){notePick(tg.files);}});
 /* 2026-12-22 施設長(9:28)「購入したのに、まだ表示される」: 画面だけを直した公開のとき、開いたままの端末が古い画面のままだった。
    5分ごとと、画面に戻ったときに ver.json を見て、版が変わっていたら「新しい版」の札を出す(勝手には読み直さない) */
-(function(){var B="f6fdd7a26814",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
+(function(){var B="acb983f54e2e",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
   setInterval(ck,300000);setTimeout(ck,20000);document.addEventListener("visibilitychange",ck);window.addEventListener("pageshow",ck);})();
 function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");location.reload();});document.body.appendChild(a0);return;}var a=document.createElement("a");a.id="newver";a.className="newver";var inSites=true;try{var ao=window.location.ancestorOrigins;if(ao&&ao.length){inSites=false;for(var i=0;i<ao.length;i++){if(/sites\.google\.com$/.test(String(ao[i])))inSites=true;}}}catch(e){}a.textContent=t("newVer");
 if(!inSites){a.href="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec?r="+Date.now();a.target="_top";a.addEventListener("click",function(){a.textContent=t("ptrBusy");setTimeout(function(){a.textContent=t("newVer");},8000);});}
