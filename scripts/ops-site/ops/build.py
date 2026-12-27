@@ -10,7 +10,7 @@ i=out.rfind('</body>'); assert i>0
 out=out[:i]+badge+out[i:]
 A='function showNewVer(){if($("newver"))return;'
 assert out.count(A)==1
-out=out.replace(A,'function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");location.reload();});document.body.appendChild(a0);return;}')
+out=out.replace(A,'function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");var dn=false,go=function(){if(dn)return;dn=true;location.reload();};try{fetch("/staff/ops/",{cache:"reload"}).then(go,go);}catch(x9){go();}setTimeout(go,4000);});document.body.appendChild(a0);return;}')
 # 2026-12-22: 画面の版(中身から作る番号)を埋め込み、ver.json にも置く。開いたままの端末が見比べて「新しい版」の札を出す
 import hashlib
 assert out.count('__OPS_BUILD__')==1
