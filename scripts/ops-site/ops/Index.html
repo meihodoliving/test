@@ -5252,6 +5252,95 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
 })();
 </script>
 <script>
+/* 2026-12-28 施設長(8:39)「水出しはその表示で、凍結注意のすぐ下に。押せば細かいページへ。ビラの外側(2か所)・犬舎・弓道場も」:
+   ホームは1行だけ(凍結注意が出ている日だけ)。押すと場所の一覧、場所を押すと蛇口ごとの記録。
+   記録はサーバー(wtrGet / wtrSet)に置き、全員の端末に出る。その晩の分だけで、翌日の正午に自動で空になる。止めた記録は取らない。 */
+(function(){
+  var LOD=[["k","台所","Kitchen","厨房"],["s","洗面","Washbasin","洗手台"],["b","浴室","Bathroom","浴室"]],ONE=[["w","水栓","Tap","水龙头"]];
+  var PL=[["b01","迎賓館","Geihinkan","迎宾馆",LOD,1],["b02","鴻臚館","Korokan","鸿胪馆",LOD,1],["b03","文心館","Bunshinkan","文心馆",LOD,1],["b04","清静舎","Seiseisha","清静舍",LOD,1],["b05","江戸館","Edokan","江户馆",LOD,1],["b06","檜の間","Hinoki-no-Ma","桧之间",LOD,1],["sui","水響","Suikyo","水响",LOD,1],["zen","清禅","Seizen","清禅",LOD,1],
+    ["vc","Villa C","Villa C","别墅C",LOD,1],["vd","Villa D","Villa D","别墅D",LOD,1],["ve","Villa E","Villa E","别墅E",LOD,1],["vf","Villa F","Villa F","别墅F",LOD,1],
+    ["vout","ビラの外側","Villas (outside)","别墅外侧",[["o1","外の水栓 ①","Outdoor tap 1","室外水龙头①"],["o2","外の水栓 ②","Outdoor tap 2","室外水龙头②"]],0],
+    ["ryo","料亭","Ryotei","料亭",ONE,0],["san","山水家","Sansuiya","山水家",ONE,0],["front","フロント","Front desk","前台",ONE,0],["budo","武道場","Budo hall","武道场",ONE,0],["kyudo","弓道場","Kyudo range","弓道场",ONE,0],["dog","犬舎","Kennel","犬舍",ONE,0],["naga","長屋","Nagaya","长屋",ONE,0]];
+  var W={day:"",v:{}},busy=0,last=0,cur="",errT=0;
+  try{var c0=JSON.parse(localStorage.getItem("mhWtr")||"null");if(c0&&c0.v)W=c0;}catch(e){}
+  function L(a,b,c){var g="ja";try{g=(window.S&&S.lang)||"ja";}catch(e){}return g==="en"?b:g==="zh"?c:a;}
+  function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+  function nm(p){return L(p[1],p[2],p[3]);}
+  function who(n){try{return typeof nmL==="function"?nmL(n):n;}catch(e){return n;}}
+  function hm(t){var d=new Date(t);return d.getHours()+":"+("0"+d.getMinutes()).slice(-2);}
+  function isT(){return document.documentElement.classList.contains("mh-test");}
+  function run(){try{return google.script.run;}catch(x){return null;}}
+  function today12(){var d=new Date(Date.now()-12*3600000+ (new Date().getTimezoneOffset()+540)*60000);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+  function V(){return (W&&W.day===today12()&&W.v)||{};}
+  function st(p){var v=V(),g=v[p[0]+"|_g"],n=0,lt=null;p[4].forEach(function(t){var x=v[p[0]+"|"+t[0]];if(x){n++;if(!lt||x.at>lt.at)lt=x;}});
+    return {g:g||null,n:n,all:p[4].length,ok:n===p[4].length,done:!!g||n===p[4].length,lt:lt};}
+  function cnt(){var d=0,rest=[];PL.forEach(function(p){var s=st(p);if(s.done)d++;else rest.push(nm(p));});return {d:d,rest:rest};}
+  function keep(){try{localStorage.setItem("mhWtr",JSON.stringify(W));}catch(e){}}
+  function take(o){if(o&&typeof o==="object"&&o.v&&typeof o.v==="object"){W={day:String(o.day||""),v:o.v};keep();paint();}}
+  function load(force){if(busy||isT())return;if(!force&&Date.now()-last<90000)return;var r=run();if(!r)return;busy=1;last=Date.now();
+    try{r.withSuccessHandler(function(o){busy=0;take(o);}).withFailureHandler(function(){busy=0;}).wtrGet();}catch(e){busy=0;}}
+  function send(ks,on,w){var v=V(),now=Date.now();if(W.day!==today12())W={day:today12(),v:v};ks.forEach(function(k){if(on)W.v[k]={who:w,at:now};else delete W.v[k];});keep();paint();
+    if(isT())return;var r=run();if(!r){err();return;}
+    try{r.withSuccessHandler(function(o){take(o);}).withFailureHandler(function(){err();load(true);}).wtrSet({ks:ks,on:on,who:w});}catch(e){err();}}
+  function err(){errT=Date.now();paint();}
+  function me(cb){var n="";try{n=(window.S&&S.staff)||localStorage.getItem("mhWtrWho")||"";}catch(e){}
+    var list=[];try{list=(S.staffList||[]).filter(function(x){return typeof x==="string";});}catch(e){}
+    if(n&&(list.indexOf(n)>=0||!list.length)){cb(n);return;}
+    if(typeof whoPick==="function"&&list.length){whoPick(list,L("記入者を選んでください","Who is recording?","请选择记录人"),function(x){var w=typeof x==="number"?list[x]:x;if(!w)return;try{localStorage.setItem("mhWtrWho",w);}catch(e){}cb(w);});return;}
+    cb(n||"");}
+  function lineH(){var c=cnt(),all=c.d===PL.length;
+    return '<button type="button" class="wtr-one'+(all?" ok":"")+'" data-wtr="open"><span class="wtr-i">🚰</span><b>'+E(L("水出し","Water taps","放水"))+'</b><span class="wtr-r">'+E(all?L("全部済み","All done","全部完成"):L("残り ","Left: ","剩余 ")+c.rest.slice(0,2).join(L("・",", ","、"))+(c.rest.length>2?L(" ほか"," …"," 等"):""))+'</span><span class="wtr-n">'+c.d+" / "+PL.length+'</span><span class="wtr-a">›</span></button>';}
+  function gridH(){var c=cnt(),h='<div class="wtr-h"><b>🚰 '+E(L("水出しの記録","Water tap record","放水记录"))+'</b><span>'+c.d+" / "+PL.length+" "+E(L("済み","done","完成"))+'</span></div><div class="wtr-sub">'+E(L("場所を押すと、蛇口ごとに記録できます。記録は翌日の正午に自動で消えます。","Tap a place to record each tap. Records clear automatically at noon the next day.","点击地点可按水龙头记录。记录在次日中午自动清除。"))+'</div><div class="wtr-g">';
+    PL.forEach(function(p){var s=st(p),cl=s.g?" gs":s.ok?" ok":s.n?" pt":"",sm=s.g?L("お客様にお願い済み","Guest asked","已请客人放水"):s.ok?"✓ "+who(s.lt.who)+" "+hm(s.lt.at):s.n?s.n+" / "+s.all+L(" か所","",""):L("まだ","Not yet","未完成");
+      h+='<button type="button" class="wtr-t'+cl+'" data-wtr="p" data-p="'+p[0]+'">'+E(nm(p))+'<small>'+E(sm)+'</small></button>';});
+    return h+'</div><div class="wtr-bs"><button type="button" class="wtr-b" data-wtr="x">'+E(L("閉じる","Close","关闭"))+'</button></div>';}
+  function oneH(p){var v=V(),s=st(p),h='<div class="wtr-h"><b>'+E(nm(p))+'</b><span>'+(s.g?E(L("お客様にお願い済み","Guest asked","已请客人放水")):s.n+" / "+s.all)+'</span></div><div class="wtr-sub">'+E(L("水を出した場所を押してください(名前と時刻が残ります。もう一度押すと取り消し)","Tap each place where water is running (name and time are saved; tap again to undo)","请点击已放水的位置（会记录姓名和时间，再点一次取消）"))+'</div>';
+    p[4].forEach(function(t){var x=v[p[0]+"|"+t[0]];h+='<button type="button" class="wtr-row'+(x?" ok":"")+'" data-wtr="t" data-k="'+p[0]+"|"+t[0]+'"><i>'+(x?"✓":"")+'</i>'+E(L(t[1],t[2],t[3]))+(x?'<span>'+E(who(x.who))+" "+hm(x.at)+'</span>':"")+'</button>';});
+    if(p[4].length>1)h+='<button type="button" class="wtr-big b1" data-wtr="all">'+E(L("全部 出した","All running","全部已放水"))+'</button>';
+    if(p[5])h+='<button type="button" class="wtr-big b2'+(s.g?" on":"")+'" data-wtr="g">'+E(s.g?L("✓ お客様にお願い済み("+who(s.g.who)+" "+hm(s.g.at)+")・押すと取り消し","✓ Guest asked ("+who(s.g.who)+" "+hm(s.g.at)+") · tap to undo","✓ 已请客人放水（"+who(s.g.who)+" "+hm(s.g.at)+"）・点击取消"):L("お客様にお願い済み(滞在中の棟)","Guest asked to do it (occupied)","已请客人放水（入住中）"))+'</button>';
+    return h+'<div class="wtr-bs"><button type="button" class="wtr-b" data-wtr="back">'+E(L("‹ 一覧へ","‹ Back to list","‹ 返回列表"))+'</button><button type="button" class="wtr-b" data-wtr="x">'+E(L("閉じる","Close","关闭"))+'</button></div>';}
+  function find(id){for(var i=0;i<PL.length;i++)if(PL[i][0]===id)return PL[i];return null;}
+  function paint(){
+    var mn=document.getElementById("home-main"),box=document.getElementById("wtr-top");
+    var on=!!(mn&&window.S&&S.loaded&&S.view==="home"&&document.querySelector("#h2-top .wx-warn"));
+    if(on){if(!box){box=document.createElement("div");box.id="wtr-top";box.setAttribute("data-notr","1");}
+      var h=lineH();if(box.__h!==h){box.innerHTML=h;box.__h=h;}if(box.parentNode!==mn)mn.appendChild(box);load(false);}
+    else if(box&&box.parentNode){box.parentNode.removeChild(box);}
+    var ov=document.getElementById("wtr-ov");if(ov){var p=cur?find(cur):null,h2='<div class="wtr-in">'+(Date.now()-errT<8000?'<div class="wtr-err">'+E(L("保存できませんでした。電波を確かめて、もう一度押してください。","Could not save. Check the signal and tap again.","保存失败，请确认信号后重试。"))+'</div>':"")+(p?oneH(p):gridH())+'</div>';if(ov.__h!==h2){var sc=ov.scrollTop;ov.innerHTML=h2;ov.__h=h2;ov.scrollTop=sc;}}}
+  function open(){var ov=document.getElementById("wtr-ov");if(!ov){ov=document.createElement("div");ov.id="wtr-ov";ov.setAttribute("data-notr","1");document.body.appendChild(ov);}cur="";paint();load(true);}
+  function close(){var ov=document.getElementById("wtr-ov");if(ov)ov.remove();cur="";}
+  window.wtrOpen=open;
+  document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-wtr]"):null;
+    if(!b){if(e.target&&e.target.id==="wtr-ov")close();return;}
+    e.preventDefault();e.stopPropagation();var a=b.getAttribute("data-wtr"),p=cur?find(cur):null,v=V();
+    if(a==="open"){open();return;}if(a==="x"){close();return;}if(a==="back"){cur="";paint();return;}
+    if(a==="p"){cur=b.getAttribute("data-p")||"";var o=document.getElementById("wtr-ov");if(o)o.scrollTop=0;paint();return;}
+    if(a==="t"){var k=b.getAttribute("data-k");if(v[k]){send([k],false,"");}else me(function(w){send([k],true,w);});return;}
+    if(a==="all"&&p){me(function(w){var ks=[];p[4].forEach(function(t){var k=p[0]+"|"+t[0];if(!V()[k])ks.push(k);});if(ks.length)send(ks,true,w);});return;}
+    if(a==="g"&&p){var gk=p[0]+"|_g";if(v[gk])send([gk],false,"");else me(function(w){send([gk],true,w);});return;}
+  },true);
+  var css=document.createElement("style");
+  css.textContent="#home-main>#wtr-top{order:3;margin:-4px 2px 12px}"
+   +"#who-pick.wp{z-index:2147482600}"
+   +".wtr-one{display:flex;align-items:center;gap:8px;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box;background:#fdecea;border:2px solid #b3261e;color:#8f1d17;border-radius:12px;padding:9px 12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:left;min-height:44px}"
+   +".wtr-one b{white-space:nowrap}.wtr-one .wtr-r{font-weight:600;font-size:13px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wtr-one .wtr-n{background:#b3261e;color:#fff;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}.wtr-one .wtr-a{font-size:18px}"
+   +".wtr-one.ok{background:#e8f4ec;border-color:#2f6b4f;color:#1f5a3c}.wtr-one.ok .wtr-n{background:#2f6b4f}"
+   +"#wtr-ov{position:fixed;inset:0;z-index:2147482000;background:rgba(10,14,28,.55);overflow:auto;padding:14px;display:flex;align-items:flex-start;justify-content:center}"
+   +".wtr-in{background:#fffdf7;color:#2b2620;border-radius:16px;max-width:560px;width:100%;box-sizing:border-box;padding:16px 14px;margin:auto;box-shadow:0 12px 40px rgba(0,0,0,.4)}"
+   +".wtr-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.wtr-h b{font-size:19px}.wtr-h span{font-size:14px;font-weight:800;color:#b3261e;white-space:nowrap}.wtr-sub{font-size:13px;color:#6b6458;margin:4px 0 10px;line-height:1.5}"
+   +".wtr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}"
+   +".wtr-t{border:1.5px solid #cdbf9f;border-radius:11px;background:#fff;color:#2b2620;padding:8px 3px;text-align:center;font:inherit;font-size:14.5px;font-weight:700;line-height:1.3;min-height:52px;cursor:pointer;overflow-wrap:anywhere}.wtr-t small{display:block;font-size:11.5px;font-weight:600;color:#8a8273}"
+   +".wtr-t.ok{background:#e8f4ec;border-color:#2f6b4f;color:#1f5a3c}.wtr-t.ok small{color:#2f6b4f}.wtr-t.pt{background:#fff6dd;border-color:#b8862b}.wtr-t.pt small{color:#8a6414}.wtr-t.gs{background:#eaf0fb;border-color:#1f2a44;color:#1f2a44}.wtr-t.gs small{color:#1f2a44}"
+   +".wtr-row{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:1.5px solid #cdbf9f;border-radius:12px;padding:11px 12px;margin-top:8px;background:#fff;color:#2b2620;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left}"
+   +".wtr-row i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #cdbf9f;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;box-sizing:border-box}.wtr-row.ok{background:#e8f4ec;border-color:#2f6b4f}.wtr-row.ok i{background:#2f6b4f;border-color:#2f6b4f}.wtr-row span{margin-left:auto;font-size:12px;font-weight:600;color:#2f6b4f;white-space:nowrap}"
+   +".wtr-big{display:block;width:100%;box-sizing:border-box;margin-top:12px;text-align:center;border-radius:12px;padding:13px 8px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.wtr-big.b1{background:#2f6b4f;border:2px solid #2f6b4f;color:#fff}.wtr-big.b2{background:#fff;border:2px solid #1f2a44;color:#1f2a44}.wtr-big.b2.on{background:#eaf0fb;font-size:14px}"
+   +".wtr-bs{display:flex;gap:10px;margin-top:14px}.wtr-b{flex:1;text-align:center;border-radius:12px;padding:13px 6px;font:inherit;font-size:16px;font-weight:700;background:#fff;border:2px solid #cdbf9f;color:#555;cursor:pointer}"
+   +".wtr-err{margin-bottom:10px;padding:9px 12px;border-radius:10px;background:#fdf1f0;border:1.5px solid #b3261e;color:#8f1d17;font-size:14px;font-weight:700}";
+  document.head.appendChild(css);
+  setInterval(function(){try{paint();}catch(e){}},500);
+})();
+</script>
+<script>
 /* 2026-12-28 施設長(7:24)「予約台帳を読み込むは右下の保存の上に、赤い丸いボタンで」: ホームのときだけ出す。押すと今までの「今すぐ読み込む」と同じ動き */
 (function(){
   var IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0 -2.3 6.3"/><path d="M20 4v7h-7"/></svg>';
