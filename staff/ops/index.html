@@ -1080,7 +1080,7 @@ header.top select{background:rgba(255,255,255,.08)!important;color:#f0d99a!impor
 .led-who,.home-pg>p,.home-pg>small,.home-sub{color:#aeb7cb!important}
 @media(max-width:420px){.mid-br .k{font-size:26px}.mid-br .o{font-size:11px;letter-spacing:.2em}nav.views .vtab{font-size:13.5px!important;letter-spacing:.06em}}
 </style>
-<script>(function(){try{var h=document.querySelector("header.top>div");if(h&&!h.querySelector(".mid-br")){var d=document.createElement("div");d.className="mid-br";d.innerHTML='<div class="e">MEIHODO</div><div class="k">鳴鳳堂</div><div class="ln"></div><div class="o">OPERATIONS MANAGEMENT</div><div class="j">業務管理</div>';h.insertBefore(d,h.firstChild);}}catch(e){}})();</script>
+<script>(function(){try{var h=document.querySelector("header.top>div");if(h&&!h.querySelector(".mid-br")){var d=document.createElement("div");d.className="mid-br";d.setAttribute("data-notr","1");/* 2026-12-28 施設長: 一番上のタイトルは英語・中国語の画面でも変えない(鳴鳳堂は漢字のまま) */d.innerHTML='<div class="e">MEIHODO</div><div class="k">鳴鳳堂</div><div class="ln"></div><div class="o">OPERATIONS MANAGEMENT</div><div class="j">業務管理</div>';h.insertBefore(d,h.firstChild);}}catch(e){}})();</script>
   <nav class="views" aria-label="View"><button class="vtab" data-act="view" data-v="home" id="v-home" aria-pressed="true">ホーム</button><button class="vtab" data-act="view" data-v="clean" id="v-clean">清掃</button><button class="vtab" data-act="view" data-v="exp" id="v-exp">体験</button><button class="vtab" data-act="view" data-v="ryo" id="v-ryo">料亭</button><button class="vtab" data-act="view" data-v="san" id="v-san">山水家</button><button class="vtab" data-act="view" data-v="sup" id="v-sup">備品</button></nav>
   <div class="pbanner" id="pbanner" hidden></div>
   <nav class="subviews" id="subnav" hidden><button class="stab" data-act="view" data-v="clean" id="sv-clean">清掃チェック</button></nav>
@@ -3013,7 +3013,7 @@ function noteRead(file,done0,fail0){var nm0=file.name||"file";function done(name
 document.addEventListener("change",function(e){var tg=e.target;if(tg&&tg.id==="note-file"){notePick(tg.files);}});
 /* 2026-12-22 施設長(9:28)「購入したのに、まだ表示される」: 画面だけを直した公開のとき、開いたままの端末が古い画面のままだった。
    5分ごとと、画面に戻ったときに ver.json を見て、版が変わっていたら「新しい版」の札を出す(勝手には読み直さない) */
-(function(){var B="8bdb0359b87a",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
+(function(){var B="9ac603754edd",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
   setInterval(ck,300000);setTimeout(ck,20000);document.addEventListener("visibilitychange",ck);window.addEventListener("pageshow",ck);})();
 function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");var dn=false,go=function(){if(dn)return;dn=true;location.reload();};try{fetch("/staff/ops/",{cache:"reload"}).then(go,go);}catch(x9){go();}setTimeout(go,4000);});document.body.appendChild(a0);return;}var a=document.createElement("a");a.id="newver";a.className="newver";var inSites=true;try{var ao=window.location.ancestorOrigins;if(ao&&ao.length){inSites=false;for(var i=0;i<ao.length;i++){if(/sites\.google\.com$/.test(String(ao[i])))inSites=true;}}}catch(e){}a.textContent=t("newVer");
 if(!inSites){a.href="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec?r="+Date.now();a.target="_top";a.addEventListener("click",function(){a.textContent=t("ptrBusy");setTimeout(function(){a.textContent=t("newVer");},8000);});}
@@ -4730,7 +4730,7 @@ body[data-view="home"] header.top .tools .langs .chip{min-height:40px!important;
 @media(max-width:560px){html body .ex-sts+.ex-lk{margin-bottom:58px!important}}
 @media(max-width:560px){.home-car .car-row{display:grid!important;gap:3px!important}.home-car .car-c{padding:4px 1px!important;min-width:0!important}.home-car .car-c b{font-size:10px!important;letter-spacing:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2;word-break:break-all}.home-car .car-c em{font-size:9px!important}}
 .hmm-t b,.hmm-t small{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
-html[data-ul="en"] .home-h b small,html[data-ul="en"] .mid-br .j{display:none!important}
+html[data-ul="en"] .home-h b small{display:none!important}
 .nd-abs{display:inline-block;margin:4px 0 0 6px;font-size:12.5px;font-weight:700;color:#7a4d08;background:#fff1cf;border:1px solid #e6c98a;border-radius:6px;padding:1px 8px;white-space:nowrap}
 #td-oth{margin-top:9px;font-size:13px;font-weight:700;color:#7a4d08;background:#fff7e3;border:1px solid #e6c98a;border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;line-height:1.5}
 </style>
@@ -5249,14 +5249,16 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
   var st=document.createElement("style");
   st.textContent="#home-main{display:flex;flex-direction:column}#home-main>*{order:20}#home-main>.boot{order:0}"
    +"#home-main>.home-tabs{order:1}#home-main>#h2-top{order:2}"
-   +"#home-main .home-pg>.home-hero>b{display:none}"
-   +"#h2-top{margin:8px 2px 12px;min-height:58px}";
+   +"#home-main .home-pg>.home-hero>b,#home-main .home-pg>.home-hero>.wx,#home-main .home-pg>.home-hero>.wx-warn{display:none}"
+   +"#h2-top{margin:8px 2px 12px;min-height:92px}#h2-top .wx-warn{margin-top:8px}";
   document.head.appendChild(st);
   function draw(){
     var mn=document.getElementById("home-main");if(!mn||!window.S||!S.loaded||S.view!=="home")return;
     var pgs=mn.querySelectorAll(".home-days>.home-pg"),pg=pgs[Number(S.hday)||0];if(!pg)return;
-    var b=pg.querySelector(".home-hero>b");if(!b)return;
-    var h=b.outerHTML,box=document.getElementById("h2-top");
+    var he=pg.querySelector(".home-hero");if(!he)return;
+    /* 2026-12-28 施設長(7:17)「日付の下に、天気と凍結注意も一番上で」: 日付・天気・凍結注意を写す(今すぐ読み込む・予約台帳などのボタンは元の場所のまま) */
+    var h="";for(var i=0;i<he.children.length;i++){var c=he.children[i];if(c.classList.contains("sc-up")||c.classList.contains("ext-links"))continue;h+=c.outerHTML;}
+    if(!h)return;var box=document.getElementById("h2-top");
     if(!box){box=document.createElement("div");box.id="h2-top";box.className="home-hero";}
     if(box.__h!==h){box.innerHTML=h;box.__h=h;}
     if(box.parentNode!==mn)mn.appendChild(box);
