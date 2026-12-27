@@ -3003,7 +3003,7 @@ function noteRead(file,done0,fail0){var nm0=file.name||"file";function done(name
 document.addEventListener("change",function(e){var tg=e.target;if(tg&&tg.id==="note-file"){notePick(tg.files);}});
 /* 2026-12-22 施設長(9:28)「購入したのに、まだ表示される」: 画面だけを直した公開のとき、開いたままの端末が古い画面のままだった。
    5分ごとと、画面に戻ったときに ver.json を見て、版が変わっていたら「新しい版」の札を出す(勝手には読み直さない) */
-(function(){var B="fd28c8fc2803",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
+(function(){var B="fa3d98db63da",last=0;function ck(){if(document.hidden||Date.now()-last<60000)return;last=Date.now();try{fetch("/staff/ops/ver.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.v&&j.v!==B)showNewVer();}).catch(function(){});}catch(e){}}
   setInterval(ck,300000);setTimeout(ck,20000);document.addEventListener("visibilitychange",ck);window.addEventListener("pageshow",ck);})();
 function showNewVer(){if($("newver"))return;if(window.__opsKey){var a0=document.createElement("a");a0.id="newver";a0.className="newver";a0.textContent=t("newVer");a0.href="#";a0.addEventListener("click",function(e){e.preventDefault();a0.textContent=t("ptrBusy");var dn=false,go=function(){if(dn)return;dn=true;location.reload();};try{fetch("/staff/ops/",{cache:"reload"}).then(go,go);}catch(x9){go();}setTimeout(go,4000);});document.body.appendChild(a0);return;}var a=document.createElement("a");a.id="newver";a.className="newver";var inSites=true;try{var ao=window.location.ancestorOrigins;if(ao&&ao.length){inSites=false;for(var i=0;i<ao.length;i++){if(/sites\.google\.com$/.test(String(ao[i])))inSites=true;}}}catch(e){}a.textContent=t("newVer");
 if(!inSites){a.href="https://script.google.com/macros/s/AKfycbzngBAvcdjcv5mk7f9avtE_RzhkHTu3i7Wl2DwvGH-8ghWAi5V6w_VN_as1S2VEvQmd/exec?r="+Date.now();a.target="_top";a.addEventListener("click",function(){a.textContent=t("ptrBusy");setTimeout(function(){a.textContent=t("newVer");},8000);});}
@@ -5232,39 +5232,28 @@ if(window.__PKON&&window.__PKBON){setTimeout(function(){try{band();loadF();}catc
     var id=b.getAttribute("data-rvok");try{A.close(id);}catch(x2){}draw();},true);
 })();</script>
 <script>
-/* 2026-12-28 施設長「ホームの並びを整理して、サンプルのページで見せて」: 見本の表示。URL の末尾に ?home2=1 を付けたときだけ働く(付けなければ今までどおり)。
-   並び: 日付の切り替え → 日付・天気・凍結注意 → 今日の状況 → 知らせ → (お客様メッセージ → チェックイン/アウト・体験の受付 → その他の予定 → 連絡事項 → 部門 → スタッフ・車・施設・犬 → 道具)。
-   画面の部品は動かさず、見える順番だけを変える(元の作りの自動の置き直しとぶつからない)。 */
+/* 2026-12-28 施設長「基本的に今の並びでよい。日にちだけ、鳴鳳堂 OPERATIONS MANAGEMENT の下(一番上)に」:
+   ホームの一番上に「今日・明日・明後日」の切り替えと日付(今日の予定 12/28 (月))を出す。ほかの並びは今までどおり。
+   画面の部品は動かさず、見える順番だけを変える(元の作りの自動の置き直しとぶつからない)。日付は今見ている日のものを写して出す。 */
 (function(){
-  var on=false;try{on=/[?&]home2=1(&|$)/.test(location.search||"");}catch(e){}
-  if(!on)return;
-  document.documentElement.classList.add("home2");
   var st=document.createElement("style");
-  st.textContent="html.home2 #home-main{display:flex;flex-direction:column}html.home2 #home-main>*{order:20}"
-   +"html.home2 #home-main>#h2-rb{order:0}html.home2 #home-main>.home-tabs{order:1}html.home2 #home-main>#h2-top{order:2}html.home2 #home-main>#pk-band{order:3}html.home2 #home-main>#td-bar{order:4}html.home2 #home-main>#rv-home{order:5}html.home2 #home-main>#xc-home{order:6}html.home2 #home-main>.home-days{order:7}"
-   +"html.home2 #td-oth{display:none!important}"
-   +"html.home2 .home-pg{display:flex;flex-direction:column}html.home2 .home-pg>*{order:50}"
-   +"html.home2 .home-pg>.home-staff{order:6}html.home2 .home-pg>.home-car{order:7}html.home2 .home-pg>.home-fac{order:8}html.home2 .home-pg>.home-dog{order:9}"
-   +"html.home2 .home-pg>.gm-box{order:1}html.home2 .home-pg>.home-io{order:2}html.home2 .home-pg>.home-other{order:3}html.home2 .home-pg>.notes-slot{order:4}html.home2 .home-pg>.home-grid{order:5}"
-   +"html.home2 .home-pg>.home-hero{order:90;margin-top:18px}html.home2 .home-pg>.home-hero>b,html.home2 .home-pg>.home-hero>.wx,html.home2 .home-pg>.home-hero>.wx-warn{display:none}"
-   +"#h2-top{min-height:84px;margin:10px 2px 12px}#h2-top .wx-warn{margin-top:8px}"
-   +"#h2-rb{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#1f2a44;background:#f6e7b8;border-radius:8px;padding:6px 10px;margin:0 2px 8px}#h2-rb a{color:#1f2a44;font-weight:700;text-decoration:underline}";
+  st.textContent="#home-main{display:flex;flex-direction:column}#home-main>*{order:20}#home-main>.boot{order:0}"
+   +"#home-main>.home-tabs{order:1}#home-main>#h2-top{order:2}"
+   +"#home-main .home-pg>.home-hero>b{display:none}"
+   +"#h2-top{margin:8px 2px 12px;min-height:58px}";
   document.head.appendChild(st);
-  function L(a,b,c){var g="ja";try{g=(window.S&&S.lang)||"ja";}catch(e){}return g==="en"?b:g==="zh"?c:a;}
   function draw(){
     var mn=document.getElementById("home-main");if(!mn||!window.S||!S.loaded||S.view!=="home")return;
-    var rb=document.getElementById("h2-rb");if(!rb){rb=document.createElement("div");rb.id="h2-rb";}
-    var rh='<span>'+L("見本:整理した並び","Sample: new order","样本：整理后的排列")+'</span><a href="/staff/ops/">'+L("今の並びに戻す","Back to current","返回现在的排列")+'</a>';
-    if(rb.__h!==rh){rb.innerHTML=rh;rb.__h=rh;}
-    if(rb.parentNode!==mn)mn.appendChild(rb);
     var pgs=mn.querySelectorAll(".home-days>.home-pg"),pg=pgs[Number(S.hday)||0];if(!pg)return;
-    var he=pg.querySelector(".home-hero");if(!he)return;
-    var h="";for(var i=0;i<he.children.length;i++){var c=he.children[i];if(c.classList.contains("sc-up")||c.classList.contains("ext-links"))continue;h+=c.outerHTML;}
-    var box=document.getElementById("h2-top");if(!box){box=document.createElement("div");box.id="h2-top";box.className="home-hero";}
+    var b=pg.querySelector(".home-hero>b");if(!b)return;
+    var h=b.outerHTML,box=document.getElementById("h2-top");
+    if(!box){box=document.createElement("div");box.id="h2-top";box.className="home-hero";}
     if(box.__h!==h){box.innerHTML=h;box.__h=h;}
     if(box.parentNode!==mn)mn.appendChild(box);
   }
-  setInterval(function(){try{draw();}catch(e){}},350);
+  function hook(){var mn=document.getElementById("home-main");if(!mn||mn.__h2)return;mn.__h2=1;try{new MutationObserver(function(){try{draw();}catch(e){}}).observe(mn,{childList:true});}catch(e){}}
+  setInterval(function(){try{hook();draw();}catch(e){}},300);
+  document.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-act="hday"]');if(t)setTimeout(function(){try{draw();}catch(x){}},0);},true);
 })();
 </script>
 </body>
